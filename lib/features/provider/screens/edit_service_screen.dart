@@ -1,3 +1,4 @@
+import '../../profile/screens/verification_center_screen.dart';
 import 'dart:io';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'dart:convert';
@@ -361,7 +362,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
       } else {
         finalPrice = double.tryParse(_basePriceController.text) ?? 0.0;
       }
-      await _apiService.updateService(widget.service['id'], {
+      final result = await _apiService.updateService(widget.service['id'], {
         'title': _titleController.text,
         'description': _descController.text,
         'price': finalPrice,
@@ -374,10 +375,32 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
         'service_options': _isStandalone ? _serviceOptions : [],
         'is_skill_swap_available': _isSkillSwapAvailable,
       });
-      if (mounted) {
+      if (!mounted) return;
+      if (result['publish_blocked'] == true) {
+        final l10n = AppLocalizations.of(context);
+        final go = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l10n.checksPublishBlockedTitle),
+            content: Text(l10n.checksPublishBlockedBody),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.checksLater)),
+              TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.checksVerifyNow)),
+            ],
+          ),
+        );
+        if (!mounted) return;
         Navigator.pop(context, true);
-        _showSnackBar('Service updated!', isError: false);
+        if (go == true) VerificationCenterScreen.open(context, provider: true);
+        return;
       }
+      Navigator.pop(context, true);
+      _showSnackBar(
+        result['pending_review'] == true
+            ? AppLocalizations.of(context).listingSentForReview
+            : 'Service updated!',
+        isError: false,
+      );
     } catch (e) {
       _showSnackBar('Error: $e', isError: true);
     } finally {

@@ -61,12 +61,39 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
 
   bool _isLoadingAvailability = true;
 
+  // How far ahead bookings are allowed, from platform settings. The server
+  // enforces the same number, so this only keeps the calendar honest.
+  int? _bookingHorizonDays;
+
   @override
   void initState() {
     super.initState();
     _selectedDay = DateTime.now();
     _fetchRelatedServices();
     _fetchAvailability();
+    _fetchBookingRules();
+  }
+
+  Future<void> _fetchBookingRules() async {
+    try {
+      final settings = await _apiService.getPlatformSettings();
+      final days = int.tryParse('${settings['booking_horizon_days']}');
+      if (mounted && days != null && days > 0) {
+        setState(() => _bookingHorizonDays = days);
+      }
+    } catch (_) {
+      // Fall back to the calendar's permissive range; the backend still rejects
+      // a date beyond the horizon with a readable message.
+    }
+  }
+
+  /// Last selectable day in the calendar. Until settings arrive the calendar
+  /// stays open — the server is the source of truth either way.
+  DateTime get _lastBookableDay {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final days = _bookingHorizonDays;
+    return today.add(Duration(days: days ?? 365));
   }
 
   @override
@@ -1186,7 +1213,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                     padding: const EdgeInsets.all(16),
                     child: TableCalendar(
                       firstDay: DateTime.now(),
-                      lastDay: DateTime.now().add(const Duration(days: 180)),
+                      lastDay: _lastBookableDay,
                       focusedDay: _focusedDay,
                       // currentDay must be today — not _selectedDay.
                       // _selectedDay is tracked via selectedDayPredicate below.

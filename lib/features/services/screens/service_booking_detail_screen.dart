@@ -12,6 +12,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../home/screens/report_user_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bookings/screens/book_service_screen.dart';
 import '../../home/screens/chats_list_screen.dart';
@@ -324,6 +325,20 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                   backgroundColor: Colors.white,
                   leading: const BackButton(color: Colors.black),
                   actions: [
+                    if (currentUserId != null && widget.providerId != currentUserId)
+                      IconButton(
+                        tooltip: AppLocalizations.of(context).listingReport,
+                        icon: const Icon(Icons.flag_outlined, color: Colors.black),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ReportUserScreen(
+                              targetUserId: widget.providerId,
+                              serviceId: widget.serviceId,
+                            ),
+                          ),
+                        ),
+                      ),
                     IconButton(
                       icon: _isSharingToFeed
                           ? const SizedBox(

@@ -7,6 +7,7 @@ import '../../../core/utils/share_text.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/store_rules.dart';
+import '../../../core/utils/booking_status.dart';
 
 class BookingReceiptScreen extends StatelessWidget {
   final dynamic booking;
@@ -20,7 +21,7 @@ class BookingReceiptScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final status = booking['status'];
+    final status = BookingStatus.normalize(booking['status']);
     final price = booking['total_price'];
     final dateObj = parseApiDate(booking['scheduled_time']);
     final dateStr = DateFormat('MMMM dd, yyyy').format(dateObj);
@@ -35,11 +36,13 @@ class BookingReceiptScreen extends StatelessWidget {
     Color escrowColor = Colors.orange;
     IconData escrowIcon = paidInApp ? Icons.lock_clock : Icons.handshake_outlined;
 
-    if (status == 'completed') {
+    if (status == BookingStatus.completed) {
       escrowStatus = paidInApp ? "Funds Released to Provider" : l10n.trackStepDone;
       escrowColor = Colors.green;
       escrowIcon = Icons.check_circle;
-    } else if (status == 'cancelled') {
+    } else if (status == BookingStatus.cancelled ||
+        status == BookingStatus.lateCancelled ||
+        status == BookingStatus.refunded) {
       escrowStatus = paidInApp ? "Funds Refunded to Client" : l10n.trackHdrCancelledTitle;
       escrowColor = Colors.red;
       escrowIcon = Icons.error;

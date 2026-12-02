@@ -428,6 +428,27 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookingStatusCancelled => 'შეწყვეტილია';
 
   @override
+  String get bookingStatusRequested => 'მოთხოვნილი';
+
+  @override
+  String get bookingStatusBooked => 'დაჯავშნილი';
+
+  @override
+  String get bookingStatusAwaitingConfirmation => 'დადასტურების მოლოდინში';
+
+  @override
+  String get bookingStatusLateCancelled => 'დაგვიანებით შეწყვეტილი';
+
+  @override
+  String get bookingStatusDisputed => 'საჩივარი';
+
+  @override
+  String get bookingStatusRefunded => 'თანხა დაბრუნებულია';
+
+  @override
+  String get bookingStatusPaidOut => 'გადახდილია';
+
+  @override
   String get bookingCancelButton => 'გააუქმეთ დაჯავშნა';
 
   @override
@@ -3584,6 +3605,14 @@ class AppLocalizationsKa extends AppLocalizations {
   String get checkoutPriceLabel => 'ფასი — უხდით პროვაიდერს';
 
   @override
+  String get checkoutServicePrice => 'მომსახურების ფასი';
+
+  @override
+  String checkoutServiceFee(String percent) {
+    return 'მომსახურების საკომისიო ($percent%)';
+  }
+
+  @override
   String get directPayTitle => 'გადაუხადეთ პროვაიდერს პირდაპირ';
 
   @override
@@ -4030,4 +4059,519 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get bookingsSecAttention => 'საჭიროებს ყურადღებას';
+
+  @override
+  String get cancelFreeTitle => 'გაუქმება უფასოდ?';
+
+  @override
+  String get cancelLateTitle => 'გვიანი გაუქმება';
+
+  @override
+  String get cancelLateConfirm => 'გაუქმება სრული გადახდით';
+
+  @override
+  String get cancelNotAllowedTitle => 'ახლა ვერ გააუქმებთ';
+
+  @override
+  String get trackCancelledLate =>
+      'ჯავშანი გაუქმდა. ეს გვიანი გაუქმებაა, ამიტომ თანხა სრულად ირიცხება.';
+
+  @override
+  String get disputeWhatWrong => 'რა მოხდა?';
+
+  @override
+  String get disputeReasonNotProvided => 'მომსახურება არ გაწეულა';
+
+  @override
+  String get disputeReasonNotAsDescribed => 'არ შეესაბამება აღწერას';
+
+  @override
+  String get disputeReasonOther => 'სხვა';
+
+  @override
+  String get disputeDescribeHint => 'მოგვიყევით, რა მოხდა (მინიმუმ 10 სიმბოლო)';
+
+  @override
+  String get disputeAddPhotos => 'ფოტოების დამატება';
+
+  @override
+  String get disputeHoldNote =>
+      'ჩვენი გუნდი განიხილავს ორივე მხარეს და მიიღებს გადაწყვეტილებას, ჩვეულებრივ 5 სამუშაო დღეში. სანამ დავა ღიაა, თანხა არ გაიცემა.';
+
+  @override
+  String get disputeChooseReason => 'აირჩიეთ, რა მოხდა.';
+
+  @override
+  String get disputeTooShort => 'გთხოვთ, დაწეროთ მინიმუმ 10 სიმბოლო.';
+
+  @override
+  String get disputeUnderReview => 'განხილვის პროცესში';
+
+  @override
+  String get disputeDecided => 'გადაწყვეტილია';
+
+  @override
+  String get disputeYourReport => 'თქვენი შეტყობინება';
+
+  @override
+  String get disputeCustomerReport => 'მომხმარებლის შეტყობინება';
+
+  @override
+  String get disputeProviderSide => 'პროვაიდერის პოზიცია';
+
+  @override
+  String get disputeYourSide => 'თქვენი პოზიცია';
+
+  @override
+  String get disputeNoReplyYet => 'პროვაიდერს ჯერ არ უპასუხია.';
+
+  @override
+  String get disputeAddYourSide => 'დაამატეთ თქვენი პოზიცია';
+
+  @override
+  String get disputeReplyHint => 'აგვიხსენით, რა მოხდა თქვენი მხრიდან';
+
+  @override
+  String get disputeSendReply => 'პასუხის გაგზავნა';
+
+  @override
+  String get disputeReplySent =>
+      'თქვენი პასუხი გაიგზავნა. ჩვენი გუნდი მალე მიიღებს გადაწყვეტილებას.';
+
+  @override
+  String cancelFreeBody(String hours) {
+    return 'ჯავშნამდე $hours საათზე მეტია დარჩენილი, ამიტომ გაუქმება უფასოა.';
+  }
+
+  @override
+  String cancelLateBody(String hours, String amount) {
+    return 'ჯავშნამდე $hours საათზე ნაკლებია დარჩენილი. გაუქმების პოლიტიკის მიხედვით, გვიანი გაუქმება სრულად ირიცხება ($amount) და პროვაიდერი ჩვეულებრივ იღებს ანაზღაურებას.';
+  }
+
+  @override
+  String disputeReportedOn(String date) {
+    return 'შეტყობინების თარიღი: $date';
+  }
+
+  @override
+  String get kycTitle => 'პირადობის დადასტურება';
+
+  @override
+  String get kycIntroTitle => 'დაადასტურეთ თქვენი პირადობა';
+
+  @override
+  String get kycIntroBody =>
+      'LifeKit-ზე ყველა პროვაიდერი დადასტურებულია. ეს დაახლოებით 2 წუთს იღებს და მომხმარებლებს იცავს.';
+
+  @override
+  String get kycStepDocument =>
+      'დაასკანერეთ პასპორტი, საქართველოს პირადობის მოწმობა ან ბინადრობის მოწმობა';
+
+  @override
+  String get kycStepSelfie => 'გადაიღეთ სწრაფი სელფი, რომ დოკუმენტს შევადაროთ';
+
+  @override
+  String get kycStepPrivacy =>
+      'თქვენი დოკუმენტები გადაეცემა ჩვენს პარტნიორს Didit-ს და მათ მხოლოდ LifeKit-ის თანამშრომლები ხედავენ.';
+
+  @override
+  String get kycStart => 'დადასტურების დაწყება';
+
+  @override
+  String get kycContinue => 'დადასტურების გაგრძელება';
+
+  @override
+  String get kycTryAgain => 'ხელახლა ცდა';
+
+  @override
+  String get kycCheckResult => 'შედეგის შემოწმება';
+
+  @override
+  String get kycPendingTitle => 'თითქმის მზადაა';
+
+  @override
+  String get kycPendingBody =>
+      'თუ ნაბიჯები დაასრულეთ, შედეგი რამდენიმე წამში გამოჩნდება. თუ არა, განაგრძეთ იქიდან, სადაც შეჩერდით.';
+
+  @override
+  String get kycReviewTitle => 'განხილვის პროცესშია';
+
+  @override
+  String get kycReviewBody =>
+      'ჩვენი გუნდი დეტალურად ამოწმებს. შეგატყობინებთ, ჩვეულებრივ 1 სამუშაო დღეში.';
+
+  @override
+  String get kycApprovedTitle => 'პირადობა დადასტურებულია';
+
+  @override
+  String get kycApprovedBody => 'გმადლობთ! ეს ნაბიჯი დასრულებულია.';
+
+  @override
+  String get kycRejectedTitle => 'დადასტურება ვერ მოხერხდა';
+
+  @override
+  String get kycRejectedBody =>
+      'სცადეთ ხელახლა კარგ განათებაზე, ორიგინალი დოკუმენტით (არა ასლით) და კარგად ხილული სახით.';
+
+  @override
+  String get kycWrongDocument =>
+      'გამოიყენეთ პასპორტი, საქართველოს პირადობის მოწმობა ან ბინადრობის მოწმობა. მართვის მოწმობა არ მიიღება.';
+
+  @override
+  String get checksTitle => 'ვერიფიკაცია';
+
+  @override
+  String get checksIntro =>
+      'ეს ნაბიჯები LifeKit-ს ყველასთვის უსაფრთხოს ხდის. მომხმარებლებს ჯავშნამდე პირველი სამი სჭირდებათ; პროვაიდერებს ყველა — სერვისების გამოქვეყნებამდე.';
+
+  @override
+  String get checksForEveryone => 'ყველასთვის';
+
+  @override
+  String get checksForProviders => 'სერვისების შესათავაზებლად';
+
+  @override
+  String get checksEmail => 'ელფოსტა დადასტურებულია';
+
+  @override
+  String get checksEmailSub => 'დადასტურებულია ელფოსტით გამოგზავნილი კოდით';
+
+  @override
+  String get checksPhone => 'დაადასტურეთ ტელეფონი';
+
+  @override
+  String get checksPhoneSub => 'გამოგიგზავნით 6-ნიშნა კოდს SMS-ით';
+
+  @override
+  String get checksPhoneHint =>
+      'თქვენი მობილურის ნომერი ქვეყნის კოდით. ქართული ნომრები შეიძლება 5-ით დაიწყოს.';
+
+  @override
+  String get checksSendCode => 'კოდის გაგზავნა';
+
+  @override
+  String get checksEnterCode => 'შეიყვანეთ კოდი';
+
+  @override
+  String get checksConfirm => 'დადასტურება';
+
+  @override
+  String get checksChangeNumber => 'სხვა ნომრის გამოყენება';
+
+  @override
+  String get checksPhoneDone => 'ტელეფონი დადასტურებულია';
+
+  @override
+  String get checksAdultTitle => 'მე ვარ 18 წლის ან უფროსი';
+
+  @override
+  String get checksAdultSub => 'LifeKit მხოლოდ სრულწლოვანთათვისაა';
+
+  @override
+  String get checksAdultConfirm =>
+      'გთხოვთ, დაადასტუროთ, რომ ხართ 18 წლის ან უფროსი. 18 წლამდე პირების ანგარიშები იხურება.';
+
+  @override
+  String get checksAdultYes => 'დიახ, 18+ ვარ';
+
+  @override
+  String get checksIdentitySub =>
+      'დაასკანერეთ დოკუმენტი და გადაიღეთ სელფი (2 წუთი)';
+
+  @override
+  String get checksReview => 'LifeKit-ის გუნდის დამტკიცება';
+
+  @override
+  String get checksReviewSub =>
+      'ზემოთ მოცემული ნაბიჯების შემდეგ გაგზავნეთ პროფილი განსახილველად';
+
+  @override
+  String get checksReviewPending =>
+      'ელოდება განხილვას — ჩვეულებრივ 1 სამუშაო დღე';
+
+  @override
+  String get checksReviewApproved =>
+      'დამტკიცებულია — სერვისები შეიძლება გამოქვეყნდეს';
+
+  @override
+  String get checksReviewRejected => 'არ დამტკიცდა:';
+
+  @override
+  String get checksSubmit => 'განსახილველად გაგზავნა';
+
+  @override
+  String get checksSubmittedTitle => 'გაიგზავნა განსახილველად';
+
+  @override
+  String get checksSubmittedBody => 'შეგატყობინებთ, როგორც კი დამტკიცდებით.';
+
+  @override
+  String get checksPublishBlockedTitle => 'შენახულია — ჯერ არ გამოქვეყნებულა';
+
+  @override
+  String get checksPublishBlockedBody =>
+      'სერვისი შენახულია. ის გამოქვეყნდება, როცა ვერიფიკაცია დასრულდება და დამტკიცდება.';
+
+  @override
+  String get checksVerifyNow => 'ახლავე დადასტურება';
+
+  @override
+  String get checksLater => 'მოგვიანებით';
+
+  @override
+  String get signupAdultCheckbox => 'ვადასტურებ, რომ ვარ 18 წლის ან უფროსი';
+
+  @override
+  String get signupAdultRequired =>
+      'გთხოვთ, დაადასტუროთ, რომ ხართ 18 წლის ან უფროსი.';
+
+  @override
+  String checksCodeSentTo(String phone) {
+    return '6-ნიშნა კოდი გამოიგზავნა ნომერზე $phone.';
+  }
+
+  @override
+  String get pcCamera => 'ფოტოს გადაღება';
+
+  @override
+  String get pcGallery => 'გალერეიდან არჩევა';
+
+  @override
+  String get pcDocPending => 'განხილვაშია';
+
+  @override
+  String get pcDocApproved => 'დამტკიცებულია';
+
+  @override
+  String get pcDocRejected => 'არ მიიღეს';
+
+  @override
+  String get pcDocRemove => 'წაშლა';
+
+  @override
+  String get pcUpload => 'ატვირთვა';
+
+  @override
+  String get pcReplace => 'შეცვლა';
+
+  @override
+  String get pcSaved => 'შენახულია';
+
+  @override
+  String get pcAgreementTitle => 'პროვაიდერის ხელშეკრულება';
+
+  @override
+  String get pcAgreementEnglish => 'ხელშეკრულების ტექსტი ინგლისურ ენაზეა.';
+
+  @override
+  String get pcAgreementAgree =>
+      'წავიკითხე და ვეთანხმები პროვაიდერის ხელშეკრულებას';
+
+  @override
+  String get pcAgreementNameLabel => 'ჩაწერეთ სრული სახელი და გვარი';
+
+  @override
+  String get pcAgreementNameHint => 'როგორც თქვენს პირადობის დოკუმენტშია';
+
+  @override
+  String get pcAgreementSign => 'ხელშეკრულების ხელმოწერა';
+
+  @override
+  String pcAgreementSignedOn(String version, String date) {
+    return 'ვერსია $version ხელი მოაწერეთ $date.';
+  }
+
+  @override
+  String get pcAgreementViewPdf => 'ხელმოწერილი PDF-ის ნახვა';
+
+  @override
+  String get pcAgreementDoneTitle => 'ხელშეკრულება ხელმოწერილია';
+
+  @override
+  String get pcAgreementDoneBody =>
+      'ხელმოწერილი PDF ასლი შენახულია თქვენს ანგარიშზე.';
+
+  @override
+  String get pcPayoutTitle => 'საბანკო ანგარიში ანაზღაურებისთვის';
+
+  @override
+  String get pcPayoutIntro =>
+      'ანაზღაურება ირიცხება საბანკო გადარიცხვით თქვენს სახელზე გახსნილ ქართულ ანგარიშზე.';
+
+  @override
+  String get pcPayoutHolder => 'ანგარიშის მფლობელის სახელი';
+
+  @override
+  String get pcPayoutIban => 'IBAN';
+
+  @override
+  String get pcPayoutIbanInvalid =>
+      'შეიყვანეთ სწორი ქართული IBAN (GE + 20 სიმბოლო)';
+
+  @override
+  String get pcPayoutProof => 'დადასტურება, რომ ანგარიში თქვენია';
+
+  @override
+  String get pcPayoutProofSub =>
+      'საბანკო ამონაწერი ან ბანკის აპლიკაციის სქრინშოტი, სადაც ჩანს თქვენი სახელი და IBAN';
+
+  @override
+  String get pcPayoutProofAdd => 'ფოტოს ან სქრინშოტის დამატება';
+
+  @override
+  String get pcPayoutProofAdded => 'დადასტურება დამატებულია';
+
+  @override
+  String get pcPayoutSave => 'ანგარიშის შენახვა';
+
+  @override
+  String get pcPayoutMismatch =>
+      'ანგარიშის მფლობელის სახელი არ ემთხვევა პირადობის დოკუმენტს. LifeKit-ის გუნდი შეამოწმებს დადასტურებას, სანამ ანაზღაურება დაიწყება.';
+
+  @override
+  String get pcPayoutPending =>
+      'ელოდება დამტკიცებას. ანაზღაურება დაიწყება დამტკიცების შემდეგ.';
+
+  @override
+  String get pcPayoutApproved =>
+      'დამტკიცებულია. ანაზღაურება ამ ანგარიშზე ჩაირიცხება.';
+
+  @override
+  String get pcPayoutRejected =>
+      'არ დამტკიცდა. შეამოწმეთ მონაცემები და სცადეთ თავიდან.';
+
+  @override
+  String get pcPayoutChangeNote =>
+      'ანგარიშის შეცვლისას ანაზღაურება შეჩერდება, სანამ ახალი არ დამტკიცდება.';
+
+  @override
+  String get pcDocsTitle => 'დოკუმენტები';
+
+  @override
+  String get pcNoDocsNeeded =>
+      'თქვენი კატეგორიებისთვის დამატებითი დოკუმენტები არ არის საჭირო.';
+
+  @override
+  String get pcSkillsTitle => 'უნარების დადასტურება';
+
+  @override
+  String get pcSkillsSub =>
+      'სერტიფიკატი, ლიცენზია, პორტფოლიოს ფოტოები ან რეკომენდაცია';
+
+  @override
+  String get pcSkillsNoteHint => 'რა არის? მაგ. პარიკმახერის დიპლომი';
+
+  @override
+  String get pcCertTitle => 'ცნობა ნასამართლობის არქონის შესახებ';
+
+  @override
+  String get pcCertSub =>
+      'იუსტიციის სახლიდან, გაცემული ბოლო 3 თვის განმავლობაში';
+
+  @override
+  String get pcCertPickDate => 'ცნობის გაცემის თარიღი';
+
+  @override
+  String get pcCertRenew => 'ახალი ცნობის ატვირთვა';
+
+  @override
+  String pcCertExpires(String date) {
+    return 'მოქმედებს $date-მდე';
+  }
+
+  @override
+  String pcCertExpiring(String date) {
+    return 'ვადა იწურება $date. ატვირთეთ ახალი, რომ განცხადებები ხილული დარჩეს.';
+  }
+
+  @override
+  String get pcCertExpired =>
+      'ვადა გაუვიდა. განცხადებები დამალულია, სანამ ახალს ატვირთავთ.';
+
+  @override
+  String get pcTeachesMinors => 'ვასწავლი 18 წლამდე პირებს';
+
+  @override
+  String get pcTeachesMinorsSub =>
+      'ბავშვების რეპეტიტორებს სჭირდებათ ცნობა ნასამართლობის არქონის შესახებ';
+
+  @override
+  String get pcStatementTitle => 'თვიური ამონაწერი';
+
+  @override
+  String get pcStatementBookings => 'დასრულებული ჯავშნები';
+
+  @override
+  String get pcStatementEarned => 'გამომუშავებული';
+
+  @override
+  String get pcStatementPaidDirect => 'პირდაპირ გადაგიხადეს';
+
+  @override
+  String get pcStatementInApp => 'აპლიკაციაში გადახდილი';
+
+  @override
+  String get pcStatementCommission => 'საკომისიო';
+
+  @override
+  String get pcStatementPaidOut => 'ჩაგერიცხათ';
+
+  @override
+  String get pcStatementWaiting => 'ელოდება ჩარიცხვას';
+
+  @override
+  String get pcStatementPayouts => 'ჩარიცხვები';
+
+  @override
+  String get pcStatementEmpty => 'ამ თვეში დასრულებული ჯავშნები არ არის';
+
+  @override
+  String get pcPayoutSent => 'გადარიცხულია';
+
+  @override
+  String get pcPayoutHeld => 'შეჩერებულია';
+
+  @override
+  String get pcPayoutReady => 'იგზავნება';
+
+  @override
+  String get checksSkills => 'უნარების დადასტურება';
+
+  @override
+  String get checksAgreementSub => 'წაიკითხეთ და მოაწერეთ ხელი აპლიკაციაში';
+
+  @override
+  String get checksAgreementNew => 'ახალ ვერსიას თქვენი ხელმოწერა სჭირდება';
+
+  @override
+  String get checksPayoutSub => 'ანაზღაურებისთვის, თქვენს სახელზე';
+
+  @override
+  String get checksPayoutMismatch =>
+      'სახელი არ ემთხვევა დოკუმენტს — ელოდება შემოწმებას';
+
+  @override
+  String get listingDraft => 'მონახაზი';
+
+  @override
+  String get listingInReview => 'განხილვაშია';
+
+  @override
+  String get listingRejected => 'უარყოფილია';
+
+  @override
+  String get listingActive => 'აქტიური';
+
+  @override
+  String get listingHidden => 'დამალულია';
+
+  @override
+  String get listingChangesInReview => 'ცვლილებები განხილვაშია';
+
+  @override
+  String get listingSentForReview =>
+      'შენახულია. გამოქვეყნდება LifeKit-ის დამტკიცების შემდეგ.';
+
+  @override
+  String get listingReport => 'განცხადებაზე ჩივილი';
 }

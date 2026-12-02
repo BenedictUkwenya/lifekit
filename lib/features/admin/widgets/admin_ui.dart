@@ -378,16 +378,20 @@ class AdminStatusPill extends StatelessWidget {
       case 'approved':
         return (AdminPalette.success, AdminPalette.successBg);
       case 'pending':
+      case 'requested':
+      case 'awaiting_confirmation':
       case 'open':
       case 'overdue':
         return (AdminPalette.warning, AdminPalette.warningBg);
       case 'rejected':
       case 'cancelled':
+      case 'late_cancelled':
       case 'blocked':
       case 'disputed':
       case 'failed':
         return (AdminPalette.danger, AdminPalette.dangerBg);
       case 'confirmed':
+      case 'booked':
       case 'suspended':
       case 'featured':
         return (AdminPalette.info, AdminPalette.infoBg);

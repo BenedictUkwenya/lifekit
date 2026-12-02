@@ -17,8 +17,10 @@ part 'admin_api.dart';
 class ApiException implements Exception {
   final int statusCode;
   final String message;
+  /// Machine-readable reason from the backend (e.g. account_checks_required).
+  final String? code;
 
-  ApiException(this.statusCode, this.message);
+  ApiException(this.statusCode, this.message, {this.code});
 
   @override
   String toString() => message;
@@ -383,7 +385,11 @@ class ApiService {
       }
     }
 
-    throw ApiException(response.statusCode, errorMessage);
+    throw ApiException(
+      response.statusCode,
+      errorMessage,
+      code: decoded is Map && decoded['code'] is String ? decoded['code'] as String : null,
+    );
   }
 
   // ===========================================================================
@@ -395,6 +401,7 @@ class ApiService {
     String email,
     String password, {
     String? language,
+    bool ageConfirmed = false,
   }) async {
     return _withNetworkGuard(() async {
       final response = await _net.post(
@@ -405,6 +412,7 @@ class ApiService {
           "email": email,
           "password": password,
           if (language != null) "language": language,
+          if (ageConfirmed) "age_confirmed": true,
         }),
       );
       return await _processResponse(response);
@@ -532,15 +540,18 @@ class ApiService {
     return data['tickets'] ?? [];
   }
 
+  /// Reports a user, or a listing when [serviceId] is given (brief task 9).
   Future<Map<String, dynamic>> reportUser({
     required String reportedUserId,
     required String reason,
     String? details,
+    String? serviceId,
   }) async {
     return await _authenticatedPost('/support/report', {
       "reported_user_id": reportedUserId,
       "reason": reason,
       "details": details,
+      if (serviceId != null) "service_id": serviceId,
     });
   }
 
@@ -694,12 +705,15 @@ class ApiService {
     return result;
   }
 
-  Future<void> updateService(
+  /// Returns the backend response; publish_blocked: true means the changes
+  /// were saved but the listing can't go live until verification is done.
+  Future<Map<String, dynamic>> updateService(
     String serviceId,
     Map<String, dynamic> data,
   ) async {
-    await _authenticatedPut('/services/$serviceId', data);
+    final r = await _authenticatedPut('/services/$serviceId', data);
     AppCache.instance.invalidate('my_services');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
   }
 
   Future<void> deleteService(String serviceId) async {
@@ -737,6 +751,25 @@ class ApiService {
     final data = await _authenticatedGet('/users/provider-stats');
     AppCache.instance.set(key, data, ttl: AppCache.ttlMedium);
     return data;
+  }
+
+  // ===========================================================================
+  // PLATFORM SETTINGS
+  // ===========================================================================
+
+  /// Business numbers the app must agree with the backend on: service fee,
+  /// booking horizon, currency. Public and briefly cached, so an admin change
+  /// reaches clients without a release.
+  Future<Map<String, dynamic>> getPlatformSettings() async {
+    const key = 'platform_settings';
+    final cached = AppCache.instance.get<Map<String, dynamic>>(key);
+    if (cached != null) return cached;
+    final result = await _authenticatedGet('/settings');
+    final settings = Map<String, dynamic>.from(
+      (result['settings'] as Map?) ?? const {},
+    );
+    AppCache.instance.set(key, settings, ttl: AppCache.ttlMedium);
+    return settings;
   }
 
   // ===========================================================================
@@ -803,11 +836,22 @@ class ApiService {
         : <String, dynamic>{};
   }
 
-  /// Client cancels before the provider responds; the money is refunded.
-  Future<void> cancelBookingAsClient(String bookingId) async {
-    await _authenticatedPut('/bookings/$bookingId/cancel', {});
+  /// What cancelling now would mean: { allowed, status, late, charged_amount,
+  /// free_cancellation_hours, hours_before } or { allowed: false, reason }.
+  Future<Map<String, dynamic>> getCancellationPreview(String bookingId) async {
+    final r = await _authenticatedGet('/bookings/$bookingId/cancellation');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Client cancels. A late cancellation (inside the free window) needs
+  /// [acceptLate]; the server refuses it otherwise.
+  Future<Map<String, dynamic>> cancelBookingAsClient(String bookingId, {bool acceptLate = false}) async {
+    final r = await _authenticatedPut('/bookings/$bookingId/cancel', {
+      if (acceptLate) 'accept_late': true,
+    });
     AppCache.instance.invalidate('client_bookings');
     AppCache.instance.invalidate('wallet');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
   }
 
   // ===========================================================================
@@ -905,10 +949,149 @@ class ApiService {
     AppCache.instance.invalidate('provider_requests');
   }
 
-  Future<void> openBookingDispute(String bookingId, String reason) async {
+  /// Customer reports a problem. [reasonCode] is not_provided |
+  /// not_as_described | other; [photos] are URLs from [uploadDisputePhoto].
+  Future<void> openBookingDispute(
+    String bookingId, {
+    required String reasonCode,
+    required String description,
+    List<String> photos = const [],
+  }) async {
     await _authenticatedPost('/bookings/$bookingId/dispute', {
-      "reason": reason,
+      'reason_code': reasonCode,
+      'description': description,
+      'photos': photos,
     });
+    AppCache.instance.invalidate('client_bookings');
+    AppCache.instance.invalidate('provider_requests');
+  }
+
+  /// { dispute, can_open, window_closes_at, can_respond }
+  Future<Map<String, dynamic>> getBookingDispute(String bookingId) async {
+    final r = await _authenticatedGet('/bookings/$bookingId/dispute');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Provider's side of an open dispute (one reply).
+  Future<void> respondToDispute(String bookingId, String response, {List<String> photos = const []}) async {
+    await _authenticatedPost('/bookings/$bookingId/dispute/response', {
+      'response': response,
+      'photos': photos,
+    });
+  }
+
+  Future<String> uploadDisputePhoto(File imageFile) => _uploadFile('disputes', imageFile);
+
+  // ── Identity verification (Didit) ───────────────────────────────────────
+  /// Starts (or resumes) the ID + selfie check; returns Didit's hosted URL.
+  Future<String> startIdentityVerification({String? language}) async {
+    final r = await _authenticatedPost('/kyc/session', {if (language != null) 'language': language});
+    final url = r is Map ? r['url'] : null;
+    if (url is! String) throw Exception('Could not start verification');
+    return url;
+  }
+
+  // ── Account checks (email, phone, 18+, provider review) ────────────────
+  Future<Map<String, dynamic>> getAccountChecks() async {
+    final r = await _authenticatedGet('/account/checks');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  Future<Map<String, dynamic>> confirmAge() async {
+    final r = await _authenticatedPost('/account/age-confirm', {'confirmed': true});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  /// Returns the normalised number the code was sent to.
+  Future<String> sendPhoneCode(String phone, {String? language}) async {
+    final r = await _authenticatedPost('/account/phone/send', {
+      'phone_number': phone,
+      if (language != null) 'language': language,
+    });
+    return r is Map && r['phone_number'] is String ? r['phone_number'] as String : phone;
+  }
+
+  Future<Map<String, dynamic>> checkPhoneCode(String phone, String code) async {
+    final r = await _authenticatedPost('/account/phone/check', {'phone_number': phone, 'code': code});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  Future<Map<String, dynamic>> submitProviderReview() async {
+    final r = await _authenticatedPost('/account/provider/submit', {});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+  }
+
+  // ── Provider compliance (brief tasks 6, 7, 8, 11) ──────────────────────
+  Map<String, dynamic> _map(dynamic r) => r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
+
+  /// { checks, documents, agreement, payout_account }
+  Future<Map<String, dynamic>> getProviderCompliance() async => _map(await _authenticatedGet('/provider/compliance'));
+
+  Future<Map<String, dynamic>> setTeachesMinors(bool value) async =>
+      _map(await _authenticatedPut('/provider/teaches-minors', {'teaches_minors': value}));
+
+  /// kind: skill_proof | criminal_record | payout_proof. Returns the document.
+  Future<Map<String, dynamic>> uploadProviderDocument(
+    File file, {
+    required String kind,
+    String? note,
+    String? issuedOn,
+  }) {
+    return _withNetworkGuard(() async {
+      Future<http.Response> send(String token) async {
+        final request = http.MultipartRequest('POST', Uri.parse('$baseUrl/provider/documents'))
+          ..headers.addAll(_authHeaders(token))
+          ..fields['kind'] = kind;
+        if (note != null && note.isNotEmpty) request.fields['note'] = note;
+        if (issuedOn != null) request.fields['issued_on'] = issuedOn;
+        final mime = (lookupMimeType(file.path) ?? 'image/jpeg').split('/');
+        request.files.add(await http.MultipartFile.fromPath('file', file.path, contentType: MediaType(mime[0], mime[1])));
+        final streamed = await request.send().timeout(const Duration(seconds: 60));
+        return http.Response.fromStream(streamed);
+      }
+
+      var response = await send(await _requireToken());
+      if (_isExpiredLogin(response)) {
+        final newToken = await _refreshToken();
+        if (newToken == null) throw Exception("Session Expired");
+        response = await send(newToken);
+      }
+      final data = await _processResponse(response);
+      return data is Map && data['document'] is Map ? Map<String, dynamic>.from(data['document']) : <String, dynamic>{};
+    });
+  }
+
+  Future<void> deleteProviderDocument(String id) async => _authenticatedDelete('/provider/documents/$id');
+
+  Future<String?> getProviderDocumentUrl(String id) async => _map(await _authenticatedGet('/provider/documents/$id/url'))['url'] as String?;
+
+  /// { agreement: {title, subtitle, blocks[]}, current_version, signed, needs_signing }
+  Future<Map<String, dynamic>> getProviderAgreement() async => _map(await _authenticatedGet('/provider/agreement'));
+
+  Future<Map<String, dynamic>> signProviderAgreement(String fullName) async =>
+      _map(await _authenticatedPost('/provider/agreement/sign', {'accepted': true, 'full_name': fullName}));
+
+  Future<String?> getAgreementPdfUrl() async => _map(await _authenticatedGet('/provider/agreement/pdf'))['url'] as String?;
+
+  Future<Map<String, dynamic>> savePayoutAccount({
+    required String holderName,
+    required String iban,
+    required String proofDocumentId,
+  }) async =>
+      _map(await _authenticatedPut('/provider/payout-account', {
+        'holder_name': holderName,
+        'iban': iban,
+        'proof_document_id': proofDocumentId,
+      }));
+
+  /// month: YYYY-MM (Tbilisi). { month, bookings[], payouts[], totals }
+  Future<Map<String, dynamic>> getProviderStatement(String month) async =>
+      _map(await _authenticatedGet('/provider/statement?month=$month'));
+
+  /// { status: none|pending|review|approved|rejected|expired, document_rejected }
+  Future<Map<String, dynamic>> getIdentityStatus() async {
+    final r = await _authenticatedGet('/kyc/status');
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{'status': 'none'};
   }
 
   Future<Map<String, dynamic>> getReviews(String serviceId) async {

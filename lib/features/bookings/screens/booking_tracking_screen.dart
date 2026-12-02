@@ -4,6 +4,7 @@ import 'package:lifekit_frontend/core/widgets/celebrate.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 
 import 'package:flutter/material.dart';
+import '../../../core/utils/booking_status.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/utils/error_handler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -15,6 +16,7 @@ import '../../reviews/screens/leave_review_screen.dart';
 import '../../../core/widgets/motion.dart';
 import '../booking_progress.dart';
 import '../widgets/booking_payment_card.dart';
+import '../widgets/dispute_sheets.dart';
 import '../../../core/utils/dates.dart';
 
 class BookingTrackingScreen extends StatefulWidget {
@@ -35,10 +37,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   final ApiService _apiService = ApiService();
   late dynamic _currentBooking;
   bool _isLoading = false;
-  bool _isDisputeSubmitting = false;
   bool _hasRated = false;
-  final TextEditingController _disputeReasonController =
-      TextEditingController();
 
   @override
   void initState() {
@@ -48,7 +47,6 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
 
   @override
   void dispose() {
-    _disputeReasonController.dispose();
     super.dispose();
   }
 
@@ -58,17 +56,54 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
 
   Future<void> _cancelAsClient() async {
     final l10n = AppLocalizations.of(context);
+    final id = _currentBooking['id'].toString();
+    setState(() => _isLoading = true);
+    Map<String, dynamic> preview;
+    try {
+      preview = await _apiService.getCancellationPreview(id);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        AppToast.error(context, appErrorMessage(context, e));
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+
+    if (preview['allowed'] != true) {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.cancelNotAllowedTitle),
+          content: Text('${preview['reason'] ?? ''}'),
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
+        ),
+      );
+      return;
+    }
+
+    final late = preview['late'] == true;
+    final hours = '${preview['free_cancellation_hours'] ?? 24}';
+    final amount = '${(num.tryParse('${preview['charged_amount'] ?? 0}') ?? 0).toStringAsFixed(2)} ₾';
+    final isRequest = BookingStatus.normalize(_currentBooking['status']) == BookingStatus.requested;
+    final body = late
+        ? l10n.cancelLateBody(hours, amount)
+        : isRequest
+            ? (_paidInApp ? l10n.trackCancelConfirmBody : l10n.trackCancelConfirmBodyDirect)
+            : l10n.cancelFreeBody(hours);
+
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(l10n.trackCancelConfirmTitle),
-        content: Text(_paidInApp ? l10n.trackCancelConfirmBody : l10n.trackCancelConfirmBodyDirect),
+        title: Text(late ? l10n.cancelLateTitle : (isRequest ? l10n.trackCancelConfirmTitle : l10n.cancelFreeTitle)),
+        content: Text(body),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.trackKeepBooking)),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red[700]),
-            child: Text(l10n.trackCancelBooking),
+            child: Text(late ? l10n.cancelLateConfirm : l10n.trackCancelBooking),
           ),
         ],
       ),
@@ -76,10 +111,14 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     if (ok != true || !mounted) return;
     setState(() => _isLoading = true);
     try {
-      await _apiService.cancelBookingAsClient(_currentBooking['id'].toString());
+      final r = await _apiService.cancelBookingAsClient(id, acceptLate: late);
       if (!mounted) return;
-      setState(() => _currentBooking = {..._currentBooking, 'status': 'cancelled'});
-      AppToast.success(context, _paidInApp ? l10n.trackCancelledRefunded : l10n.trackCancelledDirect);
+      setState(() => _currentBooking = {
+            ..._currentBooking,
+            'status': r['status'] ?? (late ? BookingStatus.lateCancelled : BookingStatus.cancelled),
+          });
+      AppToast.success(
+          context, late ? l10n.trackCancelledLate : (_paidInApp ? l10n.trackCancelledRefunded : l10n.trackCancelledDirect));
     } catch (e) {
       if (mounted) AppToast.error(context, appErrorMessage(context, e));
     } finally {
@@ -197,110 +236,11 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     );
   }
 
-  void _openDisputeSheet() {
-    _disputeReasonController.clear();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setSheetState) {
-            return Padding(
-              padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-                bottom: MediaQuery.of(context).viewInsets.bottom + 20,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppLocalizations.of(context).txReportIssue,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: _disputeReasonController,
-                    maxLines: 4,
-                    decoration: InputDecoration(
-                      hintText: "Describe the issue",
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: _isDisputeSubmitting
-                          ? null
-                          : () async {
-                              final reason = _disputeReasonController.text
-                                  .trim();
-                              if (reason.isEmpty) {
-                                AppToast.error(context, AppLocalizations.of(context).msgEnterReason);
-                                return;
-                              }
-
-                              setSheetState(() => _isDisputeSubmitting = true);
-                              try {
-                                await _apiService.openBookingDispute(
-                                  _currentBooking['id'],
-                                  reason,
-                                );
-                                if (context.mounted) {
-                                  setSheetState(
-                                    () => _isDisputeSubmitting = false,
-                                  );
-                                  setState(() {
-                                    _currentBooking['status'] = 'disputed';
-                                  });
-                                  Navigator.pop(context);
-                                  if (!context.mounted) return;
-                                  AppToast.success(context, AppLocalizations.of(context).disputeSubmitted);
-                                }
-                              } catch (e) {
-                                setSheetState(
-                                  () => _isDisputeSubmitting = false,
-                                );
-                                if (!context.mounted) return;
-                                AppToast.error(context, appErrorMessage(context, e));
-                              }
-                            },
-                      style: chunky(ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      )),
-                      child: _isDisputeSubmitting
-                          ? const CircularProgressIndicator(color: Colors.white)
-                          : Text(
-                              AppLocalizations.of(context).txSubmitDispute,
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
+  Future<void> _openDisputeSheet() async {
+    final ok = await showReportProblemSheet(context, _currentBooking['id'].toString());
+    if (!ok || !mounted) return;
+    setState(() => _currentBooking = {..._currentBooking, 'status': BookingStatus.disputed});
+    AppToast.success(context, AppLocalizations.of(context).disputeSubmitted);
   }
 
   // CALL THE NEW BACKEND ENDPOINT
@@ -346,7 +286,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final status = '${_currentBooking['status'] ?? ''}';
+    final status = BookingStatus.normalize(_currentBooking['status']);
     final progress = computeBookingProgress(
       _currentBooking as Map,
       isClient: widget.isClient,
@@ -356,15 +296,24 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         .toString();
     final iHaveConfirmed = progress.iConfirmed;
 
-    // Report/dispute is always available while the booking is still active
-    final bool canReportIssue =
-        status == 'confirmed' || status == 'pending' || status == 'accepted';
+    // "Report a problem": the customer, from the booking time until 48h after
+    // (the server enforces the window from settings).
+    final scheduled = parseApiDate(_currentBooking['scheduled_time']);
+    final now = DateTime.now();
+    final bool canReportIssue = widget.isClient &&
+        (status == BookingStatus.booked || status == BookingStatus.awaitingConfirmation) &&
+        !now.isBefore(scheduled) &&
+        now.isBefore(scheduled.add(const Duration(hours: 48)));
+    // Customer may cancel an accepted booking until it starts (free or late).
+    final bool canCancelBooked =
+        widget.isClient && status == BookingStatus.booked && now.isBefore(scheduled);
 
     // Provider confirmed but the client hasn't acted — 48h auto-release clock.
     final bool showEscrowWarning = widget.isClient &&
         _currentBooking['provider_confirmed'] == true &&
         _currentBooking['client_confirmed'] != true &&
-        (status == 'confirmed' || status == 'pending');
+        (status == BookingStatus.booked ||
+            status == BookingStatus.awaitingConfirmation);
 
     final bool canConfirm = !iHaveConfirmed &&
         (progress.phase == BookingPhase.upcoming ||
@@ -417,7 +366,26 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                 otherName: otherName,
               ).fadeSlideIn(index: 2),
             ],
-            if (widget.isClient && status == 'pending') ...[
+            if (status == BookingStatus.disputed || status == BookingStatus.refunded) ...[
+              const SizedBox(height: 14),
+              DisputeStatusCard(
+                bookingId: _currentBooking['id'].toString(),
+                isClient: widget.isClient,
+              ).fadeSlideIn(index: 2),
+            ],
+            if (canCancelBooked) ...[
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _isLoading ? null : _cancelAsClient,
+                  style: chunky(OutlinedButton.styleFrom(foregroundColor: Colors.red[700])),
+                  icon: const Icon(Icons.close_rounded, size: 18),
+                  label: Text(l10n.trackCancelBooking),
+                ),
+              ),
+            ],
+            if (widget.isClient && status == BookingStatus.requested) ...[
               const SizedBox(height: 14),
               Row(
                 children: [

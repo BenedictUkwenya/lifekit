@@ -21,12 +21,14 @@ import '../../bookings/screens/bookings_screen.dart';
 import 'edit_profile_screen.dart';
 import 'wallet_screen.dart';
 import 'payment_details_screen.dart';
+import 'verification_center_screen.dart';
 import 'share_profile_screen.dart';
 import 'settings_sub_screens.dart';
 import '../../onboarding/screens/ai_onboarding_screen.dart';
 import '../../admin/admin_strings.dart';
 import '../../admin/screens/admin_home_screen.dart';
 import '../../../l10n/app_localizations.dart';
+import 'provider_statement_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -874,6 +876,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                           ),
+                          _buildToolItem(
+                            Icons.receipt_long_outlined,
+                            l10n.pcStatementTitle,
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ProviderStatementScreen(),
+                              ),
+                            ),
+                          ),
                           if (StoreRules.inAppPayments)
                             _buildToolItem(
                               Icons.account_balance_wallet_outlined,
@@ -897,6 +909,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                               ),
                             ),
+                          _buildToolItem(
+                            Icons.verified_user_outlined,
+                            l10n.checksTitle,
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const VerificationCenterScreen(),
+                              ),
+                            ),
+                          ),
                           _buildToolItem(
                             Icons.edit_outlined,
                             l10n.profileEdit,

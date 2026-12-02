@@ -148,7 +148,17 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
                 options: {
                   'all': t('all'),
                   'overdue': t.status('overdue'),
-                  for (final s in ['pending', 'confirmed', 'completed', 'disputed', 'cancelled'])
+                  for (final s in [
+                    'requested',
+                    'booked',
+                    'awaiting_confirmation',
+                    'completed',
+                    'disputed',
+                    'cancelled',
+                    'late_cancelled',
+                    'refunded',
+                    'paid_out',
+                  ])
                     s: t.status(s),
                 },
               ),
@@ -258,6 +268,86 @@ class _AdminDisputesScreenState extends State<AdminDisputesScreen> {
     if (done) await reload();
   }
 
+  /// Admin enters what the customer gets back; the rest goes ahead.
+  Future<void> _partial(Map d, Future<void> Function() reload) async {
+    final t = AdminStrings.of(context);
+    final total = num.tryParse('${d['charged_amount'] ?? (d['bookings'] as Map?)?['total_price'] ?? 0}') ?? 0;
+    final ctrl = TextEditingController();
+    final amount = await showDialog<num>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('partialRefund')),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(labelText: t('refundAmount', {'total': adminMoney(total)})),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel)),
+          TextButton(
+            onPressed: () {
+              final v = num.tryParse(ctrl.text.replaceAll(',', '.').trim());
+              if (v != null && v > 0 && v < total) Navigator.pop(ctx, v);
+            },
+            child: Text(t('resolve')),
+          ),
+        ],
+      ),
+    );
+    if (amount == null || !mounted) return;
+    final ok = await adminConfirm(
+      context,
+      title: t('partialRefund'),
+      message: t('partialConfirm', {'refund': adminMoney(amount), 'capture': adminMoney(total - amount)}),
+      confirmLabel: t('resolve'),
+    );
+    if (!ok || !mounted) return;
+    final id = '${d['booking_id']}';
+    setState(() => _busy.add(id));
+    final done = await adminRun(
+      context,
+      () => _api.adminResolveDispute(id, 'partial_refund', refundAmount: amount),
+      success: t('disputeResolved'),
+    );
+    if (mounted) setState(() => _busy.remove(id));
+    if (done) await reload();
+  }
+
+  Widget _sideBox(String title, String? body, dynamic photos, {Color? tint}) {
+    final urls = photos is List ? photos.whereType<String>().toList() : const <String>[];
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: (tint ?? AdminPalette.primary).withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: adminText(11, weight: FontWeight.w700, color: AdminPalette.textFaint)),
+        const SizedBox(height: 3),
+        Text(body ?? '—', style: adminText(13, color: AdminPalette.textDark, height: 1.4)),
+        if (urls.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final u in urls)
+              GestureDetector(
+                onTap: () => showDialog(
+                  context: context,
+                  builder: (_) => Dialog(child: InteractiveViewer(child: Image.network(u))),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(u, width: 56, height: 56, fit: BoxFit.cover),
+                ),
+              ),
+          ]),
+        ],
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AdminStrings.of(context);
@@ -326,7 +416,7 @@ class _AdminDisputesScreenState extends State<AdminDisputesScreen> {
                   ),
                 ),
                 Text(
-                  adminMoney(b['total_price']),
+                  adminMoney(d['charged_amount'] ?? b['total_price']),
                   style: adminText(15, weight: FontWeight.w700, color: AdminPalette.primary),
                 ),
               ],
@@ -344,20 +434,28 @@ class _AdminDisputesScreenState extends State<AdminDisputesScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AdminPalette.dangerBg.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(12),
+            Row(children: [
+              Icon(Icons.schedule_rounded, size: 15,
+                  color: d['overdue'] == true ? AdminPalette.danger : AdminPalette.textFaint),
+              const SizedBox(width: 4),
+              Text(
+                t('daysOpen', {'n': '${d['working_days_open'] ?? 0}', 'target': '${d['decision_target_days'] ?? 5}'}),
+                style: adminText(12, weight: FontWeight.w600,
+                    color: d['overdue'] == true ? AdminPalette.danger : AdminPalette.textDark),
               ),
-              child: Text(
-                d['reason'] == null
-                    ? t('noReasonGiven')
-                    : '“${d['reason']}”${d['initiator'] != null ? '\n— ${d['initiator']['full_name']}' : ''}',
-                style: adminText(13, color: AdminPalette.textDark, height: 1.4),
-              ),
+              if (d['overdue'] == true) ...[
+                const SizedBox(width: 6),
+                Text('· ${t('overdueDispute')}', style: adminText(12, color: AdminPalette.danger)),
+              ],
+            ]),
+            _sideBox(
+              '${t('customerSide')}${d['reason_code'] != null ? ' · ${t('reason_${d['reason_code']}')}' : ''}',
+              (d['description'] ?? d['reason']) == null ? t('noReasonGiven') : '${d['description'] ?? d['reason']}',
+              d['photos'],
+              tint: AdminPalette.danger,
             ),
+            _sideBox(t('providerSide'), d['provider_response'] == null ? t('noProviderReply') : '${d['provider_response']}',
+                d['provider_photos']),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -379,6 +477,16 @@ class _AdminDisputesScreenState extends State<AdminDisputesScreen> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: AdminButton(
+                label: t('partialRefund'),
+                outlined: true,
+                busy: busy,
+                onPressed: () => _partial(d, reload),
+              ),
             ),
           ],
         ),

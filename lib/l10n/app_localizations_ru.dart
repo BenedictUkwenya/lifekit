@@ -424,6 +424,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookingStatusCancelled => 'Отменён';
 
   @override
+  String get bookingStatusRequested => 'Запрошено';
+
+  @override
+  String get bookingStatusBooked => 'Забронировано';
+
+  @override
+  String get bookingStatusAwaitingConfirmation => 'Ожидает подтверждения';
+
+  @override
+  String get bookingStatusLateCancelled => 'Поздно отменено';
+
+  @override
+  String get bookingStatusDisputed => 'Спор';
+
+  @override
+  String get bookingStatusRefunded => 'Возвращено';
+
+  @override
+  String get bookingStatusPaidOut => 'Выплачено';
+
+  @override
   String get bookingCancelButton => 'Отменить букинг';
 
   @override
@@ -3580,6 +3601,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get checkoutPriceLabel => 'Цена — оплачивается исполнителю';
 
   @override
+  String get checkoutServicePrice => 'Стоимость услуги';
+
+  @override
+  String checkoutServiceFee(String percent) {
+    return 'Сервисный сбор ($percent%)';
+  }
+
+  @override
   String get directPayTitle => 'Оплата напрямую исполнителю';
 
   @override
@@ -4035,4 +4064,516 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get bookingsSecAttention => 'Требует внимания';
+
+  @override
+  String get cancelFreeTitle => 'Отменить бесплатно?';
+
+  @override
+  String get cancelLateTitle => 'Поздняя отмена';
+
+  @override
+  String get cancelLateConfirm => 'Отменить с полной оплатой';
+
+  @override
+  String get cancelNotAllowedTitle => 'Сейчас отменить нельзя';
+
+  @override
+  String get trackCancelledLate =>
+      'Бронирование отменено. Это поздняя отмена, поэтому оплачивается полностью.';
+
+  @override
+  String get disputeWhatWrong => 'Что пошло не так?';
+
+  @override
+  String get disputeReasonNotProvided => 'Услуга не оказана';
+
+  @override
+  String get disputeReasonNotAsDescribed => 'Не соответствует описанию';
+
+  @override
+  String get disputeReasonOther => 'Другое';
+
+  @override
+  String get disputeDescribeHint =>
+      'Расскажите, что произошло (не менее 10 символов)';
+
+  @override
+  String get disputeAddPhotos => 'Добавить фото';
+
+  @override
+  String get disputeHoldNote =>
+      'Наша команда рассмотрит обе стороны и примет решение, обычно в течение 5 рабочих дней. Пока спор открыт, выплаты не производятся.';
+
+  @override
+  String get disputeChooseReason => 'Выберите, что пошло не так.';
+
+  @override
+  String get disputeTooShort => 'Напишите не менее 10 символов.';
+
+  @override
+  String get disputeUnderReview => 'На рассмотрении';
+
+  @override
+  String get disputeDecided => 'Решено';
+
+  @override
+  String get disputeYourReport => 'Ваша жалоба';
+
+  @override
+  String get disputeCustomerReport => 'Жалоба клиента';
+
+  @override
+  String get disputeProviderSide => 'Позиция исполнителя';
+
+  @override
+  String get disputeYourSide => 'Ваша позиция';
+
+  @override
+  String get disputeNoReplyYet => 'Исполнитель ещё не ответил.';
+
+  @override
+  String get disputeAddYourSide => 'Добавить вашу позицию';
+
+  @override
+  String get disputeReplyHint => 'Объясните, что произошло, с вашей стороны';
+
+  @override
+  String get disputeSendReply => 'Отправить ответ';
+
+  @override
+  String get disputeReplySent =>
+      'Ваш ответ отправлен. Наша команда скоро примет решение.';
+
+  @override
+  String cancelFreeBody(String hours) {
+    return 'До бронирования больше $hours ч., поэтому отмена бесплатна.';
+  }
+
+  @override
+  String cancelLateBody(String hours, String amount) {
+    return 'До бронирования меньше $hours ч. По правилам отмены поздняя отмена оплачивается полностью ($amount), а исполнитель получает оплату как обычно.';
+  }
+
+  @override
+  String disputeReportedOn(String date) {
+    return 'Жалоба от $date';
+  }
+
+  @override
+  String get kycTitle => 'Подтвердить личность';
+
+  @override
+  String get kycIntroTitle => 'Подтвердите личность';
+
+  @override
+  String get kycIntroBody =>
+      'Все исполнители на LifeKit проходят проверку. Это занимает около 2 минут и защищает клиентов.';
+
+  @override
+  String get kycStepDocument =>
+      'Отсканируйте паспорт, грузинское удостоверение личности или вид на жительство';
+
+  @override
+  String get kycStepSelfie =>
+      'Сделайте быстрое селфи, чтобы сверить его с документом';
+
+  @override
+  String get kycStepPrivacy =>
+      'Документы передаются нашему партнёру Didit и видны только сотрудникам LifeKit.';
+
+  @override
+  String get kycStart => 'Начать проверку';
+
+  @override
+  String get kycContinue => 'Продолжить проверку';
+
+  @override
+  String get kycTryAgain => 'Попробовать снова';
+
+  @override
+  String get kycCheckResult => 'Проверить результат';
+
+  @override
+  String get kycPendingTitle => 'Почти готово';
+
+  @override
+  String get kycPendingBody =>
+      'Если вы прошли все шаги, результат появится через несколько секунд. Если нет — продолжите с того же места.';
+
+  @override
+  String get kycReviewTitle => 'На проверке';
+
+  @override
+  String get kycReviewBody =>
+      'Наша команда проверяет подробнее. Мы сообщим, обычно в течение 1 рабочего дня.';
+
+  @override
+  String get kycApprovedTitle => 'Личность подтверждена';
+
+  @override
+  String get kycApprovedBody => 'Спасибо! Этот шаг пройден.';
+
+  @override
+  String get kycRejectedTitle => 'Не удалось подтвердить';
+
+  @override
+  String get kycRejectedBody =>
+      'Попробуйте снова при хорошем освещении, с оригиналом документа (не копией) и хорошо видимым лицом.';
+
+  @override
+  String get kycWrongDocument =>
+      'Используйте паспорт, грузинское удостоверение личности или вид на жительство. Водительские права не принимаются.';
+
+  @override
+  String get checksTitle => 'Проверка';
+
+  @override
+  String get checksIntro =>
+      'Эти шаги делают LifeKit безопасным для всех. Клиентам нужны первые три перед бронированием; исполнителям — все, прежде чем услуги станут видны.';
+
+  @override
+  String get checksForEveryone => 'Для всех';
+
+  @override
+  String get checksForProviders => 'Чтобы предлагать услуги';
+
+  @override
+  String get checksEmail => 'Email подтверждён';
+
+  @override
+  String get checksEmailSub => 'Подтверждено кодом из письма';
+
+  @override
+  String get checksPhone => 'Подтвердите телефон';
+
+  @override
+  String get checksPhoneSub => 'Пришлём 6-значный код по SMS';
+
+  @override
+  String get checksPhoneHint =>
+      'Номер мобильного с кодом страны. Грузинские номера могут начинаться с 5.';
+
+  @override
+  String get checksSendCode => 'Отправить код';
+
+  @override
+  String get checksEnterCode => 'Введите код';
+
+  @override
+  String get checksConfirm => 'Подтвердить';
+
+  @override
+  String get checksChangeNumber => 'Другой номер';
+
+  @override
+  String get checksPhoneDone => 'Телефон подтверждён';
+
+  @override
+  String get checksAdultTitle => 'Мне 18 лет или больше';
+
+  @override
+  String get checksAdultSub => 'LifeKit только для взрослых';
+
+  @override
+  String get checksAdultConfirm =>
+      'Подтвердите, что вам 18 лет или больше. Аккаунты лиц младше 18 лет закрываются.';
+
+  @override
+  String get checksAdultYes => 'Да, мне 18+';
+
+  @override
+  String get checksIdentitySub =>
+      'Отсканируйте документ и сделайте селфи (2 минуты)';
+
+  @override
+  String get checksReview => 'Одобрение командой LifeKit';
+
+  @override
+  String get checksReviewSub =>
+      'После шагов выше отправьте профиль на проверку';
+
+  @override
+  String get checksReviewPending => 'Ожидает проверки — обычно 1 рабочий день';
+
+  @override
+  String get checksReviewApproved => 'Одобрено — услуги можно публиковать';
+
+  @override
+  String get checksReviewRejected => 'Не одобрено:';
+
+  @override
+  String get checksSubmit => 'Отправить на проверку';
+
+  @override
+  String get checksSubmittedTitle => 'Отправлено на проверку';
+
+  @override
+  String get checksSubmittedBody => 'Мы сообщим, как только вас одобрят.';
+
+  @override
+  String get checksPublishBlockedTitle => 'Сохранено — пока не опубликовано';
+
+  @override
+  String get checksPublishBlockedBody =>
+      'Услуга сохранена. Она станет видна после завершения и одобрения проверки.';
+
+  @override
+  String get checksVerifyNow => 'Пройти проверку';
+
+  @override
+  String get checksLater => 'Позже';
+
+  @override
+  String get signupAdultCheckbox => 'Подтверждаю, что мне 18 лет или больше';
+
+  @override
+  String get signupAdultRequired => 'Подтвердите, что вам 18 лет или больше.';
+
+  @override
+  String checksCodeSentTo(String phone) {
+    return 'Мы отправили 6-значный код на $phone.';
+  }
+
+  @override
+  String get pcCamera => 'Сделать фото';
+
+  @override
+  String get pcGallery => 'Выбрать из галереи';
+
+  @override
+  String get pcDocPending => 'На проверке';
+
+  @override
+  String get pcDocApproved => 'Одобрено';
+
+  @override
+  String get pcDocRejected => 'Не принято';
+
+  @override
+  String get pcDocRemove => 'Удалить';
+
+  @override
+  String get pcUpload => 'Загрузить';
+
+  @override
+  String get pcReplace => 'Заменить';
+
+  @override
+  String get pcSaved => 'Сохранено';
+
+  @override
+  String get pcAgreementTitle => 'Договор с исполнителем';
+
+  @override
+  String get pcAgreementEnglish => 'Текст договора на английском языке.';
+
+  @override
+  String get pcAgreementAgree =>
+      'Я прочитал(а) и принимаю договор с исполнителем';
+
+  @override
+  String get pcAgreementNameLabel => 'Введите полное имя';
+
+  @override
+  String get pcAgreementNameHint => 'Как в вашем документе';
+
+  @override
+  String get pcAgreementSign => 'Подписать договор';
+
+  @override
+  String pcAgreementSignedOn(String version, String date) {
+    return 'Вы подписали версию $version $date.';
+  }
+
+  @override
+  String get pcAgreementViewPdf => 'Открыть подписанный PDF';
+
+  @override
+  String get pcAgreementDoneTitle => 'Договор подписан';
+
+  @override
+  String get pcAgreementDoneBody =>
+      'Подписанная копия в PDF сохранена в вашем аккаунте.';
+
+  @override
+  String get pcPayoutTitle => 'Банковский счёт для выплат';
+
+  @override
+  String get pcPayoutIntro =>
+      'Выплаты приходят банковским переводом на грузинский счёт, открытый на ваше имя.';
+
+  @override
+  String get pcPayoutHolder => 'Имя владельца счёта';
+
+  @override
+  String get pcPayoutIban => 'IBAN';
+
+  @override
+  String get pcPayoutIbanInvalid =>
+      'Введите правильный грузинский IBAN (GE + 20 символов)';
+
+  @override
+  String get pcPayoutProof => 'Подтверждение, что счёт ваш';
+
+  @override
+  String get pcPayoutProofSub =>
+      'Выписка из банка или скриншот банковского приложения с вашим именем и IBAN';
+
+  @override
+  String get pcPayoutProofAdd => 'Добавить фото или скриншот';
+
+  @override
+  String get pcPayoutProofAdded => 'Подтверждение добавлено';
+
+  @override
+  String get pcPayoutSave => 'Сохранить счёт';
+
+  @override
+  String get pcPayoutMismatch =>
+      'Имя владельца счёта не совпадает с именем в документе. Команда LifeKit проверит подтверждение, прежде чем начнутся выплаты.';
+
+  @override
+  String get pcPayoutPending =>
+      'Ожидает одобрения. Выплаты начнутся после одобрения.';
+
+  @override
+  String get pcPayoutApproved => 'Одобрено. Выплаты поступают на этот счёт.';
+
+  @override
+  String get pcPayoutRejected =>
+      'Не одобрено. Проверьте данные и попробуйте снова.';
+
+  @override
+  String get pcPayoutChangeNote =>
+      'При смене счёта выплаты приостанавливаются до одобрения нового.';
+
+  @override
+  String get pcDocsTitle => 'Документы';
+
+  @override
+  String get pcNoDocsNeeded =>
+      'Для ваших категорий дополнительные документы не нужны.';
+
+  @override
+  String get pcSkillsTitle => 'Подтверждение навыков';
+
+  @override
+  String get pcSkillsSub =>
+      'Сертификат, лицензия, фото портфолио или рекомендация';
+
+  @override
+  String get pcSkillsNoteHint => 'Что это? Например, диплом парикмахера';
+
+  @override
+  String get pcCertTitle => 'Справка об отсутствии судимости';
+
+  @override
+  String get pcCertSub => 'Из Дома юстиции, выдана не более 3 месяцев назад';
+
+  @override
+  String get pcCertPickDate => 'Дата выдачи справки';
+
+  @override
+  String get pcCertRenew => 'Загрузить новую справку';
+
+  @override
+  String pcCertExpires(String date) {
+    return 'Действует до $date';
+  }
+
+  @override
+  String pcCertExpiring(String date) {
+    return 'Истекает $date. Загрузите новую, чтобы объявления оставались видимыми.';
+  }
+
+  @override
+  String get pcCertExpired =>
+      'Срок истёк. Объявления скрыты, пока вы не загрузите новую.';
+
+  @override
+  String get pcTeachesMinors => 'Я обучаю детей до 18 лет';
+
+  @override
+  String get pcTeachesMinorsSub =>
+      'Репетиторам, которые учат детей, нужна справка об отсутствии судимости';
+
+  @override
+  String get pcStatementTitle => 'Ежемесячная выписка';
+
+  @override
+  String get pcStatementBookings => 'Завершённые бронирования';
+
+  @override
+  String get pcStatementEarned => 'Заработано';
+
+  @override
+  String get pcStatementPaidDirect => 'Оплачено вам напрямую';
+
+  @override
+  String get pcStatementInApp => 'Оплачено в приложении';
+
+  @override
+  String get pcStatementCommission => 'Комиссия';
+
+  @override
+  String get pcStatementPaidOut => 'Выплачено вам';
+
+  @override
+  String get pcStatementWaiting => 'Ожидает выплаты';
+
+  @override
+  String get pcStatementPayouts => 'Выплаты';
+
+  @override
+  String get pcStatementEmpty => 'В этом месяце нет завершённых бронирований';
+
+  @override
+  String get pcPayoutSent => 'Отправлено';
+
+  @override
+  String get pcPayoutHeld => 'Приостановлено';
+
+  @override
+  String get pcPayoutReady => 'Отправляется';
+
+  @override
+  String get checksSkills => 'Подтверждение навыков';
+
+  @override
+  String get checksAgreementSub => 'Прочитайте и подпишите в приложении';
+
+  @override
+  String get checksAgreementNew => 'Новая версия требует вашей подписи';
+
+  @override
+  String get checksPayoutSub => 'Для выплат, на ваше имя';
+
+  @override
+  String get checksPayoutMismatch =>
+      'Имя не совпадает с документом — ожидает проверки';
+
+  @override
+  String get listingDraft => 'Черновик';
+
+  @override
+  String get listingInReview => 'На проверке';
+
+  @override
+  String get listingRejected => 'Отклонено';
+
+  @override
+  String get listingActive => 'Активно';
+
+  @override
+  String get listingHidden => 'Скрыто';
+
+  @override
+  String get listingChangesInReview => 'Изменения на проверке';
+
+  @override
+  String get listingSentForReview =>
+      'Сохранено. Опубликуется после одобрения LifeKit.';
+
+  @override
+  String get listingReport => 'Пожаловаться на объявление';
 }

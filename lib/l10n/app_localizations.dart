@@ -892,6 +892,48 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get bookingStatusCancelled;
 
+  /// No description provided for @bookingStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get bookingStatusRequested;
+
+  /// No description provided for @bookingStatusBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get bookingStatusBooked;
+
+  /// No description provided for @bookingStatusAwaitingConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting confirmation'**
+  String get bookingStatusAwaitingConfirmation;
+
+  /// No description provided for @bookingStatusLateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Late cancelled'**
+  String get bookingStatusLateCancelled;
+
+  /// No description provided for @bookingStatusDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get bookingStatusDisputed;
+
+  /// No description provided for @bookingStatusRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get bookingStatusRefunded;
+
+  /// No description provided for @bookingStatusPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get bookingStatusPaidOut;
+
   /// Cancel booking button
   ///
   /// In en, this message translates to:
@@ -6784,6 +6826,18 @@ abstract class AppLocalizations {
   /// **'Price — you pay the provider'**
   String get checkoutPriceLabel;
 
+  /// No description provided for @checkoutServicePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Service price'**
+  String get checkoutServicePrice;
+
+  /// Checkout line for the platform fee, with its percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Service fee ({percent}%)'**
+  String checkoutServiceFee(String percent);
+
   /// No description provided for @directPayTitle.
   ///
   /// In en, this message translates to:
@@ -7581,6 +7635,936 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs attention'**
   String get bookingsSecAttention;
+
+  /// No description provided for @cancelFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel for free?'**
+  String get cancelFreeTitle;
+
+  /// No description provided for @cancelLateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Late cancellation'**
+  String get cancelLateTitle;
+
+  /// No description provided for @cancelLateConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel and pay in full'**
+  String get cancelLateConfirm;
+
+  /// No description provided for @cancelNotAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t cancel now'**
+  String get cancelNotAllowedTitle;
+
+  /// No description provided for @trackCancelledLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled. It was a late cancellation, so it\'s charged in full.'**
+  String get trackCancelledLate;
+
+  /// No description provided for @disputeWhatWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get disputeWhatWrong;
+
+  /// No description provided for @disputeReasonNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Service not provided'**
+  String get disputeReasonNotProvided;
+
+  /// No description provided for @disputeReasonNotAsDescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not as described'**
+  String get disputeReasonNotAsDescribed;
+
+  /// No description provided for @disputeReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get disputeReasonOther;
+
+  /// No description provided for @disputeDescribeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened (at least 10 characters)'**
+  String get disputeDescribeHint;
+
+  /// No description provided for @disputeAddPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get disputeAddPhotos;
+
+  /// No description provided for @disputeHoldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team looks at both sides and decides, usually within 5 working days. Nothing is paid out while it\'s open.'**
+  String get disputeHoldNote;
+
+  /// No description provided for @disputeChooseReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what went wrong.'**
+  String get disputeChooseReason;
+
+  /// No description provided for @disputeTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write at least 10 characters.'**
+  String get disputeTooShort;
+
+  /// No description provided for @disputeUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get disputeUnderReview;
+
+  /// No description provided for @disputeDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get disputeDecided;
+
+  /// No description provided for @disputeYourReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report'**
+  String get disputeYourReport;
+
+  /// No description provided for @disputeCustomerReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer\'s report'**
+  String get disputeCustomerReport;
+
+  /// No description provided for @disputeProviderSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider\'s side'**
+  String get disputeProviderSide;
+
+  /// No description provided for @disputeYourSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Your side'**
+  String get disputeYourSide;
+
+  /// No description provided for @disputeNoReplyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider hasn\'t replied yet.'**
+  String get disputeNoReplyYet;
+
+  /// No description provided for @disputeAddYourSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your side'**
+  String get disputeAddYourSide;
+
+  /// No description provided for @disputeReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain what happened from your side'**
+  String get disputeReplyHint;
+
+  /// No description provided for @disputeSendReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get disputeSendReply;
+
+  /// No description provided for @disputeReplySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply was sent. Our team will decide soon.'**
+  String get disputeReplySent;
+
+  /// No description provided for @cancelFreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking is more than {hours} hours away, so cancelling is free.'**
+  String cancelFreeBody(String hours);
+
+  /// No description provided for @cancelLateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking starts in less than {hours} hours. Under the cancellation policy, a late cancellation is charged in full ({amount}) and the provider is paid as normal.'**
+  String cancelLateBody(String hours, String amount);
+
+  /// No description provided for @disputeReportedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported {date}'**
+  String disputeReportedOn(String date);
+
+  /// No description provided for @kycTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify my identity'**
+  String get kycTitle;
+
+  /// No description provided for @kycIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your identity'**
+  String get kycIntroTitle;
+
+  /// No description provided for @kycIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every provider on LifeKit is verified. It takes about 2 minutes and keeps customers safe.'**
+  String get kycIntroBody;
+
+  /// No description provided for @kycStepDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your passport, Georgian ID card or residence permit'**
+  String get kycStepDocument;
+
+  /// No description provided for @kycStepSelfie.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a quick live selfie so we can match it to your ID'**
+  String get kycStepSelfie;
+
+  /// No description provided for @kycStepPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents go to our verification partner Didit and are only seen by LifeKit staff.'**
+  String get kycStepPrivacy;
+
+  /// No description provided for @kycStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start verification'**
+  String get kycStart;
+
+  /// No description provided for @kycContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue verification'**
+  String get kycContinue;
+
+  /// No description provided for @kycTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get kycTryAgain;
+
+  /// No description provided for @kycCheckResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my result'**
+  String get kycCheckResult;
+
+  /// No description provided for @kycPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get kycPendingTitle;
+
+  /// No description provided for @kycPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you\'ve finished the steps, your result arrives in a few seconds. Otherwise, continue where you left off.'**
+  String get kycPendingBody;
+
+  /// No description provided for @kycReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Being reviewed'**
+  String get kycReviewTitle;
+
+  /// No description provided for @kycReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is taking a closer look. We will notify you, usually within 1 working day.'**
+  String get kycReviewBody;
+
+  /// No description provided for @kycApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified'**
+  String get kycApprovedTitle;
+
+  /// No description provided for @kycApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! This step is done.'**
+  String get kycApprovedBody;
+
+  /// No description provided for @kycRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t verify you'**
+  String get kycRejectedTitle;
+
+  /// No description provided for @kycRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again with good light, your original document (not a copy) and your face clearly visible.'**
+  String get kycRejectedBody;
+
+  /// No description provided for @kycWrongDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Please use your passport, Georgian ID card or residence permit. Driving licences are not accepted.'**
+  String get kycWrongDocument;
+
+  /// No description provided for @checksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get checksTitle;
+
+  /// No description provided for @checksIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These steps keep LifeKit safe for everyone. Customers need the first three before booking; providers need all of them before their services go live.'**
+  String get checksIntro;
+
+  /// No description provided for @checksForEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get checksForEveryone;
+
+  /// No description provided for @checksForProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'To offer services'**
+  String get checksForProviders;
+
+  /// No description provided for @checksEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email confirmed'**
+  String get checksEmail;
+
+  /// No description provided for @checksEmailSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed with the code we emailed you'**
+  String get checksEmailSub;
+
+  /// No description provided for @checksPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your phone'**
+  String get checksPhone;
+
+  /// No description provided for @checksPhoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll text you a 6-digit code'**
+  String get checksPhoneSub;
+
+  /// No description provided for @checksPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile number with country code. Georgian numbers can start with 5.'**
+  String get checksPhoneHint;
+
+  /// No description provided for @checksSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get checksSendCode;
+
+  /// No description provided for @checksEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get checksEnterCode;
+
+  /// No description provided for @checksConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get checksConfirm;
+
+  /// No description provided for @checksChangeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different number'**
+  String get checksChangeNumber;
+
+  /// No description provided for @checksPhoneDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone confirmed'**
+  String get checksPhoneDone;
+
+  /// No description provided for @checksAdultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 18 or over'**
+  String get checksAdultTitle;
+
+  /// No description provided for @checksAdultSub.
+  ///
+  /// In en, this message translates to:
+  /// **'LifeKit is for adults only'**
+  String get checksAdultSub;
+
+  /// No description provided for @checksAdultConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm you are 18 years old or over. Accounts of under-18s are closed.'**
+  String get checksAdultConfirm;
+
+  /// No description provided for @checksAdultYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I am 18+'**
+  String get checksAdultYes;
+
+  /// No description provided for @checksIdentitySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your ID and take a selfie (2 minutes)'**
+  String get checksIdentitySub;
+
+  /// No description provided for @checksReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval by the LifeKit team'**
+  String get checksReview;
+
+  /// No description provided for @checksReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'After the steps above, send your profile for review'**
+  String get checksReviewSub;
+
+  /// No description provided for @checksReviewPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review — usually 1 working day'**
+  String get checksReviewPending;
+
+  /// No description provided for @checksReviewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved — your services can go live'**
+  String get checksReviewApproved;
+
+  /// No description provided for @checksReviewRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved:'**
+  String get checksReviewRejected;
+
+  /// No description provided for @checksSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get checksSubmit;
+
+  /// No description provided for @checksSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review'**
+  String get checksSubmittedTitle;
+
+  /// No description provided for @checksSubmittedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll let you know as soon as you\'re approved.'**
+  String get checksSubmittedBody;
+
+  /// No description provided for @checksPublishBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved — not live yet'**
+  String get checksPublishBlockedTitle;
+
+  /// No description provided for @checksPublishBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your service is saved. It goes live once your verification is complete and approved.'**
+  String get checksPublishBlockedBody;
+
+  /// No description provided for @checksVerifyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify now'**
+  String get checksVerifyNow;
+
+  /// No description provided for @checksLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get checksLater;
+
+  /// No description provided for @signupAdultCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm I am 18 or over'**
+  String get signupAdultCheckbox;
+
+  /// No description provided for @signupAdultRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm you are 18 or over.'**
+  String get signupAdultRequired;
+
+  /// No description provided for @checksCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {phone}.'**
+  String checksCodeSentTo(String phone);
+
+  /// No description provided for @pcCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get pcCamera;
+
+  /// No description provided for @pcGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get pcGallery;
+
+  /// No description provided for @pcDocPending.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get pcDocPending;
+
+  /// No description provided for @pcDocApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get pcDocApproved;
+
+  /// No description provided for @pcDocRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get pcDocRejected;
+
+  /// No description provided for @pcDocRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get pcDocRemove;
+
+  /// No description provided for @pcUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get pcUpload;
+
+  /// No description provided for @pcReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get pcReplace;
+
+  /// No description provided for @pcSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get pcSaved;
+
+  /// No description provided for @pcAgreementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider Agreement'**
+  String get pcAgreementTitle;
+
+  /// No description provided for @pcAgreementEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'The agreement text is in English.'**
+  String get pcAgreementEnglish;
+
+  /// No description provided for @pcAgreementAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and agree to the Provider Agreement'**
+  String get pcAgreementAgree;
+
+  /// No description provided for @pcAgreementNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your full name'**
+  String get pcAgreementNameLabel;
+
+  /// No description provided for @pcAgreementNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'As it appears on your ID'**
+  String get pcAgreementNameHint;
+
+  /// No description provided for @pcAgreementSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign agreement'**
+  String get pcAgreementSign;
+
+  /// No description provided for @pcAgreementSignedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You signed version {version} on {date}.'**
+  String pcAgreementSignedOn(String version, String date);
+
+  /// No description provided for @pcAgreementViewPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'View signed PDF'**
+  String get pcAgreementViewPdf;
+
+  /// No description provided for @pcAgreementDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement signed'**
+  String get pcAgreementDoneTitle;
+
+  /// No description provided for @pcAgreementDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A signed PDF copy is saved to your account.'**
+  String get pcAgreementDoneBody;
+
+  /// No description provided for @pcPayoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account for payouts'**
+  String get pcPayoutTitle;
+
+  /// No description provided for @pcPayoutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You are paid by bank transfer to a Georgian bank account in your own name.'**
+  String get pcPayoutIntro;
+
+  /// No description provided for @pcPayoutHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name'**
+  String get pcPayoutHolder;
+
+  /// No description provided for @pcPayoutIban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get pcPayoutIban;
+
+  /// No description provided for @pcPayoutIbanInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Georgian IBAN (GE + 20 characters)'**
+  String get pcPayoutIbanInvalid;
+
+  /// No description provided for @pcPayoutProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof the account is yours'**
+  String get pcPayoutProof;
+
+  /// No description provided for @pcPayoutProofSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A bank statement or a screenshot from your banking app showing your name and IBAN'**
+  String get pcPayoutProofSub;
+
+  /// No description provided for @pcPayoutProofAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo or screenshot'**
+  String get pcPayoutProofAdd;
+
+  /// No description provided for @pcPayoutProofAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof added'**
+  String get pcPayoutProofAdded;
+
+  /// No description provided for @pcPayoutSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bank account'**
+  String get pcPayoutSave;
+
+  /// No description provided for @pcPayoutMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The account holder name doesn\'t match the name on your ID. The LifeKit team will check your proof before payouts can start.'**
+  String get pcPayoutMismatch;
+
+  /// No description provided for @pcPayoutPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval. Payouts start once it is approved.'**
+  String get pcPayoutPending;
+
+  /// No description provided for @pcPayoutApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. Payouts go to this account.'**
+  String get pcPayoutApproved;
+
+  /// No description provided for @pcPayoutRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved. Check your details and try again.'**
+  String get pcPayoutRejected;
+
+  /// No description provided for @pcPayoutChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing your account pauses payouts until the new one is approved.'**
+  String get pcPayoutChangeNote;
+
+  /// No description provided for @pcDocsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get pcDocsTitle;
+
+  /// No description provided for @pcNoDocsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your categories need no extra documents.'**
+  String get pcNoDocsNeeded;
+
+  /// No description provided for @pcSkillsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of skills'**
+  String get pcSkillsTitle;
+
+  /// No description provided for @pcSkillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate, licence, portfolio photos or a reference'**
+  String get pcSkillsSub;
+
+  /// No description provided for @pcSkillsNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it? e.g. Hairdressing diploma'**
+  String get pcSkillsNoteHint;
+
+  /// No description provided for @pcCertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate of no criminal record'**
+  String get pcCertTitle;
+
+  /// No description provided for @pcCertSub.
+  ///
+  /// In en, this message translates to:
+  /// **'From the Public Service Hall, issued within the last 3 months'**
+  String get pcCertSub;
+
+  /// No description provided for @pcCertPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date the certificate was issued'**
+  String get pcCertPickDate;
+
+  /// No description provided for @pcCertRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a new certificate'**
+  String get pcCertRenew;
+
+  /// No description provided for @pcCertExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String pcCertExpires(String date);
+
+  /// No description provided for @pcCertExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires on {date}. Upload a new one to keep your listings visible.'**
+  String pcCertExpiring(String date);
+
+  /// No description provided for @pcCertExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired. Your listings are hidden until you upload a new one.'**
+  String get pcCertExpired;
+
+  /// No description provided for @pcTeachesMinors.
+  ///
+  /// In en, this message translates to:
+  /// **'I teach under-18s'**
+  String get pcTeachesMinors;
+
+  /// No description provided for @pcTeachesMinorsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutors who teach children need a certificate of no criminal record'**
+  String get pcTeachesMinorsSub;
+
+  /// No description provided for @pcStatementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statement'**
+  String get pcStatementTitle;
+
+  /// No description provided for @pcStatementBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed bookings'**
+  String get pcStatementBookings;
+
+  /// No description provided for @pcStatementEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get pcStatementEarned;
+
+  /// No description provided for @pcStatementPaidDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to you directly'**
+  String get pcStatementPaidDirect;
+
+  /// No description provided for @pcStatementInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in the app'**
+  String get pcStatementInApp;
+
+  /// No description provided for @pcStatementCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get pcStatementCommission;
+
+  /// No description provided for @pcStatementPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out to you'**
+  String get pcStatementPaidOut;
+
+  /// No description provided for @pcStatementWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be paid'**
+  String get pcStatementWaiting;
+
+  /// No description provided for @pcStatementPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get pcStatementPayouts;
+
+  /// No description provided for @pcStatementEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed bookings this month'**
+  String get pcStatementEmpty;
+
+  /// No description provided for @pcPayoutSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get pcPayoutSent;
+
+  /// No description provided for @pcPayoutHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get pcPayoutHeld;
+
+  /// No description provided for @pcPayoutReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent'**
+  String get pcPayoutReady;
+
+  /// No description provided for @checksSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of skills'**
+  String get checksSkills;
+
+  /// No description provided for @checksAgreementSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and sign it in the app'**
+  String get checksAgreementSub;
+
+  /// No description provided for @checksAgreementNew.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version needs your signature'**
+  String get checksAgreementNew;
+
+  /// No description provided for @checksPayoutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For payouts, in your own name'**
+  String get checksPayoutSub;
+
+  /// No description provided for @checksPayoutMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name doesn\'t match your ID — waiting for review'**
+  String get checksPayoutMismatch;
+
+  /// No description provided for @listingDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get listingDraft;
+
+  /// No description provided for @listingInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get listingInReview;
+
+  /// No description provided for @listingRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get listingRejected;
+
+  /// No description provided for @listingActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get listingActive;
+
+  /// No description provided for @listingHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get listingHidden;
+
+  /// No description provided for @listingChangesInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes in review'**
+  String get listingChangesInReview;
+
+  /// No description provided for @listingSentForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. It goes live once LifeKit approves it.'**
+  String get listingSentForReview;
+
+  /// No description provided for @listingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report listing'**
+  String get listingReport;
 }
 
 class _AppLocalizationsDelegate

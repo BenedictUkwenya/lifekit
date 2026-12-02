@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/utils/booking_status.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
 import '../../../core/widgets/lifekit_loader.dart';
@@ -105,8 +106,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       currentBooking = booking;
       _hasBooking = true;
       // Check Status for Locking
-      String status = booking['status'] ?? 'pending';
-      isChatLocked = (status == 'completed' || status == 'cancelled');
+      String status = BookingStatus.normalize(booking['status']);
+      isChatLocked = BookingStatus.isClosed(status);
     });
     _fetchMessages();
     _subscribeToMessages(booking['id'].toString());
@@ -665,8 +666,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       ),
       actions: [
         if (_hasBooking &&
-            (currentBooking['status'] == 'confirmed' ||
-                currentBooking['status'] == 'accepted'))
+            BookingStatus.normalize(currentBooking['status']) ==
+                BookingStatus.booked)
           IconButton(
             icon: const Icon(
               Icons.check_circle_outline_rounded,
@@ -698,22 +699,23 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     final price = currentBooking!['total_price'] ?? 0;
     if (price != 0) return const SizedBox.shrink(); // not a swap
 
-    final String status = currentBooking!['status'] ?? 'pending';
+    final String status = BookingStatus.normalize(currentBooking!['status']);
     Color statusColor;
     String statusLabel;
     IconData statusIcon;
     switch (status) {
-      case 'confirmed':
+      case BookingStatus.booked:
         statusColor = Colors.green.shade600;
         statusLabel = 'Swap Active';
         statusIcon = Icons.check_circle_outline;
         break;
-      case 'completed':
+      case BookingStatus.completed:
         statusColor = const Color(0xFF3B82F6);
         statusLabel = 'Swap Completed';
         statusIcon = Icons.verified_outlined;
         break;
-      case 'cancelled':
+      case BookingStatus.cancelled:
+      case BookingStatus.lateCancelled:
         statusColor = Colors.red.shade400;
         statusLabel = 'Swap Cancelled';
         statusIcon = Icons.cancel_outlined;
@@ -764,7 +766,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                     color: Colors.black87,
                   ),
                 ),
-                if (status == 'pending')
+                if (status == BookingStatus.requested)
                   Text(
                     AppLocalizations.of(context).txWaitingForTheOtherPartyTo,
                     style: GoogleFonts.poppins(
@@ -806,8 +808,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   // ── Deadline sticky banner ────────────────────────────────────────────────
   Widget _buildDeadlineBanner() {
     if (currentBooking == null) return const SizedBox.shrink();
-    final String status = currentBooking['status'] ?? '';
-    if (status != 'confirmed') return const SizedBox.shrink();
+    final String status = BookingStatus.normalize(currentBooking['status']);
+    if (status != BookingStatus.booked) return const SizedBox.shrink();
 
     final DateTime? scheduledTime = DateTime.tryParse(
       currentBooking['scheduled_time'] ?? '',
@@ -886,7 +888,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     final serviceName = currentBooking['services']?['title'] ?? 'Service';
     final price = currentBooking['total_price'] ?? 0;
     bool isSwap = price == 0;
-    String status = currentBooking['status'] ?? 'pending';
+    String status = BookingStatus.normalize(currentBooking['status']);
     // Unread messages in the *other* bookings with this person.
     final otherUnread = widget.bookings
         .where((b) => b['id'] != currentBooking['id'])
@@ -1462,9 +1464,16 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   }
 
   Color _getStatusColor(String status) {
-    if (status == 'confirmed') return Colors.green;
-    if (status == 'completed') return AppColors.primary;
-    if (status == 'cancelled') return Colors.red;
+    final normalized = BookingStatus.normalize(status);
+    if (normalized == BookingStatus.booked) return Colors.green;
+    if (normalized == BookingStatus.awaitingConfirmation) {
+      return const Color(0xFFE08A00);
+    }
+    if (normalized == BookingStatus.completed) return AppColors.primary;
+    if (normalized == BookingStatus.cancelled ||
+        normalized == BookingStatus.lateCancelled) {
+      return Colors.red;
+    }
     return Colors.orange;
   }
 }

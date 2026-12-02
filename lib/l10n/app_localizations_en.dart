@@ -422,6 +422,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingStatusCancelled => 'Cancelled';
 
   @override
+  String get bookingStatusRequested => 'Requested';
+
+  @override
+  String get bookingStatusBooked => 'Booked';
+
+  @override
+  String get bookingStatusAwaitingConfirmation => 'Awaiting confirmation';
+
+  @override
+  String get bookingStatusLateCancelled => 'Late cancelled';
+
+  @override
+  String get bookingStatusDisputed => 'Disputed';
+
+  @override
+  String get bookingStatusRefunded => 'Refunded';
+
+  @override
+  String get bookingStatusPaidOut => 'Paid out';
+
+  @override
   String get bookingCancelButton => 'Cancel Booking';
 
   @override
@@ -3563,6 +3584,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutPriceLabel => 'Price — you pay the provider';
 
   @override
+  String get checkoutServicePrice => 'Service price';
+
+  @override
+  String checkoutServiceFee(String percent) {
+    return 'Service fee ($percent%)';
+  }
+
+  @override
   String get directPayTitle => 'Pay the provider directly';
 
   @override
@@ -4019,4 +4048,517 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingsSecAttention => 'Needs attention';
+
+  @override
+  String get cancelFreeTitle => 'Cancel for free?';
+
+  @override
+  String get cancelLateTitle => 'Late cancellation';
+
+  @override
+  String get cancelLateConfirm => 'Cancel and pay in full';
+
+  @override
+  String get cancelNotAllowedTitle => 'Can\'t cancel now';
+
+  @override
+  String get trackCancelledLate =>
+      'Booking cancelled. It was a late cancellation, so it\'s charged in full.';
+
+  @override
+  String get disputeWhatWrong => 'What went wrong?';
+
+  @override
+  String get disputeReasonNotProvided => 'Service not provided';
+
+  @override
+  String get disputeReasonNotAsDescribed => 'Not as described';
+
+  @override
+  String get disputeReasonOther => 'Something else';
+
+  @override
+  String get disputeDescribeHint =>
+      'Tell us what happened (at least 10 characters)';
+
+  @override
+  String get disputeAddPhotos => 'Add photos';
+
+  @override
+  String get disputeHoldNote =>
+      'Our team looks at both sides and decides, usually within 5 working days. Nothing is paid out while it\'s open.';
+
+  @override
+  String get disputeChooseReason => 'Choose what went wrong.';
+
+  @override
+  String get disputeTooShort => 'Please write at least 10 characters.';
+
+  @override
+  String get disputeUnderReview => 'Under review';
+
+  @override
+  String get disputeDecided => 'Decided';
+
+  @override
+  String get disputeYourReport => 'Your report';
+
+  @override
+  String get disputeCustomerReport => 'Customer\'s report';
+
+  @override
+  String get disputeProviderSide => 'Provider\'s side';
+
+  @override
+  String get disputeYourSide => 'Your side';
+
+  @override
+  String get disputeNoReplyYet => 'The provider hasn\'t replied yet.';
+
+  @override
+  String get disputeAddYourSide => 'Add your side';
+
+  @override
+  String get disputeReplyHint => 'Explain what happened from your side';
+
+  @override
+  String get disputeSendReply => 'Send reply';
+
+  @override
+  String get disputeReplySent =>
+      'Your reply was sent. Our team will decide soon.';
+
+  @override
+  String cancelFreeBody(String hours) {
+    return 'Your booking is more than $hours hours away, so cancelling is free.';
+  }
+
+  @override
+  String cancelLateBody(String hours, String amount) {
+    return 'Your booking starts in less than $hours hours. Under the cancellation policy, a late cancellation is charged in full ($amount) and the provider is paid as normal.';
+  }
+
+  @override
+  String disputeReportedOn(String date) {
+    return 'Reported $date';
+  }
+
+  @override
+  String get kycTitle => 'Verify my identity';
+
+  @override
+  String get kycIntroTitle => 'Verify your identity';
+
+  @override
+  String get kycIntroBody =>
+      'Every provider on LifeKit is verified. It takes about 2 minutes and keeps customers safe.';
+
+  @override
+  String get kycStepDocument =>
+      'Scan your passport, Georgian ID card or residence permit';
+
+  @override
+  String get kycStepSelfie =>
+      'Take a quick live selfie so we can match it to your ID';
+
+  @override
+  String get kycStepPrivacy =>
+      'Your documents go to our verification partner Didit and are only seen by LifeKit staff.';
+
+  @override
+  String get kycStart => 'Start verification';
+
+  @override
+  String get kycContinue => 'Continue verification';
+
+  @override
+  String get kycTryAgain => 'Try again';
+
+  @override
+  String get kycCheckResult => 'Check my result';
+
+  @override
+  String get kycPendingTitle => 'Almost there';
+
+  @override
+  String get kycPendingBody =>
+      'If you\'ve finished the steps, your result arrives in a few seconds. Otherwise, continue where you left off.';
+
+  @override
+  String get kycReviewTitle => 'Being reviewed';
+
+  @override
+  String get kycReviewBody =>
+      'Our team is taking a closer look. We will notify you, usually within 1 working day.';
+
+  @override
+  String get kycApprovedTitle => 'Identity verified';
+
+  @override
+  String get kycApprovedBody => 'Thank you! This step is done.';
+
+  @override
+  String get kycRejectedTitle => 'We couldn\'t verify you';
+
+  @override
+  String get kycRejectedBody =>
+      'Please try again with good light, your original document (not a copy) and your face clearly visible.';
+
+  @override
+  String get kycWrongDocument =>
+      'Please use your passport, Georgian ID card or residence permit. Driving licences are not accepted.';
+
+  @override
+  String get checksTitle => 'Verification';
+
+  @override
+  String get checksIntro =>
+      'These steps keep LifeKit safe for everyone. Customers need the first three before booking; providers need all of them before their services go live.';
+
+  @override
+  String get checksForEveryone => 'Everyone';
+
+  @override
+  String get checksForProviders => 'To offer services';
+
+  @override
+  String get checksEmail => 'Email confirmed';
+
+  @override
+  String get checksEmailSub => 'Confirmed with the code we emailed you';
+
+  @override
+  String get checksPhone => 'Confirm your phone';
+
+  @override
+  String get checksPhoneSub => 'We\'ll text you a 6-digit code';
+
+  @override
+  String get checksPhoneHint =>
+      'Your mobile number with country code. Georgian numbers can start with 5.';
+
+  @override
+  String get checksSendCode => 'Send code';
+
+  @override
+  String get checksEnterCode => 'Enter the code';
+
+  @override
+  String get checksConfirm => 'Confirm';
+
+  @override
+  String get checksChangeNumber => 'Use a different number';
+
+  @override
+  String get checksPhoneDone => 'Phone confirmed';
+
+  @override
+  String get checksAdultTitle => 'I am 18 or over';
+
+  @override
+  String get checksAdultSub => 'LifeKit is for adults only';
+
+  @override
+  String get checksAdultConfirm =>
+      'Please confirm you are 18 years old or over. Accounts of under-18s are closed.';
+
+  @override
+  String get checksAdultYes => 'Yes, I am 18+';
+
+  @override
+  String get checksIdentitySub => 'Scan your ID and take a selfie (2 minutes)';
+
+  @override
+  String get checksReview => 'Approval by the LifeKit team';
+
+  @override
+  String get checksReviewSub =>
+      'After the steps above, send your profile for review';
+
+  @override
+  String get checksReviewPending =>
+      'Waiting for review — usually 1 working day';
+
+  @override
+  String get checksReviewApproved => 'Approved — your services can go live';
+
+  @override
+  String get checksReviewRejected => 'Not approved:';
+
+  @override
+  String get checksSubmit => 'Send for review';
+
+  @override
+  String get checksSubmittedTitle => 'Sent for review';
+
+  @override
+  String get checksSubmittedBody =>
+      'We\'ll let you know as soon as you\'re approved.';
+
+  @override
+  String get checksPublishBlockedTitle => 'Saved — not live yet';
+
+  @override
+  String get checksPublishBlockedBody =>
+      'Your service is saved. It goes live once your verification is complete and approved.';
+
+  @override
+  String get checksVerifyNow => 'Verify now';
+
+  @override
+  String get checksLater => 'Later';
+
+  @override
+  String get signupAdultCheckbox => 'I confirm I am 18 or over';
+
+  @override
+  String get signupAdultRequired => 'Please confirm you are 18 or over.';
+
+  @override
+  String checksCodeSentTo(String phone) {
+    return 'We sent a 6-digit code to $phone.';
+  }
+
+  @override
+  String get pcCamera => 'Take a photo';
+
+  @override
+  String get pcGallery => 'Choose from gallery';
+
+  @override
+  String get pcDocPending => 'In review';
+
+  @override
+  String get pcDocApproved => 'Approved';
+
+  @override
+  String get pcDocRejected => 'Not accepted';
+
+  @override
+  String get pcDocRemove => 'Remove';
+
+  @override
+  String get pcUpload => 'Upload';
+
+  @override
+  String get pcReplace => 'Replace';
+
+  @override
+  String get pcSaved => 'Saved';
+
+  @override
+  String get pcAgreementTitle => 'Provider Agreement';
+
+  @override
+  String get pcAgreementEnglish => 'The agreement text is in English.';
+
+  @override
+  String get pcAgreementAgree =>
+      'I have read and agree to the Provider Agreement';
+
+  @override
+  String get pcAgreementNameLabel => 'Type your full name';
+
+  @override
+  String get pcAgreementNameHint => 'As it appears on your ID';
+
+  @override
+  String get pcAgreementSign => 'Sign agreement';
+
+  @override
+  String pcAgreementSignedOn(String version, String date) {
+    return 'You signed version $version on $date.';
+  }
+
+  @override
+  String get pcAgreementViewPdf => 'View signed PDF';
+
+  @override
+  String get pcAgreementDoneTitle => 'Agreement signed';
+
+  @override
+  String get pcAgreementDoneBody =>
+      'A signed PDF copy is saved to your account.';
+
+  @override
+  String get pcPayoutTitle => 'Bank account for payouts';
+
+  @override
+  String get pcPayoutIntro =>
+      'You are paid by bank transfer to a Georgian bank account in your own name.';
+
+  @override
+  String get pcPayoutHolder => 'Account holder name';
+
+  @override
+  String get pcPayoutIban => 'IBAN';
+
+  @override
+  String get pcPayoutIbanInvalid =>
+      'Enter a valid Georgian IBAN (GE + 20 characters)';
+
+  @override
+  String get pcPayoutProof => 'Proof the account is yours';
+
+  @override
+  String get pcPayoutProofSub =>
+      'A bank statement or a screenshot from your banking app showing your name and IBAN';
+
+  @override
+  String get pcPayoutProofAdd => 'Add photo or screenshot';
+
+  @override
+  String get pcPayoutProofAdded => 'Proof added';
+
+  @override
+  String get pcPayoutSave => 'Save bank account';
+
+  @override
+  String get pcPayoutMismatch =>
+      'The account holder name doesn\'t match the name on your ID. The LifeKit team will check your proof before payouts can start.';
+
+  @override
+  String get pcPayoutPending =>
+      'Waiting for approval. Payouts start once it is approved.';
+
+  @override
+  String get pcPayoutApproved => 'Approved. Payouts go to this account.';
+
+  @override
+  String get pcPayoutRejected =>
+      'Not approved. Check your details and try again.';
+
+  @override
+  String get pcPayoutChangeNote =>
+      'Changing your account pauses payouts until the new one is approved.';
+
+  @override
+  String get pcDocsTitle => 'Documents';
+
+  @override
+  String get pcNoDocsNeeded => 'Your categories need no extra documents.';
+
+  @override
+  String get pcSkillsTitle => 'Proof of skills';
+
+  @override
+  String get pcSkillsSub =>
+      'Certificate, licence, portfolio photos or a reference';
+
+  @override
+  String get pcSkillsNoteHint => 'What is it? e.g. Hairdressing diploma';
+
+  @override
+  String get pcCertTitle => 'Certificate of no criminal record';
+
+  @override
+  String get pcCertSub =>
+      'From the Public Service Hall, issued within the last 3 months';
+
+  @override
+  String get pcCertPickDate => 'Date the certificate was issued';
+
+  @override
+  String get pcCertRenew => 'Upload a new certificate';
+
+  @override
+  String pcCertExpires(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String pcCertExpiring(String date) {
+    return 'Expires on $date. Upload a new one to keep your listings visible.';
+  }
+
+  @override
+  String get pcCertExpired =>
+      'Expired. Your listings are hidden until you upload a new one.';
+
+  @override
+  String get pcTeachesMinors => 'I teach under-18s';
+
+  @override
+  String get pcTeachesMinorsSub =>
+      'Tutors who teach children need a certificate of no criminal record';
+
+  @override
+  String get pcStatementTitle => 'Monthly statement';
+
+  @override
+  String get pcStatementBookings => 'Completed bookings';
+
+  @override
+  String get pcStatementEarned => 'Earned';
+
+  @override
+  String get pcStatementPaidDirect => 'Paid to you directly';
+
+  @override
+  String get pcStatementInApp => 'Paid in the app';
+
+  @override
+  String get pcStatementCommission => 'Commission';
+
+  @override
+  String get pcStatementPaidOut => 'Paid out to you';
+
+  @override
+  String get pcStatementWaiting => 'Waiting to be paid';
+
+  @override
+  String get pcStatementPayouts => 'Payouts';
+
+  @override
+  String get pcStatementEmpty => 'No completed bookings this month';
+
+  @override
+  String get pcPayoutSent => 'Sent';
+
+  @override
+  String get pcPayoutHeld => 'On hold';
+
+  @override
+  String get pcPayoutReady => 'Being sent';
+
+  @override
+  String get checksSkills => 'Proof of skills';
+
+  @override
+  String get checksAgreementSub => 'Read and sign it in the app';
+
+  @override
+  String get checksAgreementNew => 'A new version needs your signature';
+
+  @override
+  String get checksPayoutSub => 'For payouts, in your own name';
+
+  @override
+  String get checksPayoutMismatch =>
+      'Name doesn\'t match your ID — waiting for review';
+
+  @override
+  String get listingDraft => 'Draft';
+
+  @override
+  String get listingInReview => 'In review';
+
+  @override
+  String get listingRejected => 'Rejected';
+
+  @override
+  String get listingActive => 'Active';
+
+  @override
+  String get listingHidden => 'Hidden';
+
+  @override
+  String get listingChangesInReview => 'Changes in review';
+
+  @override
+  String get listingSentForReview =>
+      'Saved. It goes live once LifeKit approves it.';
+
+  @override
+  String get listingReport => 'Report listing';
 }

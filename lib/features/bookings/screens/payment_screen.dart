@@ -1,3 +1,4 @@
+import '../../profile/screens/verification_center_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
@@ -29,17 +30,33 @@ class _PaymentScreenState extends State<PaymentScreen> {
   final ApiService _apiService = ApiService();
   double walletBalance = 0.0;
   bool isLoading = true;
+  double _serviceFeePercent = 0;
 
   @override
   void initState() {
     super.initState();
     // While LifeKit doesn't take payments, clients pay the provider directly:
-    // no wallet to read and nothing to charge here.
+    // no wallet to read, no fee to show and nothing to charge here.
     if (StoreRules.inAppPayments) {
-      _fetchWallet();
+      _loadPricing();
     } else {
       isLoading = false;
     }
+  }
+
+  /// The fee comes from platform settings, so an admin change reaches checkout
+  /// without an app release. The booking endpoint recomputes it server-side.
+  Future<void> _loadPricing() async {
+    try {
+      final settings = await _apiService.getPlatformSettings();
+      final percent = double.tryParse('${settings['service_fee_percent']}');
+      if (mounted && percent != null) {
+        setState(() => _serviceFeePercent = percent);
+      }
+    } catch (_) {
+      // The server still prices the booking; only the preview stays simple.
+    }
+    await _fetchWallet();
   }
 
   Future<void> _fetchWallet() async {
@@ -56,16 +73,39 @@ class _PaymentScreenState extends State<PaymentScreen> {
     }
   }
 
-  // Clients pay the service price only; the platform commission comes out of
-  // the provider's earnings (see bookingRoutes), so there is no client fee.
-  double _calculateTotal() => widget.itemsToBook.fold(
-        0,
-        (sum, item) => sum + (item.price * item.quantity),
+  static double _roundTetri(double value) => (value * 100).round() / 100;
+
+  /// What the provider charges, before the platform fee.
+  double get _serviceTotal => _roundTetri(
+        widget.itemsToBook.fold<double>(
+          0,
+          (sum, item) => sum + item.price * item.quantity,
+        ),
       );
+
+  /// The platform fee: 5% per booking by default, rounded to the nearest tetri
+  /// exactly as the backend does in src/services/pricing.js.
+  double get _serviceFee => _roundTetri(
+        widget.itemsToBook.fold<double>(
+          0,
+          (sum, item) =>
+              sum +
+              _roundTetri(
+                item.price * item.quantity * _serviceFeePercent / 100,
+              ),
+        ),
+      );
+
+  /// What the customer is charged: service price + fee.
+  double get _total => _roundTetri(_serviceTotal + _serviceFee);
+
+  String get _feePercentLabel => _serviceFeePercent % 1 == 0
+      ? _serviceFeePercent.toStringAsFixed(0)
+      : _serviceFeePercent.toStringAsFixed(1);
 
   // --- UPDATED PROCESS PAYMENT LOGIC ---
   Future<void> _processPayment() async {
-    double total = _calculateTotal();
+    final total = _total;
 
     if (StoreRules.inAppPayments && walletBalance < total) {
       _showInsufficientFundsDialog(total);
@@ -104,6 +144,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
       }
     } catch (e) {
       if (!mounted) return;
+      if (e is ApiException && e.code == 'account_checks_required') {
+        setState(() => isLoading = false);
+        AppToast.info(context, e.message);
+        await VerificationCenterScreen.open(context);
+        return;
+      }
       AppToast.error(context, appErrorMessage(context, e));
     } finally {
       if (mounted) setState(() => isLoading = false);
@@ -254,10 +300,33 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
+  Widget _priceRow(String label, double amount, {bool bold = false}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: GoogleFonts.poppins(
+            fontSize: 13,
+            color: Colors.grey[700],
+            fontWeight: bold ? FontWeight.w600 : FontWeight.normal,
+          ),
+        ),
+        Text(
+          "\$${amount.toStringAsFixed(2)}",
+          style: GoogleFonts.poppins(
+            fontSize: 13,
+            fontWeight: bold ? FontWeight.bold : FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    double totalAmount = _calculateTotal();
+    final totalAmount = StoreRules.inAppPayments ? _total : _serviceTotal;
 
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
@@ -363,6 +432,44 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
+                  // Three lines at checkout: price, fee, total. Only shown when
+                  // LifeKit takes the payment; on a direct booking the fee is
+                  // not collected, so adding it to the customer's total would
+                  // charge them for something nobody receives.
+                  if (StoreRules.inAppPayments) ...[
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.05),
+                            blurRadius: 10,
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          _priceRow(
+                            l10n.checkoutServicePrice,
+                            _serviceTotal,
+                          ),
+                          const SizedBox(height: 8),
+                          _priceRow(
+                            l10n.checkoutServiceFee(_feePercentLabel),
+                            _serviceFee,
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            child: Divider(height: 1),
+                          ),
+                          _priceRow(l10n.cartTotal, _total, bold: true),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                  ],
                   if (StoreRules.inAppPayments)
                     Container(
                     padding: const EdgeInsets.all(16),

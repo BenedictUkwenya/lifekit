@@ -1,6 +1,8 @@
 /// Pure, testable mapping from a booking record to what the tracking UI shows.
 library;
 
+import '../../core/utils/booking_status.dart';
+
 enum BookingPhase {
   /// Client sent the request; provider hasn't accepted yet.
   requested,
@@ -82,18 +84,20 @@ BookingProgress computeBookingProgress(
         paidInApp: paidInApp,
       );
 
-  switch (status) {
-    case 'completed':
+  switch (BookingStatus.normalize(status)) {
+    case BookingStatus.completed:
+    case BookingStatus.refunded:
+    case BookingStatus.paidOut:
       return make(BookingPhase.completed, BookingStep.paidOut, allDone: true);
-    case 'disputed':
+    case BookingStatus.disputed:
       return make(BookingPhase.disputed, BookingStep.bothConfirm);
-    case 'cancelled':
-    case 'canceled':
-    case 'rejected':
-    case 'declined':
+    case BookingStatus.cancelled:
+    case BookingStatus.lateCancelled:
       return make(BookingPhase.cancelled, BookingStep.confirmed);
-    case 'pending':
+    case BookingStatus.requested:
       return make(BookingPhase.requested, BookingStep.confirmed);
+    case BookingStatus.awaitingConfirmation:
+      return make(BookingPhase.awaitingConfirmation, BookingStep.bothConfirm);
   }
 
   // confirmed / accepted / anything active

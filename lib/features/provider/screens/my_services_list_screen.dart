@@ -1034,21 +1034,31 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
     String badgeText = status;
     IconData badgeIcon = Icons.circle;
 
+    final l10n = AppLocalizations.of(context);
     if (isDraft) {
       badgeColor = const Color(0xFFF59E0B);
-      badgeText = "Draft";
+      badgeText = l10n.listingDraft;
       badgeIcon = Icons.edit_note_rounded;
     } else if (status == 'pending') {
       badgeColor = const Color(0xFF3B82F6);
-      badgeText = "In Review";
+      badgeText = l10n.listingInReview;
       badgeIcon = Icons.schedule_rounded;
     } else if (status == 'rejected') {
       badgeColor = const Color(0xFFEF4444);
-      badgeText = "Rejected";
+      badgeText = l10n.listingRejected;
       badgeIcon = Icons.cancel_rounded;
+    } else if (status == 'hidden') {
+      badgeColor = const Color(0xFF6B7280);
+      badgeText = l10n.listingHidden;
+      badgeIcon = Icons.visibility_off_outlined;
+    } else if (status == 'active' && service['pending_changes'] != null) {
+      // Live as before; the edit waits for approval (brief task 9).
+      badgeColor = const Color(0xFF3B82F6);
+      badgeText = l10n.listingChangesInReview;
+      badgeIcon = Icons.schedule_rounded;
     } else if (status == 'active') {
       badgeColor = const Color(0xFF10B981);
-      badgeText = "Active";
+      badgeText = l10n.listingActive;
       badgeIcon = Icons.check_circle_rounded;
     }
 

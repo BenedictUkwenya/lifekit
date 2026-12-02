@@ -80,10 +80,12 @@ extension AdminApi on ApiService {
   Future<List<dynamic>> adminDisputes() async =>
       _asList(await _authenticatedGet('/admin/disputes'));
 
-  /// [verdict] is `refund_client` or `pay_provider`.
-  Future<void> adminResolveDispute(String bookingId, String verdict) =>
+  /// [verdict] is `refund_client`, `pay_provider` or `partial_refund`
+  /// (then [refundAmount] is what the customer gets back).
+  Future<void> adminResolveDispute(String bookingId, String verdict, {num? refundAmount}) =>
       _authenticatedPost('/admin/disputes/$bookingId/resolve', {
         'verdict': verdict,
+        if (refundAmount != null) 'refund_amount': refundAmount,
       });
 
   // ── Support & reports ───────────────────────────────────────────────────

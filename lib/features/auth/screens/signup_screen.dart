@@ -41,6 +41,7 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
   String confirmPassword = '';
   File? _imageFile;
   bool isLoading = false;
+  bool _isAdult = false;
   bool _showNameHint = false;
   StreamSubscription<AuthState>? _oauthSub;
 
@@ -136,6 +137,7 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
         email,
         password,
         language: Localizations.localeOf(context).languageCode,
+        ageConfirmed: _isAdult,
       );
       if (mounted) {
         setState(() => isLoading = false);
@@ -159,6 +161,7 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
         email,
         password,
         language: Localizations.localeOf(context).languageCode,
+        ageConfirmed: _isAdult,
       );
       if (mounted) {
         setState(() => isLoading = false);
@@ -381,7 +384,20 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
           textInputAction: TextInputAction.done,
           onChanged: (v) => confirmPassword = v,
         ),
-        const SizedBox(height: 30),
+        const SizedBox(height: 14),
+        InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => setState(() => _isAdult = !_isAdult),
+          child: Row(children: [
+            Checkbox(
+              value: _isAdult,
+              activeColor: AppColors.primary,
+              onChanged: (v) => setState(() => _isAdult = v == true),
+            ),
+            Expanded(child: Text(l10n.signupAdultCheckbox)),
+          ]),
+        ),
+        const SizedBox(height: 16),
         isLoading
             ? const Center(child: LifeKitLoader())
             : _PrimaryButton(
@@ -401,6 +417,10 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
                   }
                   if (password != confirmPassword) {
                     showError(l10n.errorPasswordMatch);
+                    return;
+                  }
+                  if (!_isAdult) {
+                    showError(l10n.signupAdultRequired);
                     return;
                   }
                   submitDetailsAndPass();

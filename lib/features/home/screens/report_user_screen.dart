@@ -9,7 +9,9 @@ import '../../../core/services/api_service.dart';
 
 class ReportUserScreen extends StatefulWidget {
   final String targetUserId;
-  const ReportUserScreen({super.key, required this.targetUserId});
+  /// Set when reporting a listing rather than a person (brief task 9).
+  final String? serviceId;
+  const ReportUserScreen({super.key, required this.targetUserId, this.serviceId});
 
   @override
   State<ReportUserScreen> createState() => _ReportUserScreenState();
@@ -27,6 +29,7 @@ class _ReportUserScreenState extends State<ReportUserScreen> {
     try {
       await _apiService.reportUser(
         reportedUserId: widget.targetUserId,
+        serviceId: widget.serviceId,
         reason: _reason,
         details: _detailsController.text.trim().isEmpty
             ? null
@@ -57,7 +60,9 @@ class _ReportUserScreenState extends State<ReportUserScreen> {
       backgroundColor: const Color(0xFFFAFAFA),
       appBar: AppBar(
         title: Text(
-          AppLocalizations.of(context).txReportUser,
+          widget.serviceId != null
+              ? AppLocalizations.of(context).listingReport
+              : AppLocalizations.of(context).txReportUser,
           style: GoogleFonts.poppins(
             color: Colors.black,
             fontWeight: FontWeight.bold,

@@ -23,6 +23,7 @@ import 'booking_tracking_screen.dart';
 import '../../home/screens/chat_detail_screen.dart';
 import '../../services/screens/skill_swap_screens.dart';
 import '../../../core/utils/dates.dart';
+import '../../../core/utils/booking_status.dart';
 
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
@@ -233,7 +234,7 @@ class _BookingsScreenState extends State<BookingsScreen>
 
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
-        if (status == 'confirmed') {
+        if (BookingStatus.normalize(status) == BookingStatus.booked) {
           Celebrate.show(context, title: l10n.bookingsRequestAccepted, anim: AppAnim.handshake);
         } else {
           AppToast.info(context, l10n.bookingsRequestRejected);
@@ -382,8 +383,10 @@ class _BookingsScreenState extends State<BookingsScreen>
     }
     final groups = <int, List<dynamic>>{0: [], 1: [], 2: []};
     for (final b in providerRequests) {
-      final st = '${b['status']}';
-      groups[st == 'pending' ? 0 : (st == 'completed' || st == 'cancelled') ? 2 : 1]!.add(b);
+      final st = BookingStatus.normalize(b['status']);
+      groups[st == BookingStatus.requested
+          ? 0
+          : (BookingStatus.isClosed(st) ? 2 : 1)]!.add(b);
     }
     final titles = {0: l10n.bookingsSecNew, 1: l10n.bookingsSecUpcoming, 2: l10n.bookingsSecPast};
     final icons = {0: Icons.notifications_active_outlined, 1: Icons.event_available_outlined, 2: Icons.history_rounded};
@@ -414,8 +417,7 @@ class _BookingsScreenState extends State<BookingsScreen>
   /// else the most recent.
   dynamic _heroBooking() {
     final live = clientBookings.where((b) {
-      final st = '${b['status']}';
-      return st != 'completed' && st != 'cancelled';
+      return BookingStatus.isOpen(b['status']);
     }).toList()
       ..sort((a, b) => parseApiDate(a['scheduled_time']).compareTo(parseApiDate(b['scheduled_time'])));
     return live.isNotEmpty ? live.first : clientBookings.first;
@@ -644,7 +646,7 @@ class _BookingsScreenState extends State<BookingsScreen>
     final dateStr = DateFormat('dd MMM').format(dateObj);
     final num price = booking['total_price'] ?? 0;
     final serviceName = booking['services']['title'];
-    final status = booking['status'];
+    final status = BookingStatus.normalize(booking['status']);
 
     final String locationInfo = booking['location_details'] ?? "";
     final bool isPrivateLocation =
@@ -661,16 +663,21 @@ class _BookingsScreenState extends State<BookingsScreen>
 
     String statusText = l10n.bookingsUpcomingDue;
     Color statusColor = Colors.black87;
-    if (status == 'pending') {
+    if (status == BookingStatus.requested) {
       statusText = l10n.bookingsWaitingApproval;
       statusColor = Colors.orange;
-    } else if (status == 'completed') {
+    } else if (status == BookingStatus.completed) {
       statusText = l10n.bookingStatusCompleted;
       statusColor = Colors.green;
-    } else if (status == 'cancelled') {
+    } else if (status == BookingStatus.cancelled ||
+        status == BookingStatus.lateCancelled) {
       statusText = l10n.bookingStatusCancelled;
       statusColor = Colors.red;
-    } else if (status == 'confirmed' && dateObj.isBefore(DateTime.now())) {
+    } else if (status == BookingStatus.awaitingConfirmation) {
+      statusText = l10n.bookingStatusAwaitingConfirmation;
+      statusColor = const Color(0xFFE08A00);
+    } else if (status == BookingStatus.booked &&
+        dateObj.isBefore(DateTime.now())) {
       // Date has passed: it's waiting to be marked done, not "upcoming".
       statusText = l10n.bookingsHeroPastDue;
       statusColor = const Color(0xFFE08A00);
@@ -812,8 +819,8 @@ class _BookingsScreenState extends State<BookingsScreen>
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(fontSize: 13, color: Colors.black54, fontWeight: FontWeight.w500),
             ),
-            // ── Countdown badge (confirmed bookings only) ──
-            if (status == 'confirmed') ...[
+            // ── Countdown badge (accepted bookings only) ──
+            if (status == BookingStatus.booked) ...[
               const SizedBox(height: 10),
               _buildTimeBadge(dateObj),
             ],
@@ -914,7 +921,7 @@ class _BookingsScreenState extends State<BookingsScreen>
     final num price = booking['total_price'] ?? 0;
     final dateObj = parseApiDate(booking['scheduled_time']);
     final dateStr = DateFormat('MMM dd, hh:mm a').format(dateObj);
-    final status = booking['status'];
+    final status = BookingStatus.normalize(booking['status']);
     final isOverdue = _isOverdueBooking(booking);
 
     final String type = booking['service_type'] ?? "Default";
@@ -1035,7 +1042,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                           ),
                     const SizedBox(height: 6),
                     _buildChatBtn(booking, isClient),
-                    if (isClient || status != 'pending') ...[
+                    if (isClient || status != BookingStatus.requested) ...[
                       const SizedBox(height: 6),
                       _buildStatusBadge(status, isOverdue: isOverdue),
                     ],
@@ -1096,8 +1103,8 @@ class _BookingsScreenState extends State<BookingsScreen>
               ],
             ),
 
-            // ── Countdown badge (confirmed bookings only) ──
-            if (status == 'confirmed') ...[
+            // ── Countdown badge (accepted bookings only) ──
+            if (status == BookingStatus.booked) ...[
               const SizedBox(height: 8),
               Row(children: [_buildTimeBadge(dateObj)]),
             ],
@@ -1175,7 +1182,7 @@ class _BookingsScreenState extends State<BookingsScreen>
             ),
 
             // ── Provider accept/reject actions ──
-            if (!isClient && status == 'pending') ...[
+            if (!isClient && status == BookingStatus.requested) ...[
               const SizedBox(height: 16),
               const Divider(),
               const SizedBox(height: 8),
@@ -1184,7 +1191,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () =>
-                          _handleProviderAction(booking['id'], 'cancelled'),
+                          _handleProviderAction(booking['id'], BookingStatus.cancelled),
                       style: chunky(OutlinedButton.styleFrom(
                         side: const BorderSide(color: Colors.red),
                         shape: RoundedRectangleBorder(
@@ -1205,7 +1212,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () =>
-                          _handleProviderAction(booking['id'], 'confirmed'),
+                          _handleProviderAction(booking['id'], BookingStatus.booked),
                       style: chunky(ElevatedButton.styleFrom(
                         backgroundColor: Colors.green,
                         shape: RoundedRectangleBorder(
@@ -1239,7 +1246,8 @@ class _BookingsScreenState extends State<BookingsScreen>
     final name = '${booking['profiles']?['full_name'] ?? (isClient ? l10n.bookingsProviderFallback : l10n.bookingsClientFallback)}';
     final title = '${booking['services']?['title'] ?? l10n.bookingsServiceFallback}';
     final date = DateFormat('d MMM').format(parseApiDate(booking['scheduled_time']));
-    final done = booking['status'] == 'completed';
+    final done =
+        BookingStatus.normalize(booking['status']) == BookingStatus.completed;
     final color = done ? const Color(0xFF16A34A) : Colors.red.shade400;
     return Pressable(
       pressedScale: 0.98,
@@ -1277,10 +1285,36 @@ class _BookingsScreenState extends State<BookingsScreen>
     );
   }
 
+  String _statusLabel(String status, AppLocalizations l10n) {
+    switch (BookingStatus.normalize(status)) {
+      case BookingStatus.requested:
+        return l10n.bookingStatusRequested;
+      case BookingStatus.booked:
+        return l10n.bookingStatusBooked;
+      case BookingStatus.awaitingConfirmation:
+        return l10n.bookingStatusAwaitingConfirmation;
+      case BookingStatus.completed:
+        return l10n.bookingStatusCompleted;
+      case BookingStatus.cancelled:
+        return l10n.bookingStatusCancelled;
+      case BookingStatus.lateCancelled:
+        return l10n.bookingStatusLateCancelled;
+      case BookingStatus.disputed:
+        return l10n.bookingStatusDisputed;
+      case BookingStatus.refunded:
+        return l10n.bookingStatusRefunded;
+      case BookingStatus.paidOut:
+        return l10n.bookingStatusPaidOut;
+      default:
+        return status;
+    }
+  }
+
   Widget _buildStatusBadge(String status, {bool isOverdue = false}) {
+    final l10n = AppLocalizations.of(context)!;
     final badgeText = isOverdue
-        ? AppLocalizations.of(context)!.bookingsOverdue
-        : status.toUpperCase();
+        ? l10n.bookingsOverdue
+        : _statusLabel(status, l10n);
     final badgeColor = isOverdue ? Colors.red : _getStatusColor(status);
     return Container(
       margin: const EdgeInsets.only(top: 4),
@@ -1302,8 +1336,11 @@ class _BookingsScreenState extends State<BookingsScreen>
 
   bool _isOverdueBooking(dynamic booking) {
     if (booking['is_overdue'] == true) return true;
-    final status = (booking['status'] ?? '').toString().toLowerCase();
-    if (status != 'confirmed') return false;
+    final status = BookingStatus.normalize(booking['status']);
+    if (status != BookingStatus.booked &&
+        status != BookingStatus.awaitingConfirmation) {
+      return false;
+    }
     final rawTime = booking['scheduled_time'];
     if (rawTime == null) return false;
     final scheduledTime = DateTime.tryParse(rawTime.toString());
@@ -1958,15 +1995,22 @@ class _BookingsScreenState extends State<BookingsScreen>
   }
 
   Color _getStatusColor(String status) {
-    switch (status) {
-      case 'confirmed':
+    switch (BookingStatus.normalize(status)) {
+      case BookingStatus.booked:
         return Colors.green;
-      case 'pending':
+      case BookingStatus.requested:
         return Colors.orange;
-      case 'cancelled':
+      case BookingStatus.awaitingConfirmation:
+        return const Color(0xFFE08A00);
+      case BookingStatus.cancelled:
+      case BookingStatus.lateCancelled:
         return Colors.red;
-      case 'completed':
+      case BookingStatus.completed:
+      case BookingStatus.refunded:
+      case BookingStatus.paidOut:
         return Colors.blue;
+      case BookingStatus.disputed:
+        return Colors.purple;
       default:
         return Colors.black;
     }
