@@ -1,0 +1,43 @@
+# Test APK for QA on a cloud emulator (Emuly). Built on GitHub so the dev
+# laptop never runs Gradle. Debug-signed (no upload key in CI): for testing
+# only, never for the Play Store. x86_64 only, which is what emulators run.
+name: Android test APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: Backend the app talks to
+        required: false
+        default: https://lifekitbackend.vercel.app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.2
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build x86_64 release APK
+        run: >
+          flutter build apk --release --target-platform android-x64
+          --dart-define=API_BASE_URL=${{ inputs.api_base_url }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifekit-test-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
