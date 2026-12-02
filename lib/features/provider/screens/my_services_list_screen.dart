@@ -1159,7 +1159,7 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
                           color: AppColors.primary,
                         ),
                         Text(
-                          "${service['price']} USD",
+                          "${service['price']} ₾",
                           style: GoogleFonts.poppins(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

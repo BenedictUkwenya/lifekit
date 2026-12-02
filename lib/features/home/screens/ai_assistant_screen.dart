@@ -719,7 +719,7 @@ class _ActionCard extends StatelessWidget {
                 child: Row(
                   children: [
                     if (price != null)
-                      Text('\$${price.toStringAsFixed(price % 1 == 0 ? 0 : 2)}',
+                      Text('${price.toStringAsFixed(price % 1 == 0 ? 0 : 2)} ₾',
                           style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary)),
                     const Spacer(),
                     if (rating != null && rating > 0) ...[

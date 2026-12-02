@@ -433,7 +433,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                       ),
                     ),
                     subtitle: Text(
-                      "\$${s['price'] ?? '0'}",
+                      "${s['price'] ?? '0'} ₾",
                       style: const TextStyle(
                         color: _T.mint,
                         fontWeight: FontWeight.bold,
@@ -1382,7 +1382,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        "\$${service['price'] ?? '0'}",
+                        "${service['price'] ?? '0'} ₾",
                         style: GoogleFonts.poppins(
                           color: _T.mint,
                           fontWeight: FontWeight.w700,
@@ -1570,7 +1570,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                           ),
                         ),
                         Text(
-                          "\$${_selectedService!['price'] ?? '0'}",
+                          "${_selectedService!['price'] ?? '0'} ₾",
                           style: const TextStyle(
                             color: _T.mint,
                             fontWeight: FontWeight.bold,

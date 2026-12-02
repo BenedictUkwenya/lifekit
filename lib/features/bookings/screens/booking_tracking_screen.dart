@@ -773,7 +773,7 @@ class _FactsCard extends StatelessWidget {
                   ? Text(l10n.trackSkillSwap, style: valueStyle.copyWith(color: AppColors.primary))
                   : AnimatedCount(
                       value: amount.toDouble(),
-                      format: (v) => '\$${v.toStringAsFixed(2)}',
+                      format: (v) => '${v.toStringAsFixed(2)} ₾',
                       style: valueStyle.copyWith(color: AppColors.primary),
                     )),
         ],

@@ -475,7 +475,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           : _isBalanceVisible
                               ? AnimatedCount(
                                   value: _walletBalance ?? 0,
-                                  format: (v) => "\$${v.toStringAsFixed(2)}",
+                                  format: (v) => "${v.toStringAsFixed(2)} ₾",
                                   duration: const Duration(milliseconds: 900),
                                   style: GoogleFonts.poppins(
                                     fontSize: 28,

@@ -770,7 +770,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
   Widget _buildBookableServiceCard(dynamic service) {
     const Color brandColor = Color(0xFF89273B);
     final l10n = AppLocalizations.of(context)!;
-    String currency = service['currency'] == 'NGN' ? '₦' : '\$';
+    String currency = '₾';
 
     // Highlight if it's the current service
     bool isCurrentService =
@@ -866,7 +866,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                                   ),
                                 ),
                                 Text(
-                                  "$currency${opt['price']}",
+                                  "${opt['price']} $currency",
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
@@ -897,7 +897,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                 Text(
                   isStandalone
                       ? l10n.providerPriceVaries
-                      : "$currency${service['price']}",
+                      : "${service['price']} $currency",
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

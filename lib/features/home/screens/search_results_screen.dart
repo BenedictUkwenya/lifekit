@@ -128,7 +128,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     // Real Data Logic
     final String location = service['location_text'] ?? "Online/Remote";
     final double price = double.tryParse(service['price'].toString()) ?? 0.0;
-    final String currency = service['currency'] == 'NGN' ? '₦' : '\$';
+    final String currency = '₾';
     final double avgRating = (service['average_rating'] is int)
         ? (service['average_rating'] as int).toDouble()
         : (service['average_rating'] ?? 0.0);
@@ -395,7 +395,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                       ),
                       const Spacer(),
                       Text(
-                        "$currency$price",
+                        "$price $currency",
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,

@@ -333,7 +333,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  "\$${totalEarnings.toStringAsFixed(2)}",
+                  "${totalEarnings.toStringAsFixed(2)} ₾",
                   style: GoogleFonts.poppins(
                     color: Colors.white,
                     fontSize: 38,
@@ -357,7 +357,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                     children: [
                       _buildEarningsSubMetric(
                         "This Week",
-                        "\$${thisMonth.toStringAsFixed(0)}",
+                        "${thisMonth.toStringAsFixed(0)} ₾",
                       ),
                       _buildEarningsVertDivider(),
                       _buildEarningsSubMetric("Jobs Done", "$completedJobs"),
@@ -817,7 +817,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                     getTooltipItems: (spots) => spots
                         .map(
                           (s) => LineTooltipItem(
-                            '\$${s.y.toStringAsFixed(0)}',
+                            '${s.y.toStringAsFixed(0)} ₾',
                             GoogleFonts.poppins(
                               color: Colors.white,
                               fontWeight: FontWeight.w700,

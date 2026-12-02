@@ -240,7 +240,7 @@ class CartScreen extends StatelessWidget {
                       ),
                       Text(
                         // Just show the rate here
-                        "\$${item.price.toStringAsFixed(2)} each",
+                        "${item.price.toStringAsFixed(2)} ₾ each",
                         style: GoogleFonts.poppins(
                           fontSize: 11,
                           color: Colors.grey,
@@ -248,7 +248,7 @@ class CartScreen extends StatelessWidget {
                       ),
                       AnimatedCount(
                         value: item.price * item.quantity,
-                        format: (v) => "\$${v.toStringAsFixed(2)}",
+                        format: (v) => "${v.toStringAsFixed(2)} ₾",
                         style: GoogleFonts.poppins(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,

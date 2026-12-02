@@ -512,7 +512,7 @@ class _ProviderFullDetailScreenState extends State<ProviderFullDetailScreen>
   }
 
   Widget _buildBookableServiceCard(dynamic service) {
-    String currency = service['currency'] == 'NGN' ? '₦' : '\$';
+    String currency = '₾';
 
     // Check if this card represents the currently viewed service
     bool isCurrentService = (service['id'] == widget.serviceId);
@@ -569,7 +569,7 @@ class _ProviderFullDetailScreenState extends State<ProviderFullDetailScreen>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "$currency${service['price']}",
+                  "${service['price']} $currency",
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

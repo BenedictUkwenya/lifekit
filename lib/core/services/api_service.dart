@@ -699,7 +699,7 @@ class ApiService {
   ) async {
     final result = await _authenticatedPost('/services', {
       "category_ids": categoryIds,
-      "currency": "USD",
+      "currency": "GEL",
     });
     AppCache.instance.invalidate('my_services');
     return result;

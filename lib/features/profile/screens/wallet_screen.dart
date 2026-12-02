@@ -209,7 +209,7 @@ class _WalletScreenState extends State<WalletScreen> {
                         children: [
                           AnimatedCount(
                             value: balance,
-                            format: (v) => "\$${v.toStringAsFixed(2)}",
+                            format: (v) => "${v.toStringAsFixed(2)} ₾",
                             style: GoogleFonts.poppins(
                               fontSize: 36,
                               fontWeight: FontWeight.bold,
@@ -221,7 +221,7 @@ class _WalletScreenState extends State<WalletScreen> {
                             const SizedBox(height: 20),
                             _buildSmallStats(
                               l10n.walletWeeklyIncome,
-                              "\$${weeklyIncome.toStringAsFixed(2)}",
+                              "${weeklyIncome.toStringAsFixed(2)} ₾",
                               "",
                             ),
                           ],
@@ -358,7 +358,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                 ),
                               ),
                               Text(
-                                "${isCredit ? '+' : ''}\$${tx['amount']}",
+                                "${isCredit ? '+' : ''}${tx['amount']} ₾",
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.bold,
                                   color: isCredit ? Colors.green : Colors.red,

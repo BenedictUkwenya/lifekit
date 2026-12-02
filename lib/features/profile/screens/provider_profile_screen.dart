@@ -359,7 +359,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen>
                     style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
                   ),
                   Text(
-                    "\$${service['price']}",
+                    "${service['price']} ₾",
                     style: GoogleFonts.poppins(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,

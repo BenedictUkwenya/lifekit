@@ -169,11 +169,11 @@ class _EventBookingScreenState extends State<EventBookingScreen> {
             // Price Breakdown
             _buildPriceRow(
               "Ticket Price (x$_quantity)",
-              "\$${(_basePrice * _quantity).toStringAsFixed(2)}",
+              "${(_basePrice * _quantity).toStringAsFixed(2)} ₾",
             ),
             _buildPriceRow(
               "Service Fee",
-              "\$${_serviceFee.toStringAsFixed(2)}",
+              "${_serviceFee.toStringAsFixed(2)} ₾",
             ),
 
             const SizedBox(height: 16),
@@ -191,7 +191,7 @@ class _EventBookingScreenState extends State<EventBookingScreen> {
                   ),
                 ),
                 Text(
-                  "\$${_totalPrice.toStringAsFixed(2)}",
+                  "${_totalPrice.toStringAsFixed(2)} ₾",
                   style: GoogleFonts.poppins(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,

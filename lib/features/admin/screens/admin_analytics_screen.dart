@@ -371,7 +371,7 @@ class _TrendChart extends StatelessWidget {
               getTitlesWidget: (v, meta) => v == meta.max
                   ? const SizedBox.shrink()
                   : Text(
-                      money ? '\$${adminCompact(v)}' : adminCompact(v),
+                      money ? '${adminCompact(v)} ₾' : adminCompact(v),
                       style: adminText(10, color: AdminPalette.textFaint),
                     ),
             ),

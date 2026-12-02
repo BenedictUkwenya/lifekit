@@ -803,7 +803,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                     ),
                   )
                 : Text(
-                    "\$${price.toStringAsFixed(2)}",
+                    "${price.toStringAsFixed(2)} ₾",
                     style: GoogleFonts.poppins(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,
@@ -1033,7 +1033,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                             ),
                           )
                         : Text(
-                            "\$${price.toStringAsFixed(2)}",
+                            "${price.toStringAsFixed(2)} ₾",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w700,
                               fontSize: 16,

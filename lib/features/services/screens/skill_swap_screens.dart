@@ -973,7 +973,7 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
                                     overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.poppins(fontSize: 13.5, fontWeight: FontWeight.w600)),
                                 if (price != null && price > 0)
-                                  Text('\$${price % 1 == 0 ? price.toInt() : price}',
+                                  Text('${price % 1 == 0 ? price.toInt() : price} ₾',
                                       style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600])),
                               ]),
                             ),
@@ -3383,7 +3383,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
     final price = service['price'];
     final pricingType = service['pricing_type']?.toString() ?? 'fixed';
     final priceLabel = price != null
-        ? '\$${price.toString()}${pricingType == 'hourly' ? '/hr' : ''}'
+        ? '${price.toString()} ₾${pricingType == 'hourly' ? '/hr' : ''}'
         : l10n.swapPriceOnRequest;
     final pId = provider['id']?.toString();
     final isOwn = _currentUserId != null && pId == _currentUserId;

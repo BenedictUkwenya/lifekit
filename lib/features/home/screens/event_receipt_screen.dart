@@ -71,7 +71,7 @@ class EventReceiptScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     _row("Ticket Code", ticket['ticket_code'], isBold: true),
                     _row("Quantity", "x${ticket['quantity']}"),
-                    _row("Total Paid", "\$${ticket['total_price']}"),
+                    _row("Total Paid", "${ticket['total_price']} ₾"),
                     const SizedBox(height: 16),
                     const Divider(),
                     const SizedBox(height: 16),

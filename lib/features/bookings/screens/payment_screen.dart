@@ -209,7 +209,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   children: [
                     const TextSpan(text: "You are missing "),
                     TextSpan(
-                      text: "\$${missingAmount.toStringAsFixed(2)}",
+                      text: "${missingAmount.toStringAsFixed(2)} ₾",
                       style: const TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
@@ -313,7 +313,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ),
         ),
         Text(
-          "\$${amount.toStringAsFixed(2)}",
+          "${amount.toStringAsFixed(2)} ₾",
           style: GoogleFonts.poppins(
             fontSize: 13,
             fontWeight: bold ? FontWeight.bold : FontWeight.w600,
@@ -376,7 +376,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          "\$${totalAmount.toStringAsFixed(2)}",
+                          "${totalAmount.toStringAsFixed(2)} ₾",
                           style: GoogleFonts.poppins(
                             color: Colors.white,
                             fontSize: 28,
@@ -418,7 +418,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   ),
                                 ),
                                 Text(
-                                  "\$${(item.price * item.quantity).toStringAsFixed(2)}",
+                                  "${(item.price * item.quantity).toStringAsFixed(2)} ₾",
                                   style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13,
@@ -505,7 +505,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 ),
                               ),
                               Text(
-                                "Balance: \$${walletBalance.toStringAsFixed(2)}",
+                                "Balance: ${walletBalance.toStringAsFixed(2)} ₾",
                                 style: GoogleFonts.poppins(
                                   fontSize: 12,
                                   color: walletBalance < totalAmount

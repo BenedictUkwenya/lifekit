@@ -1074,7 +1074,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
     double basePrice =
         double.tryParse(widget.service['price'].toString()) ?? 0.0;
     final cart = Provider.of<CartProvider>(context);
-    final String currency = widget.service['currency'] == 'NGN' ? '₦' : '\$';
+    const String currency = '₾';
 
     bool hasOptions =
         widget.service['service_options'] != null &&
@@ -1535,7 +1535,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  "\$${opt['price']}",
+                                  "${opt['price']} ₾",
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     color: AppColors.primary,
@@ -1852,7 +1852,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                     const SizedBox(height: 2),
                     AnimatedCount(
                       value: standardDisplayTotal,
-                      format: (v) => "$currency${v.toStringAsFixed(2)}",
+                      format: (v) => "${v.toStringAsFixed(2)} $currency",
                       style: GoogleFonts.poppins(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -1928,7 +1928,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   Widget _buildRelatedCard(dynamic service) {
     String imgUrl = _getSafeImage(service);
     String title = service['title'];
-    String price = "\$${service['price']}";
+    String price = "${service['price']} ₾";
 
     return GestureDetector(
       onTap: () {
