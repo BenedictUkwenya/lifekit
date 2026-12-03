@@ -1478,7 +1478,7 @@
   "planNamePlus": "Plus",
   "planNamePro": "Pro",
   "planNameBusiness": "Business",
-  "planFreeFeature1": "0 services",
+  "planFreeFeature1": "1 service",
   "planFreeFeature2": "Max 1 community",
   "planFreeFeature3": "Basic visibility",
   "planPlusFeature1": "1 service",
@@ -2296,5 +2296,8 @@
   "helpSheetSubtitle": "Tell us what happened. We'll reply here in My Tickets and by email.",
   "exploreViewProfile": "View profile",
   "chatsEmptyHint": "A chat opens when you book a service or message a provider from their page.",
-  "swapOnlyPrice": "Swap only"
+  "swapOnlyPrice": "Swap only",
+  "cartSubtotal": "Subtotal",
+  "cartFeeAtCheckout": "Service fee shown at checkout",
+  "planLimitBody": "Your plan includes a set number of services. Edit or remove one to add another, or check the plans to see what's coming."
 }

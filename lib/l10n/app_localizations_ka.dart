@@ -2227,7 +2227,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get planNameBusiness => 'Business';
 
   @override
-  String get planFreeFeature1 => '0 სერვისი';
+  String get planFreeFeature1 => '1 სერვისი';
 
   @override
   String get planFreeFeature2 => 'მაქს. 1 თემი';
@@ -4753,4 +4753,14 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get swapOnlyPrice => 'მხოლოდ გაცვლა';
+
+  @override
+  String get cartSubtotal => 'ჯამი';
+
+  @override
+  String get cartFeeAtCheckout => 'მომსახურების საფასური ჩანს გაფორმებისას';
+
+  @override
+  String get planLimitBody =>
+      'თქვენი გეგმა მოიცავს სერვისების განსაზღვრულ რაოდენობას. ახლის დასამატებლად შეცვალეთ ან წაშალეთ არსებული, ან ნახეთ გეგმები, რომ გაიგოთ, რა იგეგმება.';
 }

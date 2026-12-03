@@ -1699,7 +1699,7 @@
   "planNamePlus": "Plus",
   "planNamePro": "Pro",
   "planNameBusiness": "Business",
-  "planFreeFeature1": "0 услуг",
+  "planFreeFeature1": "1 услуга",
   "planFreeFeature2": "Максимум 1 сообщество",
   "planFreeFeature3": "Базовая видимость",
   "planPlusFeature1": "1 услуга",
@@ -2478,5 +2478,8 @@
   "helpSheetSubtitle": "Расскажите, что случилось. Мы ответим здесь, в «Моих обращениях», и по почте.",
   "exploreViewProfile": "Смотреть профиль",
   "chatsEmptyHint": "Чат появится, когда вы забронируете услугу или напишете исполнителю с его страницы.",
-  "swapOnlyPrice": "Только обмен"
+  "swapOnlyPrice": "Только обмен",
+  "cartSubtotal": "Подытог",
+  "cartFeeAtCheckout": "Сервисный сбор — на следующем шаге",
+  "planLimitBody": "Ваш план включает ограниченное число услуг. Чтобы добавить новую, измените или удалите одну из текущих — или посмотрите, какие планы скоро появятся."
 }

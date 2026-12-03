@@ -4,6 +4,7 @@ import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import '../../../core/widgets/motion.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/providers/cart_provider.dart';
@@ -111,37 +112,6 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
 
-              // The Tip Box (Restored)
-              Container(
-                padding: const EdgeInsets.all(10),
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  color: Colors.orange[50],
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.orange.withOpacity(0.3)),
-                ),
-                width: double.infinity,
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.info_outline,
-                      size: 16,
-                      color: Colors.orange,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        AppLocalizations.of(context).txTipTapOnAServiceItem,
-                        style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          color: Colors.orange[800],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
               // List
               Expanded(
                 child: ListView.separated(
@@ -155,37 +125,78 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
 
-              // Bottom Action
+              // Bottom bar: subtotal + checkout.
               Container(
-                padding: const EdgeInsets.all(20),
-                color: Colors.white,
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              PaymentScreen(itemsToBook: cart.items),
-                        ),
-                      );
-                    },
-                    style: chunky(ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    )),
-                    child: Text(
-                      l10n.cartCheckout,
-                      style: GoogleFonts.poppins(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 16,
+                      offset: const Offset(0, -4),
                     ),
+                  ],
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.cartSubtotal,
+                              style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
+                            ),
+                            AnimatedCount(
+                              value: cart.items.fold<double>(0, (a, i) => a + i.price * i.quantity),
+                              format: (v) => "${v.toStringAsFixed(2)} ₾",
+                              style: GoogleFonts.poppins(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textDark,
+                              ),
+                            ),
+                            Text(
+                              l10n.cartFeeAtCheckout,
+                              style: GoogleFonts.poppins(fontSize: 10.5, color: Colors.grey[500]),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      SizedBox(
+                        height: 54,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => PaymentScreen(itemsToBook: cart.items),
+                              ),
+                            );
+                          },
+                          style: chunky(ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            padding: const EdgeInsets.symmetric(horizontal: 26),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          )),
+                          child: Text(
+                            l10n.cartCheckout,
+                            style: GoogleFonts.poppins(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -262,14 +273,35 @@ class CartScreen extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      Text(
-                        // Just show the rate here
-                        "${item.price.toStringAsFixed(2)} ₾ each",
-                        style: GoogleFonts.poppins(
-                          fontSize: 11,
-                          color: Colors.grey,
+                      const SizedBox(height: 4),
+                      // When it's booked for: the cart used to hide this.
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.07),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.event_rounded, size: 12, color: AppColors.primary),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                "${DateFormat('EEE, d MMM', Localizations.localeOf(context).toLanguageTag()).format(item.date)} · ${item.time.format(context)}",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
+                      const SizedBox(height: 4),
                       AnimatedCount(
                         value: item.price * item.quantity,
                         format: (v) => "${v.toStringAsFixed(2)} ₾",

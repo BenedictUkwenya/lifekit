@@ -276,12 +276,12 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          "You've reached your plan limit",
+          AppLocalizations.of(context).planLimitReached,
           style: GoogleFonts.poppins(fontWeight: FontWeight.w700),
         ),
+        // Localized copy; the server's message is English-only.
         content: Text(
-          message ??
-              "Upgrade your subscription to post more services and grow faster.",
+          AppLocalizations.of(context).planLimitBody,
           style: GoogleFonts.poppins(height: 1.45),
         ),
         actions: [

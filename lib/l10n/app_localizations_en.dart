@@ -2218,7 +2218,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planNameBusiness => 'Business';
 
   @override
-  String get planFreeFeature1 => '0 services';
+  String get planFreeFeature1 => '1 service';
 
   @override
   String get planFreeFeature2 => 'Max 1 community';
@@ -4763,4 +4763,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapOnlyPrice => 'Swap only';
+
+  @override
+  String get cartSubtotal => 'Subtotal';
+
+  @override
+  String get cartFeeAtCheckout => 'Service fee shown at checkout';
+
+  @override
+  String get planLimitBody =>
+      'Your plan includes a set number of services. Edit or remove one to add another, or check the plans to see what\'s coming.';
 }

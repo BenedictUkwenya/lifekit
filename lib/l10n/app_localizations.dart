@@ -4297,7 +4297,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFreeFeature1.
   ///
   /// In en, this message translates to:
-  /// **'0 services'**
+  /// **'1 service'**
   String get planFreeFeature1;
 
   /// No description provided for @planFreeFeature2.
@@ -8865,6 +8865,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swap only'**
   String get swapOnlyPrice;
+
+  /// No description provided for @cartSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get cartSubtotal;
+
+  /// No description provided for @cartFeeAtCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Service fee shown at checkout'**
+  String get cartFeeAtCheckout;
+
+  /// No description provided for @planLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan includes a set number of services. Edit or remove one to add another, or check the plans to see what\'s coming.'**
+  String get planLimitBody;
 }
 
 class _AppLocalizationsDelegate

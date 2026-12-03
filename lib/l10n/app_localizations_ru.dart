@@ -2233,7 +2233,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planNameBusiness => 'Business';
 
   @override
-  String get planFreeFeature1 => '0 услуг';
+  String get planFreeFeature1 => '1 услуга';
 
   @override
   String get planFreeFeature2 => 'Максимум 1 сообщество';
@@ -4786,4 +4786,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get swapOnlyPrice => 'Только обмен';
+
+  @override
+  String get cartSubtotal => 'Подытог';
+
+  @override
+  String get cartFeeAtCheckout => 'Сервисный сбор — на следующем шаге';
+
+  @override
+  String get planLimitBody =>
+      'Ваш план включает ограниченное число услуг. Чтобы добавить новую, измените или удалите одну из текущих — или посмотрите, какие планы скоро появятся.';
 }

@@ -29,10 +29,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
 
+  // Customers first: most new users come to book, so "Book trusted
+  // services" leads; the two provider slides follow.
   List<_Slide> _slides(AppLocalizations l10n) => [
+        _Slide('assets/images/onboarding3.png', l10n.obTitle3, l10n.obDesc3, const Color(0xFF3B82F6)),
         _Slide('assets/images/onboarding1.png', l10n.obTitle1, l10n.obDesc1, AppColors.primary),
         _Slide('assets/images/onboarding2.png', l10n.obTitle2, l10n.obDesc2, const Color(0xFFF59E0B)),
-        _Slide('assets/images/onboarding3.png', l10n.obTitle3, l10n.obDesc3, const Color(0xFF3B82F6)),
         _Slide('assets/images/onboarding4.png', l10n.obTitle4, l10n.obDesc4, const Color(0xFF8B5CF6)),
       ];
 
