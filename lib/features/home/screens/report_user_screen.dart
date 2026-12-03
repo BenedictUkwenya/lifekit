@@ -36,7 +36,7 @@ class _ReportUserScreenState extends State<ReportUserScreen> {
             : _detailsController.text.trim(),
       );
       if (mounted) {
-        AppToast.info(context, "Report submitted successfully");
+        AppToast.success(context, AppLocalizations.of(context).reportSubmitted);
         Navigator.pop(context);
       }
     } catch (e) {

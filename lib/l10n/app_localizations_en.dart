@@ -5170,4 +5170,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatMarkedDone =>
       'Marked as done! We will ask the client to confirm.';
+
+  @override
+  String get grpJoinFailed => 'Couldn\'t join. Please try again.';
+
+  @override
+  String get grpNoServicesYet =>
+      'You don\'t have any services yet. Create one first!';
+
+  @override
+  String get grpServicesLoadFailed => 'Couldn\'t load your services.';
+
+  @override
+  String get grpDeleteFailed => 'Couldn\'t delete. Please try again.';
+
+  @override
+  String get reportSubmitted => 'Thanks. Your report was sent to our team.';
+
+  @override
+  String get svcSharedToFeed => 'Shared to the feed!';
+
+  @override
+  String get svcShareFailed => 'Couldn\'t share to the feed. Please try again.';
 }

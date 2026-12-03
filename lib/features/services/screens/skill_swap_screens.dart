@@ -3102,7 +3102,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
         Celebrate.show(context, title: l10n.swapAcceptedToast, anim: AppAnim.handshake);
       }
     } catch (e) {
-      _showSnack('Error: $e', isError: true);
+      _showSnack(appErrorMessage(context, e), isError: true);
     }
   }
 
@@ -3113,7 +3113,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
       _showSnack(l10n.swapDeclinedToast);
       _loadMine();
     } catch (e) {
-      _showSnack('Error: $e', isError: true);
+      _showSnack(appErrorMessage(context, e), isError: true);
     }
   }
 
@@ -3124,7 +3124,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
       _showSnack(l10n.swapCancelledToast);
       _loadMine();
     } catch (e) {
-      _showSnack('Error: $e', isError: true);
+      _showSnack(appErrorMessage(context, e), isError: true);
     }
   }
 
@@ -3190,7 +3190,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
         _loadMine();
       }
     } catch (e) {
-      _showSnack('Could not load booking: $e', isError: true);
+      _showSnack(appErrorMessage(context, e), isError: true);
     }
   }
 

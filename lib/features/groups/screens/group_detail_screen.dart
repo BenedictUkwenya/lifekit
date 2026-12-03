@@ -310,7 +310,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
       if (msg.contains('plan limit') || msg.contains('plan_limit_reached')) {
         _showPlanLimitSheet();
       } else {
-        _showSnack("Couldn't join. Try again!", isError: true);
+        _showSnack(AppLocalizations.of(context).grpJoinFailed, isError: true);
       }
     }
   }
@@ -352,7 +352,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
       final services = await _apiService.getMyServices();
       if (!mounted) return;
       if (services.isEmpty) {
-        _showSnack("No services yet — create one first!");
+        _showSnack(AppLocalizations.of(context).grpNoServicesYet);
         return;
       }
       showModalBottomSheet(
@@ -452,7 +452,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
         ),
       );
     } catch (e) {
-      _showSnack("Couldn't load services.", isError: true);
+      _showSnack(AppLocalizations.of(context).grpServicesLoadFailed, isError: true);
     }
   }
 
@@ -607,7 +607,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                       await _apiService.deleteGroupPost(post['id']);
                       _refreshPosts(force: true);
                     } catch (_) {
-                      _showSnack("Couldn't delete.", isError: true);
+                      _showSnack(AppLocalizations.of(context).grpDeleteFailed, isError: true);
                     }
                   },
                 ),

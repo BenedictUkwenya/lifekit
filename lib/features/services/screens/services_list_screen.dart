@@ -978,7 +978,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
     return Pressable(
       onTap: () {
         if (isOwn) {
-          AppToast.info(context, 'This is your service. Manage it from My Services.');
+          AppToast.info(context, AppLocalizations.of(context).homeMyServiceBadge);
           return;
         }
         final serviceId = (service['id'] ?? '').toString();

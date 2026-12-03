@@ -2421,5 +2421,12 @@
   "@planChooseCount": {"placeholders":{"selected":{"type":"int"},"limit":{"type":"int"}}},
   "planChooseSave": "Save",
   "planChooseSaved": "Done! Your live listings are updated.",
-  "chatMarkedDone": "Marked as done! We will ask the client to confirm."
+  "chatMarkedDone": "Marked as done! We will ask the client to confirm.",
+  "grpJoinFailed": "Couldn't join. Please try again.",
+  "grpNoServicesYet": "You don't have any services yet. Create one first!",
+  "grpServicesLoadFailed": "Couldn't load your services.",
+  "grpDeleteFailed": "Couldn't delete. Please try again.",
+  "reportSubmitted": "Thanks. Your report was sent to our team.",
+  "svcSharedToFeed": "Shared to the feed!",
+  "svcShareFailed": "Couldn't share to the feed. Please try again."
 }

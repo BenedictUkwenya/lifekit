@@ -9513,6 +9513,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marked as done! We will ask the client to confirm.'**
   String get chatMarkedDone;
+
+  /// No description provided for @grpJoinFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t join. Please try again.'**
+  String get grpJoinFailed;
+
+  /// No description provided for @grpNoServicesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any services yet. Create one first!'**
+  String get grpNoServicesYet;
+
+  /// No description provided for @grpServicesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your services.'**
+  String get grpServicesLoadFailed;
+
+  /// No description provided for @grpDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete. Please try again.'**
+  String get grpDeleteFailed;
+
+  /// No description provided for @reportSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Your report was sent to our team.'**
+  String get reportSubmitted;
+
+  /// No description provided for @svcSharedToFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared to the feed!'**
+  String get svcSharedToFeed;
+
+  /// No description provided for @svcShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share to the feed. Please try again.'**
+  String get svcShareFailed;
 }
 
 class _AppLocalizationsDelegate

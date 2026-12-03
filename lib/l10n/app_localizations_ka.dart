@@ -5157,4 +5157,26 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get chatMarkedDone =>
       'მონიშნულია შესრულებულად! კლიენტს დადასტურებას ვთხოვთ.';
+
+  @override
+  String get grpJoinFailed => 'გაწევრიანება ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get grpNoServicesYet => 'ჯერ სერვისები არ გაქვთ. ჯერ შექმენით ერთი!';
+
+  @override
+  String get grpServicesLoadFailed => 'თქვენი სერვისები ვერ ჩაიტვირთა.';
+
+  @override
+  String get grpDeleteFailed => 'წაშლა ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get reportSubmitted =>
+      'გმადლობთ. თქვენი საჩივარი ჩვენს გუნდს გადაეცა.';
+
+  @override
+  String get svcSharedToFeed => 'გაზიარდა ფიდში!';
+
+  @override
+  String get svcShareFailed => 'ფიდში გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.';
 }

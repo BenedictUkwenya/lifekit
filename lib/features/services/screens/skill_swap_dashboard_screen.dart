@@ -832,7 +832,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
               return GestureDetector(
                 onTap: () {
                   if (isOwn) {
-                    AppToast.info(context, 'This is your service. Manage it from My Services.');
+                    AppToast.info(context, AppLocalizations.of(context).homeMyServiceBadge);
                     return;
                   }
                   if (sId == null || pId == null) return;

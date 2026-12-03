@@ -5204,4 +5204,27 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get chatMarkedDone =>
       'Отмечено как выполненное! Мы попросим клиента подтвердить.';
+
+  @override
+  String get grpJoinFailed => 'Не удалось вступить. Попробуйте ещё раз.';
+
+  @override
+  String get grpNoServicesYet => 'У вас пока нет услуг. Сначала создайте одну!';
+
+  @override
+  String get grpServicesLoadFailed => 'Не удалось загрузить ваши услуги.';
+
+  @override
+  String get grpDeleteFailed => 'Не удалось удалить. Попробуйте ещё раз.';
+
+  @override
+  String get reportSubmitted =>
+      'Спасибо. Ваша жалоба отправлена нашей команде.';
+
+  @override
+  String get svcSharedToFeed => 'Опубликовано в ленте!';
+
+  @override
+  String get svcShareFailed =>
+      'Не удалось поделиться в ленте. Попробуйте ещё раз.';
 }

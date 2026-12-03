@@ -111,10 +111,10 @@ class _ServiceProfileScreenState extends State<ServiceProfileScreen>
     try {
       await _apiService.shareServiceToFeed(widget.service['id']);
       if (!mounted) return;
-      AppToast.info(context, "Service shared to feed successfully");
+      AppToast.success(context, AppLocalizations.of(context).svcSharedToFeed);
     } catch (e) {
       if (!mounted) return;
-      AppToast.info(context, "Could not share service to feed");
+      AppToast.error(context, AppLocalizations.of(context).svcShareFailed);
     } finally {
       if (mounted) {
         setState(() => _isSharingToFeed = false);
