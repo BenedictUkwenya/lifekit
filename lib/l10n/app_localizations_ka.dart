@@ -2155,8 +2155,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get walletUpgradePlan => 'გეგმის გაუმჯობესება';
 
   @override
-  String get trialBannerTitle =>
-      'გაშვების შეთავაზება: Pro ცდის რეჟიმი აქტიურია';
+  String get trialBannerTitle => 'გაშვების საჩუქარი: Helper Plus უფასოა';
 
   @override
   String trialBannerSubtitle(int days, String date) {
@@ -3208,7 +3207,8 @@ class AppLocalizationsKa extends AppLocalizations {
   String get txOnline => 'ონლაინ';
 
   @override
-  String get txOnly3CommissionUpTo5 => 'უფასო Pro საცდელი — 3-მდე სერვისი!';
+  String get txOnly3CommissionUpTo5 =>
+      'Helper Plus-ის უფასო საცდელი: 3-მდე განცხადება!';
 
   @override
   String get txOpenPosting => 'ღია გამოქვეყნება';
@@ -4584,7 +4584,7 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get tierProTrial => 'Pro საცდელი';
+  String get tierProTrial => 'Plus საცდელი';
 
   @override
   String get profileFoundingMember => '🌟 დამფუძნებელი წევრი';
@@ -4792,4 +4792,365 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get chatQuickSeeYou => 'შევხვდებით!';
+
+  @override
+  String get plansTitle => 'აირჩიეთ გეგმა';
+
+  @override
+  String get plansHeroTitle => 'გეგმები, რომლებიც თქვენთან ერთად იზრდება';
+
+  @override
+  String get plansHeroSub =>
+      'დაიწყეთ უფასოდ. გადადით ფასიანზე მხოლოდ მაშინ, როცა LifeKit მეტში დაგეხმარებათ.';
+
+  @override
+  String get plansSideNewcomer => 'აქ ახალი ვარ';
+
+  @override
+  String get plansSideHelper => 'ჰელპერი ვარ';
+
+  @override
+  String get plansMonthly => 'თვიური';
+
+  @override
+  String get plansYearly => 'წლიური';
+
+  @override
+  String plansFreeMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count თვე უფასოდ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansPerMonth => '/ თვე';
+
+  @override
+  String get plansPerYear => '/ წელი';
+
+  @override
+  String get plansFreeForever => 'სამუდამოდ უფასო';
+
+  @override
+  String get plansPopular => 'ყველაზე პოპულარული';
+
+  @override
+  String get plansIncludesPlus => 'LifeKit Plus შედის';
+
+  @override
+  String get plansYourPlan => 'თქვენი გეგმა';
+
+  @override
+  String get plansComingSoon => 'მალე';
+
+  @override
+  String plansGetPlan(String name) {
+    return 'აიღეთ $name';
+  }
+
+  @override
+  String get plansComingSoonBanner =>
+      'ფასიანი გეგმები მალე გამოჩნდება. უფასო გეგმის ყველაფერი უკვე თქვენია, ბარათი არ არის საჭირო.';
+
+  @override
+  String get plansNameLifekitFree => 'LifeKit Free';
+
+  @override
+  String get plansNameLifekitPlus => 'LifeKit Plus';
+
+  @override
+  String get plansNameHelperFree => 'Helper Free';
+
+  @override
+  String get plansNameHelperPlus => 'Helper Plus';
+
+  @override
+  String get plansNameHelperPro => 'Helper Pro';
+
+  @override
+  String get plansTagLifekitFree => 'ყველაფერი, რაც დასამკვიდრებლად გჭირდებათ';
+
+  @override
+  String get plansTagLifekitPlus =>
+      'თქვენი პირადი გიდი საქართველოში ცხოვრებისთვის';
+
+  @override
+  String get plansTagHelperFree => 'დაიწყეთ ჯავშნების მიღება';
+
+  @override
+  String get plansTagHelperPlus => 'გაიზარდეთ მეტი განცხადებით';
+
+  @override
+  String get plansTagHelperPro => 'სრული ძალით, შეზღუდვების გარეშე';
+
+  @override
+  String plansListings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count განცხადება',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansListingsUnlimited => 'შეუზღუდავი განცხადებები';
+
+  @override
+  String plansGroupsCreate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'შექმენით $count-მდე ჯგუფი',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansFeatGracyLimited =>
+      'Gracy, თქვენი AI დამხმარე (დღიური ლიმიტით)';
+
+  @override
+  String get plansFeatGracyUnlimited => 'შეუზღუდავი Gracy';
+
+  @override
+  String get plansFeatJoinGroups => 'შეუერთდით ნებისმიერ ჯგუფს';
+
+  @override
+  String get plansFeatBookHelpers => 'დაჯავშნეთ სანდო ჰელპერები';
+
+  @override
+  String get plansFeatSkillSwap => 'უნარების გაცვლა';
+
+  @override
+  String get plansFeatExplorePlaces => 'აღმოაჩინეთ ადგილები';
+
+  @override
+  String get plansFeatSettlingPlan =>
+      'დამკვიდრების გეგმა, რომელსაც Gracy ადევნებს თვალს';
+
+  @override
+  String get plansFeatUnlimitedGroups => 'შექმენით შეუზღუდავი ჯგუფები';
+
+  @override
+  String get plansFeatEarlyEvents => 'ღონისძიებებზე ადრეული წვდომა';
+
+  @override
+  String get plansFeatCommunity => 'ჰელპერების საზოგადოებაზე წვდომა';
+
+  @override
+  String get plansFeatHelperProfile => 'თქვენი ჰელპერის პროფილი';
+
+  @override
+  String get plansFeatReviews => 'შეაგროვეთ შეფასებები';
+
+  @override
+  String get plansFeatBookingInsights => 'ჯავშნების ანალიტიკა';
+
+  @override
+  String get plansFeatGracyListings =>
+      'Gracy გეხმარებათ განცხადებების წერასა და ფასების დადგენაში';
+
+  @override
+  String get plansFeatFeaturedSpot => 'გამორჩეული ადგილი თქვენს კატეგორიაში';
+
+  @override
+  String get plansFeatEarlyTools => 'ახალ ხელსაწყოებზე ადრეული წვდომა';
+
+  @override
+  String get plansFeatLifekitPlusIncluded => 'ყველაფერი LifeKit Plus-იდან';
+
+  @override
+  String plansEverythingIn(String name) {
+    return 'ყველაფერი $name-იდან, დამატებით:';
+  }
+
+  @override
+  String get plansAlwaysFreeTitle => 'ყოველთვის უფასო, ყველა გეგმაზე';
+
+  @override
+  String get plansAlwaysVerification => 'პირადობის ვერიფიკაცია';
+
+  @override
+  String get plansAlwaysReviews => 'გულწრფელი შეფასებები';
+
+  @override
+  String get plansAlwaysFairPrice => 'სამართლიანი ფასის შემოწმება';
+
+  @override
+  String plansFeeNote(String percent) {
+    return 'მომხმარებლები გადახდისას $percent% მომსახურების საკომისიოს იხდიან. ის ამ გეგმებისგან დამოუკიდებელია და ყველა გეგმაზე მოქმედებს.';
+  }
+
+  @override
+  String plansYearlyBilled(String amount) {
+    return '$amount, გადახდა წელიწადში ერთხელ';
+  }
+
+  @override
+  String plansTrialNote(String date) {
+    return 'გაშვების საჩუქარი: Helper Plus უფასოდ გაქვთ $date-მდე.';
+  }
+
+  @override
+  String get proSwitchCardTitle => 'გადადით პროფესიონალურ ანგარიშზე';
+
+  @override
+  String get proSwitchCardBody =>
+      'შესთავაზეთ თქვენი უნარები და მიიღეთ ჯავშნები ახლომახლო ადამიანებისგან. დაწყება უფასოა.';
+
+  @override
+  String get proSwitchCardCta => 'დავიწყოთ';
+
+  @override
+  String get proSwitchBadge => 'უფასო დასაწყებად';
+
+  @override
+  String get proSwitchTitle => 'აქციეთ უნარები შემოსავლად';
+
+  @override
+  String get proSwitchSubtitle =>
+      'გადადით პროფესიონალურ ანგარიშზე ერთ წუთში. ეს უფასოა და დაჯავშნას ისევ ისე შეძლებთ.';
+
+  @override
+  String get proSwitchBenefit1Title =>
+      'მიიღეთ ჯავშნები ახლომახლო ადამიანებისგან';
+
+  @override
+  String get proSwitchBenefit1Body =>
+      'თბილისელები და ახალჩამოსულები გიპოვიან იმის მიხედვით, რასაც აკეთებთ.';
+
+  @override
+  String get proSwitchBenefit2Title => 'მცირე, სამართლიანი საკომისიო';
+
+  @override
+  String proSwitchBenefit2Body(String percent, int days) {
+    return 'პირველი $days დღის განმავლობაში მხოლოდ $percent%. კლიენტები პირდაპირ თქვენ გიხდიან.';
+  }
+
+  @override
+  String get proSwitchBenefit3Title => 'თქვენ წყვეტთ';
+
+  @override
+  String get proSwitchBenefit3Body =>
+      'დააწესეთ ფასები, სამუშაო საათები და აირჩიეთ, რომელ მოთხოვნებს მიიღებთ.';
+
+  @override
+  String get proSwitchHowTitle => 'როგორ მუშაობს';
+
+  @override
+  String get proSwitchStep1 => 'შექმენით პირველი განცხადება';
+
+  @override
+  String get proSwitchStep2 => 'დაადასტურეთ პირადობა დაახლოებით 2 წუთში';
+
+  @override
+  String get proSwitchStep3 => 'მიიღეთ მოთხოვნები და ანაზღაურება';
+
+  @override
+  String get proSwitchPlanNote =>
+      'იწყებთ Helper Free-ით. მეტი განცხადებისთვის ნებისმიერ დროს გადადით უფრო მაღალ გეგმაზე.';
+
+  @override
+  String get proSwitchSeePlans => 'გეგმების ნახვა';
+
+  @override
+  String get proSwitchCta => 'პროფესიონალურზე გადასვლა';
+
+  @override
+  String get proSwitchDoneTitle => 'ახლა ჰელპერი ხართ!';
+
+  @override
+  String get proSwitchDoneBody =>
+      'მოდით შევქმნათ პირველი განცხადება, რომ ხალხმა დაგჯავშნოთ.';
+
+  @override
+  String get proSwitchDoneCta => 'პირველი განცხადების შექმნა';
+
+  @override
+  String get proAccountBadge => 'პროფესიონალი';
+
+  @override
+  String get cgFillAll => 'გთხოვთ, დაამატოთ სახელი და აღწერა.';
+
+  @override
+  String get cgSafety =>
+      'ყველას უსაფრთხოებისთვის აქ საკონტაქტო მონაცემები და გარე გადახდის სიტყვები დაუშვებელია.';
+
+  @override
+  String get cgCreated => 'თქვენი ჯგუფი შეიქმნა!';
+
+  @override
+  String get cgLimitTitle => 'ჯგუფების ლიმიტს მიაღწიეთ';
+
+  @override
+  String cgLimitBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'LifeKit Free-ით შეგიძლიათ შექმნათ $count-მდე ჯგუფი.',
+    );
+    return '$_temp0 ჯგუფებში გაწევრიანება ყოველთვის შეუზღუდავია, LifeKit Plus კი ამ ლიმიტს ხსნის.';
+  }
+
+  @override
+  String get cgLimitOk => 'გასაგებია';
+
+  @override
+  String checkoutBankFee(String percent) {
+    return 'ბანკის საკომისიო ($percent%)';
+  }
+
+  @override
+  String plansBankNote(String percent) {
+    return 'აპში ბარათით გადახდისას ემატება ბანკის $percent% საკომისიოც.';
+  }
+
+  @override
+  String plansCommissionNote(String percent, int days) {
+    return 'ჰელპერები პირველი $days დღის განმავლობაში ჯავშნებზე $percent% საკომისიოს იხდიან, ყველა გეგმაზე.';
+  }
+
+  @override
+  String get listingPlanPaused => 'შეჩერებულია (გეგმა)';
+
+  @override
+  String planPausedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count განცხადება შეჩერებულია',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planPausedBody(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'თქვენი გეგმა მოიცავს $limit აქტიურ განცხადებას.',
+    );
+    return '$_temp0 არაფერი წაშლილა: აირჩიეთ, რომელი დარჩეს აქტიური, ან გადადით უფრო მაღალ გეგმაზე, რომ ყველა დააბრუნოთ.';
+  }
+
+  @override
+  String get planPausedChoose => 'აქტიური განცხადებების არჩევა';
+
+  @override
+  String get planChooseTitle => 'რომელი განცხადებები დარჩეს აქტიური?';
+
+  @override
+  String planChooseCount(int selected, int limit) {
+    return 'არჩეულია $selected / $limit';
+  }
+
+  @override
+  String get planChooseSave => 'შენახვა';
+
+  @override
+  String get planChooseSaved => 'მზადაა! აქტიური განცხადებები განახლდა.';
 }

@@ -49,6 +49,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _isUsageLoading = true;
   double? _walletBalance;
   int _activeServicesCount = 0;
+  /// Listing limit from the backend (null = unlimited); see config/plans.js.
+  int? _serviceLimit;
   int _pendingRequests = 0;
 
   @override
@@ -157,12 +159,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     try {
       final services = await _apiService.getMyServices();
+      final limits = await _apiService.getMyServiceLimits();
       final activeCount = services
           .where((service) => service['status'] == 'active')
           .length;
       if (mounted) {
         setState(() {
           _activeServicesCount = activeCount;
+          _serviceLimit = limits.containsKey('limit')
+              ? (limits['limit'] as num?)?.toInt()
+              : 1;
           _isUsageLoading = false;
         });
       }
@@ -594,11 +600,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final String tierKey = (profile!['subscription_tier'] ?? 'free')
         .toString()
         .toLowerCase();
+    // Helper plan names from the plans brief ("business" is legacy Pro).
     final String tierLabel = switch (tierKey) {
-      'plus' => l10n.tierPlus,
-      'pro' => l10n.tierPro,
-      'business' => l10n.tierBusiness,
-      _ => l10n.tierFree,
+      'plus' => l10n.plansNameHelperPlus,
+      'pro' || 'business' => l10n.plansNameHelperPro,
+      _ => l10n.plansNameHelperFree,
     };
     final bool isBusinessTier = tierKey == 'business';
     final DateTime? subscriptionExpiry = DateTime.tryParse(
@@ -613,12 +619,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             return ((diff.inHours + 23) ~/ 24);
           })()
         : 0;
-    final int? tierServiceLimit = switch (tierKey) {
-      'plus' => 1,
-      'pro' => 5,
-      'business' => null,
-      _ => 0,
-    };
+    final int? tierServiceLimit = _serviceLimit;
     final String usageText = _isUsageLoading
         ? l10n.walletLoadingUsage
         : tierServiceLimit == null
@@ -1172,82 +1173,124 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  /// Shown to clients instead of Business Tools.
+  /// Shown to clients instead of Business Tools: the way into the Helper
+  /// side ("Switch to a professional account").
   Widget _buildBecomeProvider(AppLocalizations l10n) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+    Future<void> open() async {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const ProviderOnboardingIntroScreen()),
+      );
+      _fetchProfile(forceRefresh: true);
+    }
+
+    return Pressable(
+      onTap: open,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: LinearGradient(
+            colors: [
+              AppColors.primary.withValues(alpha: 0.06),
+              AppColors.primaryBright.withValues(alpha: 0.12),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.primaryBright],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 26),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  l10n.profileBecomeProviderTitle,
-                  style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.profileBecomeProviderBody,
-                  style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600], height: 1.4),
-                ),
-                const SizedBox(height: 10),
-                Pressable(
-                  key: const Key('profile_become_provider'),
-                  onTap: () async {
-                    await Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const ProviderOnboardingIntroScreen()),
-                    );
-                    _fetchProfile(forceRefresh: true);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(12),
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primary, AppColors.primaryBright],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    child: Text(
-                      l10n.profileBecomeProviderCta,
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.25),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
                       ),
+                    ],
+                  ),
+                  child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 26),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    l10n.proSwitchCardTitle,
+                    style: GoogleFonts.poppins(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                      height: 1.3,
+                      color: AppColors.textDark,
                     ),
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            Text(
+              l10n.proSwitchCardBody,
+              style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey[700], height: 1.45),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    l10n.proSwitchBadge,
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF047857),
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  key: const Key('profile_become_provider'),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l10n.proSwitchCardCta,
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 16),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

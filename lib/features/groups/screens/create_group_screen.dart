@@ -8,6 +8,10 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/widgets/lifekit_loader.dart';
+import '../../../core/widgets/motion.dart';
+import '../../../core/utils/error_handler.dart';
+import '../../../core/utils/store_rules.dart';
+import '../../provider/screens/subscription_plans_screen.dart';
 
 class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
@@ -59,15 +63,12 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     final desc = _descController.text.trim();
 
     if (name.isEmpty || desc.isEmpty) {
-      _showSnack("Please fill in all fields", isError: true);
+      _showSnack(AppLocalizations.of(context).cgFillAll, isError: true);
       return;
     }
 
     if (!_isSafe(name) || !_isSafe(desc)) {
-      _showSnack(
-        "Safety Warning: Contact details or external payment keywords are not allowed.",
-        isError: true,
-      );
+      _showSnack(AppLocalizations.of(context).cgSafety, isError: true);
       return;
     }
 
@@ -88,11 +89,15 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
       );
 
       if (mounted) {
-        _showSnack("Group Created Successfully!", isSuccess: true);
+        _showSnack(AppLocalizations.of(context).cgCreated, isSuccess: true);
         Navigator.pop(context, true); // Return true to refresh list
       }
     } catch (e) {
-      _showSnack("Error: $e", isError: true);
+      if (e is ApiException && e.code == 'PLAN_LIMIT_REACHED') {
+        await _showGroupLimitSheet();
+      } else if (mounted) {
+        _showSnack(appErrorMessage(context, e), isError: true);
+      }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -305,6 +310,90 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
           borderSide: BorderSide.none,
         ),
         contentPadding: const EdgeInsets.all(16),
+      ),
+    );
+  }
+
+  /// Friendly stop at the group-creation limit (joining is never limited).
+  Future<void> _showGroupLimitSheet() async {
+    final catalog = await ApiService().getPlanCatalog();
+    if (!mounted) return;
+    final free = catalog.newcomer.where((p) => p.id == 'free');
+    final limit = free.isEmpty ? 2 : (free.first.groupsCreated ?? 2);
+    final l10n = AppLocalizations.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 68,
+                height: 68,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    colors: [AppColors.primary, AppColors.primaryBright],
+                  ),
+                ),
+                child: const Icon(Icons.groups_rounded, color: Colors.white, size: 34),
+              ).popIn(),
+              const SizedBox(height: 16),
+              Text(
+                l10n.cgLimitTitle,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.cgLimitBody(limit),
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(fontSize: 13, height: 1.5, color: Colors.grey[700]),
+              ),
+              const SizedBox(height: 20),
+              if (StoreRules.showPlans) ...[
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const SubscriptionPlansScreen(initialSide: PlanSide.newcomer),
+                        ),
+                      );
+                    },
+                    style: chunky(ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    )),
+                    child: Text(
+                      l10n.proSwitchSeePlans,
+                      style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+              ],
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(
+                  l10n.cgLimitOk,
+                  style: GoogleFonts.poppins(color: Colors.grey[700], fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

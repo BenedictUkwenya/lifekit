@@ -2147,7 +2147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletUpgradePlan => 'Upgrade Plan';
 
   @override
-  String get trialBannerTitle => 'Launch Offer: Pro Trial Active';
+  String get trialBannerTitle => 'Launch gift: Helper Plus is free';
 
   @override
   String trialBannerSubtitle(int days, String date) {
@@ -3194,7 +3194,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txOnline => 'Online';
 
   @override
-  String get txOnly3CommissionUpTo5 => 'Free Pro trial — up to 3 services!';
+  String get txOnly3CommissionUpTo5 =>
+      'Free Helper Plus trial: up to 3 listings!';
 
   @override
   String get txOpenPosting => 'Open Posting';
@@ -4583,7 +4584,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tierProTrial => 'Pro trial';
+  String get tierProTrial => 'Plus trial';
 
   @override
   String get profileFoundingMember => '🌟 Founding Member';
@@ -4802,4 +4803,367 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatQuickSeeYou => 'See you then!';
+
+  @override
+  String get plansTitle => 'Choose your plan';
+
+  @override
+  String get plansHeroTitle => 'Plans that grow with you';
+
+  @override
+  String get plansHeroSub =>
+      'Start free. Upgrade only when LifeKit is doing more for you.';
+
+  @override
+  String get plansSideNewcomer => 'I\'m new here';
+
+  @override
+  String get plansSideHelper => 'I\'m a Helper';
+
+  @override
+  String get plansMonthly => 'Monthly';
+
+  @override
+  String get plansYearly => 'Yearly';
+
+  @override
+  String plansFreeMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months free',
+      one: '1 month free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansPerMonth => '/ month';
+
+  @override
+  String get plansPerYear => '/ year';
+
+  @override
+  String get plansFreeForever => 'Free forever';
+
+  @override
+  String get plansPopular => 'Most popular';
+
+  @override
+  String get plansIncludesPlus => 'LifeKit Plus included';
+
+  @override
+  String get plansYourPlan => 'Your plan';
+
+  @override
+  String get plansComingSoon => 'Coming soon';
+
+  @override
+  String plansGetPlan(String name) {
+    return 'Get $name';
+  }
+
+  @override
+  String get plansComingSoonBanner =>
+      'Paid plans are coming soon. Everything on Free is yours today, no card needed.';
+
+  @override
+  String get plansNameLifekitFree => 'LifeKit Free';
+
+  @override
+  String get plansNameLifekitPlus => 'LifeKit Plus';
+
+  @override
+  String get plansNameHelperFree => 'Helper Free';
+
+  @override
+  String get plansNameHelperPlus => 'Helper Plus';
+
+  @override
+  String get plansNameHelperPro => 'Helper Pro';
+
+  @override
+  String get plansTagLifekitFree => 'Everything you need to settle in';
+
+  @override
+  String get plansTagLifekitPlus => 'Your personal guide to life in Georgia';
+
+  @override
+  String get plansTagHelperFree => 'Start getting booked';
+
+  @override
+  String get plansTagHelperPlus => 'Grow with more listings';
+
+  @override
+  String get plansTagHelperPro => 'Go all in, no limits';
+
+  @override
+  String plansListings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listings',
+      one: '1 listing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansListingsUnlimited => 'Unlimited listings';
+
+  @override
+  String plansGroupsCreate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Create up to $count groups',
+      one: 'Create 1 group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansFeatGracyLimited => 'Gracy, your AI helper (daily limit)';
+
+  @override
+  String get plansFeatGracyUnlimited => 'Unlimited Gracy';
+
+  @override
+  String get plansFeatJoinGroups => 'Join any group';
+
+  @override
+  String get plansFeatBookHelpers => 'Book trusted Helpers';
+
+  @override
+  String get plansFeatSkillSwap => 'Skill Swap';
+
+  @override
+  String get plansFeatExplorePlaces => 'Explore places';
+
+  @override
+  String get plansFeatSettlingPlan => 'A settling-in plan Gracy follows up on';
+
+  @override
+  String get plansFeatUnlimitedGroups => 'Create unlimited groups';
+
+  @override
+  String get plansFeatEarlyEvents => 'Early access to events';
+
+  @override
+  String get plansFeatCommunity => 'Helper community access';
+
+  @override
+  String get plansFeatHelperProfile => 'Your own Helper profile';
+
+  @override
+  String get plansFeatReviews => 'Collect reviews';
+
+  @override
+  String get plansFeatBookingInsights => 'Booking insights';
+
+  @override
+  String get plansFeatGracyListings =>
+      'Gracy helps write listings and set prices';
+
+  @override
+  String get plansFeatFeaturedSpot => 'Featured spot in your category';
+
+  @override
+  String get plansFeatEarlyTools => 'Early access to new tools';
+
+  @override
+  String get plansFeatLifekitPlusIncluded => 'Everything in LifeKit Plus';
+
+  @override
+  String plansEverythingIn(String name) {
+    return 'Everything in $name, plus:';
+  }
+
+  @override
+  String get plansAlwaysFreeTitle => 'Always free, on every plan';
+
+  @override
+  String get plansAlwaysVerification => 'ID verification';
+
+  @override
+  String get plansAlwaysReviews => 'Honest reviews';
+
+  @override
+  String get plansAlwaysFairPrice => 'Fair price checks';
+
+  @override
+  String plansFeeNote(String percent) {
+    return 'Customers pay a $percent% service fee at checkout. It\'s separate from these plans and applies on every plan.';
+  }
+
+  @override
+  String plansYearlyBilled(String amount) {
+    return '$amount billed once a year';
+  }
+
+  @override
+  String plansTrialNote(String date) {
+    return 'Launch gift: you have Helper Plus for free until $date.';
+  }
+
+  @override
+  String get proSwitchCardTitle => 'Switch to a professional account';
+
+  @override
+  String get proSwitchCardBody =>
+      'Offer your skills and get booked by people nearby. It\'s free to start.';
+
+  @override
+  String get proSwitchCardCta => 'Let\'s go';
+
+  @override
+  String get proSwitchBadge => 'Free to start';
+
+  @override
+  String get proSwitchTitle => 'Turn your skills into income';
+
+  @override
+  String get proSwitchSubtitle =>
+      'Switch to a professional account in under a minute. It\'s free, and you keep booking like before.';
+
+  @override
+  String get proSwitchBenefit1Title => 'Get booked by people nearby';
+
+  @override
+  String get proSwitchBenefit1Body =>
+      'Locals and newcomers in Tbilisi find you by what you do.';
+
+  @override
+  String get proSwitchBenefit2Title => 'A small, fair commission';
+
+  @override
+  String proSwitchBenefit2Body(String percent, int days) {
+    return 'Only $percent% for your first $days days. Clients pay you directly.';
+  }
+
+  @override
+  String get proSwitchBenefit3Title => 'You\'re in charge';
+
+  @override
+  String get proSwitchBenefit3Body =>
+      'Set your prices, your hours and which requests you accept.';
+
+  @override
+  String get proSwitchHowTitle => 'How it works';
+
+  @override
+  String get proSwitchStep1 => 'Create your first listing';
+
+  @override
+  String get proSwitchStep2 => 'Verify your ID in about 2 minutes';
+
+  @override
+  String get proSwitchStep3 => 'Accept requests and get paid';
+
+  @override
+  String get proSwitchPlanNote =>
+      'You start on Helper Free. Upgrade any time for more listings.';
+
+  @override
+  String get proSwitchSeePlans => 'See plans';
+
+  @override
+  String get proSwitchCta => 'Switch to professional';
+
+  @override
+  String get proSwitchDoneTitle => 'You\'re a Helper now!';
+
+  @override
+  String get proSwitchDoneBody =>
+      'Let\'s create your first listing so people can book you.';
+
+  @override
+  String get proSwitchDoneCta => 'Create my first listing';
+
+  @override
+  String get proAccountBadge => 'Professional';
+
+  @override
+  String get cgFillAll => 'Please add a name and a description.';
+
+  @override
+  String get cgSafety =>
+      'For everyone\'s safety, contact details and outside payment words aren\'t allowed here.';
+
+  @override
+  String get cgCreated => 'Your group is live!';
+
+  @override
+  String get cgLimitTitle => 'You\'ve reached your group limit';
+
+  @override
+  String cgLimitBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'LifeKit Free lets you create up to $count groups.',
+      one: 'LifeKit Free lets you create 1 group.',
+    );
+    return '$_temp0 Joining groups is always unlimited, and LifeKit Plus removes this limit.';
+  }
+
+  @override
+  String get cgLimitOk => 'Got it';
+
+  @override
+  String checkoutBankFee(String percent) {
+    return 'Bank fee ($percent%)';
+  }
+
+  @override
+  String plansBankNote(String percent) {
+    return 'When paying by card in the app, the bank\'s $percent% fee is added at checkout too.';
+  }
+
+  @override
+  String plansCommissionNote(String percent, int days) {
+    return 'Helpers pay $percent% commission on bookings for their first $days days, on every plan.';
+  }
+
+  @override
+  String get listingPlanPaused => 'Paused (plan)';
+
+  @override
+  String planPausedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listings are paused',
+      one: '1 listing is paused',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planPausedBody(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'Your plan includes $limit live listings.',
+      one: 'Your plan includes 1 live listing.',
+    );
+    return '$_temp0 Nothing is deleted: choose which stay live, or upgrade to bring them all back.';
+  }
+
+  @override
+  String get planPausedChoose => 'Choose live listings';
+
+  @override
+  String get planChooseTitle => 'Which listings stay live?';
+
+  @override
+  String planChooseCount(int selected, int limit) {
+    return '$selected of $limit selected';
+  }
+
+  @override
+  String get planChooseSave => 'Save';
+
+  @override
+  String get planChooseSaved => 'Done! Your live listings are updated.';
 }

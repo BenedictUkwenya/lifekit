@@ -1,392 +1,798 @@
 import 'package:flutter/material.dart';
-import 'package:lifekit_frontend/core/widgets/chunky.dart';
-import '../../../core/widgets/app_toast.dart';
-import '../../../core/utils/error_handler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/utils/error_handler.dart';
 import '../../../core/utils/store_rules.dart';
+import '../../../core/widgets/app_toast.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../wallet/screens/add_money_screen.dart';
+import '../models/plan_catalog.dart';
 
+/// Which side of LifeKit a plan belongs to.
+enum PlanSide { newcomer, helper }
+
+/// "Choose your plan": newcomer and Helper plans side by side, monthly or
+/// yearly, priced in GEL from GET /plans. While paid plans are switched off
+/// (settings.paid_plans_enabled) every paid button says "Coming soon".
 class SubscriptionPlansScreen extends StatefulWidget {
   final String? currentTier;
 
-  const SubscriptionPlansScreen({super.key, this.currentTier});
+  /// Opens on this side; by default Helpers see Helper plans first.
+  final PlanSide? initialSide;
+
+  const SubscriptionPlansScreen({super.key, this.currentTier, this.initialSide});
 
   @override
-  State<SubscriptionPlansScreen> createState() =>
-      _SubscriptionPlansScreenState();
+  State<SubscriptionPlansScreen> createState() => _SubscriptionPlansScreenState();
 }
 
 class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
-  final ApiService _apiService = ApiService();
-  String? _selectedTier;
-  final Set<String> _loadingTiers = {};
+  final ApiService _api = ApiService();
+  PlanCatalog _catalog = PlanCatalog.fallback();
+  PlanSide _side = PlanSide.newcomer;
+  bool _yearly = false;
+  String? _rawTier;
+  DateTime? _trialEnd;
+  String? _buying;
 
-  // Plans are now built inside `build()` so they can pull localized strings.
-  List<Map<String, dynamic>> _buildPlans(AppLocalizations l10n) => [
-    {
-      "name": l10n.planNameFree,
-      "tier": "free",
-      "price": l10n.subscriptionPerMonth("\$0"),
-      "highlight": false,
-      "features": [
-        l10n.planFreeFeature1,
-        l10n.planFreeFeature2,
-        l10n.planFreeFeature3,
-      ],
-    },
-    {
-      "name": l10n.planNamePlus,
-      "tier": "plus",
-      "price": l10n.subscriptionPerMonth("\$6.99"),
-      "highlight": false,
-      "features": [
-        l10n.planPlusFeature1,
-        l10n.planPlusFeature2,
-        l10n.planPlusFeature3,
-      ],
-    },
-    {
-      "name": l10n.planNamePro,
-      "tier": "pro",
-      "price": l10n.subscriptionPerMonth("\$17.99"),
-      "highlight": true,
-      "features": [
-        l10n.planProFeature1,
-        l10n.planProFeature2,
-        l10n.planProFeature3,
-      ],
-    },
-    {
-      "name": l10n.planNameBusiness,
-      "tier": "business",
-      "price": l10n.subscriptionPerMonth("\$44.99"),
-      "highlight": false,
-      "features": [
-        l10n.planBusinessFeature1,
-        l10n.planBusinessFeature2,
-        l10n.planBusinessFeature3,
-      ],
-    },
-  ];
+  static const _gold = Color(0xFFF59E0B);
+  static const _green = Color(0xFF10B981);
 
   @override
   void initState() {
     super.initState();
-    final currentTier = widget.currentTier?.toLowerCase();
-    if (currentTier != null && currentTier.isNotEmpty) {
-      _selectedTier = currentTier;
-    }
-    _syncCurrentTier();
+    _rawTier = widget.currentTier;
+    if (widget.initialSide != null) _side = widget.initialSide!;
+    _load();
   }
 
-  Future<void> _syncCurrentTier() async {
+  Future<void> _load() async {
+    final catalog = await _api.getPlanCatalog();
+    Map<String, dynamic>? profile;
     try {
-      final tier = await _apiService.getCurrentSubscriptionTier();
-      if (!mounted) return;
-      setState(() => _selectedTier = tier);
+      final data = await _api.getUserProfile();
+      if (data['profile'] is Map) profile = Map<String, dynamic>.from(data['profile']);
     } catch (_) {}
+    if (!mounted) return;
+    setState(() {
+      _catalog = catalog;
+      if (profile != null) {
+        _rawTier = '${profile['subscription_tier'] ?? 'free'}';
+        _trialEnd = DateTime.tryParse('${profile['trial_end_date'] ?? ''}')?.toLocal();
+        if (widget.initialSide == null && profile['is_service_provider'] == true) {
+          _side = PlanSide.helper;
+        }
+      }
+    });
   }
 
-  Future<void> _buyPlan(String tier) async {
-    setState(() => _loadingTiers.add(tier));
-    final l10n = AppLocalizations.of(context)!;
+  bool get _trialActive => _trialEnd != null && _trialEnd!.isAfter(DateTime.now());
+
+  /// The plan this person is on for the side being shown. The launch trial
+  /// counts as Helper Plus, matching the backend's listing limit.
+  String get _currentId {
+    if (_side == PlanSide.newcomer) return PlanCatalog.newcomerTierOf(_rawTier);
+    final t = PlanCatalog.helperTierOf(_rawTier);
+    return (t == 'free' && _trialActive) ? 'plus' : t;
+  }
+
+  bool get _canBuy => _catalog.paidPlansEnabled && StoreRules.showUpgrades;
+
+  // ── Copy ────────────────────────────────────────────────────────────────
+
+  String _name(AppLocalizations l10n, PlanSide side, String id) => switch ((side, id)) {
+        (PlanSide.newcomer, 'plus') => l10n.plansNameLifekitPlus,
+        (PlanSide.newcomer, _) => l10n.plansNameLifekitFree,
+        (PlanSide.helper, 'plus') => l10n.plansNameHelperPlus,
+        (PlanSide.helper, 'pro') => l10n.plansNameHelperPro,
+        _ => l10n.plansNameHelperFree,
+      };
+
+  String _tagline(AppLocalizations l10n, PlanSide side, String id) => switch ((side, id)) {
+        (PlanSide.newcomer, 'plus') => l10n.plansTagLifekitPlus,
+        (PlanSide.newcomer, _) => l10n.plansTagLifekitFree,
+        (PlanSide.helper, 'plus') => l10n.plansTagHelperPlus,
+        (PlanSide.helper, 'pro') => l10n.plansTagHelperPro,
+        _ => l10n.plansTagHelperFree,
+      };
+
+  (IconData, String)? _feature(AppLocalizations l10n, String key, PlanOption plan) => switch (key) {
+        'gracy_limited' => (Icons.auto_awesome_outlined, l10n.plansFeatGracyLimited),
+        'gracy_unlimited' => (Icons.auto_awesome_rounded, l10n.plansFeatGracyUnlimited),
+        'join_groups' => (Icons.groups_rounded, l10n.plansFeatJoinGroups),
+        'create_groups' => (Icons.group_add_rounded, l10n.plansGroupsCreate(plan.groupsCreated ?? 2)),
+        'book_helpers' => (Icons.handshake_rounded, l10n.plansFeatBookHelpers),
+        'skill_swap' => (Icons.swap_horiz_rounded, l10n.plansFeatSkillSwap),
+        'explore_places' => (Icons.explore_rounded, l10n.plansFeatExplorePlaces),
+        'settling_plan' => (Icons.map_rounded, l10n.plansFeatSettlingPlan),
+        'unlimited_groups' => (Icons.group_add_rounded, l10n.plansFeatUnlimitedGroups),
+        'early_events' => (Icons.event_available_rounded, l10n.plansFeatEarlyEvents),
+        'community' => (Icons.forum_rounded, l10n.plansFeatCommunity),
+        'helper_profile' => (Icons.badge_rounded, l10n.plansFeatHelperProfile),
+        'reviews' => (Icons.star_rounded, l10n.plansFeatReviews),
+        'booking_insights' => (Icons.insights_rounded, l10n.plansFeatBookingInsights),
+        'gracy_listings' => (Icons.auto_awesome_rounded, l10n.plansFeatGracyListings),
+        'featured_spot' => (Icons.push_pin_rounded, l10n.plansFeatFeaturedSpot),
+        'early_tools' => (Icons.rocket_launch_rounded, l10n.plansFeatEarlyTools),
+        'lifekit_plus_included' => (Icons.workspace_premium_rounded, l10n.plansFeatLifekitPlusIncluded),
+        _ => null, // unknown key from a newer backend: skip rather than show a raw id
+      };
+
+  String _money(double v) {
+    final whole = v == v.roundToDouble();
+    return '${whole ? v.toStringAsFixed(0) : v.toStringAsFixed(2)} ₾';
+  }
+
+  // ── Buying (only once paid plans are on) ───────────────────────────────
+
+  Future<void> _buy(String tier) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _buying = tier);
     try {
-      final result = await _apiService.buySubscription(tier);
+      final result = await _api.buySubscription(tier);
       if (!mounted) return;
-      setState(() => _selectedTier = tier);
-      AppToast.success(context, l10n.subscriptionActiveUntil(
-              (result['subscription_expiry'] ?? '').toString(),
-            ));
+      setState(() => _rawTier = tier);
+      AppToast.success(context, l10n.subscriptionActiveUntil('${result['subscription_expiry'] ?? ''}'));
     } catch (e) {
       if (!mounted) return;
       if (e is ApiException && e.statusCode == 402) {
-        await _showInsufficientFundsDialog();
+        AppToast.error(context, l10n.subscriptionInsufficientFundsBody);
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const AddMoneyScreen()));
       } else {
         AppToast.error(context, appErrorMessage(context, e));
       }
     } finally {
-      if (mounted) {
-        setState(() => _loadingTiers.remove(tier));
-      }
+      if (mounted) setState(() => _buying = null);
     }
   }
 
-  Future<void> _showInsufficientFundsDialog() async {
-    final l10n = AppLocalizations.of(context)!;
-    await showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+  // ── Build ───────────────────────────────────────────────────────────────
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final plans = _side == PlanSide.newcomer ? _catalog.newcomer : _catalog.helper;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF8F9FA),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: true,
+        leading: const BackButton(color: AppColors.textDark),
         title: Text(
-          l10n.subscriptionInsufficientFundsTitle,
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w700),
+          l10n.plansTitle,
+          style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textDark),
         ),
-        content: Text(
-          l10n.subscriptionInsufficientFundsBody,
-          style: GoogleFonts.poppins(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              l10n.subscriptionCancel,
-              style: GoogleFonts.poppins(color: Colors.grey.shade700),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
+        children: [
+          _hero(l10n).fadeSlideIn(index: 0),
+          const SizedBox(height: 18),
+          _sideToggle(l10n).fadeSlideIn(index: 1),
+          const SizedBox(height: 12),
+          _billingToggle(l10n).fadeSlideIn(index: 2),
+          if (!_catalog.paidPlansEnabled) ...[
+            const SizedBox(height: 14),
+            _note(
+              icon: Icons.schedule_rounded,
+              text: l10n.plansComingSoonBanner,
+              bg: const Color(0xFFFFF7E6),
+              fg: const Color(0xFF7A5200),
+              iconColor: const Color(0xFFB7791F),
+            ).fadeSlideIn(index: 3),
+          ],
+          if (_side == PlanSide.helper && _trialActive) ...[
+            const SizedBox(height: 10),
+            _note(
+              icon: Icons.card_giftcard_rounded,
+              text: l10n.plansTrialNote(
+                DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(_trialEnd!),
+              ),
+              bg: AppColors.primary.withValues(alpha: 0.07),
+              fg: AppColors.primary,
+              iconColor: AppColors.primary,
+            ),
+          ],
+          const SizedBox(height: 16),
+          AnimatedSwitcher(
+            duration: Motion.medium,
+            switchInCurve: Motion.curve,
+            transitionBuilder: (child, a) => FadeTransition(
+              opacity: a,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(a),
+                child: child,
+              ),
+            ),
+            child: Column(
+              key: ValueKey(_side),
+              children: [
+                for (var i = 0; i < plans.length; i++)
+                  _planCard(l10n, plans[i], previous: i > 0 ? plans[i - 1] : null).cascadeIn(i),
+              ],
             ),
           ),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              await Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AddMoneyScreen()),
-              );
-            },
-            style: chunky(ElevatedButton.styleFrom(backgroundColor: AppColors.primary)),
-            child: Text(
-              l10n.subscriptionAddMoney,
-              style: GoogleFonts.poppins(color: Colors.white),
-            ),
+          const SizedBox(height: 6),
+          _alwaysFree(l10n),
+          const SizedBox(height: 14),
+          _note(
+            icon: Icons.receipt_long_rounded,
+            text: [
+              l10n.plansFeeNote(percentLabel(_catalog.serviceFeePercent)),
+              if (StoreRules.inAppPayments && _catalog.bankFeePercent > 0)
+                l10n.plansBankNote(percentLabel(_catalog.bankFeePercent)),
+              if (_side == PlanSide.helper && _catalog.commissionPercent > 0)
+                l10n.plansCommissionNote(
+                  percentLabel(_catalog.commissionPercent),
+                  _catalog.commissionLaunchDays,
+                ),
+            ].join(' '),
+            bg: Colors.white,
+            fg: Colors.grey.shade700,
+            iconColor: Colors.grey.shade500,
           ),
         ],
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final plans = _buildPlans(l10n);
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
-        surfaceTintColor: Colors.white,
-        centerTitle: true,
-        title: Text(
-          l10n.subscriptionPlansTitle,
-          style: GoogleFonts.poppins(
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
-          ),
+  Widget _hero(AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 20, 16, 20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: const LinearGradient(
+          colors: [AppColors.primary, AppColors.primaryBright],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.25),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+      child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary,
-                  AppColors.primary.withOpacity(0.85),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.subscriptionGoPremium,
+                  l10n.plansHeroTitle,
                   style: GoogleFonts.poppins(
                     color: Colors.white,
+                    fontSize: 19,
                     fontWeight: FontWeight.w700,
-                    fontSize: 20,
+                    height: 1.25,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Text(
-                  l10n.subscriptionGoPremiumSubtitle,
+                  l10n.plansHeroSub,
                   style: GoogleFonts.poppins(
-                    color: Colors.white.withOpacity(0.95),
-                    fontSize: 13,
+                    color: Colors.white.withValues(alpha: 0.9),
+                    fontSize: 12.5,
                     height: 1.45,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          // Buying needs in-app payments, which aren't live yet.
-          if (!StoreRules.showUpgrades) ...[
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFF7E6),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFF5C26B)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.schedule_rounded, color: Color(0xFFB7791F), size: 20),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      l10n.subscriptionComingSoonNote,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12.5,
-                        height: 1.45,
-                        color: const Color(0xFF7A5200),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          const SizedBox(width: 12),
+          Container(
+            width: 58,
+            height: 58,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(18),
             ),
-            const SizedBox(height: 16),
-          ],
-          ...plans.map((plan) => _buildPlanCard(plan, l10n)),
+            child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 32),
+          ).popIn(delay: const Duration(milliseconds: 200)),
         ],
       ),
     );
   }
 
-  Widget _buildPlanCard(Map<String, dynamic> plan, AppLocalizations l10n) {
-    final String name = plan["name"];
-    final String tier = plan["tier"];
-    final bool isHighlighted = plan["highlight"] == true;
-    final bool isFree = tier == "free";
-    final bool isLoading = _loadingTiers.contains(tier);
-    final bool isCurrent = _selectedTier == tier;
-    final List<String> features = (plan["features"] as List).cast<String>();
+  /// Big two-way switch: "I'm new here" / "I'm a Helper".
+  Widget _sideToggle(AppLocalizations l10n) {
+    Widget option(PlanSide side, IconData icon, String label) {
+      final selected = _side == side;
+      return Expanded(
+        child: GestureDetector(
+          key: Key('plans_side_${side.name}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (selected) return;
+            HapticFeedback.selectionClick();
+            setState(() => _side = side);
+          },
+          child: SizedBox(
+            height: 48,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 18, color: selected ? Colors.white : Colors.grey.shade600),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: AnimatedDefaultTextStyle(
+                    duration: Motion.fast,
+                    style: GoogleFonts.poppins(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: selected ? Colors.white : Colors.grey.shade700,
+                    ),
+                    child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: isHighlighted ? AppColors.primary : Colors.grey.shade200,
-          width: isHighlighted ? 1.4 : 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Stack(
+        children: [
+          AnimatedAlign(
+            duration: Motion.medium,
+            curve: Curves.easeOutBack,
+            alignment: _side == PlanSide.newcomer ? Alignment.centerLeft : Alignment.centerRight,
+            child: FractionallySizedBox(
+              widthFactor: 0.5,
+              child: Container(
+                height: 48,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Row(
+            children: [
+              option(PlanSide.newcomer, Icons.waving_hand_rounded, l10n.plansSideNewcomer),
+              option(PlanSide.helper, Icons.storefront_rounded, l10n.plansSideHelper),
+            ],
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  name,
-                  style: GoogleFonts.poppins(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black87,
-                  ),
-                ),
-              ),
-              if (isHighlighted)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    l10n.subscriptionPopular,
-                    style: GoogleFonts.poppins(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 11,
-                    ),
-                  ),
-                ),
-            ],
+    );
+  }
+
+  /// Monthly / Yearly, with the yearly saving called out.
+  Widget _billingToggle(AppLocalizations l10n) {
+    Widget chip(bool yearly, String label) {
+      final selected = _yearly == yearly;
+      return GestureDetector(
+        key: Key(yearly ? 'plans_yearly' : 'plans_monthly'),
+        onTap: () {
+          if (selected) return;
+          HapticFeedback.selectionClick();
+          setState(() => _yearly = yearly);
+        },
+        child: AnimatedContainer(
+          duration: Motion.fast,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.textDark : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
           ),
-          const SizedBox(height: 4),
-          Text(
-            plan["price"],
+          child: Text(
+            label,
             style: GoogleFonts.poppins(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primary,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: selected ? Colors.white : Colors.grey.shade700,
             ),
           ),
-          const SizedBox(height: 12),
-          ...features.map(
-            (f) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+        ),
+      );
+    }
+
+    final freeMonths = _catalog.freeMonthsOnYearly;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 10,
+      runSpacing: 8,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade200.withValues(alpha: 0.7),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [chip(false, l10n.plansMonthly), chip(true, l10n.plansYearly)],
+          ),
+        ),
+        if (freeMonths > 0)
+          AnimatedScale(
+            scale: _yearly ? 1.08 : 1,
+            duration: Motion.medium,
+            curve: Curves.elasticOut,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: _green.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.check_circle_rounded,
-                    size: 18,
-                    color: Color(0xFF10B981),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      f,
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        color: Colors.black87,
-                      ),
+                  const Icon(Icons.celebration_rounded, size: 14, color: _green),
+                  const SizedBox(width: 4),
+                  Text(
+                    l10n.plansFreeMonths(freeMonths),
+                    style: GoogleFonts.poppins(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF047857),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: ElevatedButton(
-              onPressed: isFree || isLoading || isCurrent || !StoreRules.showUpgrades
-                  ? null
-                  : () => _buyPlan(tier),
-              style: chunky(ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                disabledBackgroundColor: Colors.grey.shade300,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+      ],
+    );
+  }
+
+  Widget _planCard(AppLocalizations l10n, PlanOption plan, {PlanOption? previous}) {
+    final isCurrent = plan.id == _currentId;
+    final highlight = plan.popular;
+    final name = _name(l10n, _side, plan.id);
+    final price = plan.price(yearlyBilling: _yearly);
+
+    final borderColor = isCurrent
+        ? _green
+        : highlight
+            ? AppColors.primary
+            : Colors.grey.shade200;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: borderColor, width: (isCurrent || highlight) ? 1.6 : 1),
+        boxShadow: [
+          BoxShadow(
+            color: (highlight ? AppColors.primary : Colors.black).withValues(alpha: highlight ? 0.12 : 0.04),
+            blurRadius: highlight ? 20 : 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Badges first so names never get squeezed.
+            if (highlight || plan.includesLifekitPlus || isCurrent)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    if (isCurrent) _badge(Icons.check_circle_rounded, l10n.plansYourPlan, _green, const Color(0xFF047857)),
+                    if (highlight) _badge(Icons.star_rounded, l10n.plansPopular, AppColors.primary, AppColors.primary),
+                    if (plan.includesLifekitPlus)
+                      _badge(Icons.workspace_premium_rounded, l10n.plansIncludesPlus, _gold, const Color(0xFF92400E)),
+                  ],
                 ),
-              )),
-              child: isLoading
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
-                  : Text(
-                      isCurrent
-                          ? l10n.subscriptionCurrentPlan
-                          : (isFree
-                                ? l10n.subscriptionFreePlan
-                                : (StoreRules.showUpgrades
-                                      ? l10n.subscriptionUpgrade
-                                      : l10n.subscriptionComingSoon)),
+              ),
+            Text(
+              name,
+              style: GoogleFonts.poppins(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textDark),
+            ),
+            Text(
+              _tagline(l10n, _side, plan.id),
+              style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey.shade600),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                AnimatedCount(
+                  value: price,
+                  format: _money,
+                  duration: Motion.slow,
+                  style: GoogleFonts.poppins(
+                    fontSize: 30,
+                    height: 1,
+                    fontWeight: FontWeight.w800,
+                    color: plan.isFree ? AppColors.textDark : AppColors.primary,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    child: Text(
+                      plan.isFree ? l10n.plansFreeForever : (_yearly ? l10n.plansPerYear : l10n.plansPerMonth),
+                      maxLines: 2,
+                      style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey.shade600, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (_yearly && !plan.isFree) ...[
+              const SizedBox(height: 4),
+              Text(
+                '≈ ${_money((plan.yearly / 12 * 100).round() / 100)} ${l10n.plansPerMonth}',
+                style: GoogleFonts.poppins(fontSize: 11.5, color: const Color(0xFF047857), fontWeight: FontWeight.w600),
+              ),
+            ],
+            if (_side == PlanSide.helper) ...[
+              const SizedBox(height: 14),
+              _listingsStat(l10n, plan.listings),
+            ],
+            const SizedBox(height: 14),
+            if (previous != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  l10n.plansEverythingIn(_name(l10n, _side, previous.id)),
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+              ),
+            for (final key in plan.features)
+              if (_feature(l10n, key, plan) case (final icon, final text)) _featureRow(icon, text),
+            const SizedBox(height: 8),
+            _cta(l10n, plan, name, isCurrent),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _listingsStat(AppLocalizations l10n, int? listings) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            listings == null ? Icons.all_inclusive_rounded : Icons.view_agenda_rounded,
+            size: 18,
+            color: AppColors.primary,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              listings == null ? l10n.plansListingsUnlimited : l10n.plansListings(listings),
+              style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _featureRow(IconData icon, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 9),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 26,
+            height: 26,
+            decoration: BoxDecoration(
+              color: _green.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, size: 15, color: const Color(0xFF059669)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Text(
+                text,
+                style: GoogleFonts.poppins(fontSize: 13, height: 1.4, color: AppColors.textDark),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _badge(IconData icon, String label, Color tint, Color fg) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: tint.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: fg),
+          const SizedBox(width: 4),
+          Text(label, style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w700, color: fg)),
+        ],
+      ),
+    );
+  }
+
+  Widget _cta(AppLocalizations l10n, PlanOption plan, String name, bool isCurrent) {
+    // Only Helper plans can be bought through the existing subscription API.
+    final buyable = _canBuy && _side == PlanSide.helper && !plan.isFree && !isCurrent;
+    final loading = _buying == plan.id;
+    final String label;
+    if (isCurrent) {
+      label = l10n.plansYourPlan;
+    } else if (plan.isFree) {
+      label = l10n.plansFreeForever;
+    } else if (buyable) {
+      label = l10n.plansGetPlan(name);
+    } else {
+      label = l10n.plansComingSoon;
+    }
+    final filled = buyable || (!plan.isFree && !isCurrent && plan.popular);
+
+    return Pressable(
+      key: Key('plans_cta_${_side.name}_${plan.id}'),
+      onTap: buyable && _buying == null ? () => _buy(plan.id) : null,
+      child: AnimatedContainer(
+        duration: Motion.fast,
+        height: 50,
+        width: double.infinity,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: filled
+              ? (buyable ? AppColors.primary : AppColors.primary.withValues(alpha: 0.12))
+              : Colors.grey.shade100,
+          borderRadius: BorderRadius.circular(14),
+          border: isCurrent ? Border.all(color: _green.withValues(alpha: 0.5)) : null,
+        ),
+        child: loading
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white),
+              )
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!buyable && !plan.isFree && !isCurrent) ...[
+                    Icon(Icons.schedule_rounded, size: 16, color: filled ? AppColors.primary : Colors.grey.shade600),
+                    const SizedBox(width: 6),
+                  ],
+                  if (isCurrent) ...[
+                    const Icon(Icons.check_rounded, size: 18, color: Color(0xFF047857)),
+                    const SizedBox(width: 6),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.poppins(
-                        color: isFree || isCurrent
-                            ? Colors.grey.shade700
-                            : Colors.white,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: buyable
+                            ? Colors.white
+                            : isCurrent
+                                ? const Color(0xFF047857)
+                                : filled
+                                    ? AppColors.primary
+                                    : Colors.grey.shade700,
                       ),
                     ),
-            ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+
+  Widget _alwaysFree(AppLocalizations l10n) {
+    Widget item(IconData icon, String text) => Expanded(
+          child: Column(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 20, color: AppColors.primary),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                text,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.textDark),
+              ),
+            ],
+          ),
+        );
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        children: [
+          Text(
+            l10n.plansAlwaysFreeTitle,
+            style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textDark),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              item(Icons.verified_user_rounded, l10n.plansAlwaysVerification),
+              item(Icons.reviews_rounded, l10n.plansAlwaysReviews),
+              item(Icons.price_check_rounded, l10n.plansAlwaysFairPrice),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _note({
+    required IconData icon,
+    required String text,
+    required Color bg,
+    required Color fg,
+    required Color iconColor,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: iconColor),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(text, style: GoogleFonts.poppins(fontSize: 12.5, height: 1.45, color: fg)),
           ),
         ],
       ),

@@ -4171,7 +4171,7 @@ abstract class AppLocalizations {
   /// No description provided for @trialBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Launch Offer: Pro Trial Active'**
+  /// **'Launch gift: Helper Plus is free'**
   String get trialBannerTitle;
 
   /// No description provided for @trialBannerSubtitle.
@@ -6091,7 +6091,7 @@ abstract class AppLocalizations {
   /// No description provided for @txOnly3CommissionUpTo5.
   ///
   /// In en, this message translates to:
-  /// **'Free Pro trial — up to 3 services!'**
+  /// **'Free Helper Plus trial: up to 3 listings!'**
   String get txOnly3CommissionUpTo5;
 
   /// No description provided for @txOpenPosting.
@@ -8581,7 +8581,7 @@ abstract class AppLocalizations {
   /// No description provided for @tierProTrial.
   ///
   /// In en, this message translates to:
-  /// **'Pro trial'**
+  /// **'Plus trial'**
   String get tierProTrial;
 
   /// No description provided for @profileFoundingMember.
@@ -8937,6 +8937,576 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See you then!'**
   String get chatQuickSeeYou;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plan'**
+  String get plansTitle;
+
+  /// No description provided for @plansHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans that grow with you'**
+  String get plansHeroTitle;
+
+  /// No description provided for @plansHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Start free. Upgrade only when LifeKit is doing more for you.'**
+  String get plansHeroSub;
+
+  /// No description provided for @plansSideNewcomer.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m new here'**
+  String get plansSideNewcomer;
+
+  /// No description provided for @plansSideHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m a Helper'**
+  String get plansSideHelper;
+
+  /// No description provided for @plansMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get plansMonthly;
+
+  /// No description provided for @plansYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get plansYearly;
+
+  /// No description provided for @plansFreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month free} other{{count} months free}}'**
+  String plansFreeMonths(int count);
+
+  /// No description provided for @plansPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'/ month'**
+  String get plansPerMonth;
+
+  /// No description provided for @plansPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'/ year'**
+  String get plansPerYear;
+
+  /// No description provided for @plansFreeForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever'**
+  String get plansFreeForever;
+
+  /// No description provided for @plansPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get plansPopular;
+
+  /// No description provided for @plansIncludesPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'LifeKit Plus included'**
+  String get plansIncludesPlus;
+
+  /// No description provided for @plansYourPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get plansYourPlan;
+
+  /// No description provided for @plansComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get plansComingSoon;
+
+  /// No description provided for @plansGetPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {name}'**
+  String plansGetPlan(String name);
+
+  /// No description provided for @plansComingSoonBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid plans are coming soon. Everything on Free is yours today, no card needed.'**
+  String get plansComingSoonBanner;
+
+  /// No description provided for @plansNameLifekitFree.
+  ///
+  /// In en, this message translates to:
+  /// **'LifeKit Free'**
+  String get plansNameLifekitFree;
+
+  /// No description provided for @plansNameLifekitPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'LifeKit Plus'**
+  String get plansNameLifekitPlus;
+
+  /// No description provided for @plansNameHelperFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Helper Free'**
+  String get plansNameHelperFree;
+
+  /// No description provided for @plansNameHelperPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Helper Plus'**
+  String get plansNameHelperPlus;
+
+  /// No description provided for @plansNameHelperPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Helper Pro'**
+  String get plansNameHelperPro;
+
+  /// No description provided for @plansTagLifekitFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you need to settle in'**
+  String get plansTagLifekitFree;
+
+  /// No description provided for @plansTagLifekitPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal guide to life in Georgia'**
+  String get plansTagLifekitPlus;
+
+  /// No description provided for @plansTagHelperFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Start getting booked'**
+  String get plansTagHelperFree;
+
+  /// No description provided for @plansTagHelperPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow with more listings'**
+  String get plansTagHelperPlus;
+
+  /// No description provided for @plansTagHelperPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Go all in, no limits'**
+  String get plansTagHelperPro;
+
+  /// No description provided for @plansListings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 listing} other{{count} listings}}'**
+  String plansListings(int count);
+
+  /// No description provided for @plansListingsUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited listings'**
+  String get plansListingsUnlimited;
+
+  /// No description provided for @plansGroupsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Create 1 group} other{Create up to {count} groups}}'**
+  String plansGroupsCreate(int count);
+
+  /// No description provided for @plansFeatGracyLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracy, your AI helper (daily limit)'**
+  String get plansFeatGracyLimited;
+
+  /// No description provided for @plansFeatGracyUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited Gracy'**
+  String get plansFeatGracyUnlimited;
+
+  /// No description provided for @plansFeatJoinGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Join any group'**
+  String get plansFeatJoinGroups;
+
+  /// No description provided for @plansFeatBookHelpers.
+  ///
+  /// In en, this message translates to:
+  /// **'Book trusted Helpers'**
+  String get plansFeatBookHelpers;
+
+  /// No description provided for @plansFeatSkillSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Swap'**
+  String get plansFeatSkillSwap;
+
+  /// No description provided for @plansFeatExplorePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore places'**
+  String get plansFeatExplorePlaces;
+
+  /// No description provided for @plansFeatSettlingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'A settling-in plan Gracy follows up on'**
+  String get plansFeatSettlingPlan;
+
+  /// No description provided for @plansFeatUnlimitedGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Create unlimited groups'**
+  String get plansFeatUnlimitedGroups;
+
+  /// No description provided for @plansFeatEarlyEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Early access to events'**
+  String get plansFeatEarlyEvents;
+
+  /// No description provided for @plansFeatCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Helper community access'**
+  String get plansFeatCommunity;
+
+  /// No description provided for @plansFeatHelperProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own Helper profile'**
+  String get plansFeatHelperProfile;
+
+  /// No description provided for @plansFeatReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect reviews'**
+  String get plansFeatReviews;
+
+  /// No description provided for @plansFeatBookingInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking insights'**
+  String get plansFeatBookingInsights;
+
+  /// No description provided for @plansFeatGracyListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracy helps write listings and set prices'**
+  String get plansFeatGracyListings;
+
+  /// No description provided for @plansFeatFeaturedSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured spot in your category'**
+  String get plansFeatFeaturedSpot;
+
+  /// No description provided for @plansFeatEarlyTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Early access to new tools'**
+  String get plansFeatEarlyTools;
+
+  /// No description provided for @plansFeatLifekitPlusIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in LifeKit Plus'**
+  String get plansFeatLifekitPlusIncluded;
+
+  /// No description provided for @plansEverythingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in {name}, plus:'**
+  String plansEverythingIn(String name);
+
+  /// No description provided for @plansAlwaysFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Always free, on every plan'**
+  String get plansAlwaysFreeTitle;
+
+  /// No description provided for @plansAlwaysVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'ID verification'**
+  String get plansAlwaysVerification;
+
+  /// No description provided for @plansAlwaysReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Honest reviews'**
+  String get plansAlwaysReviews;
+
+  /// No description provided for @plansAlwaysFairPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair price checks'**
+  String get plansAlwaysFairPrice;
+
+  /// No description provided for @plansFeeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers pay a {percent}% service fee at checkout. It\'s separate from these plans and applies on every plan.'**
+  String plansFeeNote(String percent);
+
+  /// No description provided for @plansYearlyBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} billed once a year'**
+  String plansYearlyBilled(String amount);
+
+  /// No description provided for @plansTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch gift: you have Helper Plus for free until {date}.'**
+  String plansTrialNote(String date);
+
+  /// No description provided for @proSwitchCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to a professional account'**
+  String get proSwitchCardTitle;
+
+  /// No description provided for @proSwitchCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your skills and get booked by people nearby. It\'s free to start.'**
+  String get proSwitchCardBody;
+
+  /// No description provided for @proSwitchCardCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get proSwitchCardCta;
+
+  /// No description provided for @proSwitchBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to start'**
+  String get proSwitchBadge;
+
+  /// No description provided for @proSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your skills into income'**
+  String get proSwitchTitle;
+
+  /// No description provided for @proSwitchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to a professional account in under a minute. It\'s free, and you keep booking like before.'**
+  String get proSwitchSubtitle;
+
+  /// No description provided for @proSwitchBenefit1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get booked by people nearby'**
+  String get proSwitchBenefit1Title;
+
+  /// No description provided for @proSwitchBenefit1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Locals and newcomers in Tbilisi find you by what you do.'**
+  String get proSwitchBenefit1Body;
+
+  /// No description provided for @proSwitchBenefit2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'A small, fair commission'**
+  String get proSwitchBenefit2Title;
+
+  /// No description provided for @proSwitchBenefit2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {percent}% for your first {days} days. Clients pay you directly.'**
+  String proSwitchBenefit2Body(String percent, int days);
+
+  /// No description provided for @proSwitchBenefit3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in charge'**
+  String get proSwitchBenefit3Title;
+
+  /// No description provided for @proSwitchBenefit3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your prices, your hours and which requests you accept.'**
+  String get proSwitchBenefit3Body;
+
+  /// No description provided for @proSwitchHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get proSwitchHowTitle;
+
+  /// No description provided for @proSwitchStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first listing'**
+  String get proSwitchStep1;
+
+  /// No description provided for @proSwitchStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your ID in about 2 minutes'**
+  String get proSwitchStep2;
+
+  /// No description provided for @proSwitchStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept requests and get paid'**
+  String get proSwitchStep3;
+
+  /// No description provided for @proSwitchPlanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You start on Helper Free. Upgrade any time for more listings.'**
+  String get proSwitchPlanNote;
+
+  /// No description provided for @proSwitchSeePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get proSwitchSeePlans;
+
+  /// No description provided for @proSwitchCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to professional'**
+  String get proSwitchCta;
+
+  /// No description provided for @proSwitchDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a Helper now!'**
+  String get proSwitchDoneTitle;
+
+  /// No description provided for @proSwitchDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s create your first listing so people can book you.'**
+  String get proSwitchDoneBody;
+
+  /// No description provided for @proSwitchDoneCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my first listing'**
+  String get proSwitchDoneCta;
+
+  /// No description provided for @proAccountBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional'**
+  String get proAccountBadge;
+
+  /// No description provided for @cgFillAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a name and a description.'**
+  String get cgFillAll;
+
+  /// No description provided for @cgSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'For everyone\'s safety, contact details and outside payment words aren\'t allowed here.'**
+  String get cgSafety;
+
+  /// No description provided for @cgCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group is live!'**
+  String get cgCreated;
+
+  /// No description provided for @cgLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached your group limit'**
+  String get cgLimitTitle;
+
+  /// No description provided for @cgLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{LifeKit Free lets you create 1 group.} other{LifeKit Free lets you create up to {count} groups.}} Joining groups is always unlimited, and LifeKit Plus removes this limit.'**
+  String cgLimitBody(int count);
+
+  /// No description provided for @cgLimitOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get cgLimitOk;
+
+  /// No description provided for @checkoutBankFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee ({percent}%)'**
+  String checkoutBankFee(String percent);
+
+  /// No description provided for @plansBankNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When paying by card in the app, the bank\'s {percent}% fee is added at checkout too.'**
+  String plansBankNote(String percent);
+
+  /// No description provided for @plansCommissionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Helpers pay {percent}% commission on bookings for their first {days} days, on every plan.'**
+  String plansCommissionNote(String percent, int days);
+
+  /// No description provided for @listingPlanPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused (plan)'**
+  String get listingPlanPaused;
+
+  /// No description provided for @planPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 listing is paused} other{{count} listings are paused}}'**
+  String planPausedTitle(int count);
+
+  /// No description provided for @planPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{limit, plural, =1{Your plan includes 1 live listing.} other{Your plan includes {limit} live listings.}} Nothing is deleted: choose which stay live, or upgrade to bring them all back.'**
+  String planPausedBody(int limit);
+
+  /// No description provided for @planPausedChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose live listings'**
+  String get planPausedChoose;
+
+  /// No description provided for @planChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which listings stay live?'**
+  String get planChooseTitle;
+
+  /// No description provided for @planChooseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{selected} of {limit} selected'**
+  String planChooseCount(int selected, int limit);
+
+  /// No description provided for @planChooseSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get planChooseSave;
+
+  /// No description provided for @planChooseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done! Your live listings are updated.'**
+  String get planChooseSaved;
 }
 
 class _AppLocalizationsDelegate

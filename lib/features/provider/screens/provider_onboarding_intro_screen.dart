@@ -1,38 +1,61 @@
 import 'package:flutter/material.dart';
-import '../../../core/widgets/app_toast.dart';
-import '../../../core/widgets/motion.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../core/utils/error_handler.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/utils/error_handler.dart';
+import '../../../core/utils/store_rules.dart';
+import '../../../core/widgets/app_lottie.dart';
+import '../../../core/widgets/app_toast.dart';
+import '../../../core/widgets/celebrate.dart';
+import '../../../core/widgets/motion.dart';
+import '../../../l10n/app_localizations.dart';
+import '../models/plan_catalog.dart';
 import 'my_services_list_screen.dart';
+import 'subscription_plans_screen.dart';
 
-/// "Become a provider": explains what changes, then turns the account into a
-/// provider account and opens the services list to create the first one.
+/// "Switch to a professional account": what you get, how it works, then one
+/// tap turns the account into a Helper account. Same account, both sides —
+/// bookings, chats and groups stay exactly as they are.
 class ProviderOnboardingIntroScreen extends StatefulWidget {
   const ProviderOnboardingIntroScreen({super.key});
 
   @override
-  State<ProviderOnboardingIntroScreen> createState() =>
-      _ProviderOnboardingIntroScreenState();
+  State<ProviderOnboardingIntroScreen> createState() => _ProviderOnboardingIntroScreenState();
 }
 
-class _ProviderOnboardingIntroScreenState
-    extends State<ProviderOnboardingIntroScreen> {
+class _ProviderOnboardingIntroScreenState extends State<ProviderOnboardingIntroScreen> {
   final ApiService _apiService = ApiService();
   bool isLoading = false;
+  PlanCatalog _catalog = PlanCatalog.fallback();
 
-  Future<void> _upgradeAccount() async {
+  @override
+  void initState() {
+    super.initState();
+    // Live commission numbers (settings); the fallback says the same today.
+    _apiService.getPlanCatalog().then((c) {
+      if (mounted) setState(() => _catalog = c);
+    });
+  }
+
+  Future<void> _switch() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => isLoading = true);
     try {
       await _apiService.onboardAsProvider();
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const MyServicesListScreen()),
-        );
-      }
+      if (!mounted) return;
+      await Celebrate.show(
+        context,
+        title: l10n.proSwitchDoneTitle,
+        message: l10n.proSwitchDoneBody,
+        anim: AppAnim.handshake,
+        buttonLabel: l10n.proSwitchDoneCta,
+      );
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const MyServicesListScreen()),
+      );
     } catch (e) {
       if (!mounted) return;
       AppToast.error(context, appErrorMessage(context, e));
@@ -41,98 +64,63 @@ class _ProviderOnboardingIntroScreenState
     }
   }
 
-  Widget _point(IconData icon, String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(icon, size: 20, color: AppColors.primary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 7),
-                child: Text(
-                  text,
-                  style: GoogleFonts.poppins(fontSize: 13.5, height: 1.45, color: Colors.black87),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    var i = 0;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        leading: const BackButton(color: Colors.black),
+        backgroundColor: const Color(0xFFF8F9FA),
+        surfaceTintColor: Colors.transparent,
+        leading: const BackButton(color: AppColors.textDark),
       ),
       body: SafeArea(
         top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.primary, AppColors.primaryBright],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                        child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 38),
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        l10n.providerIntroTitle,
-                        style: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.w700, height: 1.25),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.providerIntroSubtitle,
-                        style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600], height: 1.5),
-                      ),
-                      const SizedBox(height: 24),
-                      _point(Icons.add_business_rounded, l10n.providerIntroPoint1),
-                      _point(Icons.event_available_rounded, l10n.providerIntroPoint2),
-                      _point(Icons.person_rounded, l10n.providerIntroPoint3),
-                    ],
-                  ),
-                ),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(22, 0, 22, 16),
+                children: [
+                  _hero(l10n).fadeSlideIn(index: i++),
+                  const SizedBox(height: 22),
+                  _benefit(Icons.near_me_rounded, l10n.proSwitchBenefit1Title, l10n.proSwitchBenefit1Body)
+                      .fadeSlideIn(index: i++),
+                  _benefit(Icons.payments_rounded, l10n.proSwitchBenefit2Title, l10n.proSwitchBenefit2Body(
+                    percentLabel(_catalog.commissionPercent),
+                    _catalog.commissionLaunchDays,
+                  ))
+                      .fadeSlideIn(index: i++),
+                  _benefit(Icons.tune_rounded, l10n.proSwitchBenefit3Title, l10n.proSwitchBenefit3Body)
+                      .fadeSlideIn(index: i++),
+                  const SizedBox(height: 10),
+                  _howItWorks(l10n).fadeSlideIn(index: i++),
+                  const SizedBox(height: 14),
+                  _reassurance(l10n).fadeSlideIn(index: i++),
+                ],
               ),
-              Pressable(
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 16),
+              child: Pressable(
                 key: const Key('provider_intro_continue'),
-                onTap: isLoading ? null : _upgradeAccount,
+                onTap: isLoading ? null : _switch,
                 child: Container(
                   width: double.infinity,
-                  height: 54,
+                  height: 56,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(16),
+                    gradient: const LinearGradient(colors: [AppColors.primary, AppColors.primaryBright]),
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.3),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
                   ),
                   child: isLoading
                       ? const SizedBox(
@@ -140,19 +128,263 @@ class _ProviderOnboardingIntroScreenState
                           height: 22,
                           child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
                         )
-                      : Text(
-                          l10n.providerIntroContinue,
-                          style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                l10n.proSwitchCta,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.poppins(
+                                  color: Colors.white,
+                                  fontSize: 15.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+                          ],
                         ),
                 ),
               ),
-            ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _hero(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [AppColors.primary, AppColors.primaryBright],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.28),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 38),
+            ).popIn(),
+            const Spacer(),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                l10n.proSwitchBadge,
+                style: GoogleFonts.poppins(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF047857),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Text(
+          l10n.proSwitchTitle,
+          style: GoogleFonts.poppins(
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+            height: 1.2,
+            color: AppColors.textDark,
           ),
         ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.proSwitchSubtitle,
+          style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600], height: 1.5),
+        ),
+      ],
+    );
+  }
+
+  Widget _benefit(IconData icon, String title, String body) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.035),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Icon(icon, size: 22, color: AppColors.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textDark,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  body,
+                  style: GoogleFonts.poppins(fontSize: 12.5, height: 1.45, color: Colors.grey[600]),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Three numbered steps joined by a line.
+  Widget _howItWorks(AppLocalizations l10n) {
+    final steps = [l10n.proSwitchStep1, l10n.proSwitchStep2, l10n.proSwitchStep3];
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.proSwitchHowTitle,
+            style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textDark),
+          ),
+          const SizedBox(height: 12),
+          for (var n = 0; n < steps.length; n++)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Column(
+                    children: [
+                      Container(
+                        width: 28,
+                        height: 28,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                        child: Text(
+                          '${n + 1}',
+                          style: GoogleFonts.poppins(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      if (n < steps.length - 1)
+                        Expanded(
+                          child: Container(
+                            width: 2,
+                            margin: const EdgeInsets.symmetric(vertical: 3),
+                            color: AppColors.primary.withValues(alpha: 0.18),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 4, bottom: 14),
+                      child: Text(
+                        steps[n],
+                        style: GoogleFonts.poppins(fontSize: 13.5, height: 1.4, color: AppColors.textDark),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// Starts on Helper Free; a link to the plans for the curious.
+  Widget _reassurance(AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.favorite_rounded, color: AppColors.primary, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.proSwitchPlanNote,
+                  style: GoogleFonts.poppins(fontSize: 12.5, height: 1.45, color: AppColors.textDark),
+                ),
+                if (StoreRules.showPlans)
+                  GestureDetector(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const SubscriptionPlansScreen(initialSide: PlanSide.helper),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        '${l10n.proSwitchSeePlans} →',
+                        style: GoogleFonts.poppins(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

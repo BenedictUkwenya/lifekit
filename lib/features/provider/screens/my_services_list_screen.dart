@@ -8,6 +8,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/store_rules.dart';
+import '../../../core/widgets/motion.dart';
 import 'select_main_category_screen.dart';
 import 'select_sub_category_screen.dart';
 import 'edit_service_screen.dart';
@@ -33,6 +34,8 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
   List<dynamic> aiSuggestions = [];
   List<dynamic> _mainCategories = [];
   bool isAiLoading = false;
+  /// Plan limits from the backend: {limit, live, hidden_by_plan, ...}.
+  Map<String, dynamic> _limits = const {};
 
   @override
   void initState() {
@@ -43,9 +46,11 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
   Future<void> _fetchMyServices() async {
     try {
       final data = await _apiService.getMyServices();
+      final limits = await _apiService.getMyServiceLimits();
       if (mounted) {
         setState(() {
           myServices = data;
+          _limits = limits;
           isLoading = false;
         });
         if (data.isEmpty) _fetchAiSuggestions();
@@ -590,6 +595,11 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
                       const SizedBox(height: 16),
                     ],
 
+                    if (_pausedByPlan > 0) ...[
+                      _buildPlanPausedBanner(),
+                      const SizedBox(height: 16),
+                    ],
+
                     // Services List or Empty State
                     if (myServices.isEmpty)
                       _buildAiEmptyState()
@@ -1027,6 +1037,224 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
     );
   }
 
+  int get _pausedByPlan => (_limits['hidden_by_plan'] as num?)?.toInt() ?? 0;
+  int? get _planLimit => (_limits['limit'] as num?)?.toInt();
+
+  /// "N listings are paused" after a downgrade: nothing is lost, and the
+  /// Helper picks which stay live (or upgrades).
+  Widget _buildPlanPausedBanner() {
+    final l10n = AppLocalizations.of(context);
+    final limit = _planLimit ?? 1;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF7E6),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFF5C26B)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.pause_circle_rounded, color: Color(0xFFB7791F), size: 24),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.planPausedTitle(_pausedByPlan),
+                  style: GoogleFonts.poppins(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF7A5200),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.planPausedBody(limit),
+            style: GoogleFonts.poppins(fontSize: 12.5, height: 1.45, color: const Color(0xFF7A5200)),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Pressable(
+                  key: const Key('plan_choose_live'),
+                  onTap: _openChooseLive,
+                  child: Container(
+                    height: 44,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      l10n.planPausedChoose,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+              ),
+              if (StoreRules.showPlans) ...[
+                const SizedBox(width: 8),
+                Pressable(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const SubscriptionPlansScreen(initialSide: PlanSide.helper),
+                    ),
+                  ),
+                  child: Container(
+                    height: 44,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+                    ),
+                    child: Text(
+                      l10n.proSwitchSeePlans,
+                      style: GoogleFonts.poppins(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Pick up to [limit] listings to keep live; the others stay saved but hidden.
+  Future<void> _openChooseLive() async {
+    final l10n = AppLocalizations.of(context);
+    final limit = _planLimit ?? 1;
+    final candidates = myServices.where((s) {
+      final st = s['status'];
+      return st == 'active' || (st == 'hidden' && s['hidden_reason'] == 'plan_limit');
+    }).toList();
+    final selected = <String>{
+      for (final s in candidates)
+        if (s['status'] == 'active') '${s['id']}',
+    };
+    var saving = false;
+
+    final saved = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.planChooseTitle,
+                    style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.planChooseCount(selected.length, limit),
+                    style: GoogleFonts.poppins(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: selected.length > limit ? Colors.red.shade600 : AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Flexible(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final s in candidates)
+                          Builder(builder: (_) {
+                            final id = '${s['id']}';
+                            final on = selected.contains(id);
+                            final full = !on && selected.length >= limit;
+                            return Opacity(
+                              opacity: full ? 0.45 : 1,
+                              child: CheckboxListTile(
+                                value: on,
+                                onChanged: full
+                                    ? null
+                                    : (v) => setSheet(() => v == true ? selected.add(id) : selected.remove(id)),
+                                activeColor: AppColors.primary,
+                                contentPadding: EdgeInsets.zero,
+                                controlAffinity: ListTileControlAffinity.trailing,
+                                title: Text(
+                                  '${s['title'] ?? ''}',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            );
+                          }),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 52,
+                    child: ElevatedButton(
+                      onPressed: saving || selected.isEmpty || selected.length > limit
+                          ? null
+                          : () async {
+                              setSheet(() => saving = true);
+                              try {
+                                await _apiService.setLiveListings(selected.toList());
+                                if (ctx.mounted) Navigator.pop(ctx, true);
+                              } catch (e) {
+                                setSheet(() => saving = false);
+                                if (mounted) AppToast.error(context, appErrorMessage(context, e));
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        disabledBackgroundColor: Colors.grey.shade300,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                      child: saving
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white),
+                            )
+                          : Text(
+                              l10n.planChooseSave,
+                              style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w700),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (saved == true && mounted) {
+      AppToast.success(context, l10n.planChooseSaved);
+      _fetchMyServices();
+    }
+  }
+
   Widget _buildServiceItem(dynamic service) {
     String imgUrl = _getSafeImage(service);
 
@@ -1051,6 +1279,11 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
       badgeColor = const Color(0xFFEF4444);
       badgeText = l10n.listingRejected;
       badgeIcon = Icons.cancel_rounded;
+    } else if (status == 'hidden' && service['hidden_reason'] == 'plan_limit') {
+      // Saved but hidden after a plan downgrade.
+      badgeColor = const Color(0xFFB7791F);
+      badgeText = l10n.listingPlanPaused;
+      badgeIcon = Icons.pause_circle_rounded;
     } else if (status == 'hidden') {
       badgeColor = const Color(0xFF6B7280);
       badgeText = l10n.listingHidden;

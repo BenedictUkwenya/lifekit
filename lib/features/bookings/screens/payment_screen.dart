@@ -32,6 +32,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
   double walletBalance = 0.0;
   bool isLoading = true;
   double _serviceFeePercent = 0;
+  /// The bank's card commission, paid by the customer. Only charged when
+  /// paying by card in the app (StoreRules.inAppPayments), never on direct
+  /// payments to the Helper.
+  double _bankFeePercent = 0;
 
   @override
   void initState() {
@@ -51,8 +55,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
     try {
       final settings = await _apiService.getPlatformSettings();
       final percent = double.tryParse('${settings['service_fee_percent']}');
+      final bank = double.tryParse('${settings['bank_fee_percent']}');
       if (mounted && percent != null) {
-        setState(() => _serviceFeePercent = percent);
+        setState(() {
+          _serviceFeePercent = percent;
+          if (bank != null) _bankFeePercent = bank;
+        });
       }
     } catch (_) {
       // The server still prices the booking; only the preview stays simple.
@@ -97,8 +105,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
         ),
       );
 
-  /// What the customer is charged: service price + fee.
-  double get _total => _roundTetri(_serviceTotal + _serviceFee);
+  /// Bank fee per booking on (price + service fee), as the backend computes it.
+  double get _bankFee {
+    if (!StoreRules.inAppPayments || _bankFeePercent <= 0) return 0;
+    return _roundTetri(
+      widget.itemsToBook.fold<double>(0, (sum, item) {
+        final price = item.price * item.quantity;
+        final fee = _roundTetri(price * _serviceFeePercent / 100);
+        return sum + _roundTetri((price + fee) * _bankFeePercent / 100);
+      }),
+    );
+  }
+
+  /// What the customer is charged: service price + fee (+ bank fee in-app).
+  double get _total => _roundTetri(_serviceTotal + _serviceFee + _bankFee);
+
+  String get _bankPercentLabel => _bankFeePercent % 1 == 0
+      ? _bankFeePercent.toStringAsFixed(0)
+      : _bankFeePercent.toStringAsFixed(1);
 
   String get _feePercentLabel => _serviceFeePercent % 1 == 0
       ? _serviceFeePercent.toStringAsFixed(0)
@@ -489,6 +513,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             l10n.checkoutServiceFee(_feePercentLabel),
                             _serviceFee,
                           ),
+                          if (_bankFee > 0) ...[
+                            const SizedBox(height: 8),
+                            _priceRow(
+                              l10n.checkoutBankFee(_bankPercentLabel),
+                              _bankFee,
+                            ),
+                          ],
                           const Padding(
                             padding: EdgeInsets.symmetric(vertical: 12),
                             child: Divider(height: 1),

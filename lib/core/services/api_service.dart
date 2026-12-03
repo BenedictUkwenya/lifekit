@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_cache.dart';
+import '../../features/provider/models/plan_catalog.dart';
 
 part 'admin_api.dart';
 
@@ -532,6 +533,7 @@ class ApiService {
 
   Future<void> onboardAsProvider() async {
     await _authenticatedPut('/users/onboard-provider', {});
+    AppCache.instance.invalidate('user_profile');
   }
 
   Future<Map<String, dynamic>> getUnreadCounts() async {
@@ -718,7 +720,56 @@ class ApiService {
     final data = await _authenticatedGet('/services/my-services');
     final result = data['services'] ?? [];
     AppCache.instance.set(key, result, ttl: AppCache.ttlMedium);
+    if (data['limits'] is Map) {
+      AppCache.instance.set(
+        'my_services_limits',
+        Map<String, dynamic>.from(data['limits'] as Map),
+        ttl: AppCache.ttlMedium,
+      );
+    }
     return result;
+  }
+
+  /// The listing limit the backend applies right now:
+  /// {tier, is_trial, limit (null = unlimited), used}.
+  Future<Map<String, dynamic>> getMyServiceLimits() async {
+    final cached = AppCache.instance.get<Map<String, dynamic>>('my_services_limits');
+    if (cached != null) return cached;
+    AppCache.instance.invalidate('my_services');
+    await getMyServices();
+    return AppCache.instance.get<Map<String, dynamic>>('my_services_limits') ??
+        const {};
+  }
+
+  /// After a downgrade: which listings stay live (up to the plan's limit);
+  /// the rest stay saved but hidden. PUT /services/plan-live.
+  Future<void> setLiveListings(List<String> keep) async {
+    await _authenticatedPut('/services/plan-live', {'keep': keep});
+    AppCache.instance.invalidate('my_services');
+    AppCache.instance.invalidate('my_services_limits');
+  }
+
+  /// Public plan catalog (prices in GEL, limits, feature keys). Falls back
+  /// to the built-in copy when offline so the plans screen always renders.
+  Future<PlanCatalog> getPlanCatalog() async {
+    const key = 'plan_catalog';
+    final cached = AppCache.instance.get<PlanCatalog>(key);
+    if (cached != null) return cached;
+    try {
+      final response = await _net.get(
+        Uri.parse('$baseUrl/plans'),
+        headers: _langHeader(),
+      );
+      final data = await _processResponse(response);
+      final catalog = PlanCatalog.fromJson(Map<String, dynamic>.from(data as Map));
+      if (catalog.helper.isEmpty || catalog.newcomer.isEmpty) {
+        return PlanCatalog.fallback();
+      }
+      AppCache.instance.set(key, catalog, ttl: AppCache.ttlMedium);
+      return catalog;
+    } catch (_) {
+      return PlanCatalog.fallback();
+    }
   }
 
   Future<Map<String, dynamic>> createDraftServices(
