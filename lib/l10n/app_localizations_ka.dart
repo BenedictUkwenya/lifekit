@@ -4626,4 +4626,51 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get subscriptionComingSoonNote =>
       'ფასიანი გეგმები მალე გაიხსნება. ამ ეტაპზე უფასო გეგმით სარგებლობთ — შეგატყობინებთ, როგორც კი განახლება შესაძლებელი გახდება.';
+
+  @override
+  String groupHubLimitBody(String name) {
+    return 'თქვენ ცდილობთ შეუერთდეთ „$name“-ს, მაგრამ საზოგადოებების ლიმიტს მიაღწიეთ. განაახლეთ გეგმა, რომ მეტს შეუერთდეთ.';
+  }
+
+  @override
+  String providerChatInfoTitle(String name) {
+    return 'მიწერეთ: $name';
+  }
+
+  @override
+  String get providerChatInfoBody =>
+      'ჩატი ჯავშნის შემდეგ იხსნება. გაგზავნეთ ჯავშნის მოთხოვნა და დეტალებს პროვაიდერის დადასტურებამდე შეათანხმებთ.';
+
+  @override
+  String get providerChatInfoOpenChats => 'ჩემს ჩატებზე გადასვლა';
+
+  @override
+  String get cartBrowseServices => 'სერვისების ნახვა';
+
+  @override
+  String cartItemsCount(int count) {
+    return '$count ერთეული';
+  }
+
+  @override
+  String get providerIntroTitle => 'გახდით პროვაიდერი';
+
+  @override
+  String get providerIntroSubtitle =>
+      'აქციეთ თქვენი უნარები ჯავშნებად. დაწყება უფასოა და LifeKit-ით მომხმარებლადაც ისევ ისარგებლებთ.';
+
+  @override
+  String get providerIntroPoint1 =>
+      'განათავსეთ სერვისები საკუთარი ფასებითა და განრიგით.';
+
+  @override
+  String get providerIntroPoint2 =>
+      'მიიღეთ ჯავშნის მოთხოვნები, ესაუბრეთ მომხმარებლებს და მიიღეთ გადახდა პირდაპირ მათგან.';
+
+  @override
+  String get providerIntroPoint3 =>
+      'თქვენი პროფილი, საზოგადოებები და პარამეტრები უცვლელი რჩება.';
+
+  @override
+  String get providerIntroContinue => 'გაგრძელება';
 }

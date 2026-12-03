@@ -77,6 +77,17 @@ class _FeedsScreenState extends State<FeedsScreen>
     // SWR: paint from cache immediately, then revalidate in background
     _loadFromCache();
     _fetchData();
+    _loadMyPic();
+  }
+
+  // The composer shows the user's own photo (it was always a placeholder).
+  String? _myPic;
+  Future<void> _loadMyPic() async {
+    try {
+      final p = (await ApiService().getUserProfile())['profile'];
+      final url = p is Map ? '${p['profile_picture_url'] ?? ''}' : '';
+      if (mounted && url.isNotEmpty) setState(() => _myPic = url);
+    } catch (_) {}
   }
 
   void _loadFromCache() {
@@ -428,11 +439,16 @@ class _FeedsScreenState extends State<FeedsScreen>
                   CircleAvatar(
                     radius: 20,
                     backgroundColor: AppColors.primary.withOpacity(0.10),
-                    child: const Icon(
-                      Icons.person_rounded,
-                      color: AppColors.primary,
-                      size: 20,
-                    ),
+                    backgroundImage: _myPic != null
+                        ? CachedNetworkImageProvider(_myPic!)
+                        : null,
+                    child: _myPic != null
+                        ? null
+                        : const Icon(
+                            Icons.person_rounded,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -648,7 +664,9 @@ class _FeedsScreenState extends State<FeedsScreen>
           ),
 
           // 1. Hero Carousel (hide when searching)
-          if (_eventSearchQuery.isEmpty) ...[
+          // (and when there are no events at all: it was an empty grey block)
+          if (_eventSearchQuery.isEmpty &&
+              (_featuredEvents.isNotEmpty || events.isNotEmpty)) ...[
             if (_featuredEvents.isNotEmpty)
               _EventCarousel(events: _featuredEvents)
             else

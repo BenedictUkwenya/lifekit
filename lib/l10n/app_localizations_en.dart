@@ -4624,4 +4624,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get subscriptionComingSoonNote =>
       'Paid plans open soon. You\'re on the free plan for now, and we\'ll notify you as soon as you can upgrade.';
+
+  @override
+  String groupHubLimitBody(String name) {
+    return 'You\'re trying to join \"$name\" but you\'ve reached your community limit. Upgrade to join more communities.';
+  }
+
+  @override
+  String providerChatInfoTitle(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String get providerChatInfoBody =>
+      'Chat opens once you book. Send a booking request and you can talk about the details before the provider accepts.';
+
+  @override
+  String get providerChatInfoOpenChats => 'Go to my chats';
+
+  @override
+  String get cartBrowseServices => 'Browse services';
+
+  @override
+  String cartItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get providerIntroTitle => 'Become a provider';
+
+  @override
+  String get providerIntroSubtitle =>
+      'Turn your skills into bookings. It\'s free to start, and you keep using LifeKit as a customer too.';
+
+  @override
+  String get providerIntroPoint1 =>
+      'List your services with your own prices and availability.';
+
+  @override
+  String get providerIntroPoint2 =>
+      'Get booking requests, chat with customers and get paid directly by them.';
+
+  @override
+  String get providerIntroPoint3 =>
+      'Your profile, communities and settings stay exactly as they are.';
+
+  @override
+  String get providerIntroContinue => 'Continue';
 }

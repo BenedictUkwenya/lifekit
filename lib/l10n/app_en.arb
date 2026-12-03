@@ -2256,5 +2256,20 @@
   "profileBecomeProviderBody": "Become a provider to list services, get bookings and unlock business tools.",
   "profileBecomeProviderCta": "Get started",
   "subscriptionComingSoon": "Coming soon",
-  "subscriptionComingSoonNote": "Paid plans open soon. You're on the free plan for now, and we'll notify you as soon as you can upgrade."
+  "subscriptionComingSoonNote": "Paid plans open soon. You're on the free plan for now, and we'll notify you as soon as you can upgrade.",
+  "groupHubLimitBody": "You're trying to join \"{name}\" but you've reached your community limit. Upgrade to join more communities.",
+  "@groupHubLimitBody": { "placeholders": { "name": { "type": "String" } } },
+  "providerChatInfoTitle": "Message {name}",
+  "@providerChatInfoTitle": { "placeholders": { "name": { "type": "String" } } },
+  "providerChatInfoBody": "Chat opens once you book. Send a booking request and you can talk about the details before the provider accepts.",
+  "providerChatInfoOpenChats": "Go to my chats",
+  "cartBrowseServices": "Browse services",
+  "cartItemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@cartItemsCount": { "placeholders": { "count": { "type": "int" } } },
+  "providerIntroTitle": "Become a provider",
+  "providerIntroSubtitle": "Turn your skills into bookings. It's free to start, and you keep using LifeKit as a customer too.",
+  "providerIntroPoint1": "List your services with your own prices and availability.",
+  "providerIntroPoint2": "Get booking requests, chat with customers and get paid directly by them.",
+  "providerIntroPoint3": "Your profile, communities and settings stay exactly as they are.",
+  "providerIntroContinue": "Continue"
 }

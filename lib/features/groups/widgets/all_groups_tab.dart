@@ -333,7 +333,7 @@ class _AllGroupsTabState extends State<AllGroupsTab> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    '${discoverGroups.length} communities',
+                    AppLocalizations.of(context).homeCommunitiesCount(discoverGroups.length),
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       color: Colors.grey[500],
@@ -1117,7 +1117,7 @@ class _PlanLimitSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Text(
-              "You're trying to join \"$groupName\" but you've hit your hub limit. Upgrade to unlock more communities.",
+              AppLocalizations.of(context).groupHubLimitBody(groupName),
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 13,

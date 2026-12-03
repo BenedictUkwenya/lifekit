@@ -23,8 +23,17 @@ class _EventBookingScreenState extends State<EventBookingScreen> {
   int _quantity = 1;
   bool _isLoading = false;
 
-  // Fee Logic
-  final double _serviceFee = 2.00;
+  // Per-order fee from platform settings (the server charges the same).
+  double _serviceFee = 2.00;
+
+  @override
+  void initState() {
+    super.initState();
+    _apiService.getPlatformSettings().then((s) {
+      final fee = double.tryParse('${s['event_ticket_fee']}');
+      if (mounted && fee != null) setState(() => _serviceFee = fee);
+    }).catchError((_) {});
+  }
 
   double get _basePrice => double.parse(widget.event['price'].toString());
   double get _totalPrice => (_basePrice * _quantity) + _serviceFee;

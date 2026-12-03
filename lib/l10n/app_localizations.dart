@@ -8655,6 +8655,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid plans open soon. You\'re on the free plan for now, and we\'ll notify you as soon as you can upgrade.'**
   String get subscriptionComingSoonNote;
+
+  /// No description provided for @groupHubLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re trying to join \"{name}\" but you\'ve reached your community limit. Upgrade to join more communities.'**
+  String groupHubLimitBody(String name);
+
+  /// No description provided for @providerChatInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {name}'**
+  String providerChatInfoTitle(String name);
+
+  /// No description provided for @providerChatInfoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat opens once you book. Send a booking request and you can talk about the details before the provider accepts.'**
+  String get providerChatInfoBody;
+
+  /// No description provided for @providerChatInfoOpenChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my chats'**
+  String get providerChatInfoOpenChats;
+
+  /// No description provided for @cartBrowseServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse services'**
+  String get cartBrowseServices;
+
+  /// No description provided for @cartItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String cartItemsCount(int count);
+
+  /// No description provided for @providerIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a provider'**
+  String get providerIntroTitle;
+
+  /// No description provided for @providerIntroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your skills into bookings. It\'s free to start, and you keep using LifeKit as a customer too.'**
+  String get providerIntroSubtitle;
+
+  /// No description provided for @providerIntroPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'List your services with your own prices and availability.'**
+  String get providerIntroPoint1;
+
+  /// No description provided for @providerIntroPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Get booking requests, chat with customers and get paid directly by them.'**
+  String get providerIntroPoint2;
+
+  /// No description provided for @providerIntroPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, communities and settings stay exactly as they are.'**
+  String get providerIntroPoint3;
+
+  /// No description provided for @providerIntroContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get providerIntroContinue;
 }
 
 class _AppLocalizationsDelegate

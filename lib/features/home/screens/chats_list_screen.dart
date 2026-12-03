@@ -151,7 +151,8 @@ class _ChatsListScreenState extends State<ChatsListScreen>
         backgroundColor: const Color(0xFFFAFAFA),
         elevation: 0,
         centerTitle: false,
-        automaticallyImplyLeading: false,
+        // Back arrow only when pushed (from a notification), not as a tab.
+        automaticallyImplyLeading: Navigator.canPop(context),
         title: Padding(
           padding: const EdgeInsets.only(left: 8.0),
           child: Text(

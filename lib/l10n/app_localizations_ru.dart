@@ -4643,4 +4643,59 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get subscriptionComingSoonNote =>
       'Платные тарифы скоро откроются. Пока у вас бесплатный тариф — мы сообщим, как только можно будет перейти на платный.';
+
+  @override
+  String groupHubLimitBody(String name) {
+    return 'Вы пытаетесь вступить в «$name», но достигли лимита сообществ. Повысьте тариф, чтобы вступать в другие.';
+  }
+
+  @override
+  String providerChatInfoTitle(String name) {
+    return 'Написать: $name';
+  }
+
+  @override
+  String get providerChatInfoBody =>
+      'Чат открывается после бронирования. Отправьте запрос на бронирование — и обсудите детали ещё до того, как исполнитель его примет.';
+
+  @override
+  String get providerChatInfoOpenChats => 'Перейти к моим чатам';
+
+  @override
+  String get cartBrowseServices => 'Смотреть услуги';
+
+  @override
+  String cartItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count позиции',
+      many: '$count позиций',
+      few: '$count позиции',
+      one: '$count позиция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get providerIntroTitle => 'Станьте исполнителем';
+
+  @override
+  String get providerIntroSubtitle =>
+      'Превратите свои навыки в заказы. Начать бесплатно, а пользоваться LifeKit как клиент вы тоже сможете.';
+
+  @override
+  String get providerIntroPoint1 =>
+      'Размещайте услуги со своими ценами и расписанием.';
+
+  @override
+  String get providerIntroPoint2 =>
+      'Получайте запросы на бронирование, общайтесь с клиентами и получайте оплату напрямую от них.';
+
+  @override
+  String get providerIntroPoint3 =>
+      'Ваш профиль, сообщества и настройки останутся без изменений.';
+
+  @override
+  String get providerIntroContinue => 'Продолжить';
 }

@@ -128,7 +128,13 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
   void _startSearch() {
     final l10n = AppLocalizations.of(context)!;
     if (selectedMyService == null) {
-      _showSnack(l10n.swapSelectServiceToOffer, isError: true);
+      // No service yet (e.g. a client): open the picker, which offers
+      // "create your first service", instead of only flashing an error.
+      if (myServices.isEmpty && !isLoadingData) {
+        _showMyServicesPicker();
+      } else {
+        _showSnack(l10n.swapSelectServiceToOffer, isError: true);
+      }
       return;
     }
     if (selectedTargetSubCategory == null) {
@@ -153,7 +159,13 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
   void _startDirectProposal() {
     final l10n = AppLocalizations.of(context)!;
     if (selectedMyService == null) {
-      _showSnack(l10n.swapSelectServiceToOffer, isError: true);
+      // No service yet (e.g. a client): open the picker, which offers
+      // "create your first service", instead of only flashing an error.
+      if (myServices.isEmpty && !isLoadingData) {
+        _showMyServicesPicker();
+      } else {
+        _showSnack(l10n.swapSelectServiceToOffer, isError: true);
+      }
       return;
     }
     final targetMatch = {

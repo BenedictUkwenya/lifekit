@@ -211,6 +211,78 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
     return scheduleDay != null && scheduleDay['is_active'];
   }
 
+  void _showChatInfo(String name) {
+    final l10n = AppLocalizations.of(context);
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetCtx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.chat_bubble_rounded, color: AppColors.primary),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                l10n.providerChatInfoTitle(name),
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.providerChatInfoBody,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[600], height: 1.45),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: currentService == null
+                      ? null
+                      : () {
+                          Navigator.pop(sheetCtx);
+                          _attemptBooking(currentService);
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  child: Text(l10n.bookNow, style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(sheetCtx);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ChatsListScreen()),
+                  );
+                },
+                child: Text(l10n.providerChatInfoOpenChats,
+                    style: GoogleFonts.poppins(color: AppColors.primary)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _attemptBooking(dynamic service) {
     final l10n = AppLocalizations.of(context)!;
     if (widget.providerId == currentUserId) {
@@ -500,14 +572,9 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                             ),
                             // Chat Button
                             IconButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const ChatsListScreen(),
-                                  ),
-                                );
-                              },
+                              // Chats belong to bookings; explain instead of
+                              // opening an empty Messages list.
+                              onPressed: () => _showChatInfo(name),
                               icon: Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(

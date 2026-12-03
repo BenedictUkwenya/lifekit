@@ -176,74 +176,239 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  Widget _buildTrialUsageContent(
-    int daysLeft,
-    String endsOnFormatted,
-    String tierKey,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
+  Future<void> _openEditProfile() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => EditProfileScreen(profile: profile!)),
+    );
+    _fetchProfile(forceRefresh: true);
+  }
+
+  Widget _roundIconButton(IconData icon, VoidCallback onTap) => Pressable(
+        onTap: onTap,
+        child: Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.06),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Icon(icon, size: 20, color: AppColors.primary),
+        ),
+      );
+
+  /// Burgundy card with the photo, name, nationality flag, bio and badges.
+  Widget _buildHero({
+    required String name,
+    required String bio,
+    required bool hasBio,
+    required String? pic,
+    required String? tierPill,
+    required bool isBusinessTier,
+    required bool isFoundingMember,
+  }) {
+    Widget chip(String label, {Color? bg, Color? fg, IconData? icon}) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: bg ?? Colors.white.withValues(alpha: 0.18),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (icon != null) ...[
+              Icon(icon, size: 13, color: fg ?? Colors.white),
+              const SizedBox(width: 4),
+            ],
+            Text(
+              label,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: fg ?? Colors.white,
+              ),
+            ),
+          ]),
+        );
+
+    final avatar = Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white.withValues(alpha: 0.9),
+      ),
+      child: CircleAvatar(
+        radius: 38,
+        backgroundColor: const Color(0xFFF3E8EB),
+        child: (pic == null || pic.isEmpty)
+            ? const Icon(Icons.person_rounded, color: AppColors.primary, size: 36)
+            : ClipOval(
+                child: CachedNetworkImage(
+                  imageUrl: pic,
+                  width: 76,
+                  height: 76,
+                  fit: BoxFit.cover,
+                  // A fresh upload takes a moment: icon + spinner, not a blank circle.
+                  placeholder: (_, _) => const Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Icon(Icons.person_rounded, color: AppColors.primary, size: 36),
+                      SizedBox(
+                        width: 70,
+                        height: 70,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+                      ),
+                    ],
+                  ),
+                  errorWidget: (_, _, _) =>
+                      const Icon(Icons.person_rounded, color: AppColors.primary, size: 36),
+                ),
+              ),
+      ),
+    );
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            const Color(0xFFFEF3C7),
-            const Color(0xFFFDE68A).withOpacity(0.6),
-          ],
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          colors: [AppColors.primary, AppColors.primaryBright],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFF59E0B).withOpacity(0.4)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(9),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF59E0B).withOpacity(0.18),
-              shape: BoxShape.circle,
-            ),
-            child: const Text('\uD83D\uDE80', style: TextStyle(fontSize: 16)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.30),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        ],
+      ),
+      child: Stack(
+        children: [
+          // Soft decorative circles.
+          Positioned(
+            right: -40,
+            top: -40,
+            child: Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.08),
+              ),
+            ),
+          ),
+          Positioned(
+            left: -30,
+            bottom: -50,
+            child: Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.06),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(
-                  l10n.trialBannerTitle,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF92400E),
+                Pressable(
+                  onTap: _openEditProfile,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      avatar,
+                      Positioned(
+                        right: 0,
+                        bottom: 2,
+                        child: Container(
+                          width: 26,
+                          height: 26,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.15),
+                                blurRadius: 6,
+                              ),
+                            ],
+                          ),
+                          child: const Icon(Icons.camera_alt_rounded,
+                              size: 14, color: AppColors.primary),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.trialBannerSubtitle(daysLeft, endsOnFormatted),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFB45309),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(children: [
+                        Flexible(
+                          child: Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        NationalityFlag(profile!['nationality'] as String?, size: 18),
+                        if (isBusinessTier) ...[
+                          const SizedBox(width: 4),
+                          const Icon(Icons.verified_rounded, size: 18, color: Colors.white),
+                        ],
+                      ]),
+                      const SizedBox(height: 4),
+                      Text(
+                        bio,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          fontSize: 12.5,
+                          height: 1.4,
+                          color: Colors.white.withValues(alpha: hasBio ? 0.9 : 0.65),
+                          fontStyle: hasBio ? FontStyle.normal : FontStyle.italic,
+                        ),
+                      ),
+                      if (tierPill != null || isFoundingMember) ...[
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            if (tierPill != null)
+                              chip(tierPill, icon: Icons.workspace_premium_rounded),
+                            if (isFoundingMember)
+                              chip(
+                                AppLocalizations.of(context).profileFoundingMember,
+                                bg: const Color(0xFFFBBF24),
+                                fg: const Color(0xFF5B3A00),
+                                icon: Icons.star_rounded,
+                              ),
+                          ],
+                        ),
+                      ],
+                    ],
                   ),
-                ),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    _buildTrialPerk(l10n.trialPerkServices),
-                    // No commission while clients pay providers directly.
-                    if (StoreRules.inAppPayments)
-                      _buildTrialPerk(l10n.trialPerkCommission),
-                    _buildTrialPerk(l10n.trialPerkAI),
-                  ],
                 ),
               ],
             ),
@@ -253,19 +418,131 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildTrialPerk(String label) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF59E0B).withOpacity(0.15),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        label,
-        style: GoogleFonts.poppins(
-          fontSize: 9,
-          fontWeight: FontWeight.w600,
-          color: const Color(0xFF92400E),
+  /// One calm card for the provider's plan: trial progress, or usage + upgrade.
+  Widget _buildPlanCard({
+    required bool isTrialActive,
+    required int trialDaysLeft,
+    required String trialEndFormatted,
+    required String tierKey,
+    required String tierLabel,
+    required String usageText,
+    required int? renewalDays,
+    required AppLocalizations l10n,
+  }) {
+    // The launch trial is 90 days; never show a negative or overfull bar.
+    final total = trialDaysLeft > 90 ? trialDaysLeft : 90;
+    final progress = isTrialActive ? (trialDaysLeft / total).clamp(0.0, 1.0) : 0.0;
+    final gold = const Color(0xFFF59E0B);
+
+    return Pressable(
+      onTap: StoreRules.showPlans
+          ? () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SubscriptionPlansScreen(currentTier: tierKey),
+                ),
+              );
+              if (mounted) _fetchProfile(forceRefresh: true);
+            }
+          : null,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: (isTrialActive ? gold : AppColors.primary).withValues(alpha: 0.18),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: isTrialActive
+                      ? [const Color(0xFFFBBF24), gold]
+                      : [AppColors.primary, AppColors.primaryBright],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(
+                isTrialActive ? Icons.rocket_launch_rounded : Icons.workspace_premium_rounded,
+                color: Colors.white,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isTrialActive ? l10n.trialBannerTitle : tierLabel,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textDark,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    isTrialActive
+                        ? l10n.trialBannerSubtitle(trialDaysLeft, trialEndFormatted)
+                        : usageText,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
+                  ),
+                  if (isTrialActive) ...[
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: progress),
+                        duration: const Duration(milliseconds: 900),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, v, _) => LinearProgressIndicator(
+                          value: v,
+                          minHeight: 6,
+                          backgroundColor: gold.withValues(alpha: 0.15),
+                          color: gold,
+                        ),
+                      ),
+                    ),
+                  ] else if (renewalDays != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.walletRenewsInDays(renewalDays),
+                      style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: renewalDays <= 3 ? Colors.orange.shade700 : Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (StoreRules.showPlans) ...[
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right_rounded, color: Colors.grey[400]),
+            ],
+          ],
         ),
       ),
     );
@@ -382,38 +659,73 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header
+                // ── Top bar ─────────────────────────────────────────
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Text(
-                    l10n.profileTitle,
-                    style: GoogleFonts.poppins(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
+                  padding: const EdgeInsets.fromLTRB(2, 6, 0, 14),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.profileTitle,
+                          style: GoogleFonts.poppins(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                      ),
+                      _roundIconButton(
+                        Icons.ios_share_rounded,
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ShareProfileScreen(profile: profile!),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      _roundIconButton(Icons.edit_rounded, _openEditProfile),
+                    ],
                   ),
                 ),
 
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.08),
-                        blurRadius: 18,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Wallet balance only exists while LifeKit takes payments.
-                      if (StoreRules.inAppPayments) ...[
+                // ── Hero card ───────────────────────────────────────
+                _buildHero(
+                  name: name,
+                  bio: bio,
+                  hasBio: rawBio.isNotEmpty,
+                  pic: pic,
+                  tierPill: isProvider ? tierPill : null,
+                  isBusinessTier: isBusinessTier,
+                  isFoundingMember: isFoundingMember,
+                ).fadeSlideIn(index: 0),
+
+                // ── Plan card (providers) ───────────────────────────
+                if (isProvider) ...[
+                  const SizedBox(height: 14),
+                  _buildPlanCard(
+                    isTrialActive: isTrialActive,
+                    trialDaysLeft: trialDaysLeft,
+                    trialEndFormatted: trialEndFormatted,
+                    tierKey: tierKey,
+                    tierLabel: tierLabel,
+                    usageText: usageText,
+                    renewalDays: showRenewalCountdown ? renewalDays : null,
+                    l10n: l10n,
+                  ).fadeSlideIn(index: 1),
+                ],
+                if (StoreRules.inAppPayments) ...[
+                  const SizedBox(height: 14),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                       Row(
                         children: [
                           Text(
@@ -490,356 +802,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                       const SizedBox(height: 14),
                       ],
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.06),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: isTrialActive
-                            ? _buildTrialUsageContent(
-                                trialDaysLeft,
-                                trialEndFormatted,
-                                tierKey,
-                              )
-                            : Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          l10n.walletAccountUsage,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.poppins(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.grey[700],
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          usageText,
-                                          style: GoogleFonts.poppins(
-                                            fontSize: 12,
-                                            color: Colors.black87,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        if (showRenewalCountdown) ...[
-                                          const SizedBox(height: 2),
-                                          Text(
-                                            l10n.walletRenewsInDays(renewalDays),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.poppins(
-                                              fontSize: 11,
-                                              color: renewalDays <= 3
-                                                  ? Colors.orange.shade700
-                                                  : Colors.grey.shade600,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  if (StoreRules.showUpgrades)
-                                  GestureDetector(
-                                    onTap: () async {
-                                      await Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              SubscriptionPlansScreen(
-                                                currentTier: tierKey,
-                                              ),
-                                        ),
-                                      );
-                                      if (!mounted) return;
-                                      _fetchProfile(forceRefresh: true);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 14,
-                                        vertical: 10,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
-                                          colors: [
-                                            Color(0xFF89273B),
-                                            Color(0xFFA83B52),
-                                          ],
-                                          begin: Alignment.topLeft,
-                                          end: Alignment.bottomRight,
-                                        ),
-                                        borderRadius: BorderRadius.circular(12),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: AppColors.primary
-                                                .withOpacity(0.25),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 4),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Text(
-                                        l10n.walletUpgradePlan,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 12,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-
-                const SizedBox(height: 16),
-
-                // 1. PROFILE CARD
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.08),
-                        blurRadius: 20,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  EditProfileScreen(profile: profile!),
-                            ),
-                          );
-                          _fetchProfile(forceRefresh: true);
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.primary.withOpacity(0.1),
-                              width: 3,
-                            ),
-                          ),
-                          child: Stack(
-                            children: [
-                              // A freshly uploaded photo takes a few seconds
-                              // to load: show the person icon and a spinner
-                              // instead of an empty circle, and the icon if
-                              // the image fails.
-                              CircleAvatar(
-                                radius: 32,
-                                backgroundColor: Colors.grey[100],
-                                child: (pic == null || pic.isEmpty)
-                                    ? const Icon(
-                                        Icons.person,
-                                        color: Colors.grey,
-                                        size: 30,
-                                      )
-                                    : ClipOval(
-                                        child: CachedNetworkImage(
-                                          imageUrl: pic,
-                                          width: 64,
-                                          height: 64,
-                                          fit: BoxFit.cover,
-                                          placeholder: (_, _) => const Stack(
-                                            alignment: Alignment.center,
-                                            children: [
-                                              Icon(Icons.person,
-                                                  color: Colors.grey, size: 30),
-                                              SizedBox(
-                                                width: 60,
-                                                height: 60,
-                                                child: CircularProgressIndicator(
-                                                  strokeWidth: 2,
-                                                  color: AppColors.primary,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          errorWidget: (_, _, _) => const Icon(
-                                            Icons.person,
-                                            color: Colors.grey,
-                                            size: 30,
-                                          ),
-                                        ),
-                                      ),
-                              ),
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: Container(
-                                  width: 20,
-                                  height: 20,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primary,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: Colors.white,
-                                      width: 1.5,
-                                    ),
-                                  ),
-                                  child: const Icon(
-                                    Icons.edit,
-                                    color: Colors.white,
-                                    size: 11,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    name,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.black87,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                NationalityFlag(
-                                  profile!['nationality'] as String?,
-                                  size: 18,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: isBusinessTier
-                                        ? const Color(
-                                            0xFF10B981,
-                                          ).withOpacity(0.14)
-                                        : AppColors.primary.withOpacity(0.12),
-                                    borderRadius: BorderRadius.circular(100),
-                                  ),
-                                  child: Text(
-                                    tierPill,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      color: isBusinessTier
-                                          ? const Color(0xFF059669)
-                                          : AppColors.primary,
-                                    ),
-                                  ),
-                                ),
-                                if (isBusinessTier) ...[
-                                  const SizedBox(width: 6),
-                                  const Icon(
-                                    Icons.verified_rounded,
-                                    size: 18,
-                                    color: Color(0xFF059669),
-                                  ),
-                                ],
-                                // On this row, not beside the name: there it squeezed the name to "TEST …".
-                                if (isFoundingMember) ...[
-                                  const SizedBox(width: 8),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 3,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xFFFBBF24),
-                                          Color(0xFFF59E0B),
-                                        ],
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                      ),
-                                      borderRadius: BorderRadius.circular(20),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: const Color(
-                                            0xFFF59E0B,
-                                          ).withOpacity(0.35),
-                                          blurRadius: 6,
-                                          offset: const Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Text(
-                                      l10n.profileFoundingMember,
-                                      style: GoogleFonts.poppins(
-                                        fontSize: 9,
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.white,
-                                        letterSpacing: 0.3,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              bio,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.poppins(
-                                fontSize: 13,
-                                color: Colors.grey[600],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.ios_share, size: 22),
-                        color: AppColors.primary,
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                ShareProfileScreen(profile: profile!),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                ],
 
                 const SizedBox(height: 25),
 

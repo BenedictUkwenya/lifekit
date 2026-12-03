@@ -9,6 +9,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/providers/cart_provider.dart';
 import 'payment_screen.dart';
 import '../../services/screens/provider_full_detail_screen.dart';
+import '../../services/screens/all_categories_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
 class CartScreen extends StatelessWidget {
@@ -52,6 +53,29 @@ class CartScreen extends StatelessWidget {
                     l10n.cartEmpty,
                     style: GoogleFonts.poppins(color: Colors.grey),
                   ),
+                  const SizedBox(height: 20),
+                  // An empty cart was a dead end: offer a way to fill it.
+                  Pressable(
+                    key: const Key('cart_browse'),
+                    onTap: () => Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Text(
+                        l10n.cartBrowseServices,
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             );
@@ -69,7 +93,7 @@ class CartScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "${cart.items.length} ${cart.items.length == 1 ? 'item' : 'items'}",
+                      l10n.cartItemsCount(cart.items.length),
                       style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
                     ),
                     GestureDetector(
