@@ -2288,5 +2288,9 @@
   "helpFaqVerifyQuestion": "What does the verified badge mean?",
   "helpFaqVerifyAnswer": "A verified provider has confirmed their identity with LifeKit. Providers can start verification from Profile → Business Tools → Verification.",
   "helpFaqSafetyQuestion": "Something went wrong. What should I do?",
-  "helpFaqSafetyAnswer": "Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you're ever in danger, call 112 first."
+  "helpFaqSafetyAnswer": "Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you're ever in danger, call 112 first.",
+  "dashIncomeAnalytics": "Income this week",
+  "dashAddService": "Add\nservice",
+  "dashMyServices": "My\nservices",
+  "dashBookings": "Bookings"
 }

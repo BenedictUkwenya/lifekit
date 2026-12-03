@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import '../../../l10n/app_localizations.dart';
@@ -147,7 +148,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                          child: _buildSectionLabel("Quick Actions"),
+                          child: _buildSectionLabel(AppLocalizations.of(context).quickActions),
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -155,15 +156,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                          child: _buildSectionLabel("Performance"),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                          child: _buildStatsRow(),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                          child: _buildSectionLabel("Income Analytics"),
+                          child: _buildSectionLabel(AppLocalizations.of(context).dashIncomeAnalytics),
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -359,13 +352,13 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                   child: Row(
                     children: [
                       _buildEarningsSubMetric(
-                        "This Week",
+                        AppLocalizations.of(context).thisWeek,
                         "${thisMonth.toStringAsFixed(0)} ₾",
                       ),
                       _buildEarningsVertDivider(),
-                      _buildEarningsSubMetric("Jobs Done", "$completedJobs"),
+                      _buildEarningsSubMetric(AppLocalizations.of(context).jobsDone, "$completedJobs"),
                       _buildEarningsVertDivider(),
-                      _buildEarningsSubMetric("Avg Rating", avgRating),
+                      _buildEarningsSubMetric(AppLocalizations.of(context).avgRating, avgRating),
                     ],
                   ),
                 ),
@@ -479,7 +472,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
     final actions = [
       _QuickAction(
         icon: Icons.add_circle_outline_rounded,
-        label: "Add\nService",
+        label: AppLocalizations.of(context).dashAddService,
         color: const Color(0xFF89273B),
         bgColor: const Color(0xFFFDF0F2),
         onTap: () => Navigator.push(
@@ -489,7 +482,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
       ),
       _QuickAction(
         icon: Icons.handyman_outlined,
-        label: "My\nServices",
+        label: AppLocalizations.of(context).dashMyServices,
         color: Colors.blue.shade600,
         bgColor: Colors.blue.shade50,
         onTap: () => Navigator.push(
@@ -499,7 +492,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
       ),
       _QuickAction(
         icon: Icons.calendar_today_rounded,
-        label: "Bookings",
+        label: AppLocalizations.of(context).dashBookings,
         color: Colors.purple.shade600,
         bgColor: Colors.purple.shade50,
         onTap: () => Navigator.push(
@@ -567,105 +560,6 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
 
   // ── STATS ROW ────────────────────────────────────────────────────────────
 
-  Widget _buildStatsRow() {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildStatTile(
-            label: "Jobs Done",
-            value: "$completedJobs",
-            icon: Icons.check_circle_outline_rounded,
-            color: const Color(0xFF3B82F6),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatTile(
-            label: "Reviews",
-            value: "$reviewCount",
-            icon: Icons.chat_bubble_outline_rounded,
-            color: const Color(0xFF8B5CF6),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatTile(
-            label: "Rating",
-            value: avgRating,
-            icon: Icons.star_rounded,
-            color: const Color(0xFFF59E0B),
-            suffix: const Icon(
-              Icons.star_rounded,
-              size: 14,
-              color: Color(0xFFF59E0B),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStatTile({
-    required String label,
-    required String value,
-    required IconData icon,
-    required Color color,
-    Widget? suffix,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(7),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(9),
-            ),
-            child: Icon(icon, color: color, size: 18),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                value,
-                style: GoogleFonts.poppins(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.black87,
-                  height: 1,
-                ),
-              ),
-              if (suffix != null) ...[const SizedBox(width: 2), suffix],
-            ],
-          ),
-          const SizedBox(height: 3),
-          Text(
-            label,
-            style: GoogleFonts.poppins(
-              fontSize: 11,
-              color: Colors.grey.shade500,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // 3. CHART SECTION (with day labels + real trend)
   Widget _buildChartSection() {
     // Compute real trend: first half vs second half
@@ -673,16 +567,20 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
     final second = weeklyData.skip(4).fold(0.0, (a, b) => a + b);
     final bool trending = second >= first;
     final String trendLabel = first == 0
-        ? "No data yet"
+        ? AppLocalizations.of(context).noDataYet
         : trending
-        ? "+${((second - first) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% trend ↑"
-        : "-${((first - second) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% trend ↓";
+        ? "+${((second - first) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% ↑"
+        : "-${((first - second) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% ↓";
     final Color trendColor = trending
         ? Colors.green.shade600
         : Colors.red.shade400;
     final Color trendBg = trending ? Colors.green.shade50 : Colors.red.shade50;
 
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final days = List.generate(
+      7,
+      (i) => DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)),
+    );
     final maxY = weeklyData.reduce((a, b) => a > b ? a : b);
 
     return Container(

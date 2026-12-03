@@ -8817,6 +8817,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you\'re ever in danger, call 112 first.'**
   String get helpFaqSafetyAnswer;
+
+  /// No description provided for @dashIncomeAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Income this week'**
+  String get dashIncomeAnalytics;
+
+  /// No description provided for @dashAddService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add\nservice'**
+  String get dashAddService;
+
+  /// No description provided for @dashMyServices.
+  ///
+  /// In en, this message translates to:
+  /// **'My\nservices'**
+  String get dashMyServices;
+
+  /// No description provided for @dashBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get dashBookings;
 }
 
 class _AppLocalizationsDelegate

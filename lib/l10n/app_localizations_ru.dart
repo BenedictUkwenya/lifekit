@@ -4760,4 +4760,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get helpFaqSafetyAnswer =>
       'Откройте бронирование и сообщите о проблеме или свяжитесь с поддержкой здесь. Также можно заблокировать пользователя в его профиле. Если вам угрожает опасность, сначала звоните 112.';
+
+  @override
+  String get dashIncomeAnalytics => 'Доход за неделю';
+
+  @override
+  String get dashAddService => 'Добавить\nуслугу';
+
+  @override
+  String get dashMyServices => 'Мои\nуслуги';
+
+  @override
+  String get dashBookings => 'Бронирования';
 }

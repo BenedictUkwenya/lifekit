@@ -4737,4 +4737,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpFaqSafetyAnswer =>
       'Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you\'re ever in danger, call 112 first.';
+
+  @override
+  String get dashIncomeAnalytics => 'Income this week';
+
+  @override
+  String get dashAddService => 'Add\nservice';
+
+  @override
+  String get dashMyServices => 'My\nservices';
+
+  @override
+  String get dashBookings => 'Bookings';
 }

@@ -4727,4 +4727,16 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get helpFaqSafetyAnswer =>
       'გახსენით ჯავშანი და შეატყობინეთ პრობლემის შესახებ, ან დაუკავშირდით მხარდაჭერას აქ. ასევე შეგიძლიათ მომხმარებლის დაბლოკვა მისი პროფილიდან. საფრთხის შემთხვევაში ჯერ დარეკეთ 112-ზე.';
+
+  @override
+  String get dashIncomeAnalytics => 'ამ კვირის შემოსავალი';
+
+  @override
+  String get dashAddService => 'სერვისის\nდამატება';
+
+  @override
+  String get dashMyServices => 'ჩემი\nსერვისები';
+
+  @override
+  String get dashBookings => 'ჯავშნები';
 }
