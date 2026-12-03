@@ -2406,8 +2406,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackHdrNewRequestTitle => 'New booking request';
 
   @override
-  String get trackHdrNewRequestSub =>
-      'Accept or decline it from your Requests tab.';
+  String get trackHdrNewRequestSub => 'Accept or decline it below.';
 
   @override
   String get trackHdrUpcomingTitle => 'Coming up';
@@ -2542,7 +2541,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingSuccessSub =>
-      'Your service is booked. The provider will confirm shortly — we\'ll keep you posted.';
+      'Your request is with the provider. You\'ll get a notification as soon as they accept.';
 
   @override
   String get viewMyBookings => 'View my bookings';
@@ -4773,4 +4772,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get planLimitBody =>
       'Your plan includes a set number of services. Edit or remove one to add another, or check the plans to see what\'s coming.';
+
+  @override
+  String get trackDeclineTitle => 'Decline this request?';
+
+  @override
+  String get trackDeclineBody =>
+      'The client will be told you can\'t take it. This can\'t be undone.';
+
+  @override
+  String get chatBannerNow => 'Service is happening today!';
+
+  @override
+  String chatBannerTodayAt(String time) {
+    return 'Service is today at $time';
+  }
+
+  @override
+  String get chatBannerTomorrow => 'Service is tomorrow';
+
+  @override
+  String get chatBannerInTwoDays => 'Service is in 2 days';
+
+  @override
+  String get chatQuickWhere => 'Where should we meet?';
+
+  @override
+  String get chatQuickOnMyWay => 'I\'m on my way!';
+
+  @override
+  String get chatQuickSeeYou => 'See you then!';
 }

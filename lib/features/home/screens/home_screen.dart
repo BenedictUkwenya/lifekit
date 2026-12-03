@@ -1126,7 +1126,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final scheduledTime = DateTime.tryParse(
       _nearestBooking!['scheduled_time'] ?? '',
-    );
+    )?.toLocal();
     if (scheduledTime == null) return const SizedBox.shrink();
 
     final label = _getRelativeTimeLabelHome(scheduledTime);

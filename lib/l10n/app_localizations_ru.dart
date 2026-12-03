@@ -2418,8 +2418,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trackHdrNewRequestTitle => 'Новый запрос';
 
   @override
-  String get trackHdrNewRequestSub =>
-      'Примите или отклоните его во вкладке «Запросы».';
+  String get trackHdrNewRequestSub => 'Примите или отклоните запрос ниже.';
 
   @override
   String get trackHdrUpcomingTitle => 'Скоро';
@@ -2554,7 +2553,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get bookingSuccessSub =>
-      'Услуга забронирована. Исполнитель скоро подтвердит — мы будем держать вас в курсе.';
+      'Ваш запрос отправлен исполнителю. Мы сообщим, как только он его примет.';
 
   @override
   String get viewMyBookings => 'Мои бронирования';
@@ -4796,4 +4795,34 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get planLimitBody =>
       'Ваш план включает ограниченное число услуг. Чтобы добавить новую, измените или удалите одну из текущих — или посмотрите, какие планы скоро появятся.';
+
+  @override
+  String get trackDeclineTitle => 'Отклонить запрос?';
+
+  @override
+  String get trackDeclineBody =>
+      'Клиенту сообщат, что вы не можете его принять. Это действие нельзя отменить.';
+
+  @override
+  String get chatBannerNow => 'Услуга уже сегодня!';
+
+  @override
+  String chatBannerTodayAt(String time) {
+    return 'Услуга сегодня в $time';
+  }
+
+  @override
+  String get chatBannerTomorrow => 'Услуга завтра';
+
+  @override
+  String get chatBannerInTwoDays => 'Услуга через 2 дня';
+
+  @override
+  String get chatQuickWhere => 'Где встречаемся?';
+
+  @override
+  String get chatQuickOnMyWay => 'Я уже в пути!';
+
+  @override
+  String get chatQuickSeeYou => 'До встречи!';
 }

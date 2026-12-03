@@ -272,6 +272,50 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     AppToast.success(context, AppLocalizations.of(context).disputeSubmitted);
   }
 
+  /// Provider accepts or declines a request right here (it used to send
+  /// them off to the Requests tab).
+  Future<void> _respondAsProvider(bool accept) async {
+    final l10n = AppLocalizations.of(context);
+    if (!accept) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          title: Text(l10n.trackDeclineTitle, style: GoogleFonts.poppins(fontWeight: FontWeight.w700)),
+          content: Text(l10n.trackDeclineBody, style: GoogleFonts.poppins(height: 1.45)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.bookingsReject, style: TextStyle(color: Colors.red[700], fontWeight: FontWeight.w600)),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    setState(() => _isLoading = true);
+    final newStatus = accept ? BookingStatus.booked : BookingStatus.cancelled;
+    try {
+      await _apiService.updateBookingStatus('${_currentBooking['id']}', newStatus);
+      if (!mounted) return;
+      setState(() {
+        _currentBooking = {..._currentBooking, 'status': newStatus};
+        _isLoading = false;
+        _liveRev++;
+      });
+      if (accept) {
+        Celebrate.show(context, title: l10n.bookingsRequestAccepted, anim: AppAnim.handshake);
+      } else {
+        AppToast.info(context, l10n.bookingsRequestRejected);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      AppToast.error(context, appErrorMessage(context, e));
+    }
+  }
+
   // CALL THE NEW BACKEND ENDPOINT
   Future<void> _markAsComplete() async {
     setState(() => _isLoading = true);
@@ -415,24 +459,74 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                 ),
               ),
             ],
-            if (widget.isClient && status == BookingStatus.requested) ...[
+            if (!widget.isClient && status == BookingStatus.requested) ...[
               const SizedBox(height: 14),
               Row(
                 children: [
                   Expanded(
+                    child: OutlinedButton(
+                      onPressed: _isLoading ? null : () => _respondAsProvider(false),
+                      style: chunky(OutlinedButton.styleFrom(
+                        foregroundColor: Colors.red[700],
+                        side: BorderSide(color: Colors.red.shade200),
+                        minimumSize: const Size.fromHeight(52),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      )),
+                      child: Text(l10n.bookingsReject, style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    flex: 2,
+                    child: ElevatedButton.icon(
+                      onPressed: _isLoading ? null : () => _respondAsProvider(true),
+                      style: chunky(ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(52),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      )),
+                      icon: const Icon(Icons.check_rounded, size: 20),
+                      label: Text(l10n.bookingsAccept, style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+                    ),
+                  ),
+                ],
+              ).fadeSlideIn(index: 2),
+            ],
+            if (widget.isClient && status == BookingStatus.requested) ...[
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  // Same height and style; labels stay on one line (Cancel
+                  // used to wrap and stand taller than Edit).
+                  Expanded(
                     child: OutlinedButton.icon(
                       onPressed: _isLoading ? null : _openEditSheet,
+                      style: chunky(OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(50),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                      )),
                       icon: const Icon(Icons.edit_outlined, size: 18),
-                      label: Text(l10n.trackEditBooking),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(l10n.trackEditBooking, maxLines: 1),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: _isLoading ? null : _cancelAsClient,
-                      style: chunky(OutlinedButton.styleFrom(foregroundColor: Colors.red[700])),
+                      style: chunky(OutlinedButton.styleFrom(
+                        foregroundColor: Colors.red[700],
+                        minimumSize: const Size.fromHeight(50),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                      )),
                       icon: const Icon(Icons.close_rounded, size: 18),
-                      label: Text(l10n.trackCancelBooking),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(l10n.trackCancelBooking, maxLines: 1),
+                      ),
                     ),
                   ),
                 ],

@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import '../../profile/screens/verification_center_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -408,15 +409,43 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Expanded(
-                                  child: Text(
-                                    "${item.title} (x${item.quantity})",
-                                    style: GoogleFonts.poppins(
-                                      color: Colors.grey[700],
-                                      fontSize: 13,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.quantity > 1 ? "${item.title} (x${item.quantity})" : item.title,
+                                        maxLines: 1,
+                                        style: GoogleFonts.poppins(
+                                          color: Colors.grey[800],
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(height: 2),
+                                      // Last look at when it's for before sending.
+                                      Row(
+                                        children: [
+                                          const Icon(Icons.event_rounded, size: 13, color: AppColors.primary),
+                                          const SizedBox(width: 4),
+                                          Flexible(
+                                            child: Text(
+                                            "${DateFormat('EEE, d MMM', Localizations.localeOf(context).toLanguageTag()).format(item.date)} · ${item.time.format(context)}",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: GoogleFonts.poppins(
+                                              color: AppColors.primary,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
                                 ),
+                                const SizedBox(width: 10),
                                 Text(
                                   "${(item.price * item.quantity).toStringAsFixed(2)} ₾",
                                   style: GoogleFonts.poppins(

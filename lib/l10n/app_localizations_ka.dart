@@ -2413,8 +2413,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get trackHdrNewRequestTitle => 'ახალი ჯავშნის მოთხოვნა';
 
   @override
-  String get trackHdrNewRequestSub =>
-      'მიიღეთ ან უარყავით „მოთხოვნების“ ჩანართიდან.';
+  String get trackHdrNewRequestSub => 'მიიღეთ ან უარყავით ქვემოთ.';
 
   @override
   String get trackHdrUpcomingTitle => 'მალე';
@@ -2549,7 +2548,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get bookingSuccessSub =>
-      'მომსახურება დაჯავშნილია. პროვაიდერი მალე დაადასტურებს — გაცნობებთ.';
+      'თქვენი მოთხოვნა გადაეცა პროვაიდერს. შეტყობინებას მიიღებთ, როგორც კი დაადასტურებს.';
 
   @override
   String get viewMyBookings => 'ჩემი ჯავშნები';
@@ -4763,4 +4762,34 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get planLimitBody =>
       'თქვენი გეგმა მოიცავს სერვისების განსაზღვრულ რაოდენობას. ახლის დასამატებლად შეცვალეთ ან წაშალეთ არსებული, ან ნახეთ გეგმები, რომ გაიგოთ, რა იგეგმება.';
+
+  @override
+  String get trackDeclineTitle => 'უარყოფთ ამ მოთხოვნას?';
+
+  @override
+  String get trackDeclineBody =>
+      'კლიენტს ეცნობება, რომ ვერ მიიღებთ. ამის გაუქმება შეუძლებელია.';
+
+  @override
+  String get chatBannerNow => 'მომსახურება დღეს არის!';
+
+  @override
+  String chatBannerTodayAt(String time) {
+    return 'მომსახურება დღეს, $time-ზე';
+  }
+
+  @override
+  String get chatBannerTomorrow => 'მომსახურება ხვალ არის';
+
+  @override
+  String get chatBannerInTwoDays => 'მომსახურება 2 დღეში';
+
+  @override
+  String get chatQuickWhere => 'სად შევხვდეთ?';
+
+  @override
+  String get chatQuickOnMyWay => 'გზაში ვარ!';
+
+  @override
+  String get chatQuickSeeYou => 'შევხვდებით!';
 }

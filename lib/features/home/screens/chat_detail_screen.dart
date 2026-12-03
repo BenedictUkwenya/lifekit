@@ -1,4 +1,6 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import '../../../core/utils/dates.dart';
 import '../../../core/utils/booking_status.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
@@ -679,13 +681,14 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       actions: [
         if (_hasBooking &&
             BookingStatus.normalize(currentBooking['status']) ==
-                BookingStatus.booked)
+                BookingStatus.booked &&
+            !parseApiDate(currentBooking['scheduled_time']).isAfter(DateTime.now()))
           IconButton(
             icon: const Icon(
               Icons.check_circle_outline_rounded,
               color: Color(0xFF22C55E),
             ),
-            tooltip: 'Mark as Done',
+            tooltip: AppLocalizations.of(context).txMarkAsDone,
             onPressed: _markAsDone,
           ),
         IconButton(
@@ -825,7 +828,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
     final DateTime? scheduledTime = DateTime.tryParse(
       currentBooking['scheduled_time'] ?? '',
-    );
+    )?.toLocal();
     if (scheduledTime == null) return const SizedBox.shrink();
 
     final now = DateTime.now();
@@ -847,22 +850,19 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     IconData bannerIcon;
 
     if (diff.inMinutes <= 120) {
-      bannerText = '🔴 Service is happening Today!';
+      bannerText = AppLocalizations.of(context).chatBannerNow;
       bannerColor = Colors.red.shade600;
       bannerIcon = Icons.alarm_on_rounded;
     } else if (dayDiff == 0) {
-      final h = scheduledTime.hour % 12 == 0 ? 12 : scheduledTime.hour % 12;
-      final m = scheduledTime.minute.toString().padLeft(2, '0');
-      final period = scheduledTime.hour >= 12 ? 'PM' : 'AM';
-      bannerText = '⏰ Service is happening Today at $h:$m $period';
+      bannerText = AppLocalizations.of(context).chatBannerTodayAt(DateFormat.jm(Localizations.localeOf(context).toLanguageTag()).format(scheduledTime));
       bannerColor = AppColors.primary;
       bannerIcon = Icons.today_rounded;
     } else if (dayDiff == 1) {
-      bannerText = '📅 Service is Tomorrow';
+      bannerText = AppLocalizations.of(context).chatBannerTomorrow;
       bannerColor = Colors.orange.shade700;
       bannerIcon = Icons.event_rounded;
     } else if (dayDiff == 2) {
-      bannerText = '🗓️ Service is in 2 Days';
+      bannerText = AppLocalizations.of(context).chatBannerInTwoDays;
       bannerColor = Colors.blue.shade600;
       bannerIcon = Icons.calendar_today_rounded;
     } else {
@@ -1296,7 +1296,9 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   }
 
   Widget _buildQuickActionBar() {
-    final actions = ["Request Location", "Send Offer", "Mark Complete"];
+    final l10n = AppLocalizations.of(context);
+    // Ready-made replies (the old chips typed "Mark Complete" etc. as text).
+    final actions = [l10n.chatQuickWhere, l10n.chatQuickOnMyWay, l10n.chatQuickSeeYou];
 
     return SizedBox(
       height: 50,

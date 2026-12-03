@@ -1734,7 +1734,7 @@ class _BookingsScreenState extends State<BookingsScreen>
   Widget _buildSwapBookingCard(dynamic booking) {
     final l10n = AppLocalizations.of(context)!;
     final dateObj =
-        DateTime.tryParse(booking['scheduled_time'] ?? '') ?? DateTime.now();
+        parseApiDate(booking['scheduled_time']); // local time, not UTC
     final dateStr = DateFormat('dd MMM, h:mm a').format(dateObj);
     final serviceName =
         booking['services']?['title'] ?? l10n.bookingsServiceFallback;

@@ -4645,7 +4645,7 @@ abstract class AppLocalizations {
   /// No description provided for @trackHdrNewRequestSub.
   ///
   /// In en, this message translates to:
-  /// **'Accept or decline it from your Requests tab.'**
+  /// **'Accept or decline it below.'**
   String get trackHdrNewRequestSub;
 
   /// No description provided for @trackHdrUpcomingTitle.
@@ -4873,7 +4873,7 @@ abstract class AppLocalizations {
   /// No description provided for @bookingSuccessSub.
   ///
   /// In en, this message translates to:
-  /// **'Your service is booked. The provider will confirm shortly — we\'ll keep you posted.'**
+  /// **'Your request is with the provider. You\'ll get a notification as soon as they accept.'**
   String get bookingSuccessSub;
 
   /// No description provided for @viewMyBookings.
@@ -8883,6 +8883,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan includes a set number of services. Edit or remove one to add another, or check the plans to see what\'s coming.'**
   String get planLimitBody;
+
+  /// No description provided for @trackDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this request?'**
+  String get trackDeclineTitle;
+
+  /// No description provided for @trackDeclineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The client will be told you can\'t take it. This can\'t be undone.'**
+  String get trackDeclineBody;
+
+  /// No description provided for @chatBannerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Service is happening today!'**
+  String get chatBannerNow;
+
+  /// No description provided for @chatBannerTodayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Service is today at {time}'**
+  String chatBannerTodayAt(String time);
+
+  /// No description provided for @chatBannerTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Service is tomorrow'**
+  String get chatBannerTomorrow;
+
+  /// No description provided for @chatBannerInTwoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Service is in 2 days'**
+  String get chatBannerInTwoDays;
+
+  /// No description provided for @chatQuickWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we meet?'**
+  String get chatQuickWhere;
+
+  /// No description provided for @chatQuickOnMyWay.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m on my way!'**
+  String get chatQuickOnMyWay;
+
+  /// No description provided for @chatQuickSeeYou.
+  ///
+  /// In en, this message translates to:
+  /// **'See you then!'**
+  String get chatQuickSeeYou;
 }
 
 class _AppLocalizationsDelegate

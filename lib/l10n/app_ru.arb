@@ -1757,7 +1757,7 @@
   "trackHdrRequestedTitle": "Ждём исполнителя",
   "trackHdrRequestedSub": "Скоро он примет или отклонит запрос. Ваши деньги надёжно удерживаются.",
   "trackHdrNewRequestTitle": "Новый запрос",
-  "trackHdrNewRequestSub": "Примите или отклоните его во вкладке «Запросы».",
+  "trackHdrNewRequestSub": "Примите или отклоните запрос ниже.",
   "trackHdrUpcomingTitle": "Скоро",
   "trackHdrUpcomingSub": "Всё готово ко дню услуги.",
   "trackHdrActionTitle": "Нужно ваше подтверждение",
@@ -1795,7 +1795,7 @@
   "trackFallbackClient": "клиент",
   "bookingsFilterAll": "Все",
   "bookingsFilterEmpty": "Здесь пока ничего нет.",
-  "bookingSuccessSub": "Услуга забронирована. Исполнитель скоро подтвердит — мы будем держать вас в курсе.",
+  "bookingSuccessSub": "Ваш запрос отправлен исполнителю. Мы сообщим, как только он его примет.",
   "viewMyBookings": "Мои бронирования",
   "backToHome": "На главную",
   "obTitle1": "Предлагайте свои навыки.\nЗарабатывайте на своих условиях.",
@@ -2481,5 +2481,14 @@
   "swapOnlyPrice": "Только обмен",
   "cartSubtotal": "Подытог",
   "cartFeeAtCheckout": "Сервисный сбор — на следующем шаге",
-  "planLimitBody": "Ваш план включает ограниченное число услуг. Чтобы добавить новую, измените или удалите одну из текущих — или посмотрите, какие планы скоро появятся."
+  "planLimitBody": "Ваш план включает ограниченное число услуг. Чтобы добавить новую, измените или удалите одну из текущих — или посмотрите, какие планы скоро появятся.",
+  "trackDeclineTitle": "Отклонить запрос?",
+  "trackDeclineBody": "Клиенту сообщат, что вы не можете его принять. Это действие нельзя отменить.",
+  "chatBannerNow": "Услуга уже сегодня!",
+  "chatBannerTodayAt": "Услуга сегодня в {time}",
+  "chatBannerTomorrow": "Услуга завтра",
+  "chatBannerInTwoDays": "Услуга через 2 дня",
+  "chatQuickWhere": "Где встречаемся?",
+  "chatQuickOnMyWay": "Я уже в пути!",
+  "chatQuickSeeYou": "До встречи!"
 }
