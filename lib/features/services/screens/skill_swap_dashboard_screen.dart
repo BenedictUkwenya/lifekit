@@ -965,7 +965,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                         Padding(
                           padding: const EdgeInsets.fromLTRB(9, 0, 9, 0),
                           child: Text(
-                            '\$$price',
+                            '$price ₾',
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,

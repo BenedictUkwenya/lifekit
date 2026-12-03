@@ -308,8 +308,11 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
     final String pic =
         providerProfile?['profile_picture_url'] ?? widget.providerPic ?? "";
     final String bio = providerProfile?['bio'] ?? l10n.providerDefaultBio;
+    // An empty location_text rendered a pin with nothing next to it.
+    final String rawLocation =
+        (currentService?['location_text'] ?? '').toString().trim();
     String location =
-        currentService?['location_text'] ?? l10n.providerOnlineRemote;
+        rawLocation.isNotEmpty ? rawLocation : l10n.providerOnlineRemote;
 
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
@@ -453,7 +456,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
-                                        "${averageRating.toStringAsFixed(1)} ($totalReviewsCount Reviews)",
+                                        "${averageRating.toStringAsFixed(1)} (${l10n.providerReviewsCount(totalReviewsCount)})",
                                         style: GoogleFonts.poppins(
                                           fontSize: 12,
                                           color: Colors.grey[800],
@@ -556,6 +559,28 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (currentService != null) ...[
+                            // The page never named the service or its price
+                            // before the customer tapped Book.
+                            Text(
+                              (currentService['title'] ?? '').toString(),
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                            ),
+                            if (currentService['price'] != null) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                '${currentService['price']} ₾'
+                                '${currentService['pricing_type'] == 'hourly' ? ' ${l10n.serviceHourlyRate}' : ''}',
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 16,
+                                  color: brandColor,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 16),
                             Text(
                               l10n.providerDescription,
                               style: GoogleFonts.poppins(

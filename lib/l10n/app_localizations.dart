@@ -2167,7 +2167,7 @@ abstract class AppLocalizations {
   /// Communities count badge on home
   ///
   /// In en, this message translates to:
-  /// **'{count} Communities'**
+  /// **'{count, plural, =1{1 Community} other{{count} Communities}}'**
   String homeCommunitiesCount(int count);
 
   /// Communities browse all button
@@ -8571,6 +8571,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That code is wrong or has expired. Check it or tap Resend.'**
   String get otpInvalidOrExpired;
+
+  /// No description provided for @providerReviewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String providerReviewsCount(int count);
+
+  /// No description provided for @tierProTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro trial'**
+  String get tierProTrial;
+
+  /// No description provided for @profileFoundingMember.
+  ///
+  /// In en, this message translates to:
+  /// **'🌟 Founding Member'**
+  String get profileFoundingMember;
 }
 
 class _AppLocalizationsDelegate

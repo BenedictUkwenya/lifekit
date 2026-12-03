@@ -556,7 +556,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get servicePrice => 'ფასი';
 
   @override
-  String get serviceHourlyRate => 'HR';
+  String get serviceHourlyRate => '/ სთ';
 
   @override
   String get serviceAddToCart => 'კალათაში';
@@ -4578,4 +4578,15 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get otpInvalidOrExpired =>
       'კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“.';
+
+  @override
+  String providerReviewsCount(int count) {
+    return '$count შეფასება';
+  }
+
+  @override
+  String get tierProTrial => 'Pro საცდელი';
+
+  @override
+  String get profileFoundingMember => '🌟 დამფუძნებელი წევრი';
 }

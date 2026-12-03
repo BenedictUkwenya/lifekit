@@ -1097,7 +1097,7 @@
   "markDone": "მარკ მზადაა",
   "servicesTitle": "სერვისები",
   "servicePrice": "ფასი",
-  "serviceHourlyRate": "HR",
+  "serviceHourlyRate": "/ სთ",
   "serviceAddToCart": "კალათაში",
   "serviceBookNow": "დაჯავშნა",
   "serviceAbout": "ამ სამსახურის შესახებ",
@@ -2429,5 +2429,8 @@
   "listingChangesInReview": "ცვლილებები განხილვაშია",
   "listingSentForReview": "შენახულია. გამოქვეყნდება LifeKit-ის დამტკიცების შემდეგ.",
   "listingReport": "განცხადებაზე ჩივილი",
-  "otpInvalidOrExpired": "კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“."
+  "otpInvalidOrExpired": "კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“.",
+  "providerReviewsCount": "{count} შეფასება",
+  "tierProTrial": "Pro საცდელი",
+  "profileFoundingMember": "🌟 დამფუძნებელი წევრი"
 }

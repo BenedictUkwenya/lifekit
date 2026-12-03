@@ -159,7 +159,8 @@ class _FeedsScreenState extends State<FeedsScreen>
               pinned: true,
               floating: true,
               centerTitle: false,
-              automaticallyImplyLeading: false,
+              // Back arrow only when pushed (e.g. from a notification), not as a tab.
+              automaticallyImplyLeading: Navigator.canPop(context),
               title: Text(
                 AppLocalizations.of(context).navFeeds,
                 style: GoogleFonts.poppins(

@@ -635,7 +635,7 @@ class _CategoryItemsScreenState extends State<CategoryItemsScreen> {
                       ),
                       const Spacer(),
                       Text(
-                        "\$$price",
+                        "$price ₾",
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,

@@ -1079,7 +1079,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String homeCommunitiesCount(int count) {
-    return '$count сообществ';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сообщества',
+      many: '$count сообществ',
+      few: '$count сообщества',
+      one: '$count сообщество',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -4580,4 +4588,23 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get otpInvalidOrExpired =>
       'Код неверный или устарел. Проверьте его или нажмите «Отправить снова».';
+
+  @override
+  String providerReviewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count отзыва',
+      many: '$count отзывов',
+      few: '$count отзыва',
+      one: '$count отзыв',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tierProTrial => 'Пробный Pro';
+
+  @override
+  String get profileFoundingMember => '🌟 Основатель';
 }

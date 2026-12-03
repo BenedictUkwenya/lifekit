@@ -1071,7 +1071,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeCommunitiesCount(int count) {
-    return '$count Communities';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Communities',
+      one: '1 Community',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -4565,4 +4571,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get otpInvalidOrExpired =>
       'That code is wrong or has expired. Check it or tap Resend.';
+
+  @override
+  String providerReviewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tierProTrial => 'Pro trial';
+
+  @override
+  String get profileFoundingMember => '🌟 Founding Member';
 }

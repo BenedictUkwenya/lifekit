@@ -1,5 +1,6 @@
 import 'package:lifekit_frontend/core/widgets/motion.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lifekit_frontend/features/provider/screens/my_services_list_screen.dart';
@@ -355,23 +356,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ? trialEndDate.difference(DateTime.now()).inDays + 1
         : 0;
     final bool isFoundingMember = profile!['is_founding_member'] == true;
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
+    // Locale-aware (was a hard-coded English month list).
     final String trialEndFormatted = isTrialActive
-        ? '${months[trialEndDate.month - 1]} ${trialEndDate.day}, ${trialEndDate.year}'
+        ? DateFormat.yMMMd(Localizations.localeOf(context).languageCode)
+            .format(trialEndDate)
         : '';
+    // A free account in its Pro trial showed "Free" under a "Pro Trial Active" banner.
+    final String tierPill =
+        (tierKey == 'free' && isTrialActive) ? l10n.tierProTrial : tierLabel;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
@@ -705,6 +697,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: isBusinessTier
+                                        ? const Color(
+                                            0xFF10B981,
+                                          ).withOpacity(0.14)
+                                        : AppColors.primary.withOpacity(0.12),
+                                    borderRadius: BorderRadius.circular(100),
+                                  ),
+                                  child: Text(
+                                    tierPill,
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: isBusinessTier
+                                          ? const Color(0xFF059669)
+                                          : AppColors.primary,
+                                    ),
+                                  ),
+                                ),
+                                if (isBusinessTier) ...[
+                                  const SizedBox(width: 6),
+                                  const Icon(
+                                    Icons.verified_rounded,
+                                    size: 18,
+                                    color: Color(0xFF059669),
+                                  ),
+                                ],
+                                // On this row, not beside the name: there it squeezed the name to "TEST …".
                                 if (isFoundingMember) ...[
                                   const SizedBox(width: 8),
                                   Container(
@@ -733,7 +763,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       ],
                                     ),
                                     child: Text(
-                                      '🌟 Founding Member',
+                                      l10n.profileFoundingMember,
                                       style: GoogleFonts.poppins(
                                         fontSize: 9,
                                         fontWeight: FontWeight.w700,
@@ -741,43 +771,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         letterSpacing: 0.3,
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: isBusinessTier
-                                        ? const Color(
-                                            0xFF10B981,
-                                          ).withOpacity(0.14)
-                                        : AppColors.primary.withOpacity(0.12),
-                                    borderRadius: BorderRadius.circular(100),
-                                  ),
-                                  child: Text(
-                                    tierLabel,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      color: isBusinessTier
-                                          ? const Color(0xFF059669)
-                                          : AppColors.primary,
-                                    ),
-                                  ),
-                                ),
-                                if (isBusinessTier) ...[
-                                  const SizedBox(width: 6),
-                                  const Icon(
-                                    Icons.verified_rounded,
-                                    size: 18,
-                                    color: Color(0xFF059669),
                                   ),
                                 ],
                               ],
@@ -1193,11 +1186,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Text(
               label,
               textAlign: TextAlign.center,
-              maxLines: 1,
+              // Two lines: one line cut every label ("Dashboa…", "Verificati…").
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
                 color: Colors.white.withOpacity(0.9),
-                fontSize: 11,
+                fontSize: 10.5,
+                height: 1.2,
                 fontWeight: FontWeight.w500,
               ),
             ),

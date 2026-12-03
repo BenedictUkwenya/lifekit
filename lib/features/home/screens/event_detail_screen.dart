@@ -714,7 +714,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                           ),
                           Text(
-                            "\$$price",
+                            "$price ₾",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.bold,
                               fontSize: 22,

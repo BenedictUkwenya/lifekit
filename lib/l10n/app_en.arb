@@ -1004,7 +1004,7 @@
   "homeTopSwapOpportunities": "🔄 Top Swap Opportunities",
   "@homeTopSwapOpportunities": { "description": "Swap section header" },
 
-  "homeCommunitiesCount": "{count} Communities",
+  "homeCommunitiesCount": "{count, plural, =1{1 Community} other{{count} Communities}}",
   "@homeCommunitiesCount": {
     "description": "Communities count badge on home",
     "placeholders": { "count": { "type": "int" } }
@@ -2241,5 +2241,9 @@
   "listingChangesInReview": "Changes in review",
   "listingSentForReview": "Saved. It goes live once LifeKit approves it.",
   "listingReport": "Report listing",
-  "otpInvalidOrExpired": "That code is wrong or has expired. Check it or tap Resend."
+  "otpInvalidOrExpired": "That code is wrong or has expired. Check it or tap Resend.",
+  "providerReviewsCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@providerReviewsCount": { "placeholders": { "count": { "type": "int" } } },
+  "tierProTrial": "Pro trial",
+  "profileFoundingMember": "🌟 Founding Member"
 }

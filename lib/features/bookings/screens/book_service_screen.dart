@@ -1420,8 +1420,8 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                                   if (!hasOptions)
                                     Text(
                                       isHourly
-                                          ? "\$$basePrice/hr  •  Total: \$$standardDisplayTotal"
-                                          : "Fixed  •  \$$standardDisplayTotal",
+                                          ? "$basePrice ₾ ${l10n.serviceHourlyRate}  •  ${l10n.bookTotal}: $standardDisplayTotal ₾"
+                                          : "${l10n.bookFixed}  •  $standardDisplayTotal ₾",
                                       style: GoogleFonts.poppins(
                                         color: AppColors.primary,
                                         fontSize: 13,

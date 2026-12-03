@@ -1,0 +1,42 @@
+project:
+    id: 85338299-b05d-41f2-bcea-e74069d5c821
+session:
+    idle_timeout_seconds: 1800
+build:
+    framework: flutter
+    # Revyl images have no Flutter SDK: install a pinned one (same as CI) and cache it.
+    caches:
+        - key: flutter-3.35.2
+          paths:
+            - ~/flutter
+            - ~/.pub-cache
+    profiles:
+        preview:
+            android:
+                app_id: 2f655838-28a2-46a8-822b-cd9b2e03102b
+                # Debug build: Revyl runners are linux-arm64 and Flutter ships no
+                # linux-arm64 gen_snapshot for Android release/profile AOT. x86_64 APK
+                # for the cloud emulator, talking to the production API by default.
+                setup_commands:
+                    - test -x ~/flutter/bin/flutter || git clone --depth 1 --branch 3.35.2 https://github.com/flutter/flutter.git ~/flutter
+                    - export PATH="$HOME/flutter/bin:$PATH" && flutter --version && flutter pub get
+                build_commands:
+                    - export PATH="$HOME/flutter/bin:$PATH" && flutter build apk --debug --target-platform android-x64
+                output_path: build/app/outputs/flutter-apk/app-debug.apk
+pr_review:
+    enabled: true
+    build:
+        kind: revyl
+        profile: preview
+    proof_of_changes:
+        enabled: true
+        harness:
+            kind: revyl
+        system_prompt: |
+            LifeKit is a marketplace for local services in Tbilisi; prices are in GEL (₾).
+            If the app opens on the onboarding slides or a sign-in screen, tap
+            "I already have an account" (or Skip, then sign in), type
+            {{global.REVYL_TEST_EMAIL}} into the email field and
+            {{global.REVYL_TEST_PASSWORD}} into the password field, then tap Sign In.
+            This is a test customer account on the live backend: do not book, pay,
+            message real providers or change other users' data.

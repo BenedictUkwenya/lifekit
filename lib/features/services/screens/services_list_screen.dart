@@ -1168,7 +1168,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                         ),
                         const Spacer(),
                         Text(
-                          "\$$price",
+                          "$price ₾",
                           style: GoogleFonts.poppins(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,

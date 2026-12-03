@@ -1276,7 +1276,7 @@
   "homeOfferTitle": "Получите скидку 20%\nна первое бронирование!",
   "homeOfferValidUntil": "Действует до 30 октября",
   "homeTopSwapOpportunities": "🔄 Лучшие возможности обмена",
-  "homeCommunitiesCount": "{count} сообществ",
+  "homeCommunitiesCount": "{count, plural, one{{count} сообщество} few{{count} сообщества} many{{count} сообществ} other{{count} сообщества}}",
   "@homeCommunitiesCount": {
     "placeholders": { "count": { "type": "int" } }
   },
@@ -2429,5 +2429,8 @@
   "listingChangesInReview": "Изменения на проверке",
   "listingSentForReview": "Сохранено. Опубликуется после одобрения LifeKit.",
   "listingReport": "Пожаловаться на объявление",
-  "otpInvalidOrExpired": "Код неверный или устарел. Проверьте его или нажмите «Отправить снова»."
+  "otpInvalidOrExpired": "Код неверный или устарел. Проверьте его или нажмите «Отправить снова».",
+  "providerReviewsCount": "{count, plural, one{{count} отзыв} few{{count} отзыва} many{{count} отзывов} other{{count} отзыва}}",
+  "tierProTrial": "Пробный Pro",
+  "profileFoundingMember": "🌟 Основатель"
 }

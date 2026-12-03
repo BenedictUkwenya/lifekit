@@ -84,7 +84,7 @@ class BookingReceiptScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             Text(
-              "-\$$price",
+              "-$price ₾",
               style: GoogleFonts.poppins(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
@@ -152,7 +152,7 @@ class BookingReceiptScreen extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 16),
 
-            _buildDetailRow("Total Amount", "\$$price", isBold: true),
+            _buildDetailRow("Total Amount", "$price ₾", isBold: true),
 
             const SizedBox(height: 40),
 
@@ -163,7 +163,7 @@ class BookingReceiptScreen extends StatelessWidget {
                 'Service: $serviceName\n'
                 'Date: $dateStr, $timeStr\n'
                 'Status: $status\n'
-                'Total: \$$price',
+                'Total: $price ₾',
               ),
               icon: const Icon(Icons.ios_share, color: Colors.black),
               label: Text(
