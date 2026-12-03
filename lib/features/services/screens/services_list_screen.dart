@@ -901,13 +901,20 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                 ],
               ),
               const SizedBox(height: 4),
-              Text(
-                AppLocalizations.of(context).exploreFeaturedProfessional,
-                style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500,
-                ),
+              // A call to action instead of repeating the section title.
+              Row(
+                children: [
+                  Text(
+                    AppLocalizations.of(context).exploreViewProfile,
+                    style: GoogleFonts.poppins(
+                      fontSize: 11.5,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.arrow_forward_rounded, size: 13, color: AppColors.primary),
+                ],
               ),
             ],
           ),

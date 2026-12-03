@@ -8,6 +8,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/app_cache.dart';
 import 'chat_detail_screen.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../services/screens/all_categories_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ChatsListScreen extends StatefulWidget {
@@ -260,21 +262,21 @@ class _ChatsListScreenState extends State<ChatsListScreen>
 
   Widget _buildTabEmptyState(bool isActiveTab) {
     final l10n = AppLocalizations.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 40),
-        child: Column(
-          children: [
-            const AppLottie(AppAnim.chat, size: 120),
-            const SizedBox(height: 10),
-            Text(
-              isActiveTab
-                  ? l10n.chatsNoActive
-                  : l10n.chatsPastWillAppear,
-              style: GoogleFonts.poppins(color: Colors.grey),
-            ),
-          ],
-        ),
+    // Active tab: explain how chats start and offer the next step.
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: EmptyState(
+        icon: Icons.chat_bubble_outline_rounded,
+        anim: AppAnim.chat,
+        title: isActiveTab ? l10n.chatsNoActive : l10n.chatsPastWillAppear,
+        message: isActiveTab ? l10n.chatsEmptyHint : null,
+        actionLabel: isActiveTab ? l10n.cartBrowseServices : null,
+        onAction: isActiveTab
+            ? () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                )
+            : null,
       ),
     );
   }

@@ -4762,7 +4762,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Откройте бронирование и сообщите о проблеме или свяжитесь с поддержкой здесь. Также можно заблокировать пользователя в его профиле. Если вам угрожает опасность, сначала звоните 112.';
 
   @override
-  String get dashIncomeAnalytics => 'Доход за неделю';
+  String get dashIncomeAnalytics => 'Доход';
 
   @override
   String get dashAddService => 'Добавить\nуслугу';
@@ -4772,4 +4772,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dashBookings => 'Бронирования';
+
+  @override
+  String get helpSheetSubtitle =>
+      'Расскажите, что случилось. Мы ответим здесь, в «Моих обращениях», и по почте.';
+
+  @override
+  String get exploreViewProfile => 'Смотреть профиль';
+
+  @override
+  String get chatsEmptyHint =>
+      'Чат появится, когда вы забронируете услугу или напишете исполнителю с его страницы.';
 }

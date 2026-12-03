@@ -4729,7 +4729,7 @@ class AppLocalizationsKa extends AppLocalizations {
       'გახსენით ჯავშანი და შეატყობინეთ პრობლემის შესახებ, ან დაუკავშირდით მხარდაჭერას აქ. ასევე შეგიძლიათ მომხმარებლის დაბლოკვა მისი პროფილიდან. საფრთხის შემთხვევაში ჯერ დარეკეთ 112-ზე.';
 
   @override
-  String get dashIncomeAnalytics => 'ამ კვირის შემოსავალი';
+  String get dashIncomeAnalytics => 'შემოსავალი';
 
   @override
   String get dashAddService => 'სერვისის\nდამატება';
@@ -4739,4 +4739,15 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get dashBookings => 'ჯავშნები';
+
+  @override
+  String get helpSheetSubtitle =>
+      'მოგვიყევით, რა მოხდა. პასუხს მიიღებთ აქ, „ჩემს ბილეთებში“ და ელფოსტით.';
+
+  @override
+  String get exploreViewProfile => 'პროფილის ნახვა';
+
+  @override
+  String get chatsEmptyHint =>
+      'ჩატი იხსნება, როცა სერვისს დაჯავშნით ან პროვაიდერს მის გვერდიდან მისწერთ.';
 }

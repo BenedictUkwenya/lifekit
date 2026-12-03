@@ -824,15 +824,16 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.white,
+      showDragHandle: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) => StatefulBuilder(builder: (context, setSheet) {
         return Padding(
           padding: EdgeInsets.only(
             left: 20,
             right: 20,
-            top: 20,
+            top: 0,
             bottom: MediaQuery.of(context).viewInsets.bottom + 20,
           ),
           child: Column(
@@ -842,9 +843,14 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
               Text(
                 l10n.helpContactSupport,
                 style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
                 ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.helpSheetSubtitle,
+                style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey.shade600, height: 1.4),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -1107,7 +1113,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
   Widget _faqDivider() => Divider(height: 1, indent: 64, endIndent: 16, color: Colors.grey.shade100);
 
   Widget _buildTicketCard(dynamic ticket) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final closed = ticket['status'] == 'closed';
     final tone = closed ? Colors.green : Colors.orange;
     return Container(

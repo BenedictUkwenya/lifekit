@@ -4739,7 +4739,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you\'re ever in danger, call 112 first.';
 
   @override
-  String get dashIncomeAnalytics => 'Income this week';
+  String get dashIncomeAnalytics => 'Income';
 
   @override
   String get dashAddService => 'Add\nservice';
@@ -4749,4 +4749,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashBookings => 'Bookings';
+
+  @override
+  String get helpSheetSubtitle =>
+      'Tell us what happened. We\'ll reply here in My Tickets and by email.';
+
+  @override
+  String get exploreViewProfile => 'View profile';
+
+  @override
+  String get chatsEmptyHint =>
+      'A chat opens when you book a service or message a provider from their page.';
 }

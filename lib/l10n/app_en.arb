@@ -2289,8 +2289,11 @@
   "helpFaqVerifyAnswer": "A verified provider has confirmed their identity with LifeKit. Providers can start verification from Profile → Business Tools → Verification.",
   "helpFaqSafetyQuestion": "Something went wrong. What should I do?",
   "helpFaqSafetyAnswer": "Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you're ever in danger, call 112 first.",
-  "dashIncomeAnalytics": "Income this week",
+  "dashIncomeAnalytics": "Income",
   "dashAddService": "Add\nservice",
   "dashMyServices": "My\nservices",
-  "dashBookings": "Bookings"
+  "dashBookings": "Bookings",
+  "helpSheetSubtitle": "Tell us what happened. We'll reply here in My Tickets and by email.",
+  "exploreViewProfile": "View profile",
+  "chatsEmptyHint": "A chat opens when you book a service or message a provider from their page."
 }

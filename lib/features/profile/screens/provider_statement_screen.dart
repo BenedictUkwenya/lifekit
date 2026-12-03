@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/error_handler.dart';
+import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../l10n/app_localizations.dart';
 import '../widgets/compliance_widgets.dart';
@@ -99,9 +100,13 @@ class _ProviderStatementScreenState extends State<ProviderStatementScreen> {
                   _row(l10n.pcStatementEarned, _gel(totals['earned']), bold: true),
                   const Divider(height: 22),
                   _row(l10n.pcStatementPaidDirect, _gel(totals['paid_directly'])),
-                  _row(l10n.pcStatementInApp, _gel(totals['paid_in_app'])),
-                  _row(l10n.pcStatementCommission, '− ${_gel(totals['commission'])}'),
-                  _row(l10n.pcStatementPaidOut, _gel(totals['paid_out']), color: kOk),
+                  // In-app rows only matter once LifeKit holds money (or for
+                  // old months that had some); otherwise they're always 0.
+                  if (StoreRules.inAppPayments || _hasInApp(totals)) ...[
+                    _row(l10n.pcStatementInApp, _gel(totals['paid_in_app'])),
+                    _row(l10n.pcStatementCommission, '− ${_gel(totals['commission'])}'),
+                    _row(l10n.pcStatementPaidOut, _gel(totals['paid_out']), color: kOk),
+                  ],
                   if ((num.tryParse('${totals['waiting']}') ?? 0) > 0)
                     _row(l10n.pcStatementWaiting, _gel(totals['waiting']), color: kWait),
                 ]),
@@ -165,6 +170,9 @@ class _ProviderStatementScreenState extends State<ProviderStatementScreen> {
         child: Text(t.toUpperCase(),
             style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: Colors.black45)),
       );
+
+  bool _hasInApp(Map totals) => ['paid_in_app', 'commission', 'paid_out']
+      .any((k) => (num.tryParse('${totals[k]}') ?? 0) != 0);
 
   Widget _row(String label, String value, {bool bold = false, Color? color}) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),

@@ -8821,7 +8821,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashIncomeAnalytics.
   ///
   /// In en, this message translates to:
-  /// **'Income this week'**
+  /// **'Income'**
   String get dashIncomeAnalytics;
 
   /// No description provided for @dashAddService.
@@ -8841,6 +8841,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bookings'**
   String get dashBookings;
+
+  /// No description provided for @helpSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened. We\'ll reply here in My Tickets and by email.'**
+  String get helpSheetSubtitle;
+
+  /// No description provided for @exploreViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get exploreViewProfile;
+
+  /// No description provided for @chatsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A chat opens when you book a service or message a provider from their page.'**
+  String get chatsEmptyHint;
 }
 
 class _AppLocalizationsDelegate

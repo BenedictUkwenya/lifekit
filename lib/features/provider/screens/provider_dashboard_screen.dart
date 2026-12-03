@@ -124,9 +124,9 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
             )
           : RefreshIndicator(
               onRefresh: () {
-        AppCache.instance.clear(); // a pull means fresh data
-        return _fetchStats();
-      },
+                AppCache.instance.clear(); // a pull means fresh data
+                return _fetchStats();
+              },
               color: primaryColor,
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -148,7 +148,9 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                          child: _buildSectionLabel(AppLocalizations.of(context).quickActions),
+                          child: _buildSectionLabel(
+                            AppLocalizations.of(context).quickActions,
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -156,7 +158,9 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                          child: _buildSectionLabel(AppLocalizations.of(context).dashIncomeAnalytics),
+                          child: _buildSectionLabel(
+                            AppLocalizations.of(context).dashIncomeAnalytics,
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -306,7 +310,9 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                             // provider directly while LifeKit takes no payments.
                             StoreRules.inAppPayments
                                 ? AppLocalizations.of(context).walletTitle
-                                : AppLocalizations.of(context).dashboardPaidDirectly,
+                                : AppLocalizations.of(
+                                    context,
+                                  ).dashboardPaidDirectly,
                             style: GoogleFonts.poppins(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -356,39 +362,45 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         "${thisMonth.toStringAsFixed(0)} ₾",
                       ),
                       _buildEarningsVertDivider(),
-                      _buildEarningsSubMetric(AppLocalizations.of(context).jobsDone, "$completedJobs"),
+                      _buildEarningsSubMetric(
+                        AppLocalizations.of(context).jobsDone,
+                        "$completedJobs",
+                      ),
                       _buildEarningsVertDivider(),
-                      _buildEarningsSubMetric(AppLocalizations.of(context).avgRating, avgRating),
+                      _buildEarningsSubMetric(
+                        AppLocalizations.of(context).avgRating,
+                        avgRating,
+                      ),
                     ],
                   ),
                 ),
                 // Withdraw / History only make sense with in-app payments.
                 if (StoreRules.inAppPayments) ...[
-                const SizedBox(height: 16),
-                // Action buttons
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildEarningsButton(
-                        icon: Icons.arrow_upward_rounded,
-                        label: "Withdraw",
-                        onTap: () {
-                          // Navigate to wallet/withdrawal
-                        },
+                  const SizedBox(height: 16),
+                  // Action buttons
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildEarningsButton(
+                          icon: Icons.arrow_upward_rounded,
+                          label: "Withdraw",
+                          onTap: () {
+                            // Navigate to wallet/withdrawal
+                          },
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildEarningsButton(
-                        icon: Icons.receipt_long_rounded,
-                        label: "History",
-                        onTap: () {
-                          // Navigate to payment history
-                        },
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _buildEarningsButton(
+                          icon: Icons.receipt_long_rounded,
+                          label: "History",
+                          onTap: () {
+                            // Navigate to payment history
+                          },
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
                 ],
               ],
             ),
@@ -498,7 +510,9 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
         onTap: () => Navigator.push(
           context,
           // From the provider dashboard, start on Client Requests.
-          MaterialPageRoute(builder: (_) => const BookingsScreen(initialTab: 1)),
+          MaterialPageRoute(
+            builder: (_) => const BookingsScreen(initialTab: 1),
+          ),
         ),
       ),
     ];
@@ -538,14 +552,21 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         child: Icon(a.icon, color: a.color, size: 22),
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        a.label,
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.poppins(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87,
-                          height: 1.3,
+                      // Two-line slot so one-line labels don't make a shorter tile.
+                      SizedBox(
+                        height: 28,
+                        child: Center(
+                          child: Text(
+                            a.label,
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.poppins(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black87,
+                              height: 1.3,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -571,10 +592,17 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
         : trending
         ? "+${((second - first) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% ↑"
         : "-${((first - second) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% ↓";
-    final Color trendColor = trending
+    // Neutral grey when there's nothing yet (green read as "good news").
+    final Color trendColor = first == 0
+        ? Colors.grey.shade600
+        : trending
         ? Colors.green.shade600
         : Colors.red.shade400;
-    final Color trendBg = trending ? Colors.green.shade50 : Colors.red.shade50;
+    final Color trendBg = first == 0
+        ? Colors.grey.shade100
+        : trending
+        ? Colors.green.shade50
+        : Colors.red.shade50;
 
     final locale = Localizations.localeOf(context).toLanguageTag();
     final days = List.generate(
@@ -902,9 +930,13 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    _buildBannerPerk(AppLocalizations.of(context).trialPerkServices),
+                    _buildBannerPerk(
+                      AppLocalizations.of(context).trialPerkServices,
+                    ),
                     if (StoreRules.inAppPayments)
-                      _buildBannerPerk(AppLocalizations.of(context).trialPerkCommission),
+                      _buildBannerPerk(
+                        AppLocalizations.of(context).trialPerkCommission,
+                      ),
                     _buildBannerPerk(AppLocalizations.of(context).trialPerkAI),
                   ],
                 ),
@@ -1122,18 +1154,20 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      style: chunky(ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
+                      style: chunky(
+                        ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      )),
+                      ),
                     ),
                   ],
                 ),
