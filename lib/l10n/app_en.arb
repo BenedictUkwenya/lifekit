@@ -2420,5 +2420,6 @@
   "planChooseCount": "{selected} of {limit} selected",
   "@planChooseCount": {"placeholders":{"selected":{"type":"int"},"limit":{"type":"int"}}},
   "planChooseSave": "Save",
-  "planChooseSaved": "Done! Your live listings are updated."
+  "planChooseSaved": "Done! Your live listings are updated.",
+  "chatMarkedDone": "Marked as done! We will ask the client to confirm."
 }

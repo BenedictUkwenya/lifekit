@@ -5200,4 +5200,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get planChooseSaved => 'Готово! Активные объявления обновлены.';
+
+  @override
+  String get chatMarkedDone =>
+      'Отмечено как выполненное! Мы попросим клиента подтвердить.';
 }

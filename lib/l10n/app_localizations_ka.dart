@@ -5153,4 +5153,8 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get planChooseSaved => 'მზადაა! აქტიური განცხადებები განახლდა.';
+
+  @override
+  String get chatMarkedDone =>
+      'მონიშნულია შესრულებულად! კლიენტს დადასტურებას ვთხოვთ.';
 }

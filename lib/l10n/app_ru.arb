@@ -2585,5 +2585,6 @@
   "planChooseTitle": "Какие объявления оставить активными?",
   "planChooseCount": "Выбрано {selected} из {limit}",
   "planChooseSave": "Сохранить",
-  "planChooseSaved": "Готово! Активные объявления обновлены."
+  "planChooseSaved": "Готово! Активные объявления обновлены.",
+  "chatMarkedDone": "Отмечено как выполненное! Мы попросим клиента подтвердить."
 }

@@ -1287,7 +1287,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     try {
       await _apiService.completeBooking(bookingId);
       if (!mounted) return;
-      AppToast.info(context, 'Booking marked as done!');
+      AppToast.success(context, AppLocalizations.of(context).chatMarkedDone);
       _fetchMessages(isPolling: true); // refreshes booking status
     } catch (e) {
       if (!mounted) return;

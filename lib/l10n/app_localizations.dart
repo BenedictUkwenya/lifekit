@@ -9507,6 +9507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done! Your live listings are updated.'**
   String get planChooseSaved;
+
+  /// No description provided for @chatMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done! We will ask the client to confirm.'**
+  String get chatMarkedDone;
 }
 
 class _AppLocalizationsDelegate

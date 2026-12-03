@@ -5166,4 +5166,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planChooseSaved => 'Done! Your live listings are updated.';
+
+  @override
+  String get chatMarkedDone =>
+      'Marked as done! We will ask the client to confirm.';
 }

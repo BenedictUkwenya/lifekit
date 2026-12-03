@@ -2585,5 +2585,6 @@
   "planChooseTitle": "რომელი განცხადებები დარჩეს აქტიური?",
   "planChooseCount": "არჩეულია {selected} / {limit}",
   "planChooseSave": "შენახვა",
-  "planChooseSaved": "მზადაა! აქტიური განცხადებები განახლდა."
+  "planChooseSaved": "მზადაა! აქტიური განცხადებები განახლდა.",
+  "chatMarkedDone": "მონიშნულია შესრულებულად! კლიენტს დადასტურებას ვთხოვთ."
 }
