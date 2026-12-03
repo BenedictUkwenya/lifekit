@@ -43,6 +43,8 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
   bool isLoading = false;
   bool _isAdult = false;
   bool _showNameHint = false;
+  final TextEditingController _otpController = TextEditingController();
+  bool _otpError = false;
   StreamSubscription<AuthState>? _oauthSub;
 
   // Resend-code cooldown so people don't spam the button (backend rate-limits too).
@@ -64,6 +66,7 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
   void dispose() {
     _resendTimer?.cancel();
     _oauthSub?.cancel();
+    _otpController.dispose();
     super.dispose();
   }
 
@@ -122,12 +125,13 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
   // ── Use AppToast everywhere — no raw SnackBar ──
   void showError(dynamic e) {
     HapticFeedback.mediumImpact();
-    AppToast.error(context, appErrorMessage(context, e));
+    // Bottom: a top toast would cover the header's back button and step label.
+    AppToast.error(context, appErrorMessage(context, e), bottom: true);
   }
 
-  void showSuccess(String msg) => AppToast.success(context, msg);
+  void showSuccess(String msg) => AppToast.success(context, msg, bottom: true);
 
-  void showInfo(String msg) => AppToast.info(context, msg);
+  void showInfo(String msg) => AppToast.info(context, msg, bottom: true);
 
   Future<void> submitDetailsAndPass() async {
     setState(() => isLoading = true);
@@ -186,8 +190,16 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => isLoading = false);
-        showError(e);
+        setState(() {
+          isLoading = false;
+          _otpError = true;
+        });
+        _otpController.clear();
+        // Supabase's raw "Token has expired or is invalid" is English-only.
+        final raw = e.toString().toLowerCase();
+        showError(raw.contains('expired') || raw.contains('invalid')
+            ? AppLocalizations.of(context).otpInvalidOrExpired
+            : e);
       }
     }
   }
@@ -501,6 +513,14 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
                     color: AppColors.primary.withValues(alpha: 0.5),
                   ),
                 ),
+                errorPinTheme: base.copyDecorationWith(
+                  border: Border.all(color: Colors.red.shade400, width: 1.5),
+                ),
+                forceErrorState: _otpError,
+                controller: _otpController,
+                onChanged: (_) {
+                  if (_otpError) setState(() => _otpError = false);
+                },
                 hapticFeedbackType: HapticFeedbackType.lightImpact,
                 onCompleted: (pin) => verifyOtp(pin),
               ).fadeSlideIn(index: 1);
@@ -809,11 +829,11 @@ class _BaseAuthLayoutState extends State<_BaseAuthLayout>
     super.dispose();
   }
 
-  Widget _buildSliderContent(List<_AuthSlideData> slides) {
+  Widget _buildSliderContent(List<_AuthSlideData> slides, {bool showLogo = true}) {
     return Column(
       children: [
         const SizedBox(height: 4),
-        AnimatedBuilder(
+        if (showLogo) AnimatedBuilder(
           animation: _entryCtrl,
           builder: (_, child) => FadeTransition(
             opacity: _logoFade,
@@ -916,7 +936,13 @@ class _BaseAuthLayoutState extends State<_BaseAuthLayout>
     final slides = _buildSignupSlides(l10n);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final headerH = (constraints.maxHeight * 0.36).clamp(220.0, 280.0);
+        // Size from the full screen, not the space left above the keyboard:
+        // otherwise the header collapses and the logo overlaps the title.
+        // With the keyboard up, use a compact header without the logo.
+        final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+        final headerH = keyboardOpen
+            ? 172.0
+            : (MediaQuery.sizeOf(context).height * 0.36).clamp(220.0, 280.0);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -984,7 +1010,7 @@ class _BaseAuthLayoutState extends State<_BaseAuthLayout>
                           // logo + title / carousel
                           Expanded(
                             child: widget.currentStep == 1
-                                ? _buildSliderContent(slides)
+                                ? _buildSliderContent(slides, showLogo: !keyboardOpen)
                                 : Center(
                                     child: AnimatedBuilder(
                                       animation: _entryCtrl,
@@ -998,7 +1024,7 @@ class _BaseAuthLayoutState extends State<_BaseAuthLayout>
                                       child: Column(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Container(
+                                          if (!keyboardOpen) Container(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 20,
                                               vertical: 10,
@@ -1021,7 +1047,7 @@ class _BaseAuthLayoutState extends State<_BaseAuthLayout>
                                               height: 30,
                                             ),
                                           ),
-                                          const SizedBox(height: 14),
+                                          if (!keyboardOpen) const SizedBox(height: 14),
                                           Text(
                                             widget.title,
                                             textAlign: TextAlign.center,

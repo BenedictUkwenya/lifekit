@@ -937,7 +937,7 @@
   "back": "Назад",
   "next": "Далее",
   "skip": "Skip",
-  "search": "Search",
+  "search": "Поиск",
   "noResults": "Результаты не найдены.",
   "seeAll": "Смотреть все",
   "submit": "Отправить",
@@ -1035,7 +1035,7 @@
   "homeAIRecommended": "Recommended for You",
   "homeTrending": "Популярное",
   "homeNearYou": "около меня",
-  "searchServicesProviders": "Поисковые сервисы, провайдеры...",
+  "searchServicesProviders": "Поиск услуг",
   "myBookings": "Мои заказы",
   "rewards": "Вознаграждения",
   "explore": "Исследовать",
@@ -1256,13 +1256,13 @@
   "loginSlideCommunityTitle": "Ваше сообщество",
   "loginSlideCommunitySubtitle": "Посмотрите, что происходит в вашем кругу",
 
-  "signupSlideWelcomeSubtitle": "Ваш универсальный помощник в личностном росте",
-  "signupSlideHabitsTitle": "Сформируйте лучшие привычки",
-  "signupSlideHabitsSubtitle": "Отслеживайте цели, серии и ежедневный прогресс",
-  "signupSlideAITitle": "Коучинг на базе ИИ",
-  "signupSlideAISubtitle": "Персонализированные советы, которые помогают вам расти",
-  "signupSlideCommunityTitle": "Яркое сообщество",
-  "signupSlideCommunitySubtitle": "Общайтесь, делитесь и вдохновляйтесь вместе",
+  "signupSlideWelcomeSubtitle": "Местные услуги и занятия в Тбилиси — в одном приложении",
+  "signupSlideHabitsTitle": "Бронируйте проверенных мастеров",
+  "signupSlideHabitsSubtitle": "Туры, занятия, велнес и помощь по дому рядом с вами",
+  "signupSlideAITitle": "Знакомьтесь: Gracy, ваш ИИ-помощник",
+  "signupSlideAISubtitle": "Расскажите Gracy, что вам нужно, и найдите подходящее за секунды",
+  "signupSlideCommunityTitle": "Обменивайтесь навыками",
+  "signupSlideCommunitySubtitle": "Вступайте в сообщества и делитесь тем, что умеете",
 
   "homeHelloGreeting": "Привет, {name} 👋",
   "@homeHelloGreeting": {
@@ -2428,5 +2428,6 @@
   "listingHidden": "Скрыто",
   "listingChangesInReview": "Изменения на проверке",
   "listingSentForReview": "Сохранено. Опубликуется после одобрения LifeKit.",
-  "listingReport": "Пожаловаться на объявление"
+  "listingReport": "Пожаловаться на объявление",
+  "otpInvalidOrExpired": "Код неверный или устарел. Проверьте его или нажмите «Отправить снова»."
 }

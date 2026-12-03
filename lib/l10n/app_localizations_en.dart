@@ -362,7 +362,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNearYou => 'Near You';
 
   @override
-  String get searchServicesProviders => 'Search services, providers...';
+  String get searchServicesProviders => 'Search services';
 
   @override
   String get myBookings => 'My Bookings';
@@ -1024,28 +1024,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signupSlideWelcomeSubtitle =>
-      'Your all-in-one personal growth companion';
+      'Local services and activities in Tbilisi, all in one app';
 
   @override
-  String get signupSlideHabitsTitle => 'Build Better Habits';
+  String get signupSlideHabitsTitle => 'Book trusted locals';
 
   @override
   String get signupSlideHabitsSubtitle =>
-      'Track goals, streaks & daily progress';
+      'Tours, classes, wellness and home help near you';
 
   @override
-  String get signupSlideAITitle => 'AI-Powered Coaching';
+  String get signupSlideAITitle => 'Meet Gracy, your AI helper';
 
   @override
   String get signupSlideAISubtitle =>
-      'Personalized insights that help you grow';
+      'Tell Gracy what you need and get matched in seconds';
 
   @override
-  String get signupSlideCommunityTitle => 'Vibrant Community';
+  String get signupSlideCommunityTitle => 'Swap skills, meet people';
 
   @override
   String get signupSlideCommunitySubtitle =>
-      'Connect, share & stay inspired together';
+      'Join communities and share what you know';
 
   @override
   String homeHelloGreeting(String name) {
@@ -4561,4 +4561,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingReport => 'Report listing';
+
+  @override
+  String get otpInvalidOrExpired =>
+      'That code is wrong or has expired. Check it or tap Resend.';
 }

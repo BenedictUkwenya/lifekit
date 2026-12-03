@@ -52,7 +52,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get skip => 'Skip';
 
   @override
-  String get search => 'Search';
+  String get search => 'Поиск';
 
   @override
   String get noResults => 'Результаты не найдены.';
@@ -364,7 +364,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeNearYou => 'около меня';
 
   @override
-  String get searchServicesProviders => 'Поисковые сервисы, провайдеры...';
+  String get searchServicesProviders => 'Поиск услуг';
 
   @override
   String get myBookings => 'Мои заказы';
@@ -1032,28 +1032,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get signupSlideWelcomeSubtitle =>
-      'Ваш универсальный помощник в личностном росте';
+      'Местные услуги и занятия в Тбилиси — в одном приложении';
 
   @override
-  String get signupSlideHabitsTitle => 'Сформируйте лучшие привычки';
+  String get signupSlideHabitsTitle => 'Бронируйте проверенных мастеров';
 
   @override
   String get signupSlideHabitsSubtitle =>
-      'Отслеживайте цели, серии и ежедневный прогресс';
+      'Туры, занятия, велнес и помощь по дому рядом с вами';
 
   @override
-  String get signupSlideAITitle => 'Коучинг на базе ИИ';
+  String get signupSlideAITitle => 'Знакомьтесь: Gracy, ваш ИИ-помощник';
 
   @override
   String get signupSlideAISubtitle =>
-      'Персонализированные советы, которые помогают вам расти';
+      'Расскажите Gracy, что вам нужно, и найдите подходящее за секунды';
 
   @override
-  String get signupSlideCommunityTitle => 'Яркое сообщество';
+  String get signupSlideCommunityTitle => 'Обменивайтесь навыками';
 
   @override
   String get signupSlideCommunitySubtitle =>
-      'Общайтесь, делитесь и вдохновляйтесь вместе';
+      'Вступайте в сообщества и делитесь тем, что умеете';
 
   @override
   String homeHelloGreeting(String name) {
@@ -4576,4 +4576,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingReport => 'Пожаловаться на объявление';
+
+  @override
+  String get otpInvalidOrExpired =>
+      'Код неверный или устарел. Проверьте его или нажмите «Отправить снова».';
 }

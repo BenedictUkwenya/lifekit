@@ -340,7 +340,7 @@
   "homeNearYou": "Near You",
   "@homeNearYou": { "description": "Near you section header" },
 
-  "searchServicesProviders": "Search services, providers...",
+  "searchServicesProviders": "Search services",
   "@searchServicesProviders": { "description": "Home search hint" },
 
   "myBookings": "My Bookings",
@@ -959,25 +959,25 @@
   "loginSlideCommunitySubtitle": "See what's happening in your circle",
   "@loginSlideCommunitySubtitle": { "description": "Login slider slide 4 subtitle" },
 
-  "signupSlideWelcomeSubtitle": "Your all-in-one personal growth companion",
+  "signupSlideWelcomeSubtitle": "Local services and activities in Tbilisi, all in one app",
   "@signupSlideWelcomeSubtitle": { "description": "Signup slider slide 1 subtitle" },
 
-  "signupSlideHabitsTitle": "Build Better Habits",
+  "signupSlideHabitsTitle": "Book trusted locals",
   "@signupSlideHabitsTitle": { "description": "Signup slider slide 2 title" },
 
-  "signupSlideHabitsSubtitle": "Track goals, streaks & daily progress",
+  "signupSlideHabitsSubtitle": "Tours, classes, wellness and home help near you",
   "@signupSlideHabitsSubtitle": { "description": "Signup slider slide 2 subtitle" },
 
-  "signupSlideAITitle": "AI-Powered Coaching",
+  "signupSlideAITitle": "Meet Gracy, your AI helper",
   "@signupSlideAITitle": { "description": "Signup slider slide 3 title" },
 
-  "signupSlideAISubtitle": "Personalized insights that help you grow",
+  "signupSlideAISubtitle": "Tell Gracy what you need and get matched in seconds",
   "@signupSlideAISubtitle": { "description": "Signup slider slide 3 subtitle" },
 
-  "signupSlideCommunityTitle": "Vibrant Community",
+  "signupSlideCommunityTitle": "Swap skills, meet people",
   "@signupSlideCommunityTitle": { "description": "Signup slider slide 4 title" },
 
-  "signupSlideCommunitySubtitle": "Connect, share & stay inspired together",
+  "signupSlideCommunitySubtitle": "Join communities and share what you know",
   "@signupSlideCommunitySubtitle": { "description": "Signup slider slide 4 subtitle" },
 
   "homeHelloGreeting": "Hello {name} 👋",
@@ -2240,5 +2240,6 @@
   "listingHidden": "Hidden",
   "listingChangesInReview": "Changes in review",
   "listingSentForReview": "Saved. It goes live once LifeKit approves it.",
-  "listingReport": "Report listing"
+  "listingReport": "Report listing",
+  "otpInvalidOrExpired": "That code is wrong or has expired. Check it or tap Resend."
 }

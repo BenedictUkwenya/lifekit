@@ -775,7 +775,7 @@ abstract class AppLocalizations {
   /// Home search hint
   ///
   /// In en, this message translates to:
-  /// **'Search services, providers...'**
+  /// **'Search services'**
   String get searchServicesProviders;
 
   /// Quick action and settings label
@@ -2089,43 +2089,43 @@ abstract class AppLocalizations {
   /// Signup slider slide 1 subtitle
   ///
   /// In en, this message translates to:
-  /// **'Your all-in-one personal growth companion'**
+  /// **'Local services and activities in Tbilisi, all in one app'**
   String get signupSlideWelcomeSubtitle;
 
   /// Signup slider slide 2 title
   ///
   /// In en, this message translates to:
-  /// **'Build Better Habits'**
+  /// **'Book trusted locals'**
   String get signupSlideHabitsTitle;
 
   /// Signup slider slide 2 subtitle
   ///
   /// In en, this message translates to:
-  /// **'Track goals, streaks & daily progress'**
+  /// **'Tours, classes, wellness and home help near you'**
   String get signupSlideHabitsSubtitle;
 
   /// Signup slider slide 3 title
   ///
   /// In en, this message translates to:
-  /// **'AI-Powered Coaching'**
+  /// **'Meet Gracy, your AI helper'**
   String get signupSlideAITitle;
 
   /// Signup slider slide 3 subtitle
   ///
   /// In en, this message translates to:
-  /// **'Personalized insights that help you grow'**
+  /// **'Tell Gracy what you need and get matched in seconds'**
   String get signupSlideAISubtitle;
 
   /// Signup slider slide 4 title
   ///
   /// In en, this message translates to:
-  /// **'Vibrant Community'**
+  /// **'Swap skills, meet people'**
   String get signupSlideCommunityTitle;
 
   /// Signup slider slide 4 subtitle
   ///
   /// In en, this message translates to:
-  /// **'Connect, share & stay inspired together'**
+  /// **'Join communities and share what you know'**
   String get signupSlideCommunitySubtitle;
 
   /// Greeting on the home screen with the user's first name
@@ -8565,6 +8565,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report listing'**
   String get listingReport;
+
+  /// No description provided for @otpInvalidOrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong or has expired. Check it or tap Resend.'**
+  String get otpInvalidOrExpired;
 }
 
 class _AppLocalizationsDelegate

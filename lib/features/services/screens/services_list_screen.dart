@@ -526,18 +526,14 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                   constraints: const BoxConstraints(minHeight: 140),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [
-                        Color(0xFF1A1A2E),
-                        Color(0xFF16213E),
-                        Color(0xFF0F3460),
-                      ],
+                      colors: [AppColors.primary, AppColors.primaryBright],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(22),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF0F3460).withOpacity(0.4),
+                        color: AppColors.primary.withValues(alpha: 0.35),
                         blurRadius: 18,
                         offset: const Offset(0, 6),
                       ),
@@ -566,7 +562,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                           height: 80,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: AppColors.primary.withOpacity(0.18),
+                            color: Colors.white.withOpacity(0.08),
                           ),
                         ),
                       ),
@@ -584,10 +580,10 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.primary.withOpacity(0.35),
+                                    color: Colors.white.withOpacity(0.18),
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
-                                      color: AppColors.primary.withOpacity(0.5),
+                                      color: Colors.white.withOpacity(0.35),
                                     ),
                                   ),
                                   child: Text(

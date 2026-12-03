@@ -51,7 +51,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get skip => 'გამოტოვება';
 
   @override
-  String get search => 'ძებნა ';
+  String get search => 'ძებნა';
 
   @override
   String get noResults => 'შედეგების გარეშე.';
@@ -368,7 +368,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get homeNearYou => 'თქვენთან ახლოს';
 
   @override
-  String get searchServicesProviders => 'სერვისების, პროვაიდერების ძებნა...';
+  String get searchServicesProviders => 'სერვისების ძებნა';
 
   @override
   String get myBookings => 'ჩემი ჯავშნები';
@@ -1032,28 +1032,28 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get signupSlideWelcomeSubtitle =>
-      'შენი ყოვლისმომცველი პირადი განვითარების თანამგზავრი';
+      'ადგილობრივი სერვისები და აქტივობები თბილისში — ერთ აპში';
 
   @override
-  String get signupSlideHabitsTitle => 'შექმენი უკეთესი ჩვევები';
+  String get signupSlideHabitsTitle => 'დაჯავშნე სანდო სპეციალისტები';
 
   @override
   String get signupSlideHabitsSubtitle =>
-      'თვალი ადევნე მიზნებს, სერიებსა და ყოველდღიურ პროგრესს';
+      'ტურები, კურსები, ველნესი და სახლის მომსახურება შენს ახლოს';
 
   @override
-  String get signupSlideAITitle => 'AI-ზე დაფუძნებული კოუჩინგი';
+  String get signupSlideAITitle => 'გაიცანი Gracy, შენი AI ასისტენტი';
 
   @override
   String get signupSlideAISubtitle =>
-      'პერსონალიზებული შეხედულებები, რომლებიც გეხმარება ზრდაში';
+      'უთხარი Gracy-ს, რა გჭირდება, და წამებში იპოვე შესაფერისი';
 
   @override
-  String get signupSlideCommunityTitle => 'მხიარული თემი';
+  String get signupSlideCommunityTitle => 'გაცვალე უნარები, გაიცანი ხალხი';
 
   @override
   String get signupSlideCommunitySubtitle =>
-      'დაუკავშირდი, გაუზიარე და დარჩი შთაგონებული ერთად';
+      'შეუერთდი თემებს და გაუზიარე შენი ცოდნა';
 
   @override
   String homeHelloGreeting(String name) {
@@ -4574,4 +4574,8 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get listingReport => 'განცხადებაზე ჩივილი';
+
+  @override
+  String get otpInvalidOrExpired =>
+      'კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“.';
 }

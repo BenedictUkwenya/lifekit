@@ -937,7 +937,7 @@
   "back": "უკან",
   "next": "Next",
   "skip": "გამოტოვება",
-  "search": "ძებნა ",
+  "search": "ძებნა",
   "noResults": "შედეგების გარეშე.",
   "seeAll": "ყველას ნახვა",
   "submit": "გაგზავნა",
@@ -1035,7 +1035,7 @@
   "homeAIRecommended": "რეკომენდებულია თქვენთვის",
   "homeTrending": "ტრენდული",
   "homeNearYou": "თქვენთან ახლოს",
-  "searchServicesProviders": "სერვისების, პროვაიდერების ძებნა...",
+  "searchServicesProviders": "სერვისების ძებნა",
   "myBookings": "ჩემი ჯავშნები",
   "rewards": "ქულები",
   "explore": "დათვალიერება",
@@ -1256,13 +1256,13 @@
   "loginSlideCommunityTitle": "შენი თემი",
   "loginSlideCommunitySubtitle": "ნახე რა ხდება შენს წრეში",
 
-  "signupSlideWelcomeSubtitle": "შენი ყოვლისმომცველი პირადი განვითარების თანამგზავრი",
-  "signupSlideHabitsTitle": "შექმენი უკეთესი ჩვევები",
-  "signupSlideHabitsSubtitle": "თვალი ადევნე მიზნებს, სერიებსა და ყოველდღიურ პროგრესს",
-  "signupSlideAITitle": "AI-ზე დაფუძნებული კოუჩინგი",
-  "signupSlideAISubtitle": "პერსონალიზებული შეხედულებები, რომლებიც გეხმარება ზრდაში",
-  "signupSlideCommunityTitle": "მხიარული თემი",
-  "signupSlideCommunitySubtitle": "დაუკავშირდი, გაუზიარე და დარჩი შთაგონებული ერთად",
+  "signupSlideWelcomeSubtitle": "ადგილობრივი სერვისები და აქტივობები თბილისში — ერთ აპში",
+  "signupSlideHabitsTitle": "დაჯავშნე სანდო სპეციალისტები",
+  "signupSlideHabitsSubtitle": "ტურები, კურსები, ველნესი და სახლის მომსახურება შენს ახლოს",
+  "signupSlideAITitle": "გაიცანი Gracy, შენი AI ასისტენტი",
+  "signupSlideAISubtitle": "უთხარი Gracy-ს, რა გჭირდება, და წამებში იპოვე შესაფერისი",
+  "signupSlideCommunityTitle": "გაცვალე უნარები, გაიცანი ხალხი",
+  "signupSlideCommunitySubtitle": "შეუერთდი თემებს და გაუზიარე შენი ცოდნა",
 
   "homeHelloGreeting": "გამარჯობა {name} 👋",
   "@homeHelloGreeting": {
@@ -2428,5 +2428,6 @@
   "listingHidden": "დამალულია",
   "listingChangesInReview": "ცვლილებები განხილვაშია",
   "listingSentForReview": "შენახულია. გამოქვეყნდება LifeKit-ის დამტკიცების შემდეგ.",
-  "listingReport": "განცხადებაზე ჩივილი"
+  "listingReport": "განცხადებაზე ჩივილი",
+  "otpInvalidOrExpired": "კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“."
 }

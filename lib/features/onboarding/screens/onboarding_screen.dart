@@ -142,7 +142,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           height: 7,
                           width: active ? 28 : 7,
                           decoration: BoxDecoration(
-                            color: active ? tint : Colors.grey.shade300,
+                            color: active ? AppColors.primary : Colors.grey.shade300,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         );

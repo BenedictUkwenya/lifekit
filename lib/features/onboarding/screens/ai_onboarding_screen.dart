@@ -101,14 +101,19 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
       elevation: 0,
       surfaceTintColor: Colors.white,
       centerTitle: true,
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios_new,
-          color: Colors.black87,
-          size: 18,
-        ),
-        onPressed: () => _goHome(),
-      ),
+      // Nothing sits behind this screen after sign-up (Skip goes home), so a
+      // back arrow only appears on the plan, to return to the form.
+      automaticallyImplyLeading: false,
+      leading: _planData == null
+          ? null
+          : IconButton(
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                color: Colors.black87,
+                size: 18,
+              ),
+              onPressed: () => setState(() => _planData = null),
+            ),
       title: Text(
         AppLocalizations.of(context).aiObTitle,
         style: GoogleFonts.poppins(
@@ -180,7 +185,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
             height: 160,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [AppColors.primary, Color(0xFF7C3AED)],
+                colors: [AppColors.primary, AppColors.primaryBright],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -416,7 +421,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
             height: 130,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [AppColors.primary, Color(0xFF7C3AED)],
+                colors: [AppColors.primary, AppColors.primaryBright],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -558,7 +563,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
                   height: 36,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [AppColors.primary, Color(0xFF7C3AED)],
+                      colors: [AppColors.primary, AppColors.primaryBright],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -643,14 +648,14 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
                               style: GoogleFonts.poppins(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF7C3AED),
+                                color: AppColors.primary,
                               ),
                             ),
                             const SizedBox(width: 4),
                             const Icon(
                               Icons.arrow_forward_rounded,
                               size: 14,
-                              color: Color(0xFF7C3AED),
+                              color: AppColors.primary,
                             ),
                           ],
                         ),
@@ -708,7 +713,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: isNew
-                      ? const Color(0xFF7C3AED).withOpacity(0.25)
+                      ? AppColors.primary.withOpacity(0.25)
                       : AppColors.primary.withOpacity(0.2),
                 ),
                 boxShadow: [
@@ -724,7 +729,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
                 children: [
                   Icon(
                     isNew ? Icons.add_circle_rounded : Icons.group_rounded,
-                    color: isNew ? const Color(0xFF7C3AED) : AppColors.primary,
+                    color: isNew ? AppColors.primary : AppColors.primary,
                     size: 20,
                   ),
                   const SizedBox(width: 10),

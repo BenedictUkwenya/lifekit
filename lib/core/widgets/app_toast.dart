@@ -12,16 +12,18 @@ enum _ToastType { success, error, info }
 class AppToast {
   static OverlayEntry? _current;
 
-  static void success(BuildContext context, String message) =>
-      _show(context, message, _ToastType.success);
+  /// [bottom] places the toast above the keyboard/bottom edge instead of the
+  /// top, for screens whose header holds controls (e.g. the sign-up back button).
+  static void success(BuildContext context, String message, {bool bottom = false}) =>
+      _show(context, message, _ToastType.success, bottom);
 
-  static void error(BuildContext context, String message) =>
-      _show(context, message, _ToastType.error);
+  static void error(BuildContext context, String message, {bool bottom = false}) =>
+      _show(context, message, _ToastType.error, bottom);
 
-  static void info(BuildContext context, String message) =>
-      _show(context, message, _ToastType.info);
+  static void info(BuildContext context, String message, {bool bottom = false}) =>
+      _show(context, message, _ToastType.info, bottom);
 
-  static void _show(BuildContext context, String message, _ToastType type) {
+  static void _show(BuildContext context, String message, _ToastType type, bool bottom) {
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) return;
 
@@ -35,6 +37,7 @@ class AppToast {
       builder: (_) => _ToastWidget(
         message: message,
         type: type,
+        bottom: bottom,
         onDismiss: () {
           if (_current == entry) _current = null;
           if (entry.mounted) entry.remove();
@@ -49,11 +52,13 @@ class AppToast {
 class _ToastWidget extends StatefulWidget {
   final String message;
   final _ToastType type;
+  final bool bottom;
   final VoidCallback onDismiss;
 
   const _ToastWidget({
     required this.message,
     required this.type,
+    this.bottom = false,
     required this.onDismiss,
   });
 
@@ -99,21 +104,28 @@ class _ToastWidgetState extends State<_ToastWidget>
   Widget build(BuildContext context) {
     final cfg = _toastConfig(widget.type);
 
+    final mq = MediaQuery.of(context);
+    // Slide/drag direction flips for bottom toasts (enter from below, swipe down).
+    final dir = widget.bottom ? -1.0 : 1.0;
     return Positioned(
-      top: MediaQuery.of(context).padding.top + 12,
+      top: widget.bottom ? null : mq.padding.top + 12,
+      bottom: widget.bottom
+          ? mq.viewInsets.bottom + mq.padding.bottom + 16
+          : null,
       left: 16,
       right: 16,
       child: AnimatedBuilder(
         animation: _ctrl,
         builder: (_, child) => Transform.translate(
-          offset: Offset(0, _slide.value + _drag),
+          offset: Offset(0, dir * (_slide.value + _drag)),
           child: Opacity(opacity: _fade.value.clamp(0.0, 1.0), child: child),
         ),
         child: GestureDetector(
           onTap: _dismiss,
           onVerticalDragUpdate: (d) {
-            if (d.delta.dy < 0 || _drag < 0) {
-              setState(() => _drag = (_drag + d.delta.dy).clamp(-80.0, 0.0));
+            final dy = dir * d.delta.dy;
+            if (dy < 0 || _drag < 0) {
+              setState(() => _drag = (_drag + dy).clamp(-80.0, 0.0));
             }
           },
           onVerticalDragEnd: (_) {
