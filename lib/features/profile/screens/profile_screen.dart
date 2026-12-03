@@ -308,7 +308,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
 
     final String name = profile!['full_name'] ?? 'User';
-    final String bio = profile!['bio'] ?? l10n.profileNoBio;
+    final String rawBio = (profile!['bio'] ?? '').toString().trim();
+    final String bio = rawBio.isNotEmpty ? rawBio : l10n.profileNoBio;
     final String? pic = profile!['profile_picture_url'];
     final String tierKey = (profile!['subscription_tier'] ?? 'free')
         .toString()
@@ -640,19 +641,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           child: Stack(
                             children: [
+                              // A freshly uploaded photo takes a few seconds
+                              // to load: show the person icon and a spinner
+                              // instead of an empty circle, and the icon if
+                              // the image fails.
                               CircleAvatar(
                                 radius: 32,
                                 backgroundColor: Colors.grey[100],
-                                backgroundImage: pic != null
-                                    ? CachedNetworkImageProvider(pic)
-                                    : null,
-                                child: pic == null
+                                child: (pic == null || pic.isEmpty)
                                     ? const Icon(
                                         Icons.person,
                                         color: Colors.grey,
                                         size: 30,
                                       )
-                                    : null,
+                                    : ClipOval(
+                                        child: CachedNetworkImage(
+                                          imageUrl: pic,
+                                          width: 64,
+                                          height: 64,
+                                          fit: BoxFit.cover,
+                                          placeholder: (_, _) => const Stack(
+                                            alignment: Alignment.center,
+                                            children: [
+                                              Icon(Icons.person,
+                                                  color: Colors.grey, size: 30),
+                                              SizedBox(
+                                                width: 60,
+                                                height: 60,
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                  color: AppColors.primary,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          errorWidget: (_, _, _) => const Icon(
+                                            Icons.person,
+                                            color: Colors.grey,
+                                            size: 30,
+                                          ),
+                                        ),
+                                      ),
                               ),
                               Positioned(
                                 bottom: 0,

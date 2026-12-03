@@ -526,6 +526,17 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Re-reads the profile (served from cache unless an edit invalidated it).
+  Future<void> _refreshProfile() async {
+    try {
+      final data = await _apiService.getUserProfile();
+      final p = data['profile'];
+      if (mounted && p is Map<String, dynamic>) setState(() => userProfile = p);
+    } catch (_) {
+      // Keep the header as it is; the next full refresh will retry.
+    }
+  }
+
   Future<void> _fetchAllData() async {
     try {
       final results = await Future.wait([
@@ -980,6 +991,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           }
                         });
                         _fetchCounts();
+                        // Home stays alive in the IndexedStack, so a photo or
+                        // name changed on Profile never reached the header.
+                        if (i == 0) _refreshProfile();
                         // Re-trigger AI greeting every time user returns to home
                         if (i == 0) {
                           Future.delayed(
