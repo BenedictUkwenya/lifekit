@@ -402,7 +402,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 AppLocalizations.of(context).profileFoundingMember,
                                 bg: const Color(0xFFFBBF24),
                                 fg: const Color(0xFF5B3A00),
-                                icon: Icons.star_rounded,
                               ),
                           ],
                         ),
@@ -820,40 +819,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 else
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
+                  // Light card: the burgundy hero above already carries the
+                  // brand colour; two heavy blocks in a row felt crowded.
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF89273B), Color(0xFFA03348)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF89273B).withOpacity(0.3),
-                        blurRadius: 15,
-                        offset: const Offset(0, 8),
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
                       ),
                     ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        l10n.profileBusinessTools,
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4),
+                        child: Text(
+                          l10n.profileBusinessTools,
+                          style: GoogleFonts.poppins(
+                            color: AppColors.textDark,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 14),
 
-                      // FLEXIBLE GRID LAYOUT
-                      Wrap(
-                        spacing: 20, // Horizontal space
-                        runSpacing: 20, // Vertical space
-                        alignment: WrapAlignment.start,
+                      // Even 4-column grid: labels get the full cell width,
+                      // so words no longer break mid-way ("Dashboar-d").
+                      GridView.count(
+                        crossAxisCount: 4,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        mainAxisSpacing: 8,
+                        crossAxisSpacing: 4,
+                        childAspectRatio: 0.78,
                         children: [
                           _buildToolItem(
                             Icons.dashboard_outlined,
@@ -928,20 +932,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 builder: (_) => const VerificationCenterScreen(),
                               ),
                             ),
-                          ),
-                          _buildToolItem(
-                            Icons.edit_outlined,
-                            l10n.profileEdit,
-                            () async {
-                              await Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) =>
-                                      EditProfileScreen(profile: profile!),
-                                ),
-                              );
-                              _fetchProfile(forceRefresh: true);
-                            },
                           ),
                         ],
                       ),
@@ -1263,35 +1253,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildToolItem(IconData icon, String label, VoidCallback onTap) {
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
       child: Column(
         children: [
           Container(
-            width: 55,
-            height: 55,
+            width: 52,
+            height: 52,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
-            ),
-            child: Icon(icon, color: Colors.white, size: 26),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: 60,
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              // Two lines: one line cut every label ("Dashboa…", "Verificati…").
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                color: Colors.white.withOpacity(0.9),
-                fontSize: 10.5,
-                height: 1.2,
-                fontWeight: FontWeight.w500,
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.primary.withValues(alpha: 0.10),
+                  AppColors.primaryBright.withValues(alpha: 0.16),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Icon(icon, color: AppColors.primary, size: 24),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+              color: AppColors.textDark,
+              fontSize: 10.5,
+              height: 1.2,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],

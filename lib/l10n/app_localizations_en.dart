@@ -1337,7 +1337,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpFaqCancelAnswer =>
-      'Go to the bookings tab, select the active booking, and click the \'Cancel\' button.';
+      'Open Bookings, tap the booking and choose Cancel. Cancelling inside the free cancellation window costs nothing; later cancellations follow the provider\'s rules shown on the booking.';
 
   @override
   String get helpFaqRefundQuestion => 'How do refunds work?';
@@ -1758,7 +1758,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookServiceType => 'Service Type';
 
   @override
-  String get bookTypeDefault => 'Default';
+  String get bookTypeDefault => 'As listed';
 
   @override
   String get bookTypeHome => 'Home';
@@ -4677,4 +4677,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerIntroContinue => 'Continue';
+
+  @override
+  String get serviceNewTitle => 'New service';
+
+  @override
+  String serviceEditsRemaining(int remaining, int max) {
+    return 'Edits left: $remaining of $max';
+  }
+
+  @override
+  String servicesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '1 service',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trialDaysLeftShort => 'days left';
+
+  @override
+  String get helpHeroTitle => 'How can we help?';
+
+  @override
+  String get helpHeroSubtitle =>
+      'Find a quick answer below, or write to our team. We usually reply within a day.';
+
+  @override
+  String get helpFaqTitle => 'Common questions';
+
+  @override
+  String get helpFaqPayQuestion => 'How do I pay for a service?';
+
+  @override
+  String get helpFaqPayAnswer =>
+      'For now you pay the provider directly, in cash or by card, when you meet. LifeKit doesn\'t take payments in the app yet, so never send money in advance to anyone asking in chat.';
+
+  @override
+  String get helpFaqProviderQuestion => 'How do I offer my services?';
+
+  @override
+  String get helpFaqProviderAnswer =>
+      'Go to Profile and tap Become a provider. Add your first service with photos, a clear description and a price in lari, then set your weekly availability so customers can book you.';
+
+  @override
+  String get helpFaqVerifyQuestion => 'What does the verified badge mean?';
+
+  @override
+  String get helpFaqVerifyAnswer =>
+      'A verified provider has confirmed their identity with LifeKit. Providers can start verification from Profile → Business Tools → Verification.';
+
+  @override
+  String get helpFaqSafetyQuestion => 'Something went wrong. What should I do?';
+
+  @override
+  String get helpFaqSafetyAnswer =>
+      'Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you\'re ever in danger, call 112 first.';
 }

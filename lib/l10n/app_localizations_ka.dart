@@ -1342,7 +1342,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get helpFaqCancelAnswer =>
-      'გადადით ჯავშნების ჩანართზე, აირჩიეთ აქტიური ჯავშანი და დააწკაპუნეთ ღილაკზე „გაუქმება“.';
+      'გახსენით ჯავშნები, აირჩიეთ ჯავშანი და დააჭირეთ გაუქმებას. უფასო გაუქმების ვადაში გაუქმება არაფერი ღირს; შემდგომ გაუქმებაზე ვრცელდება პროვაიდერის წესები, რომლებიც ჯავშანზეა მითითებული.';
 
   @override
   String get helpFaqRefundQuestion => 'როგორ მუშაობს თანხის დაბრუნება?';
@@ -1766,7 +1766,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookServiceType => 'სერვისის ტიპი';
 
   @override
-  String get bookTypeDefault => 'ნაგულისხმევი';
+  String get bookTypeDefault => 'როგორც აღწერილია';
 
   @override
   String get bookTypeHome => 'სახლი';
@@ -4673,4 +4673,58 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get providerIntroContinue => 'გაგრძელება';
+
+  @override
+  String get serviceNewTitle => 'ახალი სერვისი';
+
+  @override
+  String serviceEditsRemaining(int remaining, int max) {
+    return 'დარჩენილი რედაქტირება: $remaining / $max';
+  }
+
+  @override
+  String servicesCount(int count) {
+    return '$count სერვისი';
+  }
+
+  @override
+  String get trialDaysLeftShort => 'დღე დარჩა';
+
+  @override
+  String get helpHeroTitle => 'როგორ დაგეხმაროთ?';
+
+  @override
+  String get helpHeroSubtitle =>
+      'იპოვეთ სწრაფი პასუხი ქვემოთ ან მოგვწერეთ. ჩვეულებრივ ერთ დღეში გპასუხობთ.';
+
+  @override
+  String get helpFaqTitle => 'ხშირი კითხვები';
+
+  @override
+  String get helpFaqPayQuestion => 'როგორ გადავიხადო სერვისის საფასური?';
+
+  @override
+  String get helpFaqPayAnswer =>
+      'ამჟამად თანხას პირდაპირ პროვაიდერს უხდით, ნაღდად ან ბარათით, შეხვედრისას. LifeKit აპში ჯერ გადახდებს არ იღებს, ამიტომ არასოდეს გადარიცხოთ თანხა წინასწარ ჩატში მთხოვნელისთვის.';
+
+  @override
+  String get helpFaqProviderQuestion => 'როგორ შევთავაზო ჩემი სერვისები?';
+
+  @override
+  String get helpFaqProviderAnswer =>
+      'გადადით პროფილზე და დააჭირეთ „გახდი პროვაიდერი“. დაამატეთ პირველი სერვისი ფოტოებით, მკაფიო აღწერით და ფასით ლარში, შემდეგ მიუთითეთ კვირის განრიგი, რომ კლიენტებმა შეძლონ დაჯავშნა.';
+
+  @override
+  String get helpFaqVerifyQuestion => 'რას ნიშნავს ვერიფიკაციის ნიშანი?';
+
+  @override
+  String get helpFaqVerifyAnswer =>
+      'ვერიფიცირებულმა პროვაიდერმა LifeKit-თან დაადასტურა თავისი ვინაობა. პროვაიდერებს ვერიფიკაციის დაწყება შეუძლიათ: პროფილი → ბიზნეს ინსტრუმენტები → ვერიფიკაცია.';
+
+  @override
+  String get helpFaqSafetyQuestion => 'რაღაც არასწორად წავიდა. რა გავაკეთო?';
+
+  @override
+  String get helpFaqSafetyAnswer =>
+      'გახსენით ჯავშანი და შეატყობინეთ პრობლემის შესახებ, ან დაუკავშირდით მხარდაჭერას აქ. ასევე შეგიძლიათ მომხმარებლის დაბლოკვა მისი პროფილიდან. საფრთხის შემთხვევაში ჯერ დარეკეთ 112-ზე.';
 }

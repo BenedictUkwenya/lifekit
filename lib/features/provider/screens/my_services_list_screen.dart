@@ -577,7 +577,7 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              "${myServices.length} ${myServices.length == 1 ? 'Service' : 'Services'}",
+                              AppLocalizations.of(context).servicesCount(myServices.length),
                               style: GoogleFonts.poppins(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -721,14 +721,14 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF1E1B4B), Color(0xFF4C1D95)],
+              colors: [Color(0xFF2B0B14), Color(0xFF6B1F33)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: Color(0xFF4C1D95),
+                color: Color(0xFF6B1F33),
                 blurRadius: 20,
                 offset: Offset(0, 8),
               ),
@@ -896,7 +896,7 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: isHigh
-                    ? [AppColors.primary, const Color(0xFF7C3AED)]
+                    ? [AppColors.primary, AppColors.primaryBright]
                     : [Colors.grey.shade300, Colors.grey.shade200],
               ),
               borderRadius: const BorderRadius.vertical(

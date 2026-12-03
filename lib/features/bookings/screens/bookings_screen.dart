@@ -24,9 +24,12 @@ import '../../home/screens/chat_detail_screen.dart';
 import '../../services/screens/skill_swap_screens.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/booking_status.dart';
+import '../../services/screens/all_categories_screen.dart';
 
 class BookingsScreen extends StatefulWidget {
-  const BookingsScreen({super.key});
+  /// 0 = my bookings, 1 = client requests, 2 = swaps.
+  final int initialTab;
+  const BookingsScreen({super.key, this.initialTab = 0});
 
   @override
   State<BookingsScreen> createState() => _BookingsScreenState();
@@ -55,7 +58,11 @@ class _BookingsScreenState extends State<BookingsScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(
+      length: 3,
+      vsync: this,
+      initialIndex: widget.initialTab.clamp(0, 2),
+    );
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
@@ -326,7 +333,15 @@ class _BookingsScreenState extends State<BookingsScreen>
       },
       color: AppColors.primary,
       child: clientBookings.isEmpty
-          ? _buildEmptyState(l10n.bookingsNoneYet)
+          // Not a dead end: lead to something bookable.
+          ? _buildEmptyState(
+              l10n.bookingsNoneYet,
+              actionLabel: l10n.cartBrowseServices,
+              onAction: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+              ),
+            )
           : SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               physics: const AlwaysScrollableScrollPhysics(),
@@ -639,12 +654,18 @@ class _BookingsScreenState extends State<BookingsScreen>
     return pill;
   }
 
-  Widget _buildEmptyState(String message) {
+  Widget _buildEmptyState(String message, {String? actionLabel, VoidCallback? onAction}) {
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
         SizedBox(height: MediaQuery.of(context).size.height * 0.12),
-        EmptyState(icon: Icons.event_available_rounded, title: message, anim: AppAnim.emptyBox),
+        EmptyState(
+          icon: Icons.event_available_rounded,
+          title: message,
+          anim: AppAnim.emptyBox,
+          actionLabel: actionLabel,
+          onAction: onAction,
+        ),
       ],
     );
   }

@@ -294,6 +294,9 @@ class _SelectSubCategoryScreenState extends State<SelectSubCategoryScreen> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // A–Z headings only help in long lists; with a
+                          // handful of options each letter held one row.
+                          if (groupedData.values.fold<int>(0, (n, l) => n + l.length) > 12)
                           Padding(
                             padding: const EdgeInsets.only(
                               bottom: 8,
@@ -310,7 +313,7 @@ class _SelectSubCategoryScreenState extends State<SelectSubCategoryScreen> {
                             ),
                           ),
                           Container(
-                            margin: const EdgeInsets.only(bottom: 16),
+                            margin: const EdgeInsets.only(bottom: 10),
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20),

@@ -46,7 +46,7 @@ class EmptyState extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     AppColors.primary.withValues(alpha: 0.12),
-                    const Color(0xFF7C3AED).withValues(alpha: 0.10),
+                    AppColors.primaryBright.withValues(alpha: 0.10),
                   ],
                 ),
               ),

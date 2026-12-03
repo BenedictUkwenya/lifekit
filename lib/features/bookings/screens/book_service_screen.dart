@@ -148,6 +148,16 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
           List rawBookings = jsonDecode(results[1].body)['schedule'] ?? [];
           _existingBookings = List<Map<String, dynamic>>.from(rawBookings);
 
+          // Today is preselected; if the provider is off today, start on
+          // their next working day instead of a highlighted dead date.
+          if (_selectedDay != null && !_isDayAvailable(_selectedDay!)) {
+            final next = _findNextAvailableDate(_selectedDay!);
+            if (next != null) {
+              _selectedDay = next;
+              _focusedDay = next;
+            }
+          }
+
           _isLoadingAvailability = false;
         });
       }
@@ -214,7 +224,8 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
             ? null
             : SnackBarAction(
                 label: l10n.bookUseNext,
-                textColor: AppColors.primary,
+                // Readable on the dark snackbar (burgundy was near-invisible).
+                textColor: Colors.white,
                 onPressed: () {
                   setState(() {
                     _selectedDay = nextAvailable;
@@ -902,7 +913,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                 _buildTypeOption(
                   "Default",
                   AppLocalizations.of(context)!.bookTypeDefault,
-                  Icons.settings,
+                  Icons.storefront_rounded,
                 ),
                 _buildTypeOption(
                   "Home",
@@ -1568,41 +1579,6 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
 
                   const SizedBox(height: 24),
 
-                  // 3. RELATED SERVICES
-                  if (!_isLoadingRelated && _relatedServices.isNotEmpty) ...[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          l10n.bookMoreServices,
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 15,
-                            color: Colors.black87,
-                          ),
-                        ),
-                        Text(
-                          l10n.seeAll,
-                          style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: _relatedServices.map((service) {
-                          return _buildRelatedCard(service);
-                        }).toList(),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
-
                   // 4. SERVICE TYPE
                   GestureDetector(
                     onTap: _showServiceTypeModal,
@@ -1625,7 +1601,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                           Row(
                             children: [
                               Icon(
-                                Icons.settings_outlined,
+                                Icons.place_outlined,
                                 color: AppColors.primary,
                                 size: 20,
                               ),
@@ -1818,6 +1794,29 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 28),
+                  // RELATED SERVICES (after the form, so it doesn't split the booking fields)
+                  if (!_isLoadingRelated && _relatedServices.isNotEmpty) ...[
+                    Text(
+                      l10n.bookMoreServices,
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: _relatedServices.map((service) {
+                          return _buildRelatedCard(service);
+                        }).toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+
                   const SizedBox(height: 100),
                 ],
               ),

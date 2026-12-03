@@ -330,7 +330,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
             padding: const EdgeInsets.all(4),
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(colors: [AppColors.primary, Color(0xFF7C3AED)]),
+              gradient: LinearGradient(colors: [AppColors.primary, AppColors.primaryBright]),
             ),
             child: const _GracyAvatar(size: 84),
           ).popIn(),
@@ -481,7 +481,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
     }
     return CircleAvatar(
       radius: 15,
-      backgroundColor: const Color(0xFF7C3AED),
+      backgroundColor: AppColors.primaryBright,
       child: Text(_userInitial,
           style: GoogleFonts.poppins(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
     );
@@ -792,7 +792,7 @@ class _BouncingDots extends StatelessWidget {
           width: 8,
           height: 8,
           decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [AppColors.primary, Color(0xFF7C3AED)]),
+            gradient: LinearGradient(colors: [AppColors.primary, AppColors.primaryBright]),
             shape: BoxShape.circle,
           ),
         )

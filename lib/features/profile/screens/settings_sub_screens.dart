@@ -7,6 +7,7 @@ import '../../../core/utils/error_handler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/push_service.dart';
@@ -261,9 +262,17 @@ class _SecurityScreenState extends State<SecurityScreen> {
               ),
               child: Column(
                 children: [
-                  const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.block_rounded),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    leading: Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(Icons.block_rounded, color: AppColors.primary, size: 20),
+                    ),
                     title: Text(
                       l10n.blockedUsersTitle,
                       style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
@@ -288,19 +297,23 @@ class _SecurityScreenState extends State<SecurityScreen> {
             SizedBox(
               width: double.infinity,
               height: 50,
-              child: ElevatedButton(
+              // Outlined, not a solid red slab: still clearly a danger action,
+              // but no longer the loudest thing on the page.
+              child: OutlinedButton.icon(
                 onPressed: _confirmDeleteAccount,
-                style: chunky(ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                )),
-                child: Text(
+                icon: Icon(Icons.delete_outline_rounded, color: Colors.red.shade600, size: 20),
+                label: Text(
                   l10n.securityDeleteAccount,
                   style: GoogleFonts.poppins(
-                    color: Colors.white,
+                    color: Colors.red.shade600,
                     fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.red.shade200),
+                  backgroundColor: Colors.red.withValues(alpha: 0.04),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
                 ),
               ),
@@ -933,170 +946,266 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
         elevation: 0,
         leading: const BackButton(color: Colors.black),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _openCreateTicketSheet,
-        backgroundColor: AppColors.primary,
-        child: const Icon(Icons.support_agent, color: Colors.white),
-      ),
       body: _isLoading
           ? const Center(child: LifeKitLoader())
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               children: [
-                Text(
-                  l10n.helpMyTickets,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey[700],
+                _buildHelpHero(l10n),
+                const SizedBox(height: 26),
+                _buildHelpSectionTitle(l10n.helpFaqTitle),
+                const SizedBox(height: 12),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      _buildFaqItem(Icons.event_busy_rounded, l10n.helpFaqCancelQuestion, l10n.helpFaqCancelAnswer),
+                      _faqDivider(),
+                      _buildFaqItem(Icons.payments_outlined, l10n.helpFaqPayQuestion, l10n.helpFaqPayAnswer),
+                      _faqDivider(),
+                      _buildFaqItem(Icons.replay_rounded, l10n.helpFaqRefundQuestion, l10n.helpFaqRefundAnswer),
+                      _faqDivider(),
+                      _buildFaqItem(Icons.storefront_outlined, l10n.helpFaqProviderQuestion, l10n.helpFaqProviderAnswer),
+                      _faqDivider(),
+                      _buildFaqItem(Icons.verified_user_outlined, l10n.helpFaqVerifyQuestion, l10n.helpFaqVerifyAnswer),
+                      _faqDivider(),
+                      _buildFaqItem(Icons.shield_outlined, l10n.helpFaqSafetyQuestion, l10n.helpFaqSafetyAnswer),
+                    ],
                   ),
                 ),
+                const SizedBox(height: 26),
+                _buildHelpSectionTitle(l10n.helpMyTickets),
                 const SizedBox(height: 12),
                 if (_tickets.isEmpty)
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Column(
+                    child: Row(
                       children: [
-                        const Icon(
-                          Icons.support_agent,
-                          size: 48,
-                          color: AppColors.primary,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          l10n.helpNoTickets,
-                          style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                        Icon(Icons.inbox_outlined, color: Colors.grey.shade400, size: 22),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            l10n.helpNoTickets,
+                            style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey.shade600),
                           ),
                         ),
                       ],
                     ),
                   )
                 else
-                  ..._tickets.map(
-                    (ticket) => Container(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  ticket['subject'] ?? l10n.helpSupportTicketDefault,
-                                  style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: (ticket['status'] == 'closed')
-                                      ? Colors.green.withOpacity(0.1)
-                                      : Colors.orange.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  (ticket['status'] ?? 'open')
-                                      .toString()
-                                      .toUpperCase(),
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w600,
-                                    color: (ticket['status'] == 'closed')
-                                        ? Colors.green
-                                        : Colors.orange,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            ticket['message'] ?? '',
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              color: Colors.grey[700],
-                            ),
-                          ),
-                          if (ticket['admin_reply'] != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 10),
-                              child: Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.08),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  ticket['admin_reply'],
-                                  style: GoogleFonts.poppins(fontSize: 12),
-                                ),
-                              ),
-                            ),
-                          const SizedBox(height: 8),
-                          Text(
-                            _formatDate(ticket['created_at']),
-                            style: GoogleFonts.poppins(
-                              fontSize: 11,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 10),
-                _buildFaqItem(
-                  l10n.helpFaqCancelQuestion,
-                  l10n.helpFaqCancelAnswer,
-                ),
-                const SizedBox(height: 10),
-                _buildFaqItem(
-                  l10n.helpFaqRefundQuestion,
-                  l10n.helpFaqRefundAnswer,
-                ),
+                  ..._tickets.map(_buildTicketCard),
               ],
             ),
     );
   }
 
-  Widget _buildFaqItem(String q, String a) {
+  Widget _buildHelpHero(AppLocalizations l10n) {
     return Container(
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: ExpansionTile(
-        title: Text(
-          q,
-          style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600),
+        gradient: const LinearGradient(
+          colors: [AppColors.primary, AppColors.primaryBright],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.25),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: Text(
-              a,
-              style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[700]),
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(Icons.support_agent_rounded, color: Colors.white, size: 26),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.helpHeroTitle,
+            style: GoogleFonts.poppins(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.helpHeroSubtitle,
+            style: GoogleFonts.poppins(
+              color: Colors.white.withValues(alpha: 0.85),
+              fontSize: 13,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Pressable(
+            onTap: _openCreateTicketSheet,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.chat_bubble_outline_rounded, color: AppColors.primary, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.helpContactSupport,
+                    style: GoogleFonts.poppins(
+                      color: AppColors.primary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
       ),
     );
   }
+
+  Widget _buildHelpSectionTitle(String t) => Padding(
+        padding: const EdgeInsets.only(left: 4),
+        child: Text(
+          t,
+          style: GoogleFonts.poppins(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textDark,
+          ),
+        ),
+      );
+
+  Widget _faqDivider() => Divider(height: 1, indent: 64, endIndent: 16, color: Colors.grey.shade100);
+
+  Widget _buildTicketCard(dynamic ticket) {
+    final l10n = AppLocalizations.of(context)!;
+    final closed = ticket['status'] == 'closed';
+    final tone = closed ? Colors.green : Colors.orange;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  ticket['subject'] ?? l10n.helpSupportTicketDefault,
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: tone.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  (ticket['status'] ?? 'open').toString().toUpperCase(),
+                  style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w600, color: tone),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            ticket['message'] ?? '',
+            style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[700]),
+          ),
+          if (ticket['admin_reply'] != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(ticket['admin_reply'], style: GoogleFonts.poppins(fontSize: 12)),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Text(
+            _formatDate(ticket['created_at']),
+            style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFaqItem(IconData icon, String q, String a) {
+    return Theme(
+      // No default ExpansionTile border lines inside the card.
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+        iconColor: AppColors.primary,
+        collapsedIconColor: Colors.grey.shade400,
+        leading: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child: Icon(icon, color: AppColors.primary, size: 19),
+        ),
+        title: Text(
+          q,
+          style: GoogleFonts.poppins(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.textDark),
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(68, 0, 16, 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                a,
+                style: GoogleFonts.poppins(fontSize: 13, height: 1.5, color: Colors.grey[700]),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 }

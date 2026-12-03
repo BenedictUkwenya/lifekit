@@ -2653,7 +2653,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpFaqCancelAnswer.
   ///
   /// In en, this message translates to:
-  /// **'Go to the bookings tab, select the active booking, and click the \'Cancel\' button.'**
+  /// **'Open Bookings, tap the booking and choose Cancel. Cancelling inside the free cancellation window costs nothing; later cancellations follow the provider\'s rules shown on the booking.'**
   String get helpFaqCancelAnswer;
 
   /// No description provided for @helpFaqRefundQuestion.
@@ -3439,7 +3439,7 @@ abstract class AppLocalizations {
   /// No description provided for @bookTypeDefault.
   ///
   /// In en, this message translates to:
-  /// **'Default'**
+  /// **'As listed'**
   String get bookTypeDefault;
 
   /// No description provided for @bookTypeHome.
@@ -8727,6 +8727,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get providerIntroContinue;
+
+  /// No description provided for @serviceNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New service'**
+  String get serviceNewTitle;
+
+  /// No description provided for @serviceEditsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Edits left: {remaining} of {max}'**
+  String serviceEditsRemaining(int remaining, int max);
+
+  /// No description provided for @servicesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 service} other{{count} services}}'**
+  String servicesCount(int count);
+
+  /// No description provided for @trialDaysLeftShort.
+  ///
+  /// In en, this message translates to:
+  /// **'days left'**
+  String get trialDaysLeftShort;
+
+  /// No description provided for @helpHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get helpHeroTitle;
+
+  /// No description provided for @helpHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a quick answer below, or write to our team. We usually reply within a day.'**
+  String get helpHeroSubtitle;
+
+  /// No description provided for @helpFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get helpFaqTitle;
+
+  /// No description provided for @helpFaqPayQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I pay for a service?'**
+  String get helpFaqPayQuestion;
+
+  /// No description provided for @helpFaqPayAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'For now you pay the provider directly, in cash or by card, when you meet. LifeKit doesn\'t take payments in the app yet, so never send money in advance to anyone asking in chat.'**
+  String get helpFaqPayAnswer;
+
+  /// No description provided for @helpFaqProviderQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I offer my services?'**
+  String get helpFaqProviderQuestion;
+
+  /// No description provided for @helpFaqProviderAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Profile and tap Become a provider. Add your first service with photos, a clear description and a price in lari, then set your weekly availability so customers can book you.'**
+  String get helpFaqProviderAnswer;
+
+  /// No description provided for @helpFaqVerifyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What does the verified badge mean?'**
+  String get helpFaqVerifyQuestion;
+
+  /// No description provided for @helpFaqVerifyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'A verified provider has confirmed their identity with LifeKit. Providers can start verification from Profile → Business Tools → Verification.'**
+  String get helpFaqVerifyAnswer;
+
+  /// No description provided for @helpFaqSafetyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. What should I do?'**
+  String get helpFaqSafetyQuestion;
+
+  /// No description provided for @helpFaqSafetyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the booking and report a problem, or contact support here. You can also block a user from their profile. If you\'re ever in danger, call 112 first.'**
+  String get helpFaqSafetyAnswer;
 }
 
 class _AppLocalizationsDelegate

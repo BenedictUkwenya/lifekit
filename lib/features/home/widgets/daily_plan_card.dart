@@ -118,7 +118,7 @@ class _DailyPlanCardState extends State<DailyPlanCard> {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(18),
-        decoration: _gradient(const [AppColors.primary, Color(0xFF7C3AED)]),
+        decoration: _gradient(const [AppColors.primary, AppColors.primaryBright]),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

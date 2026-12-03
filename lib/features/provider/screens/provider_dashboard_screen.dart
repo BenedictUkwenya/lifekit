@@ -504,7 +504,8 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
         bgColor: Colors.purple.shade50,
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const BookingsScreen()),
+          // From the provider dashboard, start on Client Requests.
+          MaterialPageRoute(builder: (_) => const BookingsScreen(initialTab: 1)),
         ),
       ),
     ];
@@ -856,7 +857,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
           padding: const EdgeInsets.all(9),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [AppColors.primary, Color(0xFF7C3AED)],
+              colors: [AppColors.primary, AppColors.primaryBright],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -956,14 +957,15 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFFF6B00), Color(0xFFFFAB00), Color(0xFFFFD000)],
+          // Warm gold, matching the trial card on the profile (was neon orange).
+          colors: [Color(0xFFD97706), Color(0xFFF59E0B), Color(0xFFFBBF24)],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFF6B00).withOpacity(0.35),
+            color: const Color(0xFFD97706).withValues(alpha: 0.30),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -996,13 +998,16 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Row(
+                // Same perks as the profile card. No fee chip while clients
+                // pay providers directly (commission is 0%).
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
                   children: [
-                    _buildBannerPerk('💰 3% Fee'),
-                    const SizedBox(width: 8),
-                    _buildBannerPerk('💼 5 Services'),
-                    const SizedBox(width: 8),
-                    _buildBannerPerk('✨ Pro AI'),
+                    _buildBannerPerk(AppLocalizations.of(context).trialPerkServices),
+                    if (StoreRules.inAppPayments)
+                      _buildBannerPerk(AppLocalizations.of(context).trialPerkCommission),
+                    _buildBannerPerk(AppLocalizations.of(context).trialPerkAI),
                   ],
                 ),
               ],
@@ -1037,7 +1042,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                       ),
                     ),
                     Text(
-                      'days left',
+                      AppLocalizations.of(context).trialDaysLeftShort,
                       style: GoogleFonts.poppins(
                         fontSize: 9,
                         fontWeight: FontWeight.w600,
@@ -1107,7 +1112,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: isHigh
-                    ? [AppColors.primary, const Color(0xFF7C3AED)]
+                    ? [AppColors.primary, AppColors.primaryBright]
                     : [Colors.grey.shade300, Colors.grey.shade200],
               ),
               borderRadius: const BorderRadius.vertical(

@@ -593,7 +593,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [AppColors.primary, Color(0xFF7C3AED)],
+            colors: [AppColors.primary, AppColors.primaryBright],
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
           ),
@@ -641,7 +641,9 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
   AppBar _buildAppBar() {
     return AppBar(
       title: Text(
-        AppLocalizations.of(context).txEditService,
+        _isNewDraft
+            ? AppLocalizations.of(context).serviceNewTitle
+            : AppLocalizations.of(context).txEditService,
         style: GoogleFonts.poppins(
           color: Colors.black87,
           fontSize: 17,
@@ -711,6 +713,9 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
     );
   }
 
+  /// A service created moments ago from the category picker.
+  bool get _isNewDraft => '${widget.service['status'] ?? ''}' == 'draft';
+
   Widget _buildEditLimitBadge() {
     final remaining = (_maxEdits - _editCount).clamp(0, _maxEdits);
     return Container(
@@ -736,7 +741,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
           ),
           const SizedBox(width: 8),
           Text(
-            'Edits remaining: $remaining / $_maxEdits',
+            AppLocalizations.of(context).serviceEditsRemaining(remaining, _maxEdits),
             style: GoogleFonts.poppins(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -795,8 +800,8 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          // ── Edit limit indicators ──────────────
-          _buildEditLimitBadge(),
+          // ── Edit limit indicators (not on a brand-new draft) ──
+          if (!_isNewDraft) _buildEditLimitBadge(),
           if (_isLocked) _buildLockedBanner(),
 
           // ── Image gallery ─────────────────────
@@ -1493,13 +1498,10 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                         fontWeight: FontWeight.w600,
                       ),
                       decoration: InputDecoration(
-                        prefixText: '\$ ',
-                        prefixStyle: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
-                        ),
-                        suffixText: _pricingType == 'hourly' ? '/hr' : null,
+                        // Lari, and per hour for hourly pricing (was "$").
+                        suffixText: _pricingType == 'hourly'
+                            ? ' ₾ ${AppLocalizations.of(context).serviceHourlyRate}'
+                            : ' ₾',
                         suffixStyle: GoogleFonts.poppins(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,

@@ -325,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF1E1B4B), Color(0xFF4C1D95)],
+                    colors: [Color(0xFF2B0B14), Color(0xFF6B1F33)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -807,7 +807,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E1B4B),
+            color: const Color(0xFF2B0B14),
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(16),
               topRight: Radius.circular(16),
@@ -2573,7 +2573,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             ShaderMask(
               shaderCallback: (bounds) => const LinearGradient(
-                colors: [AppColors.primary, Color(0xFF7C3AED)],
+                colors: [AppColors.primary, AppColors.primaryBright],
               ).createShader(bounds),
               child: const Icon(
                 Icons.auto_awesome,
@@ -2666,7 +2666,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Container(
                             decoration: const BoxDecoration(
                               gradient: LinearGradient(
-                                colors: [AppColors.primary, Color(0xFF7C3AED)],
+                                colors: [AppColors.primary, AppColors.primaryBright],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),

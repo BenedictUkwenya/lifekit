@@ -1349,7 +1349,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helpFaqCancelAnswer =>
-      'Перейдите на вкладку бронирований, выберите активное бронирование и нажмите кнопку «Отменить».';
+      'Откройте «Бронирования», выберите бронирование и нажмите «Отменить». Отмена в период бесплатной отмены ничего не стоит; при более поздней отмене действуют правила исполнителя, указанные в бронировании.';
 
   @override
   String get helpFaqRefundQuestion => 'Как работает возврат средств?';
@@ -1772,7 +1772,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookServiceType => 'Тип услуги';
 
   @override
-  String get bookTypeDefault => 'По умолчанию';
+  String get bookTypeDefault => 'Как в описании';
 
   @override
   String get bookTypeHome => 'Дом';
@@ -4698,4 +4698,66 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get providerIntroContinue => 'Продолжить';
+
+  @override
+  String get serviceNewTitle => 'Новая услуга';
+
+  @override
+  String serviceEditsRemaining(int remaining, int max) {
+    return 'Осталось правок: $remaining из $max';
+  }
+
+  @override
+  String servicesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count услуги',
+      many: '$count услуг',
+      few: '$count услуги',
+      one: '$count услуга',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trialDaysLeftShort => 'дн. осталось';
+
+  @override
+  String get helpHeroTitle => 'Чем мы можем помочь?';
+
+  @override
+  String get helpHeroSubtitle =>
+      'Найдите быстрый ответ ниже или напишите нашей команде. Обычно мы отвечаем в течение дня.';
+
+  @override
+  String get helpFaqTitle => 'Частые вопросы';
+
+  @override
+  String get helpFaqPayQuestion => 'Как оплатить услугу?';
+
+  @override
+  String get helpFaqPayAnswer =>
+      'Пока вы платите исполнителю напрямую — наличными или картой при встрече. LifeKit ещё не принимает оплату в приложении, поэтому никогда не переводите деньги заранее тому, кто просит об этом в чате.';
+
+  @override
+  String get helpFaqProviderQuestion => 'Как предложить свои услуги?';
+
+  @override
+  String get helpFaqProviderAnswer =>
+      'Перейдите в профиль и нажмите «Стать исполнителем». Добавьте первую услугу с фото, понятным описанием и ценой в лари, затем укажите расписание на неделю, чтобы клиенты могли вас забронировать.';
+
+  @override
+  String get helpFaqVerifyQuestion => 'Что означает значок верификации?';
+
+  @override
+  String get helpFaqVerifyAnswer =>
+      'Верифицированный исполнитель подтвердил свою личность в LifeKit. Исполнители могут начать верификацию в разделе Профиль → Бизнес-инструменты → Верификация.';
+
+  @override
+  String get helpFaqSafetyQuestion => 'Что-то пошло не так. Что делать?';
+
+  @override
+  String get helpFaqSafetyAnswer =>
+      'Откройте бронирование и сообщите о проблеме или свяжитесь с поддержкой здесь. Также можно заблокировать пользователя в его профиле. Если вам угрожает опасность, сначала звоните 112.';
 }
