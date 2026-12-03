@@ -2119,11 +2119,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aiFallbackReply => 'Извини, не удалось получить ответ.';
 
   @override
-  String get aiProFeatureTitle => 'Pro-функция';
+  String get aiProFeatureTitle => 'Откройте Gracy';
 
   @override
   String get aiProFeatureBody =>
-      'Gracy доступна на тарифах Pro и Business. Обнови подписку, чтобы открыть AI-чат, умные рекомендации и многое другое.';
+      'Gracy, ваш ИИ-гид, входит в LifeKit Plus и Helper Pro, а также доступна в пробный период. Тарифы скоро появятся.';
 
   @override
   String get aiMaybeLater => 'Может быть, позже';

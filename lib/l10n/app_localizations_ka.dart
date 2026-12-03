@@ -2112,11 +2112,11 @@ class AppLocalizationsKa extends AppLocalizations {
   String get aiFallbackReply => 'ვწუხვარ, ვერ მივიღე პასუხი.';
 
   @override
-  String get aiProFeatureTitle => 'Pro ფუნქცია';
+  String get aiProFeatureTitle => 'გახსენით Gracy';
 
   @override
   String get aiProFeatureBody =>
-      'Gracy ხელმისაწვდომია Pro და Business გეგმებზე. გაიუმჯობესე ხელმოწერა, რათა გახსნა AI ჩატი, ჭკვიანი რეკომენდაციები და სხვა.';
+      'Gracy, თქვენი AI გიდი, შედის LifeKit Plus-სა და Helper Pro-ში, ასევე გაშვების საცდელ პერიოდში. გეგმები მალე გამოჩნდება.';
 
   @override
   String get aiMaybeLater => 'შესაძლოა მოგვიანებით';

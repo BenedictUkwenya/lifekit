@@ -2104,11 +2104,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiFallbackReply => 'Sorry, I could not get a response.';
 
   @override
-  String get aiProFeatureTitle => 'Pro Feature';
+  String get aiProFeatureTitle => 'Unlock Gracy';
 
   @override
   String get aiProFeatureBody =>
-      'Gracy is available on Pro and Business plans. Upgrade to unlock AI chat, smart recommendations, and more.';
+      'Gracy, your AI guide, comes with LifeKit Plus and Helper Pro, and during your launch trial. Plans are coming soon.';
 
   @override
   String get aiMaybeLater => 'Maybe Later';

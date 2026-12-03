@@ -4099,13 +4099,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiProFeatureTitle.
   ///
   /// In en, this message translates to:
-  /// **'Pro Feature'**
+  /// **'Unlock Gracy'**
   String get aiProFeatureTitle;
 
   /// No description provided for @aiProFeatureBody.
   ///
   /// In en, this message translates to:
-  /// **'Gracy is available on Pro and Business plans. Upgrade to unlock AI chat, smart recommendations, and more.'**
+  /// **'Gracy, your AI guide, comes with LifeKit Plus and Helper Pro, and during your launch trial. Plans are coming soon.'**
   String get aiProFeatureBody;
 
   /// No description provided for @aiMaybeLater.
