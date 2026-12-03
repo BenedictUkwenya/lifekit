@@ -22,6 +22,11 @@ class StoreRules {
   static bool get showUpgrades =>
       inAppPayments && (kIsWeb || !Platform.isIOS);
 
+  /// The plans page itself (prices and what each plan includes). Shown even
+  /// while buying is off, with "coming soon" instead of the buy button. Not
+  /// on iOS, where paid digital plans must go through In-App Purchase.
+  static bool get showPlans => kIsWeb || !Platform.isIOS;
+
   /// True when this booking's money was held in LifeKit wallets (bookings made
   /// before direct payments). Those keep their refund / payout wording.
   static bool heldInApp(Map<String, dynamic>? booking) =>

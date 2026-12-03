@@ -8589,6 +8589,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'🌟 Founding Member'**
   String get profileFoundingMember;
+
+  /// No description provided for @nationalityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get nationalityLabel;
+
+  /// No description provided for @nationalityChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your nationality'**
+  String get nationalityChoose;
+
+  /// No description provided for @nationalityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown as a flag on your profile and your listings.'**
+  String get nationalityHint;
+
+  /// No description provided for @nationalitySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country'**
+  String get nationalitySearch;
+
+  /// No description provided for @nationalityClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove nationality'**
+  String get nationalityClear;
+
+  /// No description provided for @profileToolPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get profileToolPlans;
+
+  /// No description provided for @profileBecomeProviderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your skills on LifeKit'**
+  String get profileBecomeProviderTitle;
+
+  /// No description provided for @profileBecomeProviderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a provider to list services, get bookings and unlock business tools.'**
+  String get profileBecomeProviderBody;
+
+  /// No description provided for @profileBecomeProviderCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get profileBecomeProviderCta;
+
+  /// No description provided for @subscriptionComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get subscriptionComingSoon;
+
+  /// No description provided for @subscriptionComingSoonNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid plans open soon. You\'re on the free plan for now, and we\'ll notify you as soon as you can upgrade.'**
+  String get subscriptionComingSoonNote;
 }
 
 class _AppLocalizationsDelegate

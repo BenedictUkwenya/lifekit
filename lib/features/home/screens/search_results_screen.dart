@@ -8,6 +8,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
+import 'package:lifekit_frontend/core/widgets/nationality.dart';
 
 class SearchResultsScreen extends StatefulWidget {
   final String query;
@@ -330,13 +331,20 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(left: 60),
-                        child: Text(
-                          isMe ? "$providerName (Me)" : providerName,
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                            color: isMe ? AppColors.primary : Colors.black,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                            isMe ? "$providerName (Me)" : providerName,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: isMe ? AppColors.primary : Colors.black,
+                            ),
                           ),
+                            const SizedBox(width: 4),
+                            NationalityFlag(provider['nationality'] as String?, size: 15),
+                          ],
                         ),
                       ),
                       Row(

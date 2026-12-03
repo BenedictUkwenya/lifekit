@@ -595,7 +595,10 @@ class _FeedsScreenState extends State<FeedsScreen>
   // ─── TAB 2: EVENTS ──────────────────────────
   Widget _buildEventsTab() {
     return RefreshIndicator(
-      onRefresh: _fetchData,
+      onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
       color: AppColors.primary,
       child: ListView(
         padding: EdgeInsets.zero,

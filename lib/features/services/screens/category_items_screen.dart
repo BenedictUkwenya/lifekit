@@ -7,6 +7,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import 'service_booking_detail_screen.dart';
 import '../../../l10n/app_localizations.dart';
+import 'package:lifekit_frontend/core/widgets/nationality.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class CategoryItemsScreen extends StatefulWidget {
   final String categoryId;
@@ -295,7 +297,10 @@ class _CategoryItemsScreenState extends State<CategoryItemsScreen> {
                         )
                       : RefreshIndicator(
                           color: AppColors.primary,
-                          onRefresh: _fetchData,
+                          onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
                           child: ListView(
                             physics: const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.symmetric(
@@ -591,14 +596,21 @@ class _CategoryItemsScreenState extends State<CategoryItemsScreen> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(left: 60),
-                        child: Text(
-                          // Highlight Name if Me
-                          isMe ? "$providerName (Me)" : providerName,
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                            color: isMe ? AppColors.primary : Colors.black,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                            // Highlight Name if Me
+                            isMe ? "$providerName (Me)" : providerName,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: isMe ? AppColors.primary : Colors.black,
+                            ),
                           ),
+                            const SizedBox(width: 4),
+                            NationalityFlag(provider['nationality'] as String?, size: 15),
+                          ],
                         ),
                       ),
                       // REAL RATING DISPLAY

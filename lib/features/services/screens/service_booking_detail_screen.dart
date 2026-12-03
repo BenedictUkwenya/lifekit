@@ -16,6 +16,7 @@ import '../../home/screens/report_user_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bookings/screens/book_service_screen.dart';
 import '../../home/screens/chats_list_screen.dart';
+import 'package:lifekit_frontend/core/widgets/nationality.dart';
 
 class ServiceBookingDetailScreen extends StatefulWidget {
   final String providerId;
@@ -439,12 +440,20 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    name,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                        name,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      NationalityFlag(providerProfile?['nationality'] as String?, size: 20),
+                                    ],
                                   ),
                                   const SizedBox(height: 4),
                                   Row(

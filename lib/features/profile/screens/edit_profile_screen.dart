@@ -9,6 +9,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:image_picker/image_picker.dart'; // Ensure you have this package
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/constants/countries.dart';
+import '../../../core/services/country_service.dart';
+import '../../../core/widgets/nationality.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final Map<String, dynamic> profile;
@@ -28,6 +31,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _bioController = TextEditingController();
 
   bool isLoading = false;
+  String? _nationality; // ISO code, e.g. 'GE'
   File? _selectedImage; // To store the locally picked image
 
   @override
@@ -37,6 +41,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _usernameController.text = widget.profile['username'] ?? '';
     _phoneController.text = widget.profile['phone_number'] ?? '';
     _bioController.text = widget.profile['bio'] ?? '';
+    _nationality = widget.profile['nationality'] as String?;
   }
 
   // --- 1. PICK IMAGE FUNCTION ---
@@ -74,6 +79,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         username: _usernameController.text.trim(),
         phone: _phoneController.text.trim(),
         bio: _bioController.text.trim(),
+        // '' clears it on the server.
+        nationality: _nationality ?? '',
       );
 
       if (mounted) {
@@ -179,6 +186,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             _buildInput(AppLocalizations.of(context).editProfileUsername, _usernameController),
             _buildInput(AppLocalizations.of(context).phoneLabel, _phoneController,
                 keyboardType: TextInputType.phone),
+            _buildNationality(),
             _buildInput(AppLocalizations.of(context).editProfileBio, _bioController, maxLines: 3),
 
             const SizedBox(height: 40),
@@ -206,6 +214,60 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildNationality() {
+    final l10n = AppLocalizations.of(context);
+    final c = countryByCode(_nationality);
+    final lang = Localizations.localeOf(context).languageCode;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.nationalityLabel,
+              style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey)),
+          const SizedBox(height: 8),
+          InkWell(
+            key: const Key('edit_nationality'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: () async {
+              final code = await showNationalityPicker(context, current: _nationality);
+              if (code != null && mounted) {
+                setState(() => _nationality = code.isEmpty ? null : code);
+              }
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFAFAFA),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(children: [
+                if (c != null) ...[
+                  Text(CountryService.flagEmoji(c.code), style: const TextStyle(fontSize: 20)),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: Text(
+                    c?.name(lang) ?? l10n.nationalityChoose,
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: c == null ? Colors.grey : Colors.black87,
+                    ),
+                  ),
+                ),
+                const Icon(Icons.expand_more_rounded, color: Colors.grey),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(l10n.nationalityHint,
+              style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey)),
+        ],
       ),
     );
   }

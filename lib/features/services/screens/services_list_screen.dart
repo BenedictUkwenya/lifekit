@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 // --- CORE IMPORTS ---
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/services/app_cache.dart';
 import '../../../core/services/country_service.dart';
 import '../../../core/providers/cart_provider.dart';
 
@@ -28,6 +29,7 @@ import '../../../core/widgets/service_action_sheet.dart';
 import 'skill_swap_screens.dart' show SkillSwapBottomSheet;
 import '../../bookings/screens/cart_screen.dart';
 import '../../../l10n/app_localizations.dart';
+import 'package:lifekit_frontend/core/widgets/nationality.dart';
 
 class ServicesListScreen extends StatefulWidget {
   const ServicesListScreen({super.key});
@@ -344,8 +346,17 @@ class _ServicesListScreenState extends State<ServicesListScreen>
           }
           return false;
         },
-        child: CustomScrollView(
+        child: RefreshIndicator(
+          color: AppColors.primary,
+          // The hero is tall; start the spinner below the status bar.
+          edgeOffset: MediaQuery.of(context).padding.top,
+          onRefresh: () {
+            AppCache.instance.clear(); // a pull means fresh data
+            return _fetchExploreData();
+          },
+          child: CustomScrollView(
           controller: _scrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverAppBar(
               pinned: true,
@@ -738,6 +749,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
               const SliverToBoxAdapter(child: SizedBox(height: 120)),
             ],
           ],
+          ),
         ),
       ),
     );
@@ -940,14 +952,22 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                     : null,
               ),
               const SizedBox(height: 10),
-              Text(
-                providerName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                    providerName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.poppins(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  ),
+                  const SizedBox(width: 4),
+                  NationalityFlag(provider['nationality'] as String?, size: 14),
+                ],
               ),
               const SizedBox(height: 4),
               Text(
@@ -1140,15 +1160,23 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Text(
-                      providerName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: Colors.grey.shade700,
-                        fontWeight: FontWeight.w500,
-                      ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                          providerName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            color: Colors.grey.shade700,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        ),
+                        const SizedBox(width: 4),
+                        NationalityFlag(provider?['nationality'] as String?, size: 13),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     Row(

@@ -4607,4 +4607,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileFoundingMember => '🌟 Основатель';
+
+  @override
+  String get nationalityLabel => 'Гражданство';
+
+  @override
+  String get nationalityChoose => 'Выберите гражданство';
+
+  @override
+  String get nationalityHint =>
+      'Показывается флагом в вашем профиле и объявлениях.';
+
+  @override
+  String get nationalitySearch => 'Поиск страны';
+
+  @override
+  String get nationalityClear => 'Убрать гражданство';
+
+  @override
+  String get profileToolPlans => 'Тарифы';
+
+  @override
+  String get profileBecomeProviderTitle => 'Предлагайте свои услуги на LifeKit';
+
+  @override
+  String get profileBecomeProviderBody =>
+      'Станьте исполнителем, чтобы размещать услуги, получать заказы и пользоваться бизнес-инструментами.';
+
+  @override
+  String get profileBecomeProviderCta => 'Начать';
+
+  @override
+  String get subscriptionComingSoon => 'Скоро';
+
+  @override
+  String get subscriptionComingSoonNote =>
+      'Платные тарифы скоро откроются. Пока у вас бесплатный тариф — мы сообщим, как только можно будет перейти на платный.';
 }

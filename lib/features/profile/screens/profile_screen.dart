@@ -23,6 +23,8 @@ import 'edit_profile_screen.dart';
 import 'wallet_screen.dart';
 import 'payment_details_screen.dart';
 import 'verification_center_screen.dart';
+import '../../provider/screens/provider_onboarding_intro_screen.dart';
+import '../../../core/widgets/nationality.dart';
 import 'share_profile_screen.dart';
 import 'settings_sub_screens.dart';
 import '../../onboarding/screens/ai_onboarding_screen.dart';
@@ -308,6 +310,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
 
     final String name = profile!['full_name'] ?? 'User';
+    // Business tools and verification are for providers only.
+    final bool isProvider = profile!['is_service_provider'] == true;
     final String rawBio = (profile!['bio'] ?? '').toString().trim();
     final String bio = rawBio.isNotEmpty ? rawBio : l10n.profileNoBio;
     final String? pic = profile!['profile_picture_url'];
@@ -726,6 +730,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                                const SizedBox(width: 6),
+                                NationalityFlag(
+                                  profile!['nationality'] as String?,
+                                  size: 18,
+                                ),
                               ],
                             ),
                             const SizedBox(height: 6),
@@ -840,7 +849,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 25),
                 ],
 
-                // 2. BUSINESS TOOLS (Redesigned with Grid)
+                // 2. BUSINESS TOOLS — providers only; clients get an invite.
+                if (!isProvider)
+                  _buildBecomeProvider(l10n)
+                else
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(24),
@@ -928,6 +940,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 context,
                                 MaterialPageRoute(
                                   builder: (_) => const PaymentDetailsScreen(),
+                                ),
+                              ),
+                            ),
+                          if (StoreRules.showPlans)
+                            _buildToolItem(
+                              Icons.workspace_premium_outlined,
+                              l10n.profileToolPlans,
+                              () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const SubscriptionPlansScreen(),
                                 ),
                               ),
                             ),
@@ -1190,6 +1213,86 @@ class _ProfileScreenState extends State<ProfileScreen> {
           fontWeight: FontWeight.w600,
           color: Colors.grey[700],
         ),
+      ),
+    );
+  }
+
+  /// Shown to clients instead of Business Tools.
+  Widget _buildBecomeProvider(AppLocalizations l10n) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppColors.primary, AppColors.primaryBright],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 26),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.profileBecomeProviderTitle,
+                  style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.profileBecomeProviderBody,
+                  style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600], height: 1.4),
+                ),
+                const SizedBox(height: 10),
+                Pressable(
+                  key: const Key('profile_become_provider'),
+                  onTap: () async {
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ProviderOnboardingIntroScreen()),
+                    );
+                    _fetchProfile(forceRefresh: true);
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      l10n.profileBecomeProviderCta,
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

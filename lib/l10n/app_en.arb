@@ -2245,5 +2245,16 @@
   "providerReviewsCount": "{count, plural, =1{1 review} other{{count} reviews}}",
   "@providerReviewsCount": { "placeholders": { "count": { "type": "int" } } },
   "tierProTrial": "Pro trial",
-  "profileFoundingMember": "🌟 Founding Member"
+  "profileFoundingMember": "🌟 Founding Member",
+  "nationalityLabel": "Nationality",
+  "nationalityChoose": "Choose your nationality",
+  "nationalityHint": "Shown as a flag on your profile and your listings.",
+  "nationalitySearch": "Search country",
+  "nationalityClear": "Remove nationality",
+  "profileToolPlans": "Plans",
+  "profileBecomeProviderTitle": "Offer your skills on LifeKit",
+  "profileBecomeProviderBody": "Become a provider to list services, get bookings and unlock business tools.",
+  "profileBecomeProviderCta": "Get started",
+  "subscriptionComingSoon": "Coming soon",
+  "subscriptionComingSoonNote": "Paid plans open soon. You're on the free plan for now, and we'll notify you as soon as you can upgrade."
 }

@@ -4589,4 +4589,41 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get profileFoundingMember => '🌟 დამფუძნებელი წევრი';
+
+  @override
+  String get nationalityLabel => 'მოქალაქეობა';
+
+  @override
+  String get nationalityChoose => 'აირჩიეთ მოქალაქეობა';
+
+  @override
+  String get nationalityHint =>
+      'ჩანს დროშის სახით თქვენს პროფილსა და განცხადებებზე.';
+
+  @override
+  String get nationalitySearch => 'ქვეყნის ძიება';
+
+  @override
+  String get nationalityClear => 'მოქალაქეობის წაშლა';
+
+  @override
+  String get profileToolPlans => 'გეგმები';
+
+  @override
+  String get profileBecomeProviderTitle =>
+      'შესთავაზეთ თქვენი უნარები LifeKit-ზე';
+
+  @override
+  String get profileBecomeProviderBody =>
+      'გახდით პროვაიდერი, რომ განათავსოთ სერვისები, მიიღოთ ჯავშნები და გამოიყენოთ ბიზნეს ინსტრუმენტები.';
+
+  @override
+  String get profileBecomeProviderCta => 'დაწყება';
+
+  @override
+  String get subscriptionComingSoon => 'მალე';
+
+  @override
+  String get subscriptionComingSoonNote =>
+      'ფასიანი გეგმები მალე გაიხსნება. ამ ეტაპზე უფასო გეგმით სარგებლობთ — შეგატყობინებთ, როგორც კი განახლება შესაძლებელი გახდება.';
 }

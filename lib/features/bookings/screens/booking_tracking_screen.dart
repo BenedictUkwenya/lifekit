@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/services/notification_center.dart';
 import '../../reviews/screens/leave_review_screen.dart';
 import '../../../core/widgets/motion.dart';
 import '../booking_progress.dart';
@@ -39,15 +40,43 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   bool _isLoading = false;
   bool _hasRated = false;
 
+  // Bumped when this booking changes live, so the payment card reloads.
+  int _liveRev = 0;
+
   @override
   void initState() {
     super.initState();
     _currentBooking = widget.booking;
+    NotificationCenter.instance.addListener(_onLiveNotification);
   }
 
   @override
   void dispose() {
+    NotificationCenter.instance.removeListener(_onLiveNotification);
     super.dispose();
+  }
+
+  /// A notification about this booking (accepted, paid, completed…) arrived:
+  /// reload it so the screen never shows a stale status.
+  Future<void> _onLiveNotification() async {
+    final n = NotificationCenter.instance.latest;
+    final id = '${(_currentBooking as Map)['id']}';
+    if (n == null || '${n['reference_id']}' != id) return;
+    try {
+      final fresh = await _apiService.getBookingById(id);
+      if (!mounted || fresh.isEmpty) return;
+      // Merge only the booking's own fields: the detail endpoint joins the
+      // provider's profile, which would replace the client's on the
+      // provider side and show the wrong name.
+      final merged = Map<String, dynamic>.from(_currentBooking as Map);
+      fresh.forEach((k, v) {
+        if (v is! Map && v is! List) merged[k] = v;
+      });
+      setState(() {
+        _currentBooking = merged;
+        _liveRev++;
+      });
+    } catch (_) {}
   }
 
   /// Money held in LifeKit (old wallet bookings) vs paid to the provider directly.
@@ -361,6 +390,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                 progress.phase != BookingPhase.cancelled) ...[
               const SizedBox(height: 14),
               BookingPaymentCard(
+                key: ValueKey('pay-$_liveRev'),
                 booking: _currentBooking as Map,
                 isClient: widget.isClient,
                 otherName: otherName,

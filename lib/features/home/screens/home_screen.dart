@@ -20,6 +20,8 @@ import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/services/notification_center.dart';
+import '../../../core/services/app_cache.dart';
 import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/providers/cart_provider.dart';
 
@@ -48,6 +50,7 @@ import '../../services/screens/skill_swap_screens.dart'
     show SkillSwapBottomSheet;
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
+import 'package:lifekit_frontend/core/widgets/nationality.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -86,9 +89,10 @@ class _HomeScreenState extends State<HomeScreen> {
   String _countryCode = 'GE';
 
   // Badge counts & Indicators
-  int unreadNotifications = 0;
-  int unreadChats = 0;
-  int activeBookingsCount = 0;
+  // Badge counts live in NotificationCenter (updated in real time).
+  int get unreadNotifications => NotificationCenter.instance.unreadNotifications;
+  int get unreadChats => NotificationCenter.instance.unreadChats;
+  int get activeBookingsCount => NotificationCenter.instance.activeBookings;
   // True only when someone else posted since the user last opened Feeds.
   bool hasNewFeeds = false;
 
@@ -109,9 +113,6 @@ class _HomeScreenState extends State<HomeScreen> {
   // AI speech bubble
   String? _aiBubbleMessage;
   bool _showAiBubble = false;
-  bool _notifPopupShownThisSession = false;
-  String? _notifPopupText;
-  bool _showNotifPopup = false;
 
   // Hardcoded fallback messages for when Gemini API fails
   static const List<String> _fallbackMessages = [
@@ -137,6 +138,9 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // Signed in: ask for push permission (first time) and register this device.
     PushService.instance.registerForUser();
+    // Live notifications + shared badge counts for the whole app.
+    NotificationCenter.instance.addListener(_onCounts);
+    NotificationCenter.instance.start();
     _loadLocalRecents();
     _loadAiPosition();
     _fetchCountryFromIp();
@@ -150,6 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    NotificationCenter.instance.removeListener(_onCounts);
     _searchController.dispose();
     super.dispose();
   }
@@ -195,43 +200,14 @@ class _HomeScreenState extends State<HomeScreen> {
     Future.delayed(const Duration(seconds: 6), () {
       if (mounted) setState(() => _showAiBubble = false);
     });
-    // Also show notification popup ~2s after AI bubble (if not shown yet)
-    Future.delayed(const Duration(seconds: 8), _tryShowNotifPopup);
   }
 
-  Future<void> _tryShowNotifPopup() async {
-    if (!mounted || _notifPopupShownThisSession) return;
-    try {
-      final notifs = await _apiService.getNotifications();
-      if (notifs.isEmpty) return;
-      final latest = notifs.first;
-      final text = (latest['message'] ?? latest['title'] ?? '')
-          .toString()
-          .trim();
-      if (text.isEmpty) return;
-      _notifPopupShownThisSession = true;
-      if (!mounted) return;
-      setState(() {
-        _notifPopupText = text;
-        _showNotifPopup = true;
-      });
-      Future.delayed(const Duration(seconds: 5), () {
-        if (mounted) setState(() => _showNotifPopup = false);
-      });
-    } catch (_) {}
+  void _onCounts() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _fetchCounts() async {
-    try {
-      final data = await _apiService.getUnreadCounts();
-      if (mounted) {
-        setState(() {
-          unreadNotifications = data['notifications'] ?? 0;
-          unreadChats = data['chats'] ?? 0;
-          activeBookingsCount = data['active_bookings'] ?? 0;
-        });
-      }
-    } catch (_) {}
+    await NotificationCenter.instance.refreshCounts();
     _checkNewFeeds();
   }
 
@@ -537,6 +513,14 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  /// Pull-to-refresh: content, badges and the header profile together.
+  Future<void> _pullRefresh() async {
+    HapticFeedback.lightImpact();
+    // An explicit pull means "fresh data": skip every cached response.
+    AppCache.instance.clear();
+    await Future.wait([_fetchAllData(), _fetchCounts(), _refreshProfile()]);
+  }
+
   Future<void> _fetchAllData() async {
     try {
       final results = await Future.wait([
@@ -718,14 +702,6 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Stack(
         children: [
           IndexedStack(index: _currentNavIndex, children: screens),
-          // ── Notification popup ─────────────────────────────────────────
-          if (_showNotifPopup && _notifPopupText != null)
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 8,
-              left: 16,
-              right: 16,
-              child: _buildNotifPopup(_notifPopupText!),
-            ),
           // ── AI speech bubble ──────────────────────────────────────────
           if (_currentNavIndex == 0 &&
               _showAiBubble &&
@@ -860,63 +836,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ── Notification popup widget ─────────────────────────────────────────────
-  Widget _buildNotifPopup(String text) {
-    return Pressable(
-      onTap: () => setState(() => _showNotifPopup = false),
-      child: Material(
-        color: Colors.transparent,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.12),
-                blurRadius: 16,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.10),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.notifications_rounded,
-                  color: AppColors.primary,
-                  size: 18,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  text,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    color: Colors.black87,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Pressable(
-                onTap: () => setState(() => _showNotifPopup = false),
-                child: const Icon(Icons.close, size: 16, color: Colors.grey),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
   // ── FLOATING MODERN BOTTOM NAV ────────────────────────────
   Widget _buildModernBottomNav() {
@@ -1116,10 +1035,12 @@ class _HomeScreenState extends State<HomeScreen> {
             ? const Center(child: LifeKitLoader())
             : SafeArea(
                 child: RefreshIndicator(
-                  onRefresh: _fetchAllData,
+                  onRefresh: _pullRefresh,
                   color: AppColors.primary,
                   child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
+                    physics: const AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
+                    ),
                     // Increased bottom padding to prevent content from hiding behind the floating nav bar
                     padding: const EdgeInsets.fromLTRB(20, 10, 20, 100),
                     child: Column(
@@ -2393,14 +2314,22 @@ class _HomeScreenState extends State<HomeScreen> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 4),
-                              Text(
-                                providerName,
-                                style: GoogleFonts.poppins(
-                                  fontSize: 11,
-                                  color: Colors.grey[600],
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                    providerName,
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 11,
+                                      color: Colors.grey[600],
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  NationalityFlag(provider['nationality'] as String?, size: 12),
+                                ],
                               ),
                               const SizedBox(height: 8),
                               Row(

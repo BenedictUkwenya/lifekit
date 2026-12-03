@@ -8,10 +8,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/providers/cart_provider.dart';
 import 'core/providers/locale_provider.dart';
-import 'core/services/api_service.dart';
 import 'core/services/push_service.dart';
+import 'core/services/notification_center.dart';
+import 'features/home/widgets/in_app_notification.dart';
 import 'core/theme/app_theme.dart';
-import 'features/bookings/screens/booking_tracking_screen.dart';
 import 'features/home/screens/notifications_screen.dart';
 import 'core/widgets/auth_recovery_listener.dart';
 import 'features/onboarding/screens/splash_screen.dart';
@@ -45,6 +45,10 @@ Future<void> main() async {
     onOpen: _openFromPush,
   );
 
+  // Live popups for new notifications, on whatever screen is open.
+  NotificationCenter.instance.onIncoming =
+      (n) => InAppNotification.show(rootNavigatorKey, n);
+
   // Load saved language preference before building the widget tree
   final localeProvider = LocaleProvider();
   await localeProvider.loadSavedLocale();
@@ -54,6 +58,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => CartProvider()),
         ChangeNotifierProvider.value(value: localeProvider),
+        ChangeNotifierProvider.value(value: NotificationCenter.instance),
       ],
       child: const MyApp(),
     ),
@@ -66,24 +71,11 @@ Future<void> _openFromPush(Map<String, dynamic> data) async {
   final nav = rootNavigatorKey.currentState;
   if (nav == null) return;
   final type = '${data['type'] ?? ''}';
-  final ref = '${data['reference_id'] ?? ''}';
-  if (ref.isNotEmpty && (type.startsWith('booking') || type.contains('dispute'))) {
-    try {
-      final api = ApiService();
-      final booking = await api.getBookingById(ref);
-      final me = await api.getCurrentUserId();
-      if (booking.isNotEmpty) {
-        nav.push(MaterialPageRoute(
-          builder: (_) => BookingTrackingScreen(
-            booking: booking,
-            isClient: booking['client_id'] == me,
-          ),
-        ));
-        return;
-      }
-    } catch (_) {}
+  if (NotificationRouter.isActionable(type)) {
+    await NotificationRouter.open(nav, data);
+  } else {
+    nav.push(MaterialPageRoute(builder: (_) => const NotificationsScreen()));
   }
-  nav.push(MaterialPageRoute(builder: (_) => const NotificationsScreen()));
 }
 
 class MyApp extends StatelessWidget {

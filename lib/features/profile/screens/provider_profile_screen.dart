@@ -8,6 +8,7 @@ import 'package:lifekit_frontend/features/profile/screens/service_profile_screen
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/dates.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class ProviderProfileScreen extends StatefulWidget {
   final String providerId;
@@ -131,7 +132,10 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen>
               color: AppColors.primary,
               // Inner lists of the NestedScrollView report at depth 1.
               notificationPredicate: (n) => n.depth <= 1,
-              onRefresh: _fetchProviderDetails,
+              onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchProviderDetails();
+      },
               child: NestedScrollView(
                 headerSliverBuilder: (context, innerBoxIsScrolled) => [
                   SliverToBoxAdapter(

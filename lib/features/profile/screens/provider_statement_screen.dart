@@ -10,6 +10,7 @@ import '../../../core/utils/error_handler.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../l10n/app_localizations.dart';
 import '../widgets/compliance_widgets.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class ProviderStatementScreen extends StatefulWidget {
   const ProviderStatementScreen({super.key});
@@ -73,7 +74,10 @@ class _ProviderStatementScreenState extends State<ProviderStatementScreen> {
         elevation: 0,
       ),
       body: RefreshIndicator(
-        onRefresh: _load,
+        onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _load();
+      },
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
           children: [

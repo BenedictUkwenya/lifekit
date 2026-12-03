@@ -22,6 +22,7 @@ import '../../home/screens/chat_detail_screen.dart';
 import '../../profile/screens/provider_profile_screen.dart';
 import 'service_booking_detail_screen.dart';
 import '../../provider/screens/select_main_category_screen.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 // ═══════════════════════════════════════════════════════════
 // COLOURS & CONSTANTS
@@ -3276,7 +3277,10 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
         children: [
           RefreshIndicator(
             color: AppColors.primary,
-            onRefresh: _loadBoard,
+            onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _loadBoard();
+      },
             child: isLoadingBoard
                 ? const SkeletonList()
                 : _boardError
@@ -3318,7 +3322,10 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
           ),
           RefreshIndicator(
             color: AppColors.primary,
-            onRefresh: _loadMine,
+            onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _loadMine();
+      },
             child: isLoadingMine
                 ? const SkeletonList()
                 : _mineLoadError
@@ -3333,7 +3340,10 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
           ),
           RefreshIndicator(
             color: AppColors.primary,
-            onRefresh: _loadMine,
+            onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _loadMine();
+      },
             child: isLoadingMine
                 ? const SkeletonList()
                 : _mineLoadError

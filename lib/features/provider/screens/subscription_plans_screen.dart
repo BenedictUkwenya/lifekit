@@ -215,6 +215,35 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          // Buying needs in-app payments, which aren't live yet.
+          if (!StoreRules.showUpgrades) ...[
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF7E6),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFF5C26B)),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.schedule_rounded, color: Color(0xFFB7791F), size: 20),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      l10n.subscriptionComingSoonNote,
+                      style: GoogleFonts.poppins(
+                        fontSize: 12.5,
+                        height: 1.45,
+                        color: const Color(0xFF7A5200),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
           ...plans.map((plan) => _buildPlanCard(plan, l10n)),
         ],
       ),
@@ -347,7 +376,9 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
                           ? l10n.subscriptionCurrentPlan
                           : (isFree
                                 ? l10n.subscriptionFreePlan
-                                : l10n.subscriptionUpgrade),
+                                : (StoreRules.showUpgrades
+                                      ? l10n.subscriptionUpgrade
+                                      : l10n.subscriptionComingSoon)),
                       style: GoogleFonts.poppins(
                         color: isFree || isCurrent
                             ? Colors.grey.shade700

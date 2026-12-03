@@ -4588,4 +4588,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileFoundingMember => '🌟 Founding Member';
+
+  @override
+  String get nationalityLabel => 'Nationality';
+
+  @override
+  String get nationalityChoose => 'Choose your nationality';
+
+  @override
+  String get nationalityHint =>
+      'Shown as a flag on your profile and your listings.';
+
+  @override
+  String get nationalitySearch => 'Search country';
+
+  @override
+  String get nationalityClear => 'Remove nationality';
+
+  @override
+  String get profileToolPlans => 'Plans';
+
+  @override
+  String get profileBecomeProviderTitle => 'Offer your skills on LifeKit';
+
+  @override
+  String get profileBecomeProviderBody =>
+      'Become a provider to list services, get bookings and unlock business tools.';
+
+  @override
+  String get profileBecomeProviderCta => 'Get started';
+
+  @override
+  String get subscriptionComingSoon => 'Coming soon';
+
+  @override
+  String get subscriptionComingSoonNote =>
+      'Paid plans open soon. You\'re on the free plan for now, and we\'ll notify you as soon as you can upgrade.';
 }

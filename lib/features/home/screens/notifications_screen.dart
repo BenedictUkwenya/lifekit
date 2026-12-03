@@ -8,16 +8,10 @@ import '../../../core/widgets/skeleton.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
-import '../../../core/utils/store_rules.dart';
 import '../../../core/services/app_cache.dart';
 
-// Navigation Targets
-import '../../bookings/screens/bookings_screen.dart';
-import '../../provider/screens/my_services_list_screen.dart';
-import '../../provider/screens/subscription_plans_screen.dart';
-import '../../services/screens/skill_swap_dashboard_screen.dart';
-import 'chats_list_screen.dart';
-import 'feeds_screen.dart';
+import '../../../core/services/notification_center.dart';
+import '../widgets/in_app_notification.dart';
 import '../../../core/utils/dates.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -32,9 +26,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   List<dynamic> notifications = [];
   bool isLoading = true;
 
+  final NotificationCenter _center = NotificationCenter.instance;
+
   @override
   void initState() {
     super.initState();
+    // New ones appear at the top of the list instead of as a popup.
+    _center.inboxOpen = true;
+    _center.addListener(_onLive);
     // Paint cached notifications instantly, then revalidate
     final cached = AppCache.instance.get<List<dynamic>>('notifications');
     if (cached != null) {
@@ -42,6 +41,20 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       isLoading = false;
     }
     _fetchNotifications();
+  }
+
+  @override
+  void dispose() {
+    _center.inboxOpen = false;
+    _center.removeListener(_onLive);
+    super.dispose();
+  }
+
+  void _onLive() {
+    final n = _center.latest;
+    if (n == null || !mounted) return;
+    if (notifications.any((x) => '${x['id']}' == '${n['id']}')) return;
+    setState(() => notifications.insert(0, Map<String, dynamic>.from(n)));
   }
 
   Future<void> _fetchNotifications() async {
@@ -71,6 +84,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     // 2. Call API
     try {
       await _apiService.markAllNotificationsRead();
+      _center.markAllRead();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -151,48 +165,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         if (index != -1) notifications[index]['is_read'] = true;
       });
       _apiService.markNotificationRead(notif['id']);
+      _center.markOneRead();
     }
 
     final type = notif['type']?.toString() ?? '';
-
-    if (type == 'chat_message') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const ChatsListScreen()),
-      );
-    } else if (type.startsWith('booking') ||
-        type == 'event_ticket' ||
-        type == 'dispute_resolved') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const BookingsScreen()),
-      );
-    } else if (type == 'service_review') {
-      // Rejected/approved service — take user to their services list to fix it
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const MyServicesListScreen()),
-      );
-    } else if (StoreRules.showUpgrades &&
-        (type == 'trial_expired' ||
-            type == 'ai_nudge_no_services' ||
-            type == 'ai_nudge_inactive')) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const SubscriptionPlansScreen()),
-      );
-    } else if (type == 'post_comment' ||
-        type == 'event_comment' ||
-        type == 'group_comment' ||
-        type == 'ai_city_pulse') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const FeedsScreen()),
-      );
-    } else if (type == 'swap_request' || type == 'swap_update') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const SkillSwapDashboardScreen()),
+    if (NotificationRouter.isActionable(type)) {
+      await NotificationRouter.open(
+        Navigator.of(context),
+        Map<String, dynamic>.from(notif),
       );
     }
     // system / payment / earning — no navigation, just marking read is enough
@@ -290,11 +270,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final String timeAgo = _getTimeAgo(created);
 
     // Types that navigate somewhere on tap
-    final bool isActionable =
-        type != 'system' &&
-        type != 'payment' &&
-        type != 'earning' &&
-        type != 'refund';
+    final bool isActionable = NotificationRouter.isActionable(type);
 
     return GestureDetector(
       onTap: () => _handleTap(notif),
@@ -403,52 +379,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   Widget _buildIcon(String type) {
-    IconData icon;
-    Color color;
-
-    if (type == 'chat_message') {
-      icon = Icons.chat_bubble_outline;
-      color = Colors.blue;
-    } else if (type.startsWith('booking') || type == 'event_ticket') {
-      icon = Icons.calendar_today;
-      color = Colors.orange;
-    } else if (type == 'dispute_resolved' || type == 'booking_dispute') {
-      icon = Icons.gavel_rounded;
-      color = Colors.purple;
-    } else if (type == 'service_review') {
-      icon = Icons.rate_review_outlined;
-      color = Colors.red;
-    } else if (type == 'post_comment' ||
-        type == 'event_comment' ||
-        type == 'group_comment') {
-      icon = Icons.comment_outlined;
-      color = Colors.teal;
-    } else if (type == 'ai_city_pulse' ||
-        type == 'ai_nudge_no_services' ||
-        type == 'ai_nudge_inactive') {
-      icon = Icons.auto_awesome;
-      color = const Color(0xFF89273B);
-    } else if (type == 'trial_expired') {
-      icon = Icons.timer_off_outlined;
-      color = Colors.deepOrange;
-    } else if (type == 'swap_request' || type == 'swap_update') {
-      icon = Icons.swap_horiz_rounded;
-      color = const Color(0xFFE8A020);
-    } else if (type == 'earning' || type == 'payment' || type == 'refund') {
-      icon = Icons.account_balance_wallet_outlined;
-      color = Colors.green;
-    } else {
-      icon = Icons.notifications_outlined;
-      color = Colors.grey;
-    }
-
+    final st = NotificationRouter.style(type);
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: st.color.withValues(alpha: 0.12),
         shape: BoxShape.circle,
       ),
-      child: Icon(icon, size: 20, color: color),
+      child: Icon(st.icon, size: 20, color: st.color),
     );
   }
 

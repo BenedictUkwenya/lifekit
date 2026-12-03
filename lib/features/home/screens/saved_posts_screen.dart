@@ -11,6 +11,7 @@ import '../../../core/utils/error_handler.dart';
 import '../../../core/widgets/app_lottie.dart';
 import '../../../core/widgets/app_toast.dart';
 import 'feed_detail_screen.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class SavedPostsScreen extends StatefulWidget {
   const SavedPostsScreen({super.key});
@@ -100,7 +101,10 @@ class _SavedPostsScreenState extends State<SavedPostsScreen> {
                   ),
                 )
               : RefreshIndicator(
-                  onRefresh: _loadSaved,
+                  onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _loadSaved();
+      },
                   color: AppColors.primary,
                   child: ListView.builder(
                     padding: const EdgeInsets.symmetric(

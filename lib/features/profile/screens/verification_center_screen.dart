@@ -21,6 +21,7 @@ import 'identity_verification_screen.dart';
 import 'payout_account_screen.dart';
 import 'provider_agreement_screen.dart';
 import 'provider_documents_screen.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class VerificationCenterScreen extends StatefulWidget {
   /// Customers only need the first three steps; providers see all.
@@ -154,7 +155,10 @@ class _VerificationCenterScreenState extends State<VerificationCenterScreen> {
         body: _loading
             ? const Center(child: CircularProgressIndicator())
             : RefreshIndicator(
-                onRefresh: _load,
+                onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _load();
+      },
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
                   children: [

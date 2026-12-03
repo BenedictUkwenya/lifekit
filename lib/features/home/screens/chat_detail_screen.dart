@@ -15,6 +15,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/services/notification_center.dart';
 import '../../../core/utils/store_rules.dart';
 import '../../provider/screens/subscription_plans_screen.dart';
 import 'report_user_screen.dart';
@@ -66,9 +67,13 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   late dynamic currentBooking;
   bool isChatLocked = false;
 
+  // Email sign-ins have no Supabase client session, so the id comes from
+  // our own access token (auth.currentUser was always null for them).
+  String? _myId;
+
   bool get _isProviderForCurrentBooking {
     if (!_hasBooking) return false;
-    final currentUserId = _supabase.auth.currentUser?.id;
+    final currentUserId = _myId;
     if (currentUserId == null) return false;
     return currentBooking['provider_id'] == currentUserId;
   }
@@ -79,6 +84,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     WidgetsBinding.instance.addObserver(this);
     _messageController.addListener(_onMessageInputChanged);
     _loadSubscriptionTier();
+    _apiService.currentAccessToken().then((t) {
+      final id = ApiService.userIdFromToken(t);
+      if (mounted && id != null) setState(() => _myId = id);
+    });
     // Open the booking that has unread messages (or the newest message):
     // several bookings with one person share a chat row, and opening a
     // different, empty booking looked like the messages had vanished.
@@ -109,6 +118,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       String status = BookingStatus.normalize(booking['status']);
       isChatLocked = BookingStatus.isClosed(status);
     });
+    // Messages for the open chat don't pop up as notifications.
+    NotificationCenter.instance.openChatBookingId = booking['id'].toString();
     _fetchMessages();
     _subscribeToMessages(booking['id'].toString());
     _subscribeToTyping(booking['id'].toString());
@@ -154,7 +165,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       event: 'typing',
       callback: (payload) {
         if (!mounted) return;
-        final currentUserId = _supabase.auth.currentUser?.id;
+        final currentUserId = _myId;
         final senderId = payload['sender_id']?.toString();
         if (currentUserId != null && senderId == currentUserId) return;
 
@@ -283,7 +294,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     if (_typingChannel == null || !_hasBooking) return;
     if (!isTyping && !_isTypingBroadcastActive) return;
 
-    final userId = _supabase.auth.currentUser?.id;
+    final userId = _myId;
     try {
       await _typingChannel!.sendBroadcastMessage(
         event: 'typing',
@@ -533,6 +544,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
 
   @override
   void dispose() {
+    NotificationCenter.instance.openChatBookingId = null;
     WidgetsBinding.instance.removeObserver(this);
     _broadcastTyping(isTyping: false);
     if (_messagesChannel != null) {

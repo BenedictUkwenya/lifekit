@@ -17,6 +17,7 @@ import '../../../core/widgets/service_action_sheet.dart';
 import 'skill_swap_screens.dart';
 import 'service_booking_detail_screen.dart';
 import '../../provider/screens/subscription_plans_screen.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 const _kGold = Color(0xFFE8A020);
 const _kDark = Color(0xFF0A0A14);
@@ -141,7 +142,10 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FD),
       body: RefreshIndicator(
-        onRefresh: _load,
+        onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _load();
+      },
         color: _kGold,
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),

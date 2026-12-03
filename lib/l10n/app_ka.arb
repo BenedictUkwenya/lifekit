@@ -2432,5 +2432,16 @@
   "otpInvalidOrExpired": "კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“.",
   "providerReviewsCount": "{count} შეფასება",
   "tierProTrial": "Pro საცდელი",
-  "profileFoundingMember": "🌟 დამფუძნებელი წევრი"
+  "profileFoundingMember": "🌟 დამფუძნებელი წევრი",
+  "nationalityLabel": "მოქალაქეობა",
+  "nationalityChoose": "აირჩიეთ მოქალაქეობა",
+  "nationalityHint": "ჩანს დროშის სახით თქვენს პროფილსა და განცხადებებზე.",
+  "nationalitySearch": "ქვეყნის ძიება",
+  "nationalityClear": "მოქალაქეობის წაშლა",
+  "profileToolPlans": "გეგმები",
+  "profileBecomeProviderTitle": "შესთავაზეთ თქვენი უნარები LifeKit-ზე",
+  "profileBecomeProviderBody": "გახდით პროვაიდერი, რომ განათავსოთ სერვისები, მიიღოთ ჯავშნები და გამოიყენოთ ბიზნეს ინსტრუმენტები.",
+  "profileBecomeProviderCta": "დაწყება",
+  "subscriptionComingSoon": "მალე",
+  "subscriptionComingSoonNote": "ფასიანი გეგმები მალე გაიხსნება. ამ ეტაპზე უფასო გეგმით სარგებლობთ — შეგატყობინებთ, როგორც კი განახლება შესაძლებელი გახდება."
 }

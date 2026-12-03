@@ -13,6 +13,7 @@ import 'select_sub_category_screen.dart';
 import 'edit_service_screen.dart';
 import 'subscription_plans_screen.dart';
 import '../../wallet/screens/add_money_screen.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 // PREMIUM POLISHED VERSION
 // Features: Enhanced design, better image handling, modern cards
@@ -538,7 +539,10 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
             )
           : RefreshIndicator(
               color: AppColors.primary,
-              onRefresh: _fetchMyServices,
+              onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchMyServices();
+      },
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(20),

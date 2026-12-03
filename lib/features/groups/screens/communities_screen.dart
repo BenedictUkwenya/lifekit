@@ -199,7 +199,10 @@ class _CommunitiesScreenState extends State<CommunitiesScreen>
         body: isLoading
             ? const SkeletonList()
             : RefreshIndicator(
-                onRefresh: _fetchGroups,
+                onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchGroups();
+      },
                 color: AppColors.primary,
                 child: AllGroupsTab(groups: groups, onRefresh: _fetchGroups),
               ),

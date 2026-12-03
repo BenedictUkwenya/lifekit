@@ -122,7 +122,10 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
               child: CircularProgressIndicator(color: Color(0xFF89273B)),
             )
           : RefreshIndicator(
-              onRefresh: _fetchStats,
+              onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchStats();
+      },
               color: primaryColor,
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),

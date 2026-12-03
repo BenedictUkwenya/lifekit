@@ -2432,5 +2432,16 @@
   "otpInvalidOrExpired": "Код неверный или устарел. Проверьте его или нажмите «Отправить снова».",
   "providerReviewsCount": "{count, plural, one{{count} отзыв} few{{count} отзыва} many{{count} отзывов} other{{count} отзыва}}",
   "tierProTrial": "Пробный Pro",
-  "profileFoundingMember": "🌟 Основатель"
+  "profileFoundingMember": "🌟 Основатель",
+  "nationalityLabel": "Гражданство",
+  "nationalityChoose": "Выберите гражданство",
+  "nationalityHint": "Показывается флагом в вашем профиле и объявлениях.",
+  "nationalitySearch": "Поиск страны",
+  "nationalityClear": "Убрать гражданство",
+  "profileToolPlans": "Тарифы",
+  "profileBecomeProviderTitle": "Предлагайте свои услуги на LifeKit",
+  "profileBecomeProviderBody": "Станьте исполнителем, чтобы размещать услуги, получать заказы и пользоваться бизнес-инструментами.",
+  "profileBecomeProviderCta": "Начать",
+  "subscriptionComingSoon": "Скоро",
+  "subscriptionComingSoonNote": "Платные тарифы скоро откроются. Пока у вас бесплатный тариф — мы сообщим, как только можно будет перейти на платный."
 }

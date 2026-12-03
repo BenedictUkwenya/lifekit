@@ -11,6 +11,7 @@ import '../../../core/utils/error_handler.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../l10n/app_localizations.dart';
 import '../widgets/compliance_widgets.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class ProviderDocumentsScreen extends StatefulWidget {
   const ProviderDocumentsScreen({super.key});
@@ -121,7 +122,10 @@ class _ProviderDocumentsScreenState extends State<ProviderDocumentsScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
-              onRefresh: _load,
+              onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _load();
+      },
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
                 children: [

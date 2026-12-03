@@ -16,6 +16,7 @@ import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/celebrate.dart';
 import '../../../core/widgets/chunky.dart';
 import '../../../l10n/app_localizations.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class IdentityVerificationScreen extends StatefulWidget {
   const IdentityVerificationScreen({super.key});
@@ -114,7 +115,10 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
-              onRefresh: _refresh,
+              onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _refresh();
+      },
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 children: [_hero(l10n), const SizedBox(height: 20), ..._body(l10n)],

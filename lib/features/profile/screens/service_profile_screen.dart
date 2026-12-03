@@ -14,6 +14,7 @@ import 'dart:convert';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../bookings/screens/book_service_screen.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 
 class ServiceProfileScreen extends StatefulWidget {
   final dynamic service;
@@ -171,7 +172,10 @@ class _ServiceProfileScreenState extends State<ServiceProfileScreen>
                   color: AppColors.primary,
                   // Inner lists of the NestedScrollView report at depth 1.
                   notificationPredicate: (n) => n.depth <= 1,
-                  onRefresh: _fetchData,
+                  onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
                   child: NestedScrollView(
                     headerSliverBuilder: (context, innerBoxIsScrolled) => [
                       SliverToBoxAdapter(

@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../core/widgets/app_toast.dart';
-import '../../../core/widgets/chunky.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/screens/payment_details_screen.dart';
 
@@ -208,24 +208,72 @@ class _BookingPaymentCardState extends State<BookingPaymentCard> {
 
   Widget _statusPill(String label, Color color) => Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(color: color.withOpacity(0.08), borderRadius: BorderRadius.circular(12)),
-        child: Text(label, style: GoogleFonts.poppins(fontSize: 12.5, fontWeight: FontWeight.w600, color: color)),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: color.withValues(alpha: 0.22)),
+        ),
+        child: Row(children: [
+          Icon(Icons.check_circle_rounded, size: 18, color: color),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(label,
+                style: GoogleFonts.poppins(fontSize: 12.5, fontWeight: FontWeight.w600, color: color)),
+          ),
+        ]),
       );
 
-  Widget _button(String label, String key) => SizedBox(
-        width: double.infinity,
-        height: 46,
-        child: ElevatedButton(
-          key: Key(key),
-          onPressed: _busy ? null : _markPaid,
-          style: chunky(ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primary,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          )),
-          child: _busy
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white))
-              : Text(label, style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w600)),
+  /// Full-width burgundy action with an icon; presses down like the other
+  /// primary buttons and shows a spinner while saving.
+  Widget _button(String label, String key) => Pressable(
+        key: Key(key),
+        onTap: _busy ? null : _markPaid,
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 150),
+          opacity: _busy ? 0.75 : 1,
+          child: Container(
+            width: double.infinity,
+            height: 52,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppColors.primary, AppColors.primaryBright],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary.withValues(alpha: 0.28),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            alignment: Alignment.center,
+            child: _busy
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
+                  )
+                : Row(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.payments_rounded, color: Colors.white, size: 20),
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ]),
+          ),
         ),
       );
 

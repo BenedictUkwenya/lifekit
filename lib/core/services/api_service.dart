@@ -130,6 +130,30 @@ class ApiService {
     _cachedRefreshToken = refresh;
     await storage.write(key: 'jwt_token', value: access);
     await storage.write(key: 'refresh_token', value: refresh);
+    onAccessTokenChanged?.call(access);
+  }
+
+  /// Told about every new access token (and null on sign-out), so the
+  /// realtime connection can stay authenticated as the user.
+  static void Function(String? accessToken)? onAccessTokenChanged;
+
+  /// The stored access token, without refreshing it.
+  Future<String?> currentAccessToken() async =>
+      _cachedAccessToken ?? await storage.read(key: 'jwt_token');
+
+  /// The signed-in user's id, read from the token (no network call).
+  static String? userIdFromToken(String? token) {
+    if (token == null) return null;
+    final parts = token.split('.');
+    if (parts.length != 3) return null;
+    try {
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+      );
+      return payload is Map ? payload['sub'] as String? : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Optional async hook run at the start of [clearSession]; set by PushService.
@@ -159,6 +183,7 @@ class ApiService {
     }
     _cachedAccessToken = null;
     _cachedRefreshToken = null;
+    onAccessTokenChanged?.call(null);
     await storage.deleteAll();
     AppCache.instance.clear();
     try {
@@ -481,6 +506,7 @@ class ApiService {
     String? username,
     String? phone,
     String? bio,
+    String? nationality,
     bool? emailNotifications,
   }) async {
     final Map<String, dynamic> body = {};
@@ -489,6 +515,7 @@ class ApiService {
     if (username != null) body['username'] = username;
     if (phone != null) body['phone_number'] = phone;
     if (bio != null) body['bio'] = bio;
+    if (nationality != null) body['nationality'] = nationality;
     if (emailNotifications != null) {
       body['email_notifications_enabled'] = emailNotifications;
     }

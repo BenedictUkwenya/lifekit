@@ -168,7 +168,10 @@ class _ChatsListScreenState extends State<ChatsListScreen>
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: _fetchChats,
+        onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchChats();
+      },
         color: AppColors.primary,
         child: ListView(
           padding: const EdgeInsets.all(20),

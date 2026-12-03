@@ -320,7 +320,10 @@ class _BookingsScreenState extends State<BookingsScreen>
   Widget _buildClientView() {
     final l10n = AppLocalizations.of(context)!;
     return RefreshIndicator(
-      onRefresh: _fetchData,
+      onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
       color: AppColors.primary,
       child: clientBookings.isEmpty
           ? _buildEmptyState(l10n.bookingsNoneYet)
@@ -376,7 +379,10 @@ class _BookingsScreenState extends State<BookingsScreen>
     final l10n = AppLocalizations.of(context)!;
     if (providerRequests.isEmpty) {
       return RefreshIndicator(
-        onRefresh: _fetchData,
+        onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
         color: AppColors.primary,
         child: _buildEmptyState(l10n.bookingsNoRequestsYet),
       );
@@ -403,7 +409,10 @@ class _BookingsScreenState extends State<BookingsScreen>
       }
     }
     return RefreshIndicator(
-      onRefresh: _fetchData,
+      onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
       color: AppColors.primary,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
@@ -1358,7 +1367,10 @@ class _BookingsScreenState extends State<BookingsScreen>
     final orphans = swapBookings.where((b) => !linked.contains('${b['id']}')).toList();
     if (_swaps.isEmpty && orphans.isEmpty) {
       return RefreshIndicator(
-        onRefresh: _fetchData,
+        onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
         color: AppColors.primary,
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -1391,7 +1403,10 @@ class _BookingsScreenState extends State<BookingsScreen>
       }
     }
     return RefreshIndicator(
-      onRefresh: _fetchData,
+      onRefresh: () {
+        AppCache.instance.clear(); // a pull means fresh data
+        return _fetchData();
+      },
       color: AppColors.primary,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
