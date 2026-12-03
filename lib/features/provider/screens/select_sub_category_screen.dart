@@ -6,7 +6,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/utils/error_handler.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import 'my_services_list_screen.dart';
 import 'edit_service_screen.dart';
@@ -117,69 +117,56 @@ class _SelectSubCategoryScreenState extends State<SelectSubCategoryScreen> {
     }
   }
 
-  // --- SMART ICON HELPER ---
-  String _getSubCategoryIcon(String name) {
-    name = name.toLowerCase();
+  // --- ICONS ---
+  // Built-in icons, first keyword match wins (more specific first). Replaces
+  // hot-linked flaticon PNGs whose fallback put a calculator on unrelated rows.
+  static const List<MapEntry<List<String>, IconData>> _iconRules = [
+    MapEntry(['gym', 'fitness', 'trainer'], Icons.fitness_center_rounded),
+    MapEntry(['running', 'run '], Icons.directions_run_rounded),
+    MapEntry(['tennis', 'sport'], Icons.sports_tennis_rounded),
+    MapEntry(['hike', 'nature'], Icons.hiking_rounded),
+    MapEntry(['dance'], Icons.music_note_rounded),
+    MapEntry(['dj', 'music'], Icons.headphones_rounded),
+    MapEntry(['photo'], Icons.photo_camera_rounded),
+    MapEntry(['party', 'event', 'plus one', 'companion'], Icons.celebration_rounded),
+    MapEntry(['dinner', 'chef', 'catering', 'meal'], Icons.restaurant_rounded),
+    MapEntry(['grocery', 'errand', 'pickup', 'drop off'], Icons.shopping_bag_outlined),
+    MapEntry(['baby', 'nanny', 'child', 'hourly care', 'overnight'], Icons.child_care_rounded),
+    MapEntry(['dog', 'pet'], Icons.pets_rounded),
+    MapEntry(['grooming'], Icons.content_cut_rounded),
+    MapEntry(['tour', 'museum'], Icons.tour_rounded),
+    MapEntry(['sink', 'faucet', 'leak', 'drain', 'toilet', 'shower', 'plumb'], Icons.plumbing_rounded),
+    MapEntry(['electric', 'wiring', 'wire', 'socket', 'light'], Icons.electrical_services_rounded),
+    MapEntry(['tv ', 'tv mount', 'drill', 'furniture', 'handyman', 'accessories', 'install'], Icons.handyman_rounded),
+    MapEntry(['paint'], Icons.format_paint_rounded),
+    MapEntry(['laundry', 'ironing', 'wash and fold'], Icons.local_laundry_service_rounded),
+    MapEntry(['clean'], Icons.cleaning_services_rounded),
+    MapEntry(['moving', 'movers', 'packing', 'unpacking'], Icons.local_shipping_outlined),
+    MapEntry(['apartment', 'roommate', 'relocation', 'matching'], Icons.home_work_outlined),
+    MapEntry(['visa', 'residency', 'business registration', 'insurance', 'legaliz'], Icons.assignment_ind_outlined),
+    MapEntry(['translat', 'interpret', 'language', 'communication'], Icons.translate_rounded),
+    MapEntry(['laptop', 'phone repair'], Icons.devices_rounded),
+    MapEntry(['tech', 'digital', 'profile setup'], Icons.computer_rounded),
+    MapEntry(['resume', 'thesis', 'research'], Icons.description_outlined),
+    MapEntry(['tutor', 'assignment', 'exam', 'university'], Icons.school_rounded),
+    MapEntry(['braid', 'cornrow', 'locs', 'crotchet', 'crochet', 'wig', 'hair', 'blow', 'colouring', 'styling'], Icons.face_retouching_natural_rounded),
+    MapEntry(['nail', 'manicure', 'pedicure', 'gel', 'french', 'acrylic', 'chrome', 'ombre', '3d art'], Icons.back_hand_outlined),
+    MapEntry(['makeup', 'glam', 'henna'], Icons.brush_rounded),
+    MapEntry(['fashion'], Icons.checkroom_rounded),
+    MapEntry(['physio', 'chiropract'], Icons.accessibility_new_rounded),
+    MapEntry(['mental', 'counsel'], Icons.psychology_rounded),
+    MapEntry(['nutrition'], Icons.eco_rounded),
+    MapEntry(['activity', 'partner'], Icons.groups_rounded),
+  ];
 
-    // Fitness
-    if (name.contains('gym') || name.contains('fitness')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2964/2964514.png';
+  IconData _getSubCategoryIcon(String name) {
+    final n = '${name.toLowerCase()} ';
+    for (final rule in _iconRules) {
+      if (rule.key.any(n.contains)) return rule.value;
     }
-    if (name.contains('run')) {
-      return 'https://cdn-icons-png.flaticon.com/512/553/553979.png';
-    }
-    if (name.contains('tennis') || name.contains('sport')) {
-      return 'https://cdn-icons-png.flaticon.com/512/1165/1165187.png';
-    }
-
-    // Plumbing
-    if (name.contains('sink') || name.contains('faucet')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3050/3050239.png';
-    }
-    if (name.contains('leak') || name.contains('drain')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3143/3143636.png';
-    }
-    if (name.contains('toilet') || name.contains('shower')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2200/2200326.png';
-    }
-
-    // Beauty
-    if (name.contains('braid') || name.contains('cornrow')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3712/3712169.png';
-    }
-    if (name.contains('wig') || name.contains('hair')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3050/3050257.png';
-    }
-    if (name.contains('nail') || name.contains('manicure')) {
-      return 'https://cdn-icons-png.flaticon.com/512/1940/1940922.png';
-    }
-    if (name.contains('makeup')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3050/3050215.png';
-    }
-
-    // Education
-    if (name.contains('tutor') || name.contains('assignment')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2232/2232688.png';
-    }
-    if (name.contains('research') || name.contains('thesis')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2921/2921222.png';
-    }
-
-    // Electrical
-    if (name.contains('light') ||
-        name.contains('wire') ||
-        name.contains('socket')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2919/2919600.png';
-    }
-
-    // Cleaning
-    if (name.contains('clean')) {
-      return 'https://cdn-icons-png.flaticon.com/512/995/995016.png';
-    }
-
-    // Default
-    return 'https://cdn-icons-png.flaticon.com/512/1055/1055685.png';
+    return Icons.auto_awesome_rounded;
   }
+
 
   // Helper: Group list by first letter
   Map<String, List<dynamic>> _groupCategories() {
@@ -386,7 +373,7 @@ class _SelectSubCategoryScreenState extends State<SelectSubCategoryScreen> {
   Widget _buildCheckItem(dynamic item, bool isLast) {
     bool isSelected = _selectedIds.contains(item['id']);
     // Use smart icon helper here
-    String imgUrl = _getSubCategoryIcon(item['name']);
+    final IconData icon = _getSubCategoryIcon(item['name']);
 
     return InkWell(
       onTap: () {
@@ -406,19 +393,13 @@ class _SelectSubCategoryScreenState extends State<SelectSubCategoryScreen> {
               children: [
                 // Icon Container
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  width: 40,
+                  height: 40,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF5F7FA),
-                    borderRadius: BorderRadius.circular(10),
+                    color: AppColors.primary.withValues(alpha: isSelected ? 0.14 : 0.07),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: CachedNetworkImage(
-                    imageUrl: imgUrl,
-                    width: 24,
-                    height: 24,
-                    fit: BoxFit.contain,
-                    placeholder: (c, u) =>
-                        const Icon(Icons.circle, size: 24, color: Colors.grey),
-                  ),
+                  child: Icon(icon, size: 21, color: AppColors.primary),
                 ),
                 const SizedBox(width: 16),
 

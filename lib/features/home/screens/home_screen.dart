@@ -51,6 +51,7 @@ import '../../services/screens/skill_swap_screens.dart'
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
+import '../../../core/utils/category_icons.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -632,56 +633,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ── Category helpers ──────────────────────
-  String _getCategoryIcon(String name) {
-    name = name.toLowerCase();
-    if (name.contains('health') || name.contains('wellness')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2966/2966334.png';
-    }
-    if (name.contains('laundry')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2954/2954888.png';
-    }
-    if (name.contains('hair') || name.contains('beauty')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3050/3050257.png';
-    }
-    if (name.contains('family') || name.contains('care')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3050/3050226.png';
-    }
-    if (name.contains('plumb') || name.contains('maint')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3050/3050239.png';
-    }
-    if (name.contains('home')) {
-      return 'https://cdn-icons-png.flaticon.com/512/619/619153.png';
-    }
-    if (name.contains('tech')) {
-      return 'https://cdn-icons-png.flaticon.com/512/1055/1055687.png';
-    }
-    if (name.contains('clean')) {
-      return 'https://cdn-icons-png.flaticon.com/512/995/995016.png';
-    }
-    if (name.contains('edu') || name.contains('tutor')) {
-      return 'https://cdn-icons-png.flaticon.com/512/2232/2232688.png';
-    }
-    if (name.contains('event')) {
-      return 'https://cdn-icons-png.flaticon.com/512/3132/3132084.png';
-    }
-    return 'https://cdn-icons-png.flaticon.com/512/1055/1055685.png';
-  }
-
-  Color _getCategoryColor(String name) {
-    name = name.toLowerCase();
-    if (name.contains('health')) return const Color(0xFFE3F2FD);
-    if (name.contains('laundry')) return const Color(0xFFE8F5E9);
-    if (name.contains('hair')) return const Color(0xFFF3E5F5);
-    if (name.contains('care') || name.contains('family')) {
-      return const Color(0xFFFFEBEE);
-    }
-    if (name.contains('clean')) return const Color(0xFFE0F7FA);
-    if (name.contains('edu')) return const Color(0xFFFFF3E0);
-    if (name.contains('tech')) return const Color(0xFFECEFF1);
-    if (name.contains('event')) return const Color(0xFFFCE4EC);
-    return Colors.grey[100]!;
-  }
-
   // ════════════════════════════════════════════
   // BUILD
   // ════════════════════════════════════════════
@@ -1756,8 +1707,10 @@ class _HomeScreenState extends State<HomeScreen> {
           .take(4)
           .map(
             (cat) => _ServiceItem(
-              color: _getCategoryColor(cat['name']),
-              imageUrl: _getCategoryIcon(cat['name']),
+              // Full-strength tint: _ServiceItem draws it at 50% opacity.
+              color: CategoryIcons.tint(cat['name']).withValues(alpha: 0.24),
+              icon: CategoryIcons.icon(cat['name']),
+              iconColor: CategoryIcons.tint(cat['name']),
               label: cat['name'],
               onTap: () => Navigator.push(
                 context,
@@ -2422,12 +2375,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             orElse: () => null,
           );
-          final iconUrl = matchingCat != null
-              ? _getCategoryIcon(matchingCat['name'])
-              : 'https://cdn-icons-png.flaticon.com/512/1055/1055685.png';
-          final bgColor = matchingCat != null
-              ? _getCategoryColor(matchingCat['name'])
-              : Colors.grey[100]!;
+          final String? catName = matchingCat?['name'];
+          final IconData recentIcon =
+              catName != null ? CategoryIcons.icon(catName) : Icons.search_rounded;
+          final Color recentTint =
+              catName != null ? CategoryIcons.tint(catName) : Colors.grey.shade500;
 
           return Pressable(
             onTap: () => _onSearch(term),
@@ -2453,20 +2405,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       Container(
                         width: 38,
                         height: 38,
-                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: bgColor,
+                          color: recentTint.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: CachedNetworkImage(
-                          imageUrl: iconUrl,
-                          fit: BoxFit.contain,
-                          errorWidget: (_, __, ___) => Icon(
-                            Icons.search,
-                            size: 18,
-                            color: Colors.grey[500],
-                          ),
-                        ),
+                        child: Icon(recentIcon, size: 20, color: recentTint),
                       ),
                       const Spacer(),
                       Pressable(
@@ -2943,7 +2886,6 @@ class _CircleIconBtn extends StatelessWidget {
 class _ServiceItem extends StatelessWidget {
   final Color color;
   final IconData? icon;
-  final String? imageUrl;
   final String label;
   final VoidCallback onTap;
   final bool isIconWhite;
@@ -2952,7 +2894,6 @@ class _ServiceItem extends StatelessWidget {
   const _ServiceItem({
     required this.color,
     this.icon,
-    this.imageUrl,
     required this.label,
     required this.onTap,
     this.isIconWhite = false,
@@ -2968,18 +2909,15 @@ class _ServiceItem extends StatelessWidget {
           Container(
             width: 56,
             height: 56,
-            padding: imageUrl != null ? const EdgeInsets.all(12) : null,
             decoration: BoxDecoration(
               color: isIconWhite ? color : color.withOpacity(0.5),
               shape: BoxShape.circle,
             ),
-            child: imageUrl != null
-                ? CachedNetworkImage(imageUrl: imageUrl!, fit: BoxFit.contain)
-                : Icon(
-                    icon,
-                    color: isIconWhite ? Colors.white : iconColor,
-                    size: 26,
-                  ),
+            child: Icon(
+              icon,
+              color: isIconWhite ? Colors.white : iconColor,
+              size: 26,
+            ),
           ),
           const SizedBox(height: 8),
           SizedBox(
