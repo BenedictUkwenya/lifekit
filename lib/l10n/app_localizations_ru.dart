@@ -4783,4 +4783,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get chatsEmptyHint =>
       'Чат появится, когда вы забронируете услугу или напишете исполнителю с его страницы.';
+
+  @override
+  String get swapOnlyPrice => 'Только обмен';
 }

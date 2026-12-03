@@ -969,7 +969,10 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                         Padding(
                           padding: const EdgeInsets.fromLTRB(9, 0, 9, 0),
                           child: Text(
-                            '$price ₾',
+                            // A 0 price on a swappable service means "trade only".
+                            (num.tryParse('$price') ?? 0) > 0
+                                ? '$price ₾'
+                                : AppLocalizations.of(context).swapOnlyPrice,
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,

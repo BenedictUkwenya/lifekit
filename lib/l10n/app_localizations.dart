@@ -8859,6 +8859,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A chat opens when you book a service or message a provider from their page.'**
   String get chatsEmptyHint;
+
+  /// No description provided for @swapOnlyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap only'**
+  String get swapOnlyPrice;
 }
 
 class _AppLocalizationsDelegate

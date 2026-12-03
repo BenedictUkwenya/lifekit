@@ -4760,4 +4760,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatsEmptyHint =>
       'A chat opens when you book a service or message a provider from their page.';
+
+  @override
+  String get swapOnlyPrice => 'Swap only';
 }

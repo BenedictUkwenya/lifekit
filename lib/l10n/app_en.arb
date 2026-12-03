@@ -2295,5 +2295,6 @@
   "dashBookings": "Bookings",
   "helpSheetSubtitle": "Tell us what happened. We'll reply here in My Tickets and by email.",
   "exploreViewProfile": "View profile",
-  "chatsEmptyHint": "A chat opens when you book a service or message a provider from their page."
+  "chatsEmptyHint": "A chat opens when you book a service or message a provider from their page.",
+  "swapOnlyPrice": "Swap only"
 }

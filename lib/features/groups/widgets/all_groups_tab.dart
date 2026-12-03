@@ -13,8 +13,6 @@ import '../../../core/services/api_service.dart';
 import '../screens/group_detail_screen.dart';
 
 // ─── Tier helpers ────────────────────────────────────────────────
-const _tierOrder = {'business': 3, 'pro': 2, 'plus': 1, 'free': 0};
-
 bool _isPremiumCreator(String? tier) {
   final t = (tier ?? 'free').toLowerCase();
   return t == 'pro' || t == 'business';
@@ -43,17 +41,6 @@ String _tierLabel(String? tier) {
       return '💎 Plus Hub';
     default:
       return '';
-  }
-}
-
-String _nextTierName(String? tier) {
-  switch ((tier ?? 'free').toLowerCase()) {
-    case 'free':
-      return 'Plus';
-    case 'plus':
-      return 'Pro';
-    default:
-      return 'Business';
   }
 }
 
@@ -285,7 +272,10 @@ class _AllGroupsTabState extends State<AllGroupsTab> {
           ],
 
           // ── Trending Hub Spotlight (Invented Feature 1) ──────
+          // Only spotlight when there's a list to stand out from; with one
+          // community the banner just duplicated the card below it.
           if (trendingGroup != null &&
+              discoverGroups.length > 1 &&
               (trendingGroup['members_count'] ?? 0) > 1) ...[
             SliverToBoxAdapter(
               child: Padding(

@@ -4750,4 +4750,7 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get chatsEmptyHint =>
       'ჩატი იხსნება, როცა სერვისს დაჯავშნით ან პროვაიდერს მის გვერდიდან მისწერთ.';
+
+  @override
+  String get swapOnlyPrice => 'მხოლოდ გაცვლა';
 }
