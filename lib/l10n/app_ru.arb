@@ -1667,9 +1667,9 @@
   "walletLoadingWallet": "Загрузка кошелька...",
   "walletAccountUsage": "Использование аккаунта",
   "walletLoadingUsage": "Загрузка данных...",
-  "walletSlotsUsedUnlimited": "Использовано слотов: {count}/∞ (включая черновики и ожидающие)",
+  "walletSlotsUsedUnlimited": "Объявлений: {count} · без ограничений на вашем тарифе",
   "@walletSlotsUsedUnlimited": { "placeholders": { "count": { "type": "int" } } },
-  "walletSlotsUsedLimited": "Использовано слотов: {count}/{limit} (включая черновики и ожидающие)",
+  "walletSlotsUsedLimited": "Использовано {count} из {limit} объявлений (включая черновики)",
   "@walletSlotsUsedLimited": { "placeholders": { "count": { "type": "int" }, "limit": { "type": "int" } } },
   "walletRenewsInDays": "Продление через {days} дн.",
   "@walletRenewsInDays": { "placeholders": { "days": { "type": "int" } } },
@@ -2593,5 +2593,6 @@
   "grpDeleteFailed": "Не удалось удалить. Попробуйте ещё раз.",
   "reportSubmitted": "Спасибо. Ваша жалоба отправлена нашей команде.",
   "svcSharedToFeed": "Опубликовано в ленте!",
-  "svcShareFailed": "Не удалось поделиться в ленте. Попробуйте ещё раз."
+  "svcShareFailed": "Не удалось поделиться в ленте. Попробуйте ещё раз.",
+  "plansIncludedForAll": "Доступно всем"
 }

@@ -4147,13 +4147,13 @@ abstract class AppLocalizations {
   /// No description provided for @walletSlotsUsedUnlimited.
   ///
   /// In en, this message translates to:
-  /// **'Slots Used: {count}/∞ (Includes Drafts & Pending)'**
+  /// **'{count} listings · no limit on your plan'**
   String walletSlotsUsedUnlimited(int count);
 
   /// No description provided for @walletSlotsUsedLimited.
   ///
   /// In en, this message translates to:
-  /// **'Slots Used: {count}/{limit} (Includes Drafts & Pending)'**
+  /// **'{count} of {limit} listings used (drafts count too)'**
   String walletSlotsUsedLimited(int count, int limit);
 
   /// No description provided for @walletRenewsInDays.
@@ -9555,6 +9555,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t share to the feed. Please try again.'**
   String get svcShareFailed;
+
+  /// No description provided for @plansIncludedForAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Included for everyone'**
+  String get plansIncludedForAll;
 }
 
 class _AppLocalizationsDelegate

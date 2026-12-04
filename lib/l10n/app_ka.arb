@@ -1667,9 +1667,9 @@
   "walletLoadingWallet": "საფულე იტვირთება...",
   "walletAccountUsage": "ანგარიშის გამოყენება",
   "walletLoadingUsage": "მონაცემები იტვირთება...",
-  "walletSlotsUsedUnlimited": "გამოყენებული ადგილები: {count}/∞ (მათ შორის მონახაზები და მოლოდინში)",
+  "walletSlotsUsedUnlimited": "{count} განცხადება · შენს გეგმაზე ლიმიტი არ არის",
   "@walletSlotsUsedUnlimited": { "placeholders": { "count": { "type": "int" } } },
-  "walletSlotsUsedLimited": "გამოყენებული ადგილები: {count}/{limit} (მათ შორის მონახაზები და მოლოდინში)",
+  "walletSlotsUsedLimited": "გამოყენებულია {count} / {limit} განცხადება (მონახაზების ჩათვლით)",
   "@walletSlotsUsedLimited": { "placeholders": { "count": { "type": "int" }, "limit": { "type": "int" } } },
   "walletRenewsInDays": "განახლდება {days} დღეში",
   "@walletRenewsInDays": { "placeholders": { "days": { "type": "int" } } },
@@ -2593,5 +2593,6 @@
   "grpDeleteFailed": "წაშლა ვერ მოხერხდა. სცადეთ ხელახლა.",
   "reportSubmitted": "გმადლობთ. თქვენი საჩივარი ჩვენს გუნდს გადაეცა.",
   "svcSharedToFeed": "გაზიარდა ფიდში!",
-  "svcShareFailed": "ფიდში გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა."
+  "svcShareFailed": "ფიდში გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.",
+  "plansIncludedForAll": "ყველასთვის ხელმისაწვდომია"
 }

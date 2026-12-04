@@ -2130,12 +2130,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String walletSlotsUsedUnlimited(int count) {
-    return 'Slots Used: $count/∞ (Includes Drafts & Pending)';
+    return '$count listings · no limit on your plan';
   }
 
   @override
   String walletSlotsUsedLimited(int count, int limit) {
-    return 'Slots Used: $count/$limit (Includes Drafts & Pending)';
+    return '$count of $limit listings used (drafts count too)';
   }
 
   @override
@@ -5192,4 +5192,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get svcShareFailed => 'Couldn\'t share to the feed. Please try again.';
+
+  @override
+  String get plansIncludedForAll => 'Included for everyone';
 }

@@ -1446,9 +1446,9 @@
   "walletLoadingWallet": "Loading wallet...",
   "walletAccountUsage": "Account Usage",
   "walletLoadingUsage": "Loading usage...",
-  "walletSlotsUsedUnlimited": "Slots Used: {count}/∞ (Includes Drafts & Pending)",
+  "walletSlotsUsedUnlimited": "{count} listings · no limit on your plan",
   "@walletSlotsUsedUnlimited": { "placeholders": { "count": { "type": "int" } } },
-  "walletSlotsUsedLimited": "Slots Used: {count}/{limit} (Includes Drafts & Pending)",
+  "walletSlotsUsedLimited": "{count} of {limit} listings used (drafts count too)",
   "@walletSlotsUsedLimited": { "placeholders": { "count": { "type": "int" }, "limit": { "type": "int" } } },
   "walletRenewsInDays": "Renews in {days} days",
   "@walletRenewsInDays": { "placeholders": { "days": { "type": "int" } } },
@@ -2428,5 +2428,6 @@
   "grpDeleteFailed": "Couldn't delete. Please try again.",
   "reportSubmitted": "Thanks. Your report was sent to our team.",
   "svcSharedToFeed": "Shared to the feed!",
-  "svcShareFailed": "Couldn't share to the feed. Please try again."
+  "svcShareFailed": "Couldn't share to the feed. Please try again.",
+  "plansIncludedForAll": "Included for everyone"
 }

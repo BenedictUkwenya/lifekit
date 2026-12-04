@@ -52,7 +52,8 @@ TextStyle adminText(
 // ── Formatting helpers ──────────────────────────────────────────────────────
 String adminMoney(dynamic value) {
   final n = value is num ? value : num.tryParse('$value') ?? 0;
-  return NumberFormat.currency(symbol: '\$', decimalDigits: 2).format(n);
+  // LifeKit prices are in Georgian lari.
+  return '${NumberFormat('#,##0.00').format(n)} ₾';
 }
 
 String adminCompact(dynamic value) {

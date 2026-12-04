@@ -662,7 +662,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
     if (isCurrent) {
       label = l10n.plansYourPlan;
     } else if (plan.isFree) {
-      label = l10n.plansFreeForever;
+      label = l10n.plansIncludedForAll;
     } else if (buyable) {
       label = l10n.plansGetPlan(name);
     } else {

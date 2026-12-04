@@ -2145,12 +2145,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String walletSlotsUsedUnlimited(int count) {
-    return 'Использовано слотов: $count/∞ (включая черновики и ожидающие)';
+    return 'Объявлений: $count · без ограничений на вашем тарифе';
   }
 
   @override
   String walletSlotsUsedLimited(int count, int limit) {
-    return 'Использовано слотов: $count/$limit (включая черновики и ожидающие)';
+    return 'Использовано $count из $limit объявлений (включая черновики)';
   }
 
   @override
@@ -5227,4 +5227,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get svcShareFailed =>
       'Не удалось поделиться в ленте. Попробуйте ещё раз.';
+
+  @override
+  String get plansIncludedForAll => 'Доступно всем';
 }

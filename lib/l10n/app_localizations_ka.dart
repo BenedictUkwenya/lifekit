@@ -2138,12 +2138,12 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String walletSlotsUsedUnlimited(int count) {
-    return 'გამოყენებული ადგილები: $count/∞ (მათ შორის მონახაზები და მოლოდინში)';
+    return '$count განცხადება · შენს გეგმაზე ლიმიტი არ არის';
   }
 
   @override
   String walletSlotsUsedLimited(int count, int limit) {
-    return 'გამოყენებული ადგილები: $count/$limit (მათ შორის მონახაზები და მოლოდინში)';
+    return 'გამოყენებულია $count / $limit განცხადება (მონახაზების ჩათვლით)';
   }
 
   @override
@@ -5179,4 +5179,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get svcShareFailed => 'ფიდში გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get plansIncludedForAll => 'ყველასთვის ხელმისაწვდომია';
 }

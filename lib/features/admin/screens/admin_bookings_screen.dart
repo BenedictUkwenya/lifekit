@@ -7,7 +7,9 @@ import '../widgets/admin_ui.dart';
 
 /// Booking monitor with overdue nudges (web: Transactions page).
 class AdminBookingsScreen extends StatefulWidget {
-  const AdminBookingsScreen({super.key});
+  /// 'all', 'overdue' or a status; the home "Overdue jobs" row opens 'overdue'.
+  final String initialFilter;
+  const AdminBookingsScreen({super.key, this.initialFilter = 'all'});
 
   @override
   State<AdminBookingsScreen> createState() => _AdminBookingsScreenState();
@@ -15,7 +17,7 @@ class AdminBookingsScreen extends StatefulWidget {
 
 class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
   final _api = ApiService();
-  String _filter = 'all';
+  late String _filter = widget.initialFilter;
   String _query = '';
 
   Future<void> _details(Map b) async {

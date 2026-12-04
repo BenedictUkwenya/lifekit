@@ -267,10 +267,7 @@ class _ReportsTabState extends State<_ReportsTab> with AutomaticKeepAliveClientM
                       ),
                       if ('${r['details'] ?? ''}'.isNotEmpty) ...[
                         const SizedBox(height: 8),
-                        Text(
-                          '${r['details']}',
-                          style: adminText(13, height: 1.4),
-                        ),
+                        _ReportDetails('${r['details']}', postLabel: t('reportedPost')),
                       ],
                       const SizedBox(height: 6),
                       Text(
@@ -336,6 +333,53 @@ class _Bubble extends StatelessWidget {
           text,
           style: adminText(13, height: 1.4, color: mine ? Colors.white : AdminPalette.textDark),
         ),
+      ),
+    );
+  }
+}
+
+/// Feed reports arrive as `Post <uuid>: <text>`. Show the post text as a quote
+/// instead of the raw id (the id stays in the stored report).
+class _ReportDetails extends StatelessWidget {
+  final String details;
+  final String postLabel;
+  const _ReportDetails(this.details, {required this.postLabel});
+
+  static final _postRe = RegExp(r'^Post [0-9a-fA-F-]{36}:\s*', dotAll: true);
+
+  @override
+  Widget build(BuildContext context) {
+    final m = _postRe.firstMatch(details);
+    if (m == null) return Text(details, style: adminText(13, height: 1.4));
+    final quote = details.substring(m.end).trim();
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      decoration: BoxDecoration(
+        color: AdminPalette.primary.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12),
+        border: Border(left: BorderSide(color: AdminPalette.primary.withValues(alpha: 0.5), width: 3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.article_outlined, size: 14, color: AdminPalette.primary),
+              const SizedBox(width: 4),
+              Text(postLabel, style: adminText(11, weight: FontWeight.w600, color: AdminPalette.primary)),
+            ],
+          ),
+          if (quote.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              quote,
+              maxLines: 6,
+              overflow: TextOverflow.ellipsis,
+              style: adminText(13, height: 1.4, color: AdminPalette.textDark),
+            ),
+          ],
+        ],
       ),
     );
   }

@@ -79,7 +79,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               Icons.schedule_rounded,
               t('overdueJobs'),
               n('overdue_jobs'),
-              () => _open(const AdminBookingsScreen()),
+              () => _open(const AdminBookingsScreen(initialFilter: 'overdue')),
             ),
           ];
           final totalOpen = attention.fold<int>(0, (s, a) => s + a.count);
@@ -99,6 +99,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               ),
               const SizedBox(height: 18),
               _Banner(
+                count: totalOpen,
                 title: totalOpen == 0
                     ? t('allCaughtUp')
                     : t('itemsNeedAttention', {'n': '$totalOpen'}),
@@ -114,7 +115,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                 childAspectRatio: 1.18,
                 children: [
                   AdminStatTile(
-                    icon: Icons.attach_money_rounded,
+                    icon: Icons.payments_outlined,
                     label: t('totalRevenue'),
                     value: adminMoney(o['total_revenue']),
                     tint: AdminPalette.tintRose,
@@ -218,58 +219,71 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
 class _Banner extends StatelessWidget {
   final String title;
   final String subtitle;
+  final int count;
 
-  const _Banner({required this.title, required this.subtitle});
+  const _Banner({required this.title, required this.subtitle, this.count = 0});
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        height: 120,
-        color: AdminPalette.banner,
-        child: Stack(
-          children: [
-            // The web banner's skewed maroon stripe + accent line
-            Positioned(
-              left: -70,
-              top: -20,
-              bottom: -20,
-              child: Transform(
-                transform: Matrix4.skewX(0.2),
-                child: Container(width: 110, color: AdminPalette.primary),
-              ),
-            ),
-            Positioned(
-              left: 58,
-              top: 18,
-              bottom: 18,
-              child: Container(width: 3, color: const Color(0xFFD6ADAD)),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(76, 16, 16, 16),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: adminText(17, weight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: adminText(12, color: AdminPalette.textMuted),
-                  ),
-                ],
-              ),
-            ),
-          ],
+    final clear = count == 0;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 18, 16, 18),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          colors: clear
+              ? const [Color(0xFF059669), Color(0xFF10B981)]
+              : [AdminPalette.primary, const Color(0xFFBF3F5E)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: (clear ? const Color(0xFF10B981) : AdminPalette.primary).withValues(alpha: 0.25),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: clear
+                ? const Icon(Icons.check_rounded, color: Colors.white, size: 28)
+                : Text(
+                    count > 99 ? '99+' : '$count',
+                    style: adminText(20, weight: FontWeight.w800, color: Colors.white),
+                  ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: adminText(16, weight: FontWeight.w700, color: Colors.white),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: adminText(12, color: Colors.white.withValues(alpha: 0.85)),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
