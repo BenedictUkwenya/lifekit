@@ -183,6 +183,22 @@ class _ProviderAgreementScreenState extends State<ProviderAgreementScreen> {
             Expanded(child: Text(text, style: GoogleFonts.poppins(fontSize: 13.5, color: Colors.black87, height: 1.5))),
           ]),
         );
+      case 'note':
+        // Translation notice: the English text is the one signed.
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.07),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.translate_rounded, size: 18, color: AppColors.primary),
+            const SizedBox(width: 10),
+            Expanded(child: Text(text, style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.black87, height: 1.5))),
+          ]),
+        );
       default:
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
