@@ -9915,6 +9915,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Billed by {store}. Renews automatically; cancel anytime in your {store} subscriptions.'**
   String plansStoreNote(String store);
+
+  /// No description provided for @pcPdfFile.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF file'**
+  String get pcPdfFile;
+
+  /// No description provided for @pcFileTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is over 10 MB. Try a smaller one or a photo.'**
+  String get pcFileTooBig;
 }
 
 class _AppLocalizationsDelegate

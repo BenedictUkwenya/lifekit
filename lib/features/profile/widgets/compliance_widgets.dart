@@ -1,12 +1,14 @@
 // Small shared pieces for the provider compliance screens (brief tasks 6–8, 11).
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/chunky.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -14,10 +16,13 @@ const kPageBg = Color(0xFFFAF7F8);
 const kOk = Color(0xFF16A34A);
 const kWait = Color(0xFFD97706);
 
-/// Camera or gallery; documents stay sharp enough to read (no heavy compression).
+enum _DocSource { camera, gallery, pdf }
+
+/// Camera, gallery or a PDF; photos stay sharp enough to read (no heavy
+/// compression). The backend accepts JPG/PNG/HEIC/WebP and PDF up to 10 MB.
 Future<File?> pickDocumentPhoto(BuildContext context) async {
   final l10n = AppLocalizations.of(context);
-  final source = await showModalBottomSheet<ImageSource>(
+  final source = await showModalBottomSheet<_DocSource>(
     context: context,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
     builder: (ctx) => SafeArea(
@@ -26,19 +31,39 @@ Future<File?> pickDocumentPhoto(BuildContext context) async {
         ListTile(
           leading: const Icon(Icons.photo_camera_outlined, color: AppColors.primary),
           title: Text(l10n.pcCamera, style: GoogleFonts.poppins()),
-          onTap: () => Navigator.pop(ctx, ImageSource.camera),
+          onTap: () => Navigator.pop(ctx, _DocSource.camera),
         ),
         ListTile(
           leading: const Icon(Icons.photo_library_outlined, color: AppColors.primary),
           title: Text(l10n.pcGallery, style: GoogleFonts.poppins()),
-          onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+          onTap: () => Navigator.pop(ctx, _DocSource.gallery),
+        ),
+        ListTile(
+          leading: const Icon(Icons.picture_as_pdf_outlined, color: AppColors.primary),
+          title: Text(l10n.pcPdfFile, style: GoogleFonts.poppins()),
+          onTap: () => Navigator.pop(ctx, _DocSource.pdf),
         ),
         const SizedBox(height: 8),
       ]),
     ),
   );
   if (source == null) return null;
-  final x = await ImagePicker().pickImage(source: source, imageQuality: 90, maxWidth: 2400);
+  if (source == _DocSource.pdf) {
+    final res = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: const ['pdf']);
+    final path = res?.files.single.path;
+    if (path == null) return null;
+    final file = File(path);
+    if (await file.length() > 10 * 1024 * 1024) {
+      if (context.mounted) AppToast.error(context, l10n.pcFileTooBig);
+      return null;
+    }
+    return file;
+  }
+  final x = await ImagePicker().pickImage(
+    source: source == _DocSource.camera ? ImageSource.camera : ImageSource.gallery,
+    imageQuality: 90,
+    maxWidth: 2400,
+  );
   return x == null ? null : File(x.path);
 }
 

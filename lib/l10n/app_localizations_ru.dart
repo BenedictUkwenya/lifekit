@@ -5430,4 +5430,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String plansStoreNote(String store) {
     return 'Оплата через $store. Продлевается автоматически; отменить можно в любой момент в подписках $store.';
   }
+
+  @override
+  String get pcPdfFile => 'PDF-файл';
+
+  @override
+  String get pcFileTooBig => 'Файл больше 10 МБ. Выберите поменьше или фото.';
 }

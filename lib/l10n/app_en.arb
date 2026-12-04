@@ -2496,5 +2496,7 @@
   "plansRestore": "Restore purchases",
   "plansRestoreNone": "No purchases to restore on this account.",
   "plansStoreNote": "Billed by {store}. Renews automatically; cancel anytime in your {store} subscriptions.",
-  "@plansStoreNote": {"placeholders":{"store":{"type":"String"}}}
+  "@plansStoreNote": {"placeholders":{"store":{"type":"String"}}},
+  "pcPdfFile": "PDF file",
+  "pcFileTooBig": "That file is over 10 MB. Try a smaller one or a photo."
 }

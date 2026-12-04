@@ -5395,4 +5395,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String plansStoreNote(String store) {
     return 'Billed by $store. Renews automatically; cancel anytime in your $store subscriptions.';
   }
+
+  @override
+  String get pcPdfFile => 'PDF file';
+
+  @override
+  String get pcFileTooBig =>
+      'That file is over 10 MB. Try a smaller one or a photo.';
 }

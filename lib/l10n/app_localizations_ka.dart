@@ -5381,4 +5381,10 @@ class AppLocalizationsKa extends AppLocalizations {
   String plansStoreNote(String store) {
     return 'გადახდა ხდება $store-ით. ავტომატურად განახლდება; გაუქმება ნებისმიერ დროს შეგიძლია $store-ის გამოწერებში.';
   }
+
+  @override
+  String get pcPdfFile => 'PDF ფაილი';
+
+  @override
+  String get pcFileTooBig => 'ფაილი 10 მბ-ზე დიდია. სცადე უფრო პატარა ან ფოტო.';
 }
