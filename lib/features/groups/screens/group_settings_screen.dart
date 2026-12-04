@@ -9,6 +9,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/widgets/lifekit_loader.dart';
+import '../../../core/utils/error_handler.dart';
+import '../../../core/utils/share_text.dart';
 
 class GroupSettingsScreen extends StatefulWidget {
   final Map<String, dynamic> group;
@@ -123,7 +125,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
   Future<void> _saveChanges() async {
     if (!_hasUnsavedChanges) return;
     if (_nameCtrl.text.trim().isEmpty) {
-      _toast('Group name cannot be empty', isError: true);
+      _toast(AppLocalizations.of(context).gsNameEmpty, isError: true);
       return;
     }
     setState(() => _isSaving = true);
@@ -150,7 +152,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
           }
           _isSaving = false;
         });
-        _toast('Changes saved');
+        _toast(AppLocalizations.of(context).gsSaved);
       }
     } catch (e) {
       if (mounted) {
@@ -158,7 +160,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
           _isSaving = false;
           _isUploadingImage = false;
         });
-        _toast('Failed to save: $e', isError: true);
+        _toast(appErrorMessage(context, e), isError: true);
       }
     }
   }
@@ -167,20 +169,20 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
 
   Future<void> _leaveGroup() async {
     final ok = await _confirm(
-      title: 'Leave Group?',
-      body: 'You will lose access to this group and its posts.',
-      confirmLabel: 'Leave',
+      title: AppLocalizations.of(context).gsLeaveTitle,
+      body: AppLocalizations.of(context).gsLeaveBody,
+      confirmLabel: AppLocalizations.of(context).gsLeaveCta,
     );
     if (!ok) return;
     try {
       await _api.leaveGroup(widget.group['id']);
       if (mounted) {
-        _toast('You left the group');
+        _toast(AppLocalizations.of(context).gsLeft);
         Navigator.pop(context, 'left');
         Navigator.pop(context, 'left');
       }
     } catch (e) {
-      _toast('Failed to leave: $e', isError: true);
+      _toast(appErrorMessage(context, e), isError: true);
     }
   }
 
@@ -188,21 +190,20 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
 
   Future<void> _deleteGroup() async {
     final ok = await _confirm(
-      title: 'Delete Group?',
-      body:
-          'This will permanently remove all posts, members and content. Cannot be undone.',
-      confirmLabel: 'Delete Forever',
+      title: AppLocalizations.of(context).gsDeleteTitle,
+      body: AppLocalizations.of(context).gsDeleteBody,
+      confirmLabel: AppLocalizations.of(context).gsDeleteCta,
     );
     if (!ok) return;
     try {
       await _api.deleteGroup(widget.group['id']);
       if (mounted) {
-        _toast('Group deleted');
+        _toast(AppLocalizations.of(context).gsDeleted);
         Navigator.pop(context, 'deleted');
         Navigator.pop(context, 'deleted');
       }
     } catch (e) {
-      _toast('Failed to delete: $e', isError: true);
+      _toast(appErrorMessage(context, e), isError: true);
     }
   }
 
@@ -210,7 +211,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
 
   void _showMemberActions(Map<String, dynamic> member) {
     final profile = member['profiles'] ?? {};
-    final name = profile['full_name'] ?? 'Member';
+    final name = profile['full_name'] ?? AppLocalizations.of(context).gsMember;
     final isThisAdmin = member['is_admin'] == true;
     final isCreator = widget.group['creator_id'] == member['user_id'];
 
@@ -295,7 +296,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
                   icon: isThisAdmin
                       ? Icons.remove_moderator_outlined
                       : Icons.admin_panel_settings_outlined,
-                  label: isThisAdmin ? 'Remove Admin' : 'Make Admin',
+                  label: isThisAdmin ? AppLocalizations.of(context).gsRemoveAdmin : AppLocalizations.of(context).gsMakeAdmin,
                   color: Colors.blue,
                   onTap: () async {
                     Navigator.pop(ctx);
@@ -304,7 +305,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
                 ),
                 _sheetTile(
                   icon: Icons.person_remove_outlined,
-                  label: 'Remove from Group',
+                  label: AppLocalizations.of(context).gsRemoveFromGroup,
                   color: Colors.red,
                   onTap: () async {
                     Navigator.pop(ctx);
@@ -337,26 +338,26 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
         makeAdmin,
       );
       await _loadMembers();
-      _toast(makeAdmin ? 'Admin role granted' : 'Admin role removed');
+      _toast(makeAdmin ? AppLocalizations.of(context).gsAdminGranted : AppLocalizations.of(context).gsAdminRemoved);
     } catch (_) {
-      _toast('Failed to update role', isError: true);
+      _toast(AppLocalizations.of(context).gsRoleFailed, isError: true);
     }
   }
 
   Future<void> _kickMember(Map<String, dynamic> member) async {
-    final name = member['profiles']?['full_name'] ?? 'this member';
+    final name = '${member['profiles']?['full_name'] ?? AppLocalizations.of(context).gsThisMember}';
     final ok = await _confirm(
-      title: 'Remove $name?',
-      body: 'They will be removed from the group immediately.',
-      confirmLabel: 'Remove',
+      title: AppLocalizations.of(context).gsRemoveTitle(name),
+      body: AppLocalizations.of(context).gsRemoveBody,
+      confirmLabel: AppLocalizations.of(context).gsRemoveCta,
     );
     if (!ok) return;
     try {
       await _api.kickMember(widget.group['id'], member['user_id']);
       await _loadMembers();
-      _toast('Member removed');
+      _toast(AppLocalizations.of(context).gsMemberRemoved);
     } catch (_) {
-      _toast('Failed to remove member', isError: true);
+      _toast(AppLocalizations.of(context).gsRemoveFailed, isError: true);
     }
   }
 
@@ -407,13 +408,16 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
 
   void _toast(String msg, {bool isError = false}) {
     if (!mounted) return;
-    AppToast.error(context, msg);
+    // Was always the red error style, even for "Changes saved".
+    isError ? AppToast.error(context, msg) : AppToast.success(context, msg);
   }
 
-  void _copyInviteLink() {
-    final link = 'https://lifekit.app/groups/${widget.group['id']}';
-    Clipboard.setData(ClipboardData(text: link));
-    _toast('Invite link copied!');
+  /// The old "copy link" pointed at lifekit.app, a domain LifeKit doesn't
+  /// own. Until group deep links exist, share the group name + website.
+  void _shareInvite(BuildContext anchor) {
+    HapticFeedback.selectionClick();
+    final name = '${widget.group['name'] ?? ''}'.trim();
+    shareText(anchor, AppLocalizations.of(context).gsInviteText(name, 'https://www.lifekithub.com'));
   }
 
   Widget _sheetTile({
@@ -489,14 +493,14 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
                 children: [
                   _buildGroupProfile(),
                   if (widget.isAdmin) ...[
-                    _label('Privacy & Permissions'),
+                    _label(AppLocalizations.of(context).gsSecPrivacy),
                     _buildPrivacySection(),
                   ],
-                  _label('Invite'),
+                  _label(AppLocalizations.of(context).gsSecInvite),
                   _buildInviteSection(),
-                  _label('Members (${_members.length})'),
+                  _label(AppLocalizations.of(context).gsSecMembers(_members.length)),
                   _buildMembersSection(),
-                  _label('Actions'),
+                  _label(AppLocalizations.of(context).gsSecActions),
                   _buildActionsSection(isCreator),
                   const SizedBox(height: 40),
                 ],
@@ -570,11 +574,11 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
           ),
           const SizedBox(height: 16),
           if (widget.isAdmin) ...[
-            _field(controller: _nameCtrl, label: 'Group Name', maxLength: 80),
+            _field(controller: _nameCtrl, label: AppLocalizations.of(context).gsFieldName, maxLength: 80),
             const SizedBox(height: 12),
             _field(
               controller: _descCtrl,
-              label: 'Description',
+              label: AppLocalizations.of(context).gsFieldDesc,
               maxLines: 3,
               maxLength: 500,
             ),
@@ -645,16 +649,16 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
       children: [
         _switchRow(
           icon: Icons.lock_outline,
-          title: 'Private Group',
-          subtitle: 'Only invited members can join',
+          title: AppLocalizations.of(context).gsPrivate,
+          subtitle: AppLocalizations.of(context).gsPrivateSub,
           value: _isPrivate,
           onChanged: (v) => setState(() => _isPrivate = v),
         ),
         const Divider(height: 1, indent: 56),
         _switchRow(
           icon: Icons.edit_note_outlined,
-          title: 'Anyone can post',
-          subtitle: 'If off, only admins can post',
+          title: AppLocalizations.of(context).gsAnyonePost,
+          subtitle: AppLocalizations.of(context).gsAnyonePostSub,
           value: _anyoneCanPost,
           onChanged: (v) => setState(() => _anyoneCanPost = v),
         ),
@@ -696,7 +700,6 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
   // ── Invite ────────────────────────────────────────────────────────
 
   Widget _buildInviteSection() {
-    final link = 'lifekit.app/groups/${widget.group['id']}';
     return Container(
       color: Colors.white,
       child: ListTile(
@@ -704,22 +707,22 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Colors.blue.withOpacity(0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: const Icon(Icons.link, color: Colors.blue, size: 20),
+          child: const Icon(Icons.person_add_alt_1_rounded, color: AppColors.primary, size: 20),
         ),
         title: Text(
-          AppLocalizations.of(context).txCopyInviteLink,
+          AppLocalizations.of(context).gsShareInvite,
           style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500),
         ),
         subtitle: Text(
-          link,
-          style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[500]),
+          AppLocalizations.of(context).gsShareInviteSub,
+          style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey[600]),
           overflow: TextOverflow.ellipsis,
         ),
-        trailing: const Icon(Icons.copy, size: 18, color: Colors.grey),
-        onTap: _copyInviteLink,
+        trailing: Icon(Icons.ios_share_rounded, size: 18, color: Colors.grey[500]),
+        onTap: () => _shareInvite(context),
       ),
     );
   }
@@ -735,7 +738,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
           child: TextField(
             controller: _searchCtrl,
             decoration: InputDecoration(
-              hintText: 'Search members...',
+              hintText: AppLocalizations.of(context).gsSearchMembers,
               hintStyle: GoogleFonts.poppins(
                 fontSize: 13,
                 color: Colors.grey[400],
@@ -767,7 +770,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
 
   Widget _memberTile(Map<String, dynamic> member) {
     final profile = member['profiles'] ?? {};
-    final name = profile['full_name'] ?? 'Unknown';
+    final name = profile['full_name'] ?? AppLocalizations.of(context).unknown;
     final username = profile['username'] ?? '';
     final imageUrl = profile['profile_picture_url'];
     final isThisAdmin = member['is_admin'] == true;
@@ -806,10 +809,10 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
           ),
           if (isCreator) ...[
             const SizedBox(width: 6),
-            _badge('Owner', const Color(0xFFAB47BC)),
+            _badge(AppLocalizations.of(context).txOwner, const Color(0xFFAB47BC)),
           ] else if (isThisAdmin) ...[
             const SizedBox(width: 6),
-            _badge('Admin', Colors.blue),
+            _badge(AppLocalizations.of(context).txAdmin, Colors.blue),
           ],
         ],
       ),

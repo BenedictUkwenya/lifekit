@@ -1323,7 +1323,12 @@ class _HomeScreenState extends State<HomeScreen> {
         decoration: InputDecoration(
           hintText: l10n.search,
           hintStyle: GoogleFonts.poppins(color: Colors.grey[400], fontSize: 14),
-          prefixIcon: const Icon(Icons.search, color: Colors.black45, size: 20),
+          // Tappable too: not every keyboard shows a search key.
+          prefixIcon: IconButton(
+            icon: const Icon(Icons.search, color: Colors.black45, size: 20),
+            tooltip: l10n.search,
+            onPressed: () => _onSearch(_searchController.text),
+          ),
           suffixIcon: Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(

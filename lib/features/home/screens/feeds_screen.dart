@@ -711,23 +711,51 @@ class _FeedsScreenState extends State<FeedsScreen>
             Padding(
               padding: const EdgeInsets.all(40),
               child: Center(
-                child: Column(
-                  children: [
-                    Icon(
-                      Icons.event_busy_outlined,
-                      size: 48,
-                      color: Colors.grey[300],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      _eventSearchQuery.isNotEmpty
-                          ? AppLocalizations.of(context).eventsNoFoundFor(_eventSearchQuery)
-                          : AppLocalizations.of(context).eventsNoInCategory,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.poppins(color: Colors.grey),
-                    ),
-                  ],
-                ),
+                child: Builder(builder: (context) {
+                  final l10n = AppLocalizations.of(context);
+                  // Nothing at all coming up (not just an empty filter):
+                  // say so warmly instead of blaming the category.
+                  final nothingAtAll = _eventSearchQuery.isEmpty && _selectedCategory == 'All';
+                  return Column(
+                    children: [
+                      Container(
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.08),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          nothingAtAll ? Icons.celebration_outlined : Icons.event_busy_outlined,
+                          size: 36,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        _eventSearchQuery.isNotEmpty
+                            ? l10n.eventsNoFoundFor(_eventSearchQuery)
+                            : nothingAtAll
+                                ? l10n.eventsNoneUpcomingTitle
+                                : l10n.eventsNoInCategory,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(
+                          color: Colors.black87,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                        ),
+                      ),
+                      if (nothingAtAll) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.eventsNoneUpcomingBody,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(color: Colors.grey[600], fontSize: 13, height: 1.4),
+                        ),
+                      ],
+                    ],
+                  );
+                }),
               ),
             )
           else
@@ -1061,7 +1089,8 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final profile = widget.post['profiles'] ?? {};
     final name = profile['full_name'] ?? 'User';
-    final handle = profile['username'] ?? 'user';
+    // Most profiles have no username; "@user" on every post looked broken.
+    final handle = '${profile['username'] ?? ''}'.trim();
     final pic = profile['profile_picture_url'];
     final title = widget.post['title'] as String? ?? '';
     final content = widget.post['content'] as String? ?? '';
@@ -1163,7 +1192,7 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                               ],
                             ),
                             Text(
-                              '@$handle · $dateLabel',
+                              handle.isEmpty ? dateLabel : '@$handle · $dateLabel',
                               style: GoogleFonts.poppins(
                                 color: Colors.grey[400],
                                 fontSize: 11.5,

@@ -9561,6 +9561,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Included for everyone'**
   String get plansIncludedForAll;
+
+  /// No description provided for @searchResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Results for “{query}”'**
+  String searchResultsFor(String query);
+
+  /// No description provided for @searchOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers “{query}”'**
+  String searchOffers(String query);
+
+  /// No description provided for @searchYouSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String searchYouSuffix(String name);
+
+  /// No description provided for @eventsNoneUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events yet'**
+  String get eventsNoneUpcomingTitle;
+
+  /// No description provided for @eventsNoneUpcomingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New things to do in Tbilisi are on the way. Check back soon!'**
+  String get eventsNoneUpcomingBody;
+
+  /// No description provided for @gsNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name can\'t be empty'**
+  String get gsNameEmpty;
+
+  /// No description provided for @gsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get gsSaved;
+
+  /// No description provided for @gsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the group'**
+  String get gsLeft;
+
+  /// No description provided for @gsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Group deleted'**
+  String get gsDeleted;
+
+  /// No description provided for @gsAdminGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin role granted'**
+  String get gsAdminGranted;
+
+  /// No description provided for @gsAdminRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin role removed'**
+  String get gsAdminRemoved;
+
+  /// No description provided for @gsRoleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the role'**
+  String get gsRoleFailed;
+
+  /// No description provided for @gsMemberRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Member removed'**
+  String get gsMemberRemoved;
+
+  /// No description provided for @gsRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove the member'**
+  String get gsRemoveFailed;
+
+  /// No description provided for @gsShareInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get gsShareInvite;
+
+  /// No description provided for @gsShareInviteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this group with friends'**
+  String get gsShareInviteSub;
+
+  /// No description provided for @gsInviteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my group “{name}” on LifeKit! Get the app at {link} and search for the group.'**
+  String gsInviteText(String name, String link);
+
+  /// No description provided for @gsLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this group?'**
+  String get gsLeaveTitle;
+
+  /// No description provided for @gsLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll lose access to this group and its posts.'**
+  String get gsLeaveBody;
+
+  /// No description provided for @gsLeaveCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get gsLeaveCta;
+
+  /// No description provided for @gsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this group?'**
+  String get gsDeleteTitle;
+
+  /// No description provided for @gsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes all posts, members and content. It can\'t be undone.'**
+  String get gsDeleteBody;
+
+  /// No description provided for @gsDeleteCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get gsDeleteCta;
+
+  /// No description provided for @gsMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get gsMakeAdmin;
+
+  /// No description provided for @gsRemoveAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove admin'**
+  String get gsRemoveAdmin;
+
+  /// No description provided for @gsRemoveFromGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get gsRemoveFromGroup;
+
+  /// No description provided for @gsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String gsRemoveTitle(String name);
+
+  /// No description provided for @gsRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll be removed from the group right away.'**
+  String get gsRemoveBody;
+
+  /// No description provided for @gsRemoveCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get gsRemoveCta;
+
+  /// No description provided for @gsThisMember.
+  ///
+  /// In en, this message translates to:
+  /// **'this member'**
+  String get gsThisMember;
+
+  /// No description provided for @gsMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get gsMember;
+
+  /// No description provided for @gsSecPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & permissions'**
+  String get gsSecPrivacy;
+
+  /// No description provided for @gsSecInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get gsSecInvite;
+
+  /// No description provided for @gsSecMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members ({count})'**
+  String gsSecMembers(int count);
+
+  /// No description provided for @gsSecActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get gsSecActions;
+
+  /// No description provided for @gsFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get gsFieldName;
+
+  /// No description provided for @gsFieldDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get gsFieldDesc;
+
+  /// No description provided for @gsPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private group'**
+  String get gsPrivate;
+
+  /// No description provided for @gsPrivateSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Only invited members can join'**
+  String get gsPrivateSub;
+
+  /// No description provided for @gsAnyonePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone can post'**
+  String get gsAnyonePost;
+
+  /// No description provided for @gsAnyonePostSub.
+  ///
+  /// In en, this message translates to:
+  /// **'If off, only admins can post'**
+  String get gsAnyonePostSub;
+
+  /// No description provided for @gsSearchMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search members…'**
+  String get gsSearchMembers;
 }
 
 class _AppLocalizationsDelegate

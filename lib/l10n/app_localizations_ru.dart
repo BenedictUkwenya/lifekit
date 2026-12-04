@@ -5230,4 +5230,144 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get plansIncludedForAll => 'Доступно всем';
+
+  @override
+  String searchResultsFor(String query) {
+    return 'Результаты: «$query»';
+  }
+
+  @override
+  String searchOffers(String query) {
+    return 'Предлагает «$query»';
+  }
+
+  @override
+  String searchYouSuffix(String name) {
+    return '$name (вы)';
+  }
+
+  @override
+  String get eventsNoneUpcomingTitle => 'Пока нет предстоящих событий';
+
+  @override
+  String get eventsNoneUpcomingBody =>
+      'Скоро появятся новые идеи, чем заняться в Тбилиси. Загляните позже!';
+
+  @override
+  String get gsNameEmpty => 'Название группы не может быть пустым';
+
+  @override
+  String get gsSaved => 'Изменения сохранены';
+
+  @override
+  String get gsLeft => 'Вы вышли из группы';
+
+  @override
+  String get gsDeleted => 'Группа удалена';
+
+  @override
+  String get gsAdminGranted => 'Роль админа выдана';
+
+  @override
+  String get gsAdminRemoved => 'Роль админа снята';
+
+  @override
+  String get gsRoleFailed => 'Не удалось изменить роль';
+
+  @override
+  String get gsMemberRemoved => 'Участник удалён';
+
+  @override
+  String get gsRemoveFailed => 'Не удалось удалить участника';
+
+  @override
+  String get gsShareInvite => 'Пригласить людей';
+
+  @override
+  String get gsShareInviteSub => 'Поделитесь группой с друзьями';
+
+  @override
+  String gsInviteText(String name, String link) {
+    return 'Присоединяйтесь к моей группе «$name» в LifeKit! Скачайте приложение: $link и найдите группу.';
+  }
+
+  @override
+  String get gsLeaveTitle => 'Выйти из группы?';
+
+  @override
+  String get gsLeaveBody => 'Вы потеряете доступ к группе и её постам.';
+
+  @override
+  String get gsLeaveCta => 'Выйти';
+
+  @override
+  String get gsDeleteTitle => 'Удалить группу?';
+
+  @override
+  String get gsDeleteBody =>
+      'Все посты, участники и материалы будут удалены навсегда. Это нельзя отменить.';
+
+  @override
+  String get gsDeleteCta => 'Удалить навсегда';
+
+  @override
+  String get gsMakeAdmin => 'Сделать админом';
+
+  @override
+  String get gsRemoveAdmin => 'Снять админа';
+
+  @override
+  String get gsRemoveFromGroup => 'Удалить из группы';
+
+  @override
+  String gsRemoveTitle(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String get gsRemoveBody => 'Участник будет сразу удалён из группы.';
+
+  @override
+  String get gsRemoveCta => 'Удалить';
+
+  @override
+  String get gsThisMember => 'этого участника';
+
+  @override
+  String get gsMember => 'Участник';
+
+  @override
+  String get gsSecPrivacy => 'Приватность и права';
+
+  @override
+  String get gsSecInvite => 'Приглашение';
+
+  @override
+  String gsSecMembers(int count) {
+    return 'Участники ($count)';
+  }
+
+  @override
+  String get gsSecActions => 'Действия';
+
+  @override
+  String get gsFieldName => 'Название группы';
+
+  @override
+  String get gsFieldDesc => 'Описание';
+
+  @override
+  String get gsPrivate => 'Закрытая группа';
+
+  @override
+  String get gsPrivateSub => 'Вступить могут только приглашённые';
+
+  @override
+  String get gsAnyonePost => 'Публиковать могут все';
+
+  @override
+  String get gsAnyonePostSub => 'Если выключено, публикуют только админы';
+
+  @override
+  String get gsSearchMembers => 'Поиск участников…';
 }

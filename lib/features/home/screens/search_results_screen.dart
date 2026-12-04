@@ -63,7 +63,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
         leading: const BackButton(color: Colors.black),
         centerTitle: true,
         title: Text(
-          'Results for "${widget.query}"',
+          AppLocalizations.of(context).searchResultsFor(widget.query),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: GoogleFonts.poppins(
             color: Colors.black,
             fontSize: 16,
@@ -123,12 +125,15 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
   // --- MODIFIED CARD WITH SUB-OPTION CHECK ---
   Widget _buildBeautifulServiceCard(dynamic service) {
     final Map<String, dynamic> provider = service['profiles'] ?? {};
-    final String providerName = provider['full_name'] ?? "Unknown";
+    final l10n = AppLocalizations.of(context);
+    final String providerName = '${provider['full_name'] ?? l10n.unknown}';
     final String? providerPic = provider['profile_picture_url'];
 
     // Real Data Logic
-    final String location = service['location_text'] ?? "Online/Remote";
+    final String location = '${service['location_text'] ?? ''}'.trim();
     final double price = double.tryParse(service['price'].toString()) ?? 0.0;
+    // "10 ₾" rather than "10.0 ₾".
+    final String priceText = price % 1 == 0 ? price.toStringAsFixed(0) : price.toStringAsFixed(2);
     final String currency = '₾';
     final double avgRating = (service['average_rating'] is int)
         ? (service['average_rating'] as int).toDouble()
@@ -239,8 +244,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                     ),
                   ),
 
-                  // Location
-                  Positioned(
+                  // Location (hidden when the listing has none)
+                  if (location.isNotEmpty) Positioned(
                     top: 12,
                     left: 12,
                     child: Container(
@@ -260,12 +265,17 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                             color: Colors.red,
                           ),
                           const SizedBox(width: 4),
-                          Text(
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 180),
+                            child: Text(
                             location,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.poppins(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                             ),
+                          ),
                           ),
                         ],
                       ),
@@ -335,7 +345,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                            isMe ? "$providerName (Me)" : providerName,
+                            isMe ? l10n.searchYouSuffix(providerName) : providerName,
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -351,7 +361,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                         children: [
                           const Icon(Icons.star, size: 16, color: Colors.amber),
                           Text(
-                            " ${avgRating == 0 ? 'New' : avgRating}",
+                            " ${avgRating == 0 ? l10n.swapRatingNew : avgRating.toStringAsFixed(1)}",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
@@ -376,7 +386,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        "Offers '${widget.query}'",
+                        l10n.searchOffers(widget.query),
                         style: GoogleFonts.poppins(
                           fontSize: 10,
                           color: Colors.blue[800],
@@ -387,23 +397,27 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
 
                   Row(
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF5F5F5),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          service['title'],
-                          style: GoogleFonts.poppins(fontSize: 11),
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF5F5F5),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            '${service['title'] ?? ''}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(fontSize: 11),
+                          ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 10),
                       Text(
-                        "$price $currency",
+                        "$priceText $currency",
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,

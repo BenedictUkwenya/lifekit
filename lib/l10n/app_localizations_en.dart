@@ -5195,4 +5195,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plansIncludedForAll => 'Included for everyone';
+
+  @override
+  String searchResultsFor(String query) {
+    return 'Results for “$query”';
+  }
+
+  @override
+  String searchOffers(String query) {
+    return 'Offers “$query”';
+  }
+
+  @override
+  String searchYouSuffix(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get eventsNoneUpcomingTitle => 'No upcoming events yet';
+
+  @override
+  String get eventsNoneUpcomingBody =>
+      'New things to do in Tbilisi are on the way. Check back soon!';
+
+  @override
+  String get gsNameEmpty => 'Group name can\'t be empty';
+
+  @override
+  String get gsSaved => 'Changes saved';
+
+  @override
+  String get gsLeft => 'You left the group';
+
+  @override
+  String get gsDeleted => 'Group deleted';
+
+  @override
+  String get gsAdminGranted => 'Admin role granted';
+
+  @override
+  String get gsAdminRemoved => 'Admin role removed';
+
+  @override
+  String get gsRoleFailed => 'Couldn\'t update the role';
+
+  @override
+  String get gsMemberRemoved => 'Member removed';
+
+  @override
+  String get gsRemoveFailed => 'Couldn\'t remove the member';
+
+  @override
+  String get gsShareInvite => 'Invite people';
+
+  @override
+  String get gsShareInviteSub => 'Share this group with friends';
+
+  @override
+  String gsInviteText(String name, String link) {
+    return 'Join my group “$name” on LifeKit! Get the app at $link and search for the group.';
+  }
+
+  @override
+  String get gsLeaveTitle => 'Leave this group?';
+
+  @override
+  String get gsLeaveBody => 'You\'ll lose access to this group and its posts.';
+
+  @override
+  String get gsLeaveCta => 'Leave';
+
+  @override
+  String get gsDeleteTitle => 'Delete this group?';
+
+  @override
+  String get gsDeleteBody =>
+      'This permanently removes all posts, members and content. It can\'t be undone.';
+
+  @override
+  String get gsDeleteCta => 'Delete forever';
+
+  @override
+  String get gsMakeAdmin => 'Make admin';
+
+  @override
+  String get gsRemoveAdmin => 'Remove admin';
+
+  @override
+  String get gsRemoveFromGroup => 'Remove from group';
+
+  @override
+  String gsRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get gsRemoveBody => 'They\'ll be removed from the group right away.';
+
+  @override
+  String get gsRemoveCta => 'Remove';
+
+  @override
+  String get gsThisMember => 'this member';
+
+  @override
+  String get gsMember => 'Member';
+
+  @override
+  String get gsSecPrivacy => 'Privacy & permissions';
+
+  @override
+  String get gsSecInvite => 'Invite';
+
+  @override
+  String gsSecMembers(int count) {
+    return 'Members ($count)';
+  }
+
+  @override
+  String get gsSecActions => 'Actions';
+
+  @override
+  String get gsFieldName => 'Group name';
+
+  @override
+  String get gsFieldDesc => 'Description';
+
+  @override
+  String get gsPrivate => 'Private group';
+
+  @override
+  String get gsPrivateSub => 'Only invited members can join';
+
+  @override
+  String get gsAnyonePost => 'Anyone can post';
+
+  @override
+  String get gsAnyonePostSub => 'If off, only admins can post';
+
+  @override
+  String get gsSearchMembers => 'Search members…';
 }

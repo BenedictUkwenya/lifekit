@@ -5182,4 +5182,144 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get plansIncludedForAll => 'ყველასთვის ხელმისაწვდომია';
+
+  @override
+  String searchResultsFor(String query) {
+    return 'შედეგები: „$query“';
+  }
+
+  @override
+  String searchOffers(String query) {
+    return 'გთავაზობს: „$query“';
+  }
+
+  @override
+  String searchYouSuffix(String name) {
+    return '$name (შენ)';
+  }
+
+  @override
+  String get eventsNoneUpcomingTitle => 'მომავალი ღონისძიებები ჯერ არ არის';
+
+  @override
+  String get eventsNoneUpcomingBody =>
+      'თბილისში ახალი აქტივობები მალე დაემატება. შემოგვიარე მოგვიანებით!';
+
+  @override
+  String get gsNameEmpty => 'ჯგუფის სახელი ცარიელი ვერ იქნება';
+
+  @override
+  String get gsSaved => 'ცვლილებები შენახულია';
+
+  @override
+  String get gsLeft => 'დატოვე ჯგუფი';
+
+  @override
+  String get gsDeleted => 'ჯგუფი წაიშალა';
+
+  @override
+  String get gsAdminGranted => 'ადმინის როლი მინიჭებულია';
+
+  @override
+  String get gsAdminRemoved => 'ადმინის როლი მოხსნილია';
+
+  @override
+  String get gsRoleFailed => 'როლის განახლება ვერ მოხერხდა';
+
+  @override
+  String get gsMemberRemoved => 'წევრი წაიშალა';
+
+  @override
+  String get gsRemoveFailed => 'წევრის წაშლა ვერ მოხერხდა';
+
+  @override
+  String get gsShareInvite => 'მოიწვიე ხალხი';
+
+  @override
+  String get gsShareInviteSub => 'გაუზიარე ეს ჯგუფი მეგობრებს';
+
+  @override
+  String gsInviteText(String name, String link) {
+    return 'შემოუერთდი ჩემს ჯგუფს „$name“ LifeKit-ზე! ჩამოტვირთე აპი: $link და მოძებნე ჯგუფი.';
+  }
+
+  @override
+  String get gsLeaveTitle => 'დატოვებ ჯგუფს?';
+
+  @override
+  String get gsLeaveBody => 'დაკარგავ წვდომას ამ ჯგუფსა და მის პოსტებზე.';
+
+  @override
+  String get gsLeaveCta => 'დატოვება';
+
+  @override
+  String get gsDeleteTitle => 'წავშალოთ ჯგუფი?';
+
+  @override
+  String get gsDeleteBody =>
+      'ყველა პოსტი, წევრი და კონტენტი სამუდამოდ წაიშლება. ამის გაუქმება შეუძლებელია.';
+
+  @override
+  String get gsDeleteCta => 'სამუდამოდ წაშლა';
+
+  @override
+  String get gsMakeAdmin => 'ადმინად დანიშვნა';
+
+  @override
+  String get gsRemoveAdmin => 'ადმინის მოხსნა';
+
+  @override
+  String get gsRemoveFromGroup => 'ჯგუფიდან წაშლა';
+
+  @override
+  String gsRemoveTitle(String name) {
+    return 'წავშალოთ $name?';
+  }
+
+  @override
+  String get gsRemoveBody => 'ის მაშინვე წაიშლება ჯგუფიდან.';
+
+  @override
+  String get gsRemoveCta => 'წაშლა';
+
+  @override
+  String get gsThisMember => 'ეს წევრი';
+
+  @override
+  String get gsMember => 'წევრი';
+
+  @override
+  String get gsSecPrivacy => 'კონფიდენციალურობა და უფლებები';
+
+  @override
+  String get gsSecInvite => 'მოწვევა';
+
+  @override
+  String gsSecMembers(int count) {
+    return 'წევრები ($count)';
+  }
+
+  @override
+  String get gsSecActions => 'მოქმედებები';
+
+  @override
+  String get gsFieldName => 'ჯგუფის სახელი';
+
+  @override
+  String get gsFieldDesc => 'აღწერა';
+
+  @override
+  String get gsPrivate => 'დახურული ჯგუფი';
+
+  @override
+  String get gsPrivateSub => 'შემოსვლა მხოლოდ მოწვეულებს შეუძლიათ';
+
+  @override
+  String get gsAnyonePost => 'ყველას შეუძლია დაპოსტვა';
+
+  @override
+  String get gsAnyonePostSub => 'გამორთვისას მხოლოდ ადმინები პოსტავენ';
+
+  @override
+  String get gsSearchMembers => 'წევრების ძებნა…';
 }
