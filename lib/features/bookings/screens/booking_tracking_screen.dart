@@ -47,6 +47,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   void initState() {
     super.initState();
     _currentBooking = widget.booking;
+    _loadReviewedFlag();
     NotificationCenter.instance.addListener(_onLiveNotification);
   }
 
@@ -77,6 +78,16 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         _liveRev++;
       });
     } catch (_) {}
+  }
+
+  /// Hide "Rate" if this user already reviewed the booking (server flag).
+  Future<void> _loadReviewedFlag() async {
+    try {
+      final fresh = await _apiService.getBookingById('${(_currentBooking as Map)['id']}');
+      if (mounted && fresh['i_reviewed'] == true) setState(() => _hasRated = true);
+    } catch (_) {
+      // Non-critical: the review screen also handles "already reviewed".
+    }
   }
 
   /// Money held in LifeKit (old wallet bookings) vs paid to the provider directly.
@@ -388,7 +399,13 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         (status == BookingStatus.booked ||
             status == BookingStatus.awaitingConfirmation);
 
+    // The server refuses confirmation before the start time (409
+    // not_started), so don't offer the button until then.
+    final bool notStartedYet = !iHaveConfirmed &&
+        progress.phase == BookingPhase.upcoming &&
+        now.isBefore(scheduled);
     final bool canConfirm = !iHaveConfirmed &&
+        !notStartedYet &&
         (progress.phase == BookingPhase.upcoming ||
             progress.phase == BookingPhase.awaitingConfirmation ||
             progress.phase == BookingPhase.overdue);
@@ -560,6 +577,27 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                         label: Text(widget.isClient ? l10n.trackMarkReceived : l10n.trackMarkDone),
                       ),
                     )
+                  : notStartedYet
+                      ? Container(
+                          key: const ValueKey('notStarted'),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.06),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.schedule_rounded, color: AppColors.primary),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  l10n.trackDoneAfterStart,
+                                  style: GoogleFonts.poppins(color: AppColors.primary, fontWeight: FontWeight.w500, fontSize: 13),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
                   : waitingOnOther
                       ? Container(
                           key: const ValueKey('waiting'),
@@ -583,7 +621,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                         )
                       : const SizedBox.shrink(key: ValueKey('none')),
             ),
-            if (canConfirm || waitingOnOther) ...[
+            if (canConfirm || waitingOnOther || notStartedYet) ...[
               const SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -599,7 +637,9 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                           ? l10n.trackSwapInfo
                           : progress.paidInApp
                               ? l10n.trackEscrowInfo
-                              : l10n.trackDirectPayInfo,
+                              : widget.isClient
+                                  ? l10n.trackDirectPayInfo
+                                  : l10n.trackDirectPayInfoProvider,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey[600]),
                     ),

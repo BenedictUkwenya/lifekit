@@ -174,7 +174,7 @@ class _FeedDetailScreenState extends State<FeedDetailScreen> {
   Widget build(BuildContext context) {
     final profile = widget.post['profiles'] ?? {};
     final name = profile['full_name'] ?? 'User';
-    final handle = profile['username'] ?? 'user';
+    final handle = '${profile['username'] ?? ''}'.trim();
     final pic = profile['profile_picture_url'];
     final title = widget.post['title'] ?? '';
     final content = widget.post['content'] ?? '';
@@ -278,7 +278,7 @@ class _FeedDetailScreenState extends State<FeedDetailScreen> {
                             child: _PostRow(
                               avatar: u['profile_picture_url'],
                               name: u['full_name'] ?? 'User',
-                              handle: u['username'] ?? 'user',
+                              handle: '${u['username'] ?? ''}'.trim(),
                               timeAgo: c['_pending'] == true
                                   ? AppLocalizations.of(context).commentsSending
                                   : _timeAgo(c['created_at']),
@@ -455,6 +455,8 @@ class _PostRow extends StatelessWidget {
                               fontSize: 13,
                             ),
                           ),
+                          // No "@user" placeholder when there's no username.
+                          if (handle.isNotEmpty) ...[
                           const SizedBox(width: 6),
                           const Text('•', style: TextStyle(color: Colors.grey)),
                           const SizedBox(width: 6),
@@ -468,6 +470,7 @@ class _PostRow extends StatelessWidget {
                               ),
                             ),
                           ),
+                          ],
                         ],
                       ),
                     ),

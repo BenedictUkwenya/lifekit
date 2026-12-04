@@ -9813,6 +9813,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search members…'**
   String get gsSearchMembers;
+
+  /// No description provided for @pcPayoutHolderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full name on the bank account'**
+  String get pcPayoutHolderRequired;
+
+  /// No description provided for @recTypeService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get recTypeService;
+
+  /// No description provided for @recTypeCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get recTypeCommunity;
+
+  /// No description provided for @recTypeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get recTypeEvent;
+
+  /// No description provided for @trackDirectPayInfoProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer pays you directly — agree the details in chat.'**
+  String get trackDirectPayInfoProvider;
+
+  /// No description provided for @trackDoneAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'You can confirm it here once the booking time starts.'**
+  String get trackDoneAfterStart;
+
+  /// No description provided for @reviewAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already reviewed this booking — thank you!'**
+  String get reviewAlreadyDone;
 }
 
 class _AppLocalizationsDelegate

@@ -23,9 +23,9 @@ void main() {
 
   group('admin formatting', () {
     test('money handles numbers and numeric strings', () {
-      expect(adminMoney(1234.5), '\$1,234.50');
-      expect(adminMoney('12'), '\$12.00');
-      expect(adminMoney(null), '\$0.00');
+      expect(adminMoney(1234.5), '1,234.50 ₾');
+      expect(adminMoney('12'), '12.00 ₾');
+      expect(adminMoney(null), '0.00 ₾');
     });
 
     test('refs mirror the web LYF format', () {

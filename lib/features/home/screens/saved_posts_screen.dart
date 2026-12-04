@@ -116,7 +116,7 @@ class _SavedPostsScreenState extends State<SavedPostsScreen> {
                       final post = posts[index];
                       final profile = post['profiles'] ?? {};
                       final name = profile['full_name'] ?? 'User';
-                      final handle = profile['username'] ?? 'user';
+                      final handle = '${profile['username'] ?? ''}'.trim();
                       final pic = profile['profile_picture_url'];
                       final title = post['title'] ?? '';
                       final content = post['content'] ?? '';
@@ -167,7 +167,7 @@ class _SavedPostsScreenState extends State<SavedPostsScreen> {
                                             fontSize: 14,
                                           ),
                                         ),
-                                        Text(
+                                        if (handle.isNotEmpty) Text(
                                           '@$handle',
                                           style: GoogleFonts.poppins(
                                             color: Colors.grey,

@@ -5322,4 +5322,28 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get gsSearchMembers => 'წევრების ძებნა…';
+
+  @override
+  String get pcPayoutHolderRequired =>
+      'შეიყვანე ანგარიშის მფლობელის სრული სახელი';
+
+  @override
+  String get recTypeService => 'სერვისი';
+
+  @override
+  String get recTypeCommunity => 'საზოგადოება';
+
+  @override
+  String get recTypeEvent => 'ღონისძიება';
+
+  @override
+  String get trackDirectPayInfoProvider =>
+      'კლიენტი პირდაპირ გიხდის — დეტალებზე ჩატში შეთანხმდით.';
+
+  @override
+  String get trackDoneAfterStart =>
+      'დადასტურებას აქ შეძლებ, როცა ჯავშნის დრო დადგება.';
+
+  @override
+  String get reviewAlreadyDone => 'ეს ჯავშანი უკვე შეაფასე — მადლობა!';
 }

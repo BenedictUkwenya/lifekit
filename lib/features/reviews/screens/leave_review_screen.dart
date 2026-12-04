@@ -92,10 +92,15 @@ class _LeaveReviewScreenState extends State<LeaveReviewScreen> {
         if (mounted) Navigator.pop(context, true); // true = rated successfully
       }
     } catch (e) {
-      if (mounted) {
-        AppToast.error(context, appErrorMessage(context, e));
-        setState(() => _isLoading = false);
+      if (!mounted) return;
+      // Already reviewed (409): nothing to fix here, close as rated.
+      if ('$e'.contains('already reviewed')) {
+        AppToast.info(context, AppLocalizations.of(context).reviewAlreadyDone);
+        Navigator.pop(context, true);
+        return;
       }
+      AppToast.error(context, appErrorMessage(context, e));
+      setState(() => _isLoading = false);
     }
   }
 

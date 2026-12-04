@@ -5335,4 +5335,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gsSearchMembers => 'Search members…';
+
+  @override
+  String get pcPayoutHolderRequired =>
+      'Enter the full name on the bank account';
+
+  @override
+  String get recTypeService => 'Service';
+
+  @override
+  String get recTypeCommunity => 'Community';
+
+  @override
+  String get recTypeEvent => 'Event';
+
+  @override
+  String get trackDirectPayInfoProvider =>
+      'The customer pays you directly — agree the details in chat.';
+
+  @override
+  String get trackDoneAfterStart =>
+      'You can confirm it here once the booking time starts.';
+
+  @override
+  String get reviewAlreadyDone =>
+      'You\'ve already reviewed this booking — thank you!';
 }

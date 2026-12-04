@@ -153,6 +153,18 @@ class _HomeScreenState extends State<HomeScreen> {
     Future.delayed(const Duration(milliseconds: 1200), _triggerAiGreeting);
   }
 
+  // Language the home content was fetched in. Switching language kept
+  // English category names on screen until a manual refresh.
+  String? _contentLang;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final lang = Localizations.localeOf(context).languageCode;
+    if (_contentLang != null && _contentLang != lang) _fetchAllData();
+    _contentLang = lang;
+  }
+
   @override
   void dispose() {
     NotificationCenter.instance.removeListener(_onCounts);
@@ -2644,7 +2656,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
-                                  type.toUpperCase(),
+                                  // Localized label (the raw API value was English).
+                                  (switch (type) {
+                                    'service' => AppLocalizations.of(context).recTypeService,
+                                    'community' => AppLocalizations.of(context).recTypeCommunity,
+                                    'event' => AppLocalizations.of(context).recTypeEvent,
+                                    _ => type,
+                                  }).toUpperCase(),
                                   style: GoogleFonts.poppins(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w600,

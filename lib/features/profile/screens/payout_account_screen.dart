@@ -180,7 +180,7 @@ class _PayoutAccountScreenState extends State<PayoutAccountScreen> {
                           prefixIcon: const Icon(Icons.person_outline_rounded),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                         ),
-                        validator: (v) => (v ?? '').trim().length < 3 ? l10n.pcPayoutHolder : null,
+                        validator: (v) => (v ?? '').trim().length < 3 ? l10n.pcPayoutHolderRequired : null,
                       ),
                       const SizedBox(height: 12),
                       TextFormField(

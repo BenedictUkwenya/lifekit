@@ -2477,5 +2477,12 @@
   "gsPrivateSub": "Only invited members can join",
   "gsAnyonePost": "Anyone can post",
   "gsAnyonePostSub": "If off, only admins can post",
-  "gsSearchMembers": "Search members…"
+  "gsSearchMembers": "Search members…",
+  "pcPayoutHolderRequired": "Enter the full name on the bank account",
+  "recTypeService": "Service",
+  "recTypeCommunity": "Community",
+  "recTypeEvent": "Event",
+  "trackDirectPayInfoProvider": "The customer pays you directly — agree the details in chat.",
+  "trackDoneAfterStart": "You can confirm it here once the booking time starts.",
+  "reviewAlreadyDone": "You've already reviewed this booking — thank you!"
 }

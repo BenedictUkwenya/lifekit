@@ -2636,5 +2636,12 @@
   "gsPrivateSub": "შემოსვლა მხოლოდ მოწვეულებს შეუძლიათ",
   "gsAnyonePost": "ყველას შეუძლია დაპოსტვა",
   "gsAnyonePostSub": "გამორთვისას მხოლოდ ადმინები პოსტავენ",
-  "gsSearchMembers": "წევრების ძებნა…"
+  "gsSearchMembers": "წევრების ძებნა…",
+  "pcPayoutHolderRequired": "შეიყვანე ანგარიშის მფლობელის სრული სახელი",
+  "recTypeService": "სერვისი",
+  "recTypeCommunity": "საზოგადოება",
+  "recTypeEvent": "ღონისძიება",
+  "trackDirectPayInfoProvider": "კლიენტი პირდაპირ გიხდის — დეტალებზე ჩატში შეთანხმდით.",
+  "trackDoneAfterStart": "დადასტურებას აქ შეძლებ, როცა ჯავშნის დრო დადგება.",
+  "reviewAlreadyDone": "ეს ჯავშანი უკვე შეაფასე — მადლობა!"
 }

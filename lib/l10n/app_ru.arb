@@ -2636,5 +2636,12 @@
   "gsPrivateSub": "Вступить могут только приглашённые",
   "gsAnyonePost": "Публиковать могут все",
   "gsAnyonePostSub": "Если выключено, публикуют только админы",
-  "gsSearchMembers": "Поиск участников…"
+  "gsSearchMembers": "Поиск участников…",
+  "pcPayoutHolderRequired": "Введите полное имя владельца счёта",
+  "recTypeService": "Услуга",
+  "recTypeCommunity": "Сообщество",
+  "recTypeEvent": "Событие",
+  "trackDirectPayInfoProvider": "Клиент платит вам напрямую — обсудите детали в чате.",
+  "trackDoneAfterStart": "Подтвердить можно здесь, когда наступит время бронирования.",
+  "reviewAlreadyDone": "Вы уже оставили отзыв об этом бронировании — спасибо!"
 }

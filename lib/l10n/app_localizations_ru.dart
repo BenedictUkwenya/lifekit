@@ -5370,4 +5370,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gsSearchMembers => 'Поиск участников…';
+
+  @override
+  String get pcPayoutHolderRequired => 'Введите полное имя владельца счёта';
+
+  @override
+  String get recTypeService => 'Услуга';
+
+  @override
+  String get recTypeCommunity => 'Сообщество';
+
+  @override
+  String get recTypeEvent => 'Событие';
+
+  @override
+  String get trackDirectPayInfoProvider =>
+      'Клиент платит вам напрямую — обсудите детали в чате.';
+
+  @override
+  String get trackDoneAfterStart =>
+      'Подтвердить можно здесь, когда наступит время бронирования.';
+
+  @override
+  String get reviewAlreadyDone =>
+      'Вы уже оставили отзыв об этом бронировании — спасибо!';
 }
