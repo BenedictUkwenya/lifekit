@@ -2449,7 +2449,7 @@
   "gsRemoveFailed": "Couldn't remove the member",
   "gsShareInvite": "Invite people",
   "gsShareInviteSub": "Share this group with friends",
-  "gsInviteText": "Join my group “{name}” on LifeKit! Get the app at {link} and search for the group.",
+  "gsInviteText": "Join my group “{name}” on LifeKit: {link}",
   "@gsInviteText": {"placeholders":{"name":{"type":"String"},"link":{"type":"String"}}},
   "gsLeaveTitle": "Leave this group?",
   "gsLeaveBody": "You'll lose access to this group and its posts.",

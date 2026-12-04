@@ -9661,7 +9661,7 @@ abstract class AppLocalizations {
   /// No description provided for @gsInviteText.
   ///
   /// In en, this message translates to:
-  /// **'Join my group “{name}” on LifeKit! Get the app at {link} and search for the group.'**
+  /// **'Join my group “{name}” on LifeKit: {link}'**
   String gsInviteText(String name, String link);
 
   /// No description provided for @gsLeaveTitle.

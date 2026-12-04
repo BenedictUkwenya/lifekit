@@ -22,6 +22,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/notification_center.dart';
 import '../../../core/services/app_cache.dart';
+import '../../../core/services/deep_links.dart';
 import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/providers/cart_provider.dart';
 
@@ -142,6 +143,9 @@ class _HomeScreenState extends State<HomeScreen> {
     // Live notifications + shared badge counts for the whole app.
     NotificationCenter.instance.addListener(_onCounts);
     NotificationCenter.instance.start();
+    // Invite links (also ones that launched the app before sign-in).
+    DeepLinks.instance.pendingGroupId.addListener(_openInvitedGroup);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openInvitedGroup());
     _loadLocalRecents();
     _loadAiPosition();
     _fetchCountryFromIp();
@@ -165,8 +169,18 @@ class _HomeScreenState extends State<HomeScreen> {
     _contentLang = lang;
   }
 
+  void _openInvitedGroup() {
+    if (!mounted || DeepLinks.instance.pendingGroupId.value == null) return;
+    final id = DeepLinks.instance.take();
+    if (id == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => GroupDetailScreen(groupId: id)),
+    );
+  }
+
   @override
   void dispose() {
+    DeepLinks.instance.pendingGroupId.removeListener(_openInvitedGroup);
     NotificationCenter.instance.removeListener(_onCounts);
     _searchController.dispose();
     super.dispose();

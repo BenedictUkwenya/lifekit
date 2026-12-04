@@ -34,6 +34,8 @@ dependencies:
     sdk: flutter
 
   supabase_flutter: ^2.8.1
+  # Group invite links (already pulled in by supabase_flutter).
+  app_links: ^6.4.1
   qr_flutter: ^4.0.0  
   carousel_slider: ^5.0.0      # For the Banner
   cached_network_image: ^3.3.1 # To load images fast

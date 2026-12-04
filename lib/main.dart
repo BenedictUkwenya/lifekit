@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'core/services/deep_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -53,6 +54,8 @@ Future<void> main() async {
   final localeProvider = LocaleProvider();
   await localeProvider.loadSavedLocale();
 
+  // Group invite links (lifekit://group/<id>, lifekithub.com/g/<id>).
+  DeepLinks.instance.start();
   runApp(
     MultiProvider(
       providers: [

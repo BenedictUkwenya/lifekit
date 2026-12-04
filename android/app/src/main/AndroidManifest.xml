@@ -39,6 +39,23 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="io.supabase.lifekit" android:host="login-callback" />
             </intent-filter>
+            <!-- Group invites from the website's "Open in LifeKit" button -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lifekit" android:host="group" />
+            </intent-filter>
+            <!-- Shared invite links (www.lifekithub.com/g/<id>). Opens the app
+                 straight away once .well-known/assetlinks.json lists the
+                 signing key; until then Android opens the web page. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.lifekithub.com" android:pathPrefix="/g/" />
+                <data android:scheme="https" android:host="lifekithub.com" android:pathPrefix="/g/" />
+            </intent-filter>
             <!-- Password reset deep link -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

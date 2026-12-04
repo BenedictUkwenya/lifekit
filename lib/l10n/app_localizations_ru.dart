@@ -5288,7 +5288,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gsInviteText(String name, String link) {
-    return 'Присоединяйтесь к моей группе «$name» в LifeKit! Скачайте приложение: $link и найдите группу.';
+    return 'Присоединяйтесь к моей группе «$name» в LifeKit: $link';
   }
 
   @override

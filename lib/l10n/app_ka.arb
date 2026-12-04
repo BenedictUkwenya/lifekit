@@ -2611,7 +2611,7 @@
   "gsRemoveFailed": "წევრის წაშლა ვერ მოხერხდა",
   "gsShareInvite": "მოიწვიე ხალხი",
   "gsShareInviteSub": "გაუზიარე ეს ჯგუფი მეგობრებს",
-  "gsInviteText": "შემოუერთდი ჩემს ჯგუფს „{name}“ LifeKit-ზე! ჩამოტვირთე აპი: {link} და მოძებნე ჯგუფი.",
+  "gsInviteText": "შემოუერთდი ჩემს ჯგუფს „{name}“ LifeKit-ზე: {link}",
   "gsLeaveTitle": "დატოვებ ჯგუფს?",
   "gsLeaveBody": "დაკარგავ წვდომას ამ ჯგუფსა და მის პოსტებზე.",
   "gsLeaveCta": "დატოვება",

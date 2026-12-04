@@ -2611,7 +2611,7 @@
   "gsRemoveFailed": "Не удалось удалить участника",
   "gsShareInvite": "Пригласить людей",
   "gsShareInviteSub": "Поделитесь группой с друзьями",
-  "gsInviteText": "Присоединяйтесь к моей группе «{name}» в LifeKit! Скачайте приложение: {link} и найдите группу.",
+  "gsInviteText": "Присоединяйтесь к моей группе «{name}» в LifeKit: {link}",
   "gsLeaveTitle": "Выйти из группы?",
   "gsLeaveBody": "Вы потеряете доступ к группе и её постам.",
   "gsLeaveCta": "Выйти",

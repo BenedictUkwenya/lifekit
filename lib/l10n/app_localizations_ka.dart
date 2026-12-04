@@ -5240,7 +5240,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String gsInviteText(String name, String link) {
-    return 'შემოუერთდი ჩემს ჯგუფს „$name“ LifeKit-ზე! ჩამოტვირთე აპი: $link და მოძებნე ჯგუფი.';
+    return 'შემოუერთდი ჩემს ჯგუფს „$name“ LifeKit-ზე: $link';
   }
 
   @override

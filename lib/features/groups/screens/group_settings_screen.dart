@@ -11,6 +11,7 @@ import '../../../core/services/api_service.dart';
 import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../core/utils/share_text.dart';
+import '../../../core/services/deep_links.dart';
 
 class GroupSettingsScreen extends StatefulWidget {
   final Map<String, dynamic> group;
@@ -412,12 +413,12 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
     isError ? AppToast.error(context, msg) : AppToast.success(context, msg);
   }
 
-  /// The old "copy link" pointed at lifekit.app, a domain LifeKit doesn't
-  /// own. Until group deep links exist, share the group name + website.
+  /// Shares www.lifekithub.com/g/<id>: the web page shows the group and
+  /// opens it in the app (the old link used lifekit.app, which isn't ours).
   void _shareInvite(BuildContext anchor) {
     HapticFeedback.selectionClick();
     final name = '${widget.group['name'] ?? ''}'.trim();
-    shareText(anchor, AppLocalizations.of(context).gsInviteText(name, 'https://www.lifekithub.com'));
+    shareText(anchor, AppLocalizations.of(context).gsInviteText(name, DeepLinks.groupInviteUrl('${widget.group['id']}')));
   }
 
   Widget _sheetTile({

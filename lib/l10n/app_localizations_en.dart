@@ -5253,7 +5253,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gsInviteText(String name, String link) {
-    return 'Join my group “$name” on LifeKit! Get the app at $link and search for the group.';
+    return 'Join my group “$name” on LifeKit: $link';
   }
 
   @override
