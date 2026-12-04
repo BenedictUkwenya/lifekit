@@ -5360,4 +5360,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewAlreadyDone =>
       'You\'ve already reviewed this booking — thank you!';
+
+  @override
+  String get eventGetTickets => 'Get tickets';
+
+  @override
+  String get eventFree => 'Free';
+
+  @override
+  String get eventFreeEntry => 'Free entry';
+
+  @override
+  String get eventBuyTicket => 'Buy ticket';
+
+  @override
+  String get eventProcessing => 'Processing…';
 }

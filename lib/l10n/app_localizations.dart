@@ -9855,6 +9855,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'ve already reviewed this booking — thank you!'**
   String get reviewAlreadyDone;
+
+  /// No description provided for @eventGetTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Get tickets'**
+  String get eventGetTickets;
+
+  /// No description provided for @eventFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get eventFree;
+
+  /// No description provided for @eventFreeEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Free entry'**
+  String get eventFreeEntry;
+
+  /// No description provided for @eventBuyTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy ticket'**
+  String get eventBuyTicket;
+
+  /// No description provided for @eventProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing…'**
+  String get eventProcessing;
 }
 
 class _AppLocalizationsDelegate

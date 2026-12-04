@@ -5394,4 +5394,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get reviewAlreadyDone =>
       'Вы уже оставили отзыв об этом бронировании — спасибо!';
+
+  @override
+  String get eventGetTickets => 'Билеты';
+
+  @override
+  String get eventFree => 'Бесплатно';
+
+  @override
+  String get eventFreeEntry => 'Вход свободный';
+
+  @override
+  String get eventBuyTicket => 'Купить билет';
+
+  @override
+  String get eventProcessing => 'Обработка…';
 }

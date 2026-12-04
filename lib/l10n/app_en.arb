@@ -2484,5 +2484,10 @@
   "recTypeEvent": "Event",
   "trackDirectPayInfoProvider": "The customer pays you directly — agree the details in chat.",
   "trackDoneAfterStart": "You can confirm it here once the booking time starts.",
-  "reviewAlreadyDone": "You've already reviewed this booking — thank you!"
+  "reviewAlreadyDone": "You've already reviewed this booking — thank you!",
+  "eventGetTickets": "Get tickets",
+  "eventFree": "Free",
+  "eventFreeEntry": "Free entry",
+  "eventBuyTicket": "Buy ticket",
+  "eventProcessing": "Processing…"
 }

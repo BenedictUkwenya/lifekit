@@ -2643,5 +2643,10 @@
   "recTypeEvent": "Событие",
   "trackDirectPayInfoProvider": "Клиент платит вам напрямую — обсудите детали в чате.",
   "trackDoneAfterStart": "Подтвердить можно здесь, когда наступит время бронирования.",
-  "reviewAlreadyDone": "Вы уже оставили отзыв об этом бронировании — спасибо!"
+  "reviewAlreadyDone": "Вы уже оставили отзыв об этом бронировании — спасибо!",
+  "eventGetTickets": "Билеты",
+  "eventFree": "Бесплатно",
+  "eventFreeEntry": "Вход свободный",
+  "eventBuyTicket": "Купить билет",
+  "eventProcessing": "Обработка…"
 }

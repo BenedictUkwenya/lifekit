@@ -5346,4 +5346,19 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get reviewAlreadyDone => 'ეს ჯავშანი უკვე შეაფასე — მადლობა!';
+
+  @override
+  String get eventGetTickets => 'ბილეთები';
+
+  @override
+  String get eventFree => 'უფასო';
+
+  @override
+  String get eventFreeEntry => 'შესვლა უფასოა';
+
+  @override
+  String get eventBuyTicket => 'ბილეთის ყიდვა';
+
+  @override
+  String get eventProcessing => 'მუშავდება…';
 }

@@ -2643,5 +2643,10 @@
   "recTypeEvent": "ღონისძიება",
   "trackDirectPayInfoProvider": "კლიენტი პირდაპირ გიხდის — დეტალებზე ჩატში შეთანხმდით.",
   "trackDoneAfterStart": "დადასტურებას აქ შეძლებ, როცა ჯავშნის დრო დადგება.",
-  "reviewAlreadyDone": "ეს ჯავშანი უკვე შეაფასე — მადლობა!"
+  "reviewAlreadyDone": "ეს ჯავშანი უკვე შეაფასე — მადლობა!",
+  "eventGetTickets": "ბილეთები",
+  "eventFree": "უფასო",
+  "eventFreeEntry": "შესვლა უფასოა",
+  "eventBuyTicket": "ბილეთის ყიდვა",
+  "eventProcessing": "მუშავდება…"
 }

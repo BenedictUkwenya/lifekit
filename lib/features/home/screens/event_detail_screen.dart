@@ -126,6 +126,16 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
   }
 
+  /// Outside ticket seller set by an admin (tkt.ge etc.).
+  String get _ticketUrl => '${widget.event['ticket_url'] ?? ''}'.trim();
+
+  Future<void> _openTickets() async {
+    HapticFeedback.selectionClick();
+    final uri = Uri.tryParse(_ticketUrl);
+    if (uri == null || !(uri.scheme == 'https' || uri.scheme == 'http')) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
   Future<void> _handleBuyTicket() async {
     // Checkout screen handles quantity, the service fee, wallet payment and
     // the receipt (the old inline purchase hit a non-existent endpoint).
@@ -714,7 +724,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                           ),
                           Text(
-                            "$price ₾",
+                            (num.tryParse('$price') ?? 0) > 0
+                                ? "$price ₾"
+                                : AppLocalizations.of(context).eventFree,
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.bold,
                               fontSize: 22,
@@ -725,10 +737,29 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       const Spacer(),
                       // Tickets aren't sold in the app while LifeKit doesn't
                       // take payments; people pay at the event.
-                      if (!StoreRules.inAppPayments)
+                      if (!StoreRules.inAppPayments && _ticketUrl.isNotEmpty)
+                        SizedBox(
+                          height: 48,
+                          child: ElevatedButton.icon(
+                            onPressed: _openTickets,
+                            icon: const Icon(Icons.open_in_new_rounded, color: Colors.white, size: 18),
+                            label: Text(
+                              AppLocalizations.of(context).eventGetTickets,
+                              style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.bold),
+                            ),
+                            style: chunky(ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                              padding: const EdgeInsets.symmetric(horizontal: 24),
+                            )),
+                          ),
+                        )
+                      else if (!StoreRules.inAppPayments)
                         Flexible(
                           child: Text(
-                            AppLocalizations.of(context).eventPayAtEvent,
+                            (num.tryParse('$price') ?? 0) > 0
+                                ? AppLocalizations.of(context).eventPayAtEvent
+                                : AppLocalizations.of(context).eventFreeEntry,
                             textAlign: TextAlign.end,
                             style: GoogleFonts.poppins(
                               fontSize: 13,
@@ -756,7 +787,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                   color: Colors.white,
                                 ),
                           label: Text(
-                            _isBuying ? "Processing..." : "Buy Ticket",
+                            _isBuying ? AppLocalizations.of(context).eventProcessing : AppLocalizations.of(context).eventBuyTicket,
                             style: GoogleFonts.poppins(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
