@@ -36,6 +36,8 @@ dependencies:
   supabase_flutter: ^2.8.1
   # Group invite links (already pulled in by supabase_flutter).
   app_links: ^6.4.1
+  # Paid plans through Apple / Google (verified by the backend).
+  in_app_purchase: ^3.2.0
   qr_flutter: ^4.0.0  
   carousel_slider: ^5.0.0      # For the Banner
   cached_network_image: ^3.3.1 # To load images fast

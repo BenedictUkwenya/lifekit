@@ -5375,4 +5375,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventProcessing => 'Processing…';
+
+  @override
+  String plansWelcomeTitle(String plan) {
+    return 'Welcome to $plan!';
+  }
+
+  @override
+  String get plansWelcomeBody =>
+      'Your new plan is active. Enjoy everything it unlocks.';
+
+  @override
+  String get plansRestore => 'Restore purchases';
+
+  @override
+  String get plansRestoreNone => 'No purchases to restore on this account.';
+
+  @override
+  String plansStoreNote(String store) {
+    return 'Billed by $store. Renews automatically; cancel anytime in your $store subscriptions.';
+  }
 }

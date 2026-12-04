@@ -2648,5 +2648,10 @@
   "eventFree": "Бесплатно",
   "eventFreeEntry": "Вход свободный",
   "eventBuyTicket": "Купить билет",
-  "eventProcessing": "Обработка…"
+  "eventProcessing": "Обработка…",
+  "plansWelcomeTitle": "Добро пожаловать в {plan}!",
+  "plansWelcomeBody": "Новый тариф активен. Пользуйтесь всеми возможностями.",
+  "plansRestore": "Восстановить покупки",
+  "plansRestoreNone": "На этом аккаунте нет покупок для восстановления.",
+  "plansStoreNote": "Оплата через {store}. Продлевается автоматически; отменить можно в любой момент в подписках {store}."
 }

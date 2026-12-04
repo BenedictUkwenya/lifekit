@@ -2648,5 +2648,10 @@
   "eventFree": "უფასო",
   "eventFreeEntry": "შესვლა უფასოა",
   "eventBuyTicket": "ბილეთის ყიდვა",
-  "eventProcessing": "მუშავდება…"
+  "eventProcessing": "მუშავდება…",
+  "plansWelcomeTitle": "მოგესალმებით {plan}-ში!",
+  "plansWelcomeBody": "ახალი გეგმა აქტიურია. ისიამოვნე ყველაფრით, რასაც ის გიხსნის.",
+  "plansRestore": "შენაძენების აღდგენა",
+  "plansRestoreNone": "ამ ანგარიშზე აღსადგენი შენაძენი არ არის.",
+  "plansStoreNote": "გადახდა ხდება {store}-ით. ავტომატურად განახლდება; გაუქმება ნებისმიერ დროს შეგიძლია {store}-ის გამოწერებში."
 }

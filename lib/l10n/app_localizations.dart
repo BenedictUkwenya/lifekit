@@ -9885,6 +9885,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Processing…'**
   String get eventProcessing;
+
+  /// No description provided for @plansWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {plan}!'**
+  String plansWelcomeTitle(String plan);
+
+  /// No description provided for @plansWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new plan is active. Enjoy everything it unlocks.'**
+  String get plansWelcomeBody;
+
+  /// No description provided for @plansRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get plansRestore;
+
+  /// No description provided for @plansRestoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases to restore on this account.'**
+  String get plansRestoreNone;
+
+  /// No description provided for @plansStoreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed by {store}. Renews automatically; cancel anytime in your {store} subscriptions.'**
+  String plansStoreNote(String store);
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -5,12 +8,13 @@ import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/services/store_billing.dart';
+import '../../../core/widgets/celebrate.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../wallet/screens/add_money_screen.dart';
 import '../models/plan_catalog.dart';
 
 /// Which side of LifeKit a plan belongs to.
@@ -39,6 +43,10 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
   String? _rawTier;
   DateTime? _trialEnd;
   String? _buying;
+  String? _newcomerTier;
+  DateTime? _newcomerExpiry;
+  StreamSubscription<StorePurchaseResult>? _storeSub;
+  final _store = StoreBilling.instance;
 
   static const _gold = Color(0xFFF59E0B);
   static const _green = Color(0xFF10B981);
@@ -48,7 +56,14 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
     super.initState();
     _rawTier = widget.currentTier;
     if (widget.initialSide != null) _side = widget.initialSide!;
+    _storeSub = _store.results.listen(_onStoreResult);
     _load();
+  }
+
+  @override
+  void dispose() {
+    _storeSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -58,11 +73,20 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
       final data = await _api.getUserProfile();
       if (data['profile'] is Map) profile = Map<String, dynamic>.from(data['profile']);
     } catch (_) {}
+    if (catalog.paidPlansEnabled) {
+      // Loads store prices; buying stays off until the products exist.
+      final ids = catalog.storeProducts.values
+          .expand((plans) => plans.values)
+          .expand((periods) => periods.values);
+      await _store.init(ids);
+    }
     if (!mounted) return;
     setState(() {
       _catalog = catalog;
       if (profile != null) {
         _rawTier = '${profile['subscription_tier'] ?? 'free'}';
+        _newcomerTier = profile['newcomer_tier']?.toString();
+        _newcomerExpiry = DateTime.tryParse('${profile['newcomer_expiry'] ?? ''}')?.toLocal();
         _trialEnd = DateTime.tryParse('${profile['trial_end_date'] ?? ''}')?.toLocal();
         if (widget.initialSide == null && profile['is_service_provider'] == true) {
           _side = PlanSide.helper;
@@ -76,12 +100,27 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
   /// The plan this person is on for the side being shown. The launch trial
   /// counts as Helper Plus, matching the backend's listing limit.
   String get _currentId {
-    if (_side == PlanSide.newcomer) return PlanCatalog.newcomerTierOf(_rawTier);
+    if (_side == PlanSide.newcomer) {
+      final included = PlanCatalog.newcomerTierOf(_rawTier);
+      final ownPlus = _newcomerTier == 'plus' &&
+          (_newcomerExpiry == null || _newcomerExpiry!.isAfter(DateTime.now()));
+      return (included == 'plus' || ownPlus) ? 'plus' : 'free';
+    }
     final t = PlanCatalog.helperTierOf(_rawTier);
     return (t == 'free' && _trialActive) ? 'plus' : t;
   }
 
-  bool get _canBuy => _catalog.paidPlansEnabled && StoreRules.showUpgrades;
+  /// Store product for [plan] on the side and billing period shown.
+  String? _productId(PlanOption plan) =>
+      _catalog.productId(_side.name, plan.id, yearly: _yearly);
+
+  /// Buyable once paid plans are on and the store knows the product.
+  bool _canBuy(PlanOption plan) =>
+      _catalog.paidPlansEnabled && _store.product(_productId(plan)) != null;
+
+  bool get _storeLive => _catalog.paidPlansEnabled && _store.available;
+
+  String get _storeName => Platform.isIOS ? 'App Store' : 'Google Play';
 
   // ── Copy ────────────────────────────────────────────────────────────────
 
@@ -130,25 +169,42 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
 
   // ── Buying (only once paid plans are on) ───────────────────────────────
 
-  Future<void> _buy(String tier) async {
+  Future<void> _buy(PlanOption plan) async {
+    final id = _productId(plan);
+    if (id == null) return;
+    HapticFeedback.selectionClick();
+    setState(() => _buying = plan.id);
+    final opened = await _store.buy(id);
+    if (!opened && mounted) setState(() => _buying = null);
+  }
+
+  Future<void> _onStoreResult(StorePurchaseResult r) async {
+    if (!mounted) return;
     final l10n = AppLocalizations.of(context);
-    setState(() => _buying = tier);
-    try {
-      final result = await _api.buySubscription(tier);
-      if (!mounted) return;
-      setState(() => _rawTier = tier);
-      AppToast.success(context, l10n.subscriptionActiveUntil('${result['subscription_expiry'] ?? ''}'));
-    } catch (e) {
-      if (!mounted) return;
-      if (e is ApiException && e.statusCode == 402) {
-        AppToast.error(context, l10n.subscriptionInsufficientFundsBody);
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const AddMoneyScreen()));
-      } else {
-        AppToast.error(context, appErrorMessage(context, e));
-      }
-    } finally {
-      if (mounted) setState(() => _buying = null);
+    setState(() => _buying = null);
+    if (r.cancelled) return;
+    if (!r.ok) {
+      AppToast.error(context, appErrorMessage(context, r.error));
+      return;
     }
+    final side = '${r.plan?['side'] ?? ''}';
+    final tier = '${r.plan?['tier'] ?? ''}';
+    setState(() {
+      if (side == 'helper') {
+        _rawTier = tier;
+      } else if (side == 'newcomer') {
+        _newcomerTier = tier;
+        _newcomerExpiry = DateTime.tryParse('${r.plan?['expires_at'] ?? ''}')?.toLocal();
+      }
+    });
+    final name = _name(l10n, side == 'helper' ? PlanSide.helper : PlanSide.newcomer, tier);
+    await Celebrate.show(context, title: l10n.plansWelcomeTitle(name), message: l10n.plansWelcomeBody);
+  }
+
+  Future<void> _restore() async {
+    HapticFeedback.selectionClick();
+    await _store.restore();
+    if (mounted) AppToast.info(context, AppLocalizations.of(context).plansRestore);
   }
 
   // ── Build ───────────────────────────────────────────────────────────────
@@ -220,6 +276,20 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
               ],
             ),
           ),
+          if (_storeLive) ...[
+            const SizedBox(height: 4),
+            Text(
+              l10n.plansStoreNote(_storeName),
+              textAlign: TextAlign.center,
+              style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey.shade600, height: 1.4),
+            ),
+            Center(
+              child: TextButton(
+                onPressed: _restore,
+                child: Text(l10n.plansRestore, style: GoogleFonts.poppins(fontWeight: FontWeight.w600, color: AppColors.primary)),
+              ),
+            ),
+          ],
           const SizedBox(height: 6),
           _alwaysFree(l10n),
           const SizedBox(height: 14),
@@ -522,6 +592,18 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
+                if (_store.product(_productId(plan)) != null)
+                  Text(
+                    // The store's own price, in the buyer's currency.
+                    _store.product(_productId(plan))!.price,
+                    style: GoogleFonts.poppins(
+                      fontSize: 30,
+                      height: 1,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.primary,
+                    ),
+                  )
+                else
                 AnimatedCount(
                   value: price,
                   format: _money,
@@ -655,8 +737,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
   }
 
   Widget _cta(AppLocalizations l10n, PlanOption plan, String name, bool isCurrent) {
-    // Only Helper plans can be bought through the existing subscription API.
-    final buyable = _canBuy && _side == PlanSide.helper && !plan.isFree && !isCurrent;
+    final buyable = _canBuy(plan) && !plan.isFree && !isCurrent;
     final loading = _buying == plan.id;
     final String label;
     if (isCurrent) {
@@ -672,7 +753,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
 
     return Pressable(
       key: Key('plans_cta_${_side.name}_${plan.id}'),
-      onTap: buyable && _buying == null ? () => _buy(plan.id) : null,
+      onTap: buyable && _buying == null ? () => _buy(plan) : null,
       child: AnimatedContainer(
         duration: Motion.fast,
         height: 50,

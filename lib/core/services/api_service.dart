@@ -751,6 +751,22 @@ class ApiService {
 
   /// Public plan catalog (prices in GEL, limits, feature keys). Falls back
   /// to the built-in copy when offline so the plans screen always renders.
+  /// Confirms an App Store / Google Play purchase with the backend, which
+  /// re-checks it with the store and switches the plan on.
+  Future<Map<String, dynamic>> verifyStorePurchase({
+    required String platform,
+    required String productId,
+    required String reference,
+  }) async {
+    final data = await _authenticatedPost('/store/verify', {
+      'platform': platform,
+      'product_id': productId,
+      if (platform == 'apple') 'transaction_id': reference else 'purchase_token': reference,
+    });
+    AppCache.instance.invalidate('user_profile');
+    return Map<String, dynamic>.from(data as Map);
+  }
+
   Future<PlanCatalog> getPlanCatalog() async {
     const key = 'plan_catalog';
     final cached = AppCache.instance.get<PlanCatalog>(key);

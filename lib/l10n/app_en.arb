@@ -2489,5 +2489,12 @@
   "eventFree": "Free",
   "eventFreeEntry": "Free entry",
   "eventBuyTicket": "Buy ticket",
-  "eventProcessing": "Processing…"
+  "eventProcessing": "Processing…",
+  "plansWelcomeTitle": "Welcome to {plan}!",
+  "@plansWelcomeTitle": {"placeholders":{"plan":{"type":"String"}}},
+  "plansWelcomeBody": "Your new plan is active. Enjoy everything it unlocks.",
+  "plansRestore": "Restore purchases",
+  "plansRestoreNone": "No purchases to restore on this account.",
+  "plansStoreNote": "Billed by {store}. Renews automatically; cancel anytime in your {store} subscriptions.",
+  "@plansStoreNote": {"placeholders":{"store":{"type":"String"}}}
 }

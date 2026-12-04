@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/services/deep_links.dart';
+import 'core/services/store_billing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -56,6 +57,8 @@ Future<void> main() async {
 
   // Group invite links (lifekit://group/<id>, lifekithub.com/g/<id>).
   DeepLinks.instance.start();
+  // Paid plans via Apple / Google (no-op while paid plans are off).
+  StoreBilling.instance.bootstrap();
   runApp(
     MultiProvider(
       providers: [

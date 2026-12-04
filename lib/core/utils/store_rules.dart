@@ -25,7 +25,11 @@ class StoreRules {
   /// The plans page itself (prices and what each plan includes). Shown even
   /// while buying is off, with "coming soon" instead of the buy button. Not
   /// on iOS, where paid digital plans must go through In-App Purchase.
-  static bool get showPlans => kIsWeb || !Platform.isIOS;
+  static bool get showPlans => kIsWeb || !Platform.isIOS || storeBillingLive;
+
+  /// Set at start-up when paid plans are on and the App Store / Google Play
+  /// products loaded; then iOS can show plans too (bought through Apple).
+  static bool storeBillingLive = false;
 
   /// True when this booking's money was held in LifeKit wallets (bookings made
   /// before direct payments). Those keep their refund / payout wording.

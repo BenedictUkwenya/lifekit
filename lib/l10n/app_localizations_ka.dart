@@ -5361,4 +5361,24 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get eventProcessing => 'მუშავდება…';
+
+  @override
+  String plansWelcomeTitle(String plan) {
+    return 'მოგესალმებით $plan-ში!';
+  }
+
+  @override
+  String get plansWelcomeBody =>
+      'ახალი გეგმა აქტიურია. ისიამოვნე ყველაფრით, რასაც ის გიხსნის.';
+
+  @override
+  String get plansRestore => 'შენაძენების აღდგენა';
+
+  @override
+  String get plansRestoreNone => 'ამ ანგარიშზე აღსადგენი შენაძენი არ არის.';
+
+  @override
+  String plansStoreNote(String store) {
+    return 'გადახდა ხდება $store-ით. ავტომატურად განახლდება; გაუქმება ნებისმიერ დროს შეგიძლია $store-ის გამოწერებში.';
+  }
 }

@@ -51,6 +51,12 @@ class PlanCatalog {
   final List<PlanOption> newcomer;
   final List<PlanOption> helper;
   final List<String> alwaysFree;
+  /// Store product id per side → plan → 'monthly'|'yearly'.
+  final Map<String, Map<String, Map<String, String>>> storeProducts;
+
+  /// App Store / Google Play product for a plan, if the backend lists one.
+  String? productId(String side, String plan, {required bool yearly}) =>
+      storeProducts[side]?[plan]?[yearly ? 'yearly' : 'monthly'];
 
   const PlanCatalog({
     required this.paidPlansEnabled,
@@ -63,6 +69,7 @@ class PlanCatalog {
     required this.newcomer,
     required this.helper,
     required this.alwaysFree,
+    this.storeProducts = const {},
   });
 
   /// "2 months free" when yearly billing charges 10 months.
@@ -84,6 +91,7 @@ class PlanCatalog {
       newcomer: list(j['newcomer']),
       helper: list(j['helper']),
       alwaysFree: ((j['always_free'] as List?) ?? const []).map((e) => '$e').toList(),
+      storeProducts: _products(j['store_products']),
     );
   }
 
@@ -128,6 +136,19 @@ class PlanCatalog {
   /// Newcomer plan: Helper Pro includes LifeKit Plus.
   static String newcomerTierOf(String? subscriptionTier) =>
       helperTierOf(subscriptionTier) == 'pro' ? 'plus' : 'free';
+}
+
+Map<String, Map<String, Map<String, String>>> _products(dynamic v) {
+  final out = <String, Map<String, Map<String, String>>>{};
+  if (v is! Map) return out;
+  v.forEach((side, plans) {
+    if (plans is! Map) return;
+    plans.forEach((plan, periods) {
+      if (periods is! Map) return;
+      (out['$side'] ??= {})['$plan'] = periods.map((k, id) => MapEntry('$k', '$id'));
+    });
+  });
+  return out;
 }
 
 double _num(dynamic v, [double fallback = 0]) =>

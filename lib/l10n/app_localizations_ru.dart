@@ -5409,4 +5409,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get eventProcessing => 'Обработка…';
+
+  @override
+  String plansWelcomeTitle(String plan) {
+    return 'Добро пожаловать в $plan!';
+  }
+
+  @override
+  String get plansWelcomeBody =>
+      'Новый тариф активен. Пользуйтесь всеми возможностями.';
+
+  @override
+  String get plansRestore => 'Восстановить покупки';
+
+  @override
+  String get plansRestoreNone =>
+      'На этом аккаунте нет покупок для восстановления.';
+
+  @override
+  String plansStoreNote(String store) {
+    return 'Оплата через $store. Продлевается автоматически; отменить можно в любой момент в подписках $store.';
+  }
 }
