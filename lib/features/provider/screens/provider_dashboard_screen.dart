@@ -1123,7 +1123,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            Icons.attach_money_rounded,
+                            Icons.sell_outlined,
                             size: 14,
                             color: Colors.green.shade700,
                           ),

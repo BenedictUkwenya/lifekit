@@ -983,7 +983,7 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
-                              Icons.attach_money_rounded,
+                              Icons.sell_outlined,
                               size: 13,
                               color: Color(0xFF059669),
                             ),
@@ -1391,7 +1391,7 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
                     Row(
                       children: [
                         Icon(
-                          Icons.attach_money_rounded,
+                          Icons.sell_outlined,
                           size: 14,
                           color: AppColors.primary,
                         ),
