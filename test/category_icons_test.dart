@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifekit_frontend/core/utils/category_icons.dart';
+import 'package:lifekit_frontend/core/widgets/service_cover.dart';
 
 void main() {
   test('categories that used to share a wrong fallback get their own icon', () {
@@ -22,5 +23,19 @@ void main() {
     expect(CategoryIcons.icon('Something new'), Icons.auto_awesome_rounded);
     expect(CategoryIcons.icon(null), Icons.auto_awesome_rounded);
     expect(CategoryIcons.background('Plumbing').a, lessThan(0.2));
+  });
+
+  test('every category gets a line glyph and a soft circle colour', () {
+    expect(CategoryIcons.path('Cleaning'), isNot(CategoryIcons.path('Baby sitters')));
+    expect(CategoryIcons.path('Something new'), isNotEmpty);
+    expect(CategoryIcons.circle('Cleaning').a, 1.0);
+    expect(CategoryIcons.cover('Tours'), hasLength(2));
+  });
+
+  test('size-label placeholder images count as no photo', () {
+    expect(ServiceCover.isPlaceholder('https://via.placeholder.com/400'), isTrue);
+    expect(ServiceCover.isPlaceholder(null), isTrue);
+    expect(ServiceCover.isPlaceholder('https://x.supabase.co/storage/v1/a.jpg'), isFalse);
+    expect(ServiceCover.categoryOf({'service_categories': {'name': 'Tours'}}), 'Tours');
   });
 }

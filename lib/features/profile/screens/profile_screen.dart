@@ -9,6 +9,7 @@ import 'package:lifekit_frontend/features/provider/screens/subscription_plans_sc
 
 // --- CORE ---
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/widgets/lk_ui.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/legal_links.dart';
 import '../../../core/services/api_service.dart';
@@ -190,25 +191,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _fetchProfile(forceRefresh: true);
   }
 
-  Widget _roundIconButton(IconData icon, VoidCallback onTap) => Pressable(
-        onTap: onTap,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.06),
-                blurRadius: 10,
-                offset: const Offset(0, 3),
-              ),
-            ],
-          ),
-          child: Icon(icon, size: 20, color: AppColors.primary),
-        ),
-      );
+  Widget _roundIconButton(String glyph, VoidCallback onTap) =>
+      LkRoundButton(glyph: glyph, onTap: onTap);
+
+  static const _gShare = 'M4 12v7h16v-7 M12 3v12 M8 7l4-4 4 4';
+  static const _gEdit = 'M4 20h4L19 9l-4-4L4 16z M14 6l4 4';
+
+  /// Soft circle colour per menu icon, from the same palette as categories.
+  static Color _tone(IconData icon) {
+    final map = <IconData, Color>{
+      Icons.calendar_month_rounded: Color(0xFFF4A086),
+      Icons.auto_awesome: Color(0xFFD98A9B),
+      Icons.person_outline: Color(0xFFA99BE0),
+      Icons.lock_outline: Color(0xFF8FB1E6),
+      Icons.notifications_none_rounded: Color(0xFFEFBE63),
+      Icons.language: Color(0xFF7ECFDA),
+      Icons.help_outline_rounded: Color(0xFF8DC7A0),
+      Icons.privacy_tip_outlined: Color(0xFFA7B4C6),
+      Icons.description_outlined: Color(0xFFC9A98C),
+      Icons.dashboard_outlined: Color(0xFFF4A086),
+      Icons.add_circle_outline: Color(0xFF8DC7A0),
+      Icons.receipt_long_outlined: Color(0xFFEFBE63),
+      Icons.account_balance_wallet_outlined: Color(0xFF7ECFDA),
+      Icons.account_balance_outlined: Color(0xFF7ECFDA),
+      Icons.workspace_premium_outlined: Color(0xFFD98A9B),
+      Icons.verified_user_outlined: Color(0xFF8FB1E6),
+    };
+    return map[icon] ?? const Color(0xFFA7B4C6);
+  }
 
   /// Burgundy card with the photo, name, nationality flag, bio and badges.
   Widget _buildHero({
@@ -223,13 +233,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Widget chip(String label, {Color? bg, Color? fg, IconData? icon}) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: bg ?? Colors.white.withValues(alpha: 0.18),
+            color: bg ?? Lk.blush,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             if (icon != null) ...[
-              Icon(icon, size: 13, color: fg ?? Colors.white),
+              Icon(icon, size: 13, color: fg ?? AppColors.primary),
               const SizedBox(width: 4),
             ],
             Text(
@@ -237,7 +246,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: GoogleFonts.poppins(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: fg ?? Colors.white,
+                color: fg ?? AppColors.primary,
               ),
             ),
           ]),
@@ -245,11 +254,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     final avatar = Container(
       padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: 0.9),
+        gradient: LinearGradient(
+          colors: [AppColors.primary, Color(0xFFEF9A9E)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
       ),
-      child: CircleAvatar(
+      child: Container(
+        padding: const EdgeInsets.all(2.5),
+        decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+        child: CircleAvatar(
         radius: 38,
         backgroundColor: const Color(0xFFF3E8EB),
         child: (pic == null || pic.isEmpty)
@@ -276,27 +292,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const Icon(Icons.person_rounded, color: AppColors.primary, size: 36),
                 ),
               ),
+        ),
       ),
     );
 
     return Container(
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        gradient: const LinearGradient(
-          colors: [AppColors.primary, AppColors.primaryBright],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.30),
-            blurRadius: 22,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
+      decoration: Lk.card(radius: 28),
       child: Stack(
         children: [
           // Soft decorative circles.
@@ -308,7 +311,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               height: 150,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.08),
+                color: Lk.blush.withValues(alpha: 0.7),
               ),
             ),
           ),
@@ -320,7 +323,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.06),
+                color: Lk.blush.withValues(alpha: 0.45),
               ),
             ),
           ),
@@ -342,17 +345,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           width: 26,
                           height: 26,
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.primary,
                             shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.15),
-                                blurRadius: 6,
-                              ),
-                            ],
+                            border: Border.all(color: Colors.white, width: 2.5),
                           ),
                           child: const Icon(Icons.camera_alt_rounded,
-                              size: 14, color: AppColors.primary),
+                              size: 12, color: Colors.white),
                         ),
                       ),
                     ],
@@ -372,7 +370,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             style: GoogleFonts.poppins(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: Lk.ink,
                             ),
                           ),
                         ),
@@ -380,7 +378,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         NationalityFlag(profile!['nationality'] as String?, size: 18),
                         if (isBusinessTier) ...[
                           const SizedBox(width: 4),
-                          const Icon(Icons.verified_rounded, size: 18, color: Colors.white),
+                          const Icon(Icons.verified_rounded, size: 18, color: AppColors.primary),
                         ],
                       ]),
                       const SizedBox(height: 4),
@@ -391,7 +389,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         style: GoogleFonts.poppins(
                           fontSize: 12.5,
                           height: 1.4,
-                          color: Colors.white.withValues(alpha: hasBio ? 0.9 : 0.65),
+                          color: hasBio ? Lk.muted : Colors.grey[500],
                           fontStyle: hasBio ? FontStyle.normal : FontStyle.italic,
                         ),
                       ),
@@ -648,8 +646,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         (tierKey == 'free' && isTrialActive) ? l10n.tierProTrial : tierLabel;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      body: SafeArea(
+      backgroundColor: Colors.transparent,
+      body: LkBackground(
+        child: SafeArea(
+        bottom: false,
         child: RefreshIndicator(
           color: AppColors.primary,
           onRefresh: () => _fetchProfile(forceRefresh: true),
@@ -667,15 +667,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Expanded(
                         child: Text(
                           l10n.profileTitle,
-                          style: GoogleFonts.poppins(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textDark,
-                          ),
+                          style: Lk.title(),
                         ),
                       ),
                       _roundIconButton(
-                        Icons.ios_share_rounded,
+                        _gShare,
                         () => Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -684,7 +680,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      _roundIconButton(Icons.edit_rounded, _openEditProfile),
+                      _roundIconButton(_gEdit, _openEditProfile),
                     ],
                   ),
                 ),
@@ -946,16 +942,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildSectionHeader(l10n.profileGeneralSettings),
                 const SizedBox(height: 10),
                 Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.05),
-                        blurRadius: 10,
-                      ),
-                    ],
-                  ),
+                  decoration: Lk.card(),
                   child: Column(
                     children: [
                       _buildSettingTile(
@@ -1039,16 +1026,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildSectionHeader(l10n.profileSupport),
                 const SizedBox(height: 10),
                 Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.05),
-                        blurRadius: 10,
-                      ),
-                    ],
-                  ),
+                  decoration: Lk.card(),
                   child: Column(
                     children: [
                       _buildSettingTile(
@@ -1089,11 +1067,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 120),
               ],
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -1161,15 +1140,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildSectionHeader(String title) {
     return Padding(
-      padding: const EdgeInsets.only(left: 5),
-      child: Text(
-        title,
-        style: GoogleFonts.poppins(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: Colors.grey[700],
-        ),
-      ),
+      padding: const EdgeInsets.only(left: 4),
+      child: Text(title, style: Lk.title(18)),
     );
   }
 
@@ -1304,17 +1276,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary.withValues(alpha: 0.10),
-                  AppColors.primaryBright.withValues(alpha: 0.16),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16),
+              color: _tone(icon),
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: _tone(icon).withValues(alpha: 0.35),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
-            child: Icon(icon, color: AppColors.primary, size: 24),
+            child: Icon(icon, color: Colors.white, size: 24),
           ),
           const SizedBox(height: 7),
           Text(
@@ -1345,29 +1317,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     return ListTile(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: Container(
-        padding: const EdgeInsets.all(8),
+        width: 40,
+        height: 40,
         decoration: BoxDecoration(
-          color: isDestructive
-              ? Colors.red.withOpacity(0.1)
-              : iconColor != null
-              ? iconColor.withOpacity(0.1)
-              : const Color(0xFFF5F5F5),
-          borderRadius: BorderRadius.circular(10),
+          color: isDestructive ? const Color(0xFFEF9A9E) : _tone(icon),
+          shape: BoxShape.circle,
         ),
-        child: Icon(
-          icon,
-          color: isDestructive ? Colors.red : iconColor ?? Colors.grey[700],
-          size: 20,
-        ),
+        child: Icon(icon, color: Colors.white, size: 20),
       ),
       title: Text(
         title,
         style: GoogleFonts.poppins(
           fontSize: 14,
           fontWeight: FontWeight.w500,
-          color: isDestructive ? Colors.red : Colors.black87,
+          color: isDestructive ? const Color(0xFFC0392B) : Lk.ink,
         ),
       ),
       subtitle: subtitle != null
@@ -1383,7 +1348,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: Colors.red,
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -1401,9 +1366,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Divider(
       height: 1,
       thickness: 1,
-      color: Colors.grey[100],
-      indent: 20,
-      endIndent: 20,
+      color: const Color(0xFFF2ECEE),
+      indent: 72,
+      endIndent: 16,
     );
   }
 }

@@ -5,7 +5,6 @@ import '../../../core/widgets/app_toast.dart';
 import 'package:intl/intl.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/skeleton.dart';
-import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:provider/provider.dart';
@@ -31,6 +30,8 @@ import '../../bookings/screens/cart_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
 import '../../../core/utils/category_icons.dart';
+import '../../../core/widgets/lk_ui.dart';
+import '../../../core/widgets/service_cover.dart';
 
 class ServicesListScreen extends StatefulWidget {
   const ServicesListScreen({super.key});
@@ -44,16 +45,13 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   final ApiService _apiService = ApiService();
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  late final AnimationController _fabGlowController;
-  late final Animation<double> _fabGlowBlur;
 
   List<dynamic> categories = [];
   List<dynamic> featuredProviders = [];
   List<dynamic> allServices = [];
   bool isLoading = true;
-  bool _isFabExtended = true;
 
-  String _flagEmoji = '🇬🇪';
+  String _countryCode = 'GE';
   int _unreadNotifications = 0;
   String? _currentUserId;
 
@@ -65,14 +63,6 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   void initState() {
     super.initState();
     _loadFlag();
-    _fabGlowController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1500),
-    )..repeat(reverse: true);
-    _fabGlowBlur = Tween<double>(
-      begin: 4.0,
-      end: 12.0,
-    ).animate(_fabGlowController);
     // SWR: paint from cache immediately, then revalidate in background
     _loadExploreCache().then((_) => _fetchExploreData());
     _fetchUserExtras();
@@ -80,7 +70,6 @@ class _ServicesListScreenState extends State<ServicesListScreen>
 
   @override
   void dispose() {
-    _fabGlowController.dispose();
     _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
@@ -137,9 +126,9 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   // Flag of the country the user is in right now, not their profile country.
   Future<void> _loadFlag() async {
     final cached = await CountryService.cached();
-    if (mounted) setState(() => _flagEmoji = CountryService.flagEmoji(cached));
+    if (mounted) setState(() => _countryCode = cached.toUpperCase());
     final code = await CountryService.current();
-    if (mounted) setState(() => _flagEmoji = CountryService.flagEmoji(code));
+    if (mounted) setState(() => _countryCode = code.toUpperCase());
   }
 
   // ── SWR cache helpers ─────────────────────────────────────────────────────
@@ -202,484 +191,278 @@ class _ServicesListScreenState extends State<ServicesListScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final cityLabel = _countryCode == 'GE' ? l10n.exploreCityTbilisi : _countryCode;
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAFA),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 85),
-        child: TweenAnimationBuilder<double>(
-          tween: Tween<double>(begin: 0.0, end: 1.0),
-          duration: const Duration(milliseconds: 800),
-          curve: Curves.elasticOut,
-          builder: (context, scale, child) {
-            return Transform.scale(scale: scale, child: child);
-          },
-          child: AnimatedBuilder(
-            animation: _fabGlowBlur,
-            builder: (context, child) {
-              return Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.6),
-                      blurRadius: _fabGlowBlur.value,
-                      spreadRadius: 1,
-                    ),
-                  ],
-                ),
-                child: child,
-              );
-            },
-            child: FloatingActionButton.extended(
-              backgroundColor: AppColors.primary,
-              isExtended: _isFabExtended,
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const SkillSwapDashboardScreen(),
-                ),
-              ),
-              icon: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.swap_horiz, color: Colors.white),
-                  Transform.translate(
-                    offset: const Offset(-3, -6),
-                    child: const Icon(
-                      Icons.auto_awesome,
-                      color: Colors.white,
-                      size: 14,
-                    ),
-                  ),
-                ],
-              ),
-              label: Text(
-                AppLocalizations.of(context).skillSwap,
-                style: GoogleFonts.poppins(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-      body: NotificationListener<UserScrollNotification>(
-        onNotification: (notification) {
-          if (notification.direction == ScrollDirection.reverse &&
-              _isFabExtended) {
-            setState(() => _isFabExtended = false);
-          } else if (notification.direction == ScrollDirection.forward &&
-              !_isFabExtended) {
-            setState(() => _isFabExtended = true);
-          }
-          return false;
-        },
+      backgroundColor: Colors.transparent,
+      body: LkBackground(
         child: RefreshIndicator(
           color: AppColors.primary,
-          // The hero is tall; start the spinner below the status bar.
           edgeOffset: MediaQuery.of(context).padding.top,
           onRefresh: () {
             AppCache.instance.clear(); // a pull means fresh data
             return _fetchExploreData();
           },
           child: CustomScrollView(
-          controller: _scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverAppBar(
-              pinned: true,
-              floating: true,
-              backgroundColor: const Color(0xFFFAFAFA),
-              toolbarHeight: 76,
-              titleSpacing: 20,
-              title: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.06),
-                      blurRadius: 14,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: TextField(
-                  controller: _searchController,
-                  onSubmitted: _onSearch,
-                  textInputAction: TextInputAction.search,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    color: Colors.black87,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: AppLocalizations.of(context).searchServicesProviders,
-                    hintStyle: GoogleFonts.poppins(
-                      color: Colors.grey[400],
-                      fontSize: 13,
-                    ),
-                    prefixIcon: const Icon(
-                      Icons.search,
-                      color: Colors.black45,
-                      size: 20,
-                    ),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.only(right: 14),
-                      child: Center(
-                        widthFactor: 1.0,
-                        child: Text(
-                          _flagEmoji,
-                          style: const TextStyle(fontSize: 22),
-                        ),
-                      ),
-                    ),
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                ),
-              ),
-              actions: [
-                // ── Notification Bell ──────────────────
-                Pressable(
-                  onTap: () async {
-                    await Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const NotificationsScreen(),
-                      ),
-                    );
-                    _fetchUserExtras();
-                  },
+            controller: _scrollController,
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
+            slivers: [
+              // ── Title row: Explore + bell + cart ──────────────────
+              SliverToBoxAdapter(
+                child: SafeArea(
+                  bottom: false,
                   child: Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: Stack(
-                      clipBehavior: Clip.none,
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                    child: Row(
                       children: [
+                        Expanded(
+                          child: Text(
+                            l10n.explore,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Lk.title(),
+                          ),
+                        ),
+                        LkRoundButton(
+                          glyph: Lk.gBell,
+                          tooltip: l10n.notificationsTitle,
+                          dot: _unreadNotifications > 0,
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const NotificationsScreen(),
+                              ),
+                            );
+                            _fetchUserExtras();
+                          },
+                        ),
+                        const SizedBox(width: 10),
+                        Consumer<CartProvider>(
+                          builder: (context, cart, _) => LkRoundButton(
+                            glyph: Lk.gCart,
+                            badge: cart.items.length,
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const CartScreen()),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ).fadeSlideIn(index: 0),
+              ),
+              // ── Search pill with the city ─────────────────────────
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                  child: Container(
+                    height: 54,
+                    padding: const EdgeInsets.only(left: 18, right: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: Lk.shadow(1.1),
+                    ),
+                    child: Row(
+                      children: [
+                        const LineGlyph(Lk.gSearch, size: 21, color: Color(0xFF555555), stroke: 2),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: TextField(
+                            controller: _searchController,
+                            onSubmitted: _onSearch,
+                            textInputAction: TextInputAction.search,
+                            style: GoogleFonts.poppins(fontSize: 14, color: Lk.ink),
+                            decoration: InputDecoration(
+                              isCollapsed: true,
+                              hintText: l10n.searchServicesProviders,
+                              hintStyle: GoogleFonts.poppins(
+                                color: Colors.grey[500],
+                                fontSize: 13.5,
+                              ),
+                              border: InputBorder.none,
+                            ),
+                          ),
+                        ),
                         Container(
-                          width: 40,
-                          height: 40,
+                          height: 38,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
                           decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.08),
-                                blurRadius: 8,
-                                offset: const Offset(0, 3),
+                            color: Lk.blush,
+                            borderRadius: BorderRadius.circular(19),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const LineGlyph(Lk.gPin, size: 14, color: AppColors.primary, stroke: 2.2),
+                              const SizedBox(width: 4),
+                              Text(
+                                cityLabel,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primary,
+                                ),
                               ),
                             ],
                           ),
-                          child: const Icon(
-                            Icons.notifications_outlined,
-                            color: Colors.black87,
-                            size: 20,
-                          ),
                         ),
-                        if (_unreadNotifications > 0)
-                          Positioned(
-                            top: 0,
-                            right: 0,
-                            child: Container(
-                              width: 10,
-                              height: 10,
-                              decoration: const BoxDecoration(
-                                color: Colors.red,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
                       ],
                     ),
                   ),
-                ),
-                // ── Cart ──────────────────────────────
-                Consumer<CartProvider>(
-                  builder: (context, cart, _) => Padding(
-                    padding: const EdgeInsets.only(right: 16),
-                    child: Pressable(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const CartScreen()),
-                      ),
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.08),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.shopping_cart_outlined,
-                              color: Colors.black87,
-                              size: 20,
-                            ),
-                          ),
-                          if (cart.items.isNotEmpty)
-                            Positioned(
-                              top: -2,
-                              right: -2,
-                              child: Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: const BoxDecoration(
-                                  color: Colors.red,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  '${cart.items.length}',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (isLoading)
-              const SliverFillRemaining(
-                hasScrollBody: false,
-                child: SizedBox(height: 600, child: SkeletonList(count: 5)),
-              )
-            else ...[
-              // ── GRADIENT HERO HEADER ──────────────────────────────
-              SliverToBoxAdapter(
-                child: Container(
-                  margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  // Grows with the text: a fixed 140 overflowed on larger fonts and in Georgian.
-                  constraints: const BoxConstraints(minHeight: 140),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.primary, AppColors.primaryBright],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.35),
-                        blurRadius: 18,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: Stack(
-                    children: [
-                      // Decorative circles
-                      Positioned(
-                        right: -18,
-                        top: -18,
-                        child: Container(
-                          width: 110,
-                          height: 110,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.05),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: 50,
-                        bottom: -28,
-                        child: Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.08),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(22),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.18),
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      color: Colors.white.withOpacity(0.35),
-                                    ),
-                                  ),
-                                  child: Text(
-                                    AppLocalizations.of(context).exploreDiscoverBadge,
-                                    style: GoogleFonts.poppins(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              AppLocalizations.of(context).exploreFindBest,
-                              style: GoogleFonts.poppins(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                                height: 1.25,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              AppLocalizations.of(context).exploreServicesAvailable(allServices.length),
-                              style: GoogleFonts.poppins(
-                                color: Colors.white.withOpacity(0.7),
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                ).fadeSlideIn(index: 1),
               ),
-              if (featuredProviders.isNotEmpty)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 24, 0, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (_cityPulseInsight != null) ...[
-                          // This column has no right padding (the carousel
-                          // below bleeds to the edge); the banner needs one.
-                          Padding(
-                            padding: const EdgeInsets.only(right: 20),
-                            child: _buildCityPulseBanner(),
-                          ),
-                          const SizedBox(height: 16),
-                        ],
-                        _buildSectionHeader(AppLocalizations.of(context).exploreFeaturedProfessionals),
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          height: 170,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: featuredProviders.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 12),
-                            itemBuilder: (context, index) =>
-                                _buildFeaturedProviderCard(
-                                  featuredProviders[index],
-                                ).fadeSlideIn(index: index, dy: 0.15).cascadeIn(index),
+              // ── Quick pills: Skill Swap + all categories ──────────
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 64,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
+                    clipBehavior: Clip.none,
+                    children: [
+                      LkPill(
+                        label: l10n.skillSwap,
+                        glyph: Lk.gSwap,
+                        selected: true,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SkillSwapDashboardScreen(),
                           ),
                         ),
-                      ],
+                      ),
+                      const SizedBox(width: 10),
+                      LkPill(
+                        label: l10n.txAllCategories,
+                        glyph: Lk.gGrid,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                        ),
+                      ),
+                    ],
+                  ),
+                ).fadeSlideIn(index: 2),
+              ),
+              if (isLoading)
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: SizedBox(height: 600, child: SkeletonList(count: 5)),
+                )
+              else ...[
+                if (_cityPulseInsight != null)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                      child: _buildCityPulseBanner(),
                     ),
                   ),
-                ),
-              if (categories.isNotEmpty)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 28, 12, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _buildSectionHeader(
-                                AppLocalizations.of(context).exploreBrowseCategories,
-                              ),
+                // ── Categories card ───────────────────────────────
+                if (categories.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          LkSectionHeader(
+                            title: l10n.exploreBrowseCategories,
+                            actionLabel: l10n.seeAll,
+                            onAction: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
                             ),
-                            const SizedBox(width: 8),
-                            TextButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const AllCategoriesScreen(),
-                                  ),
+                          ),
+                          const SizedBox(height: 14),
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(8, 18, 8, 12),
+                            decoration: Lk.card(radius: 28),
+                            child: LayoutBuilder(
+                              builder: (context, box) {
+                                final w = box.maxWidth / 4;
+                                return Wrap(
+                                  runSpacing: 14,
+                                  children: [
+                                    for (final (i, c) in categories.take(8).indexed)
+                                      SizedBox(
+                                        width: w,
+                                        child: _buildCategoryChip(c).cascadeIn(i),
+                                      ),
+                                  ],
                                 );
                               },
-                              child: Text(
-                                AppLocalizations.of(context).seeAll,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.primary,
-                                  fontSize: 12,
-                                ),
-                              ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        SizedBox(
-                          height: 46,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: categories.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 10),
-                            itemBuilder: (context, index) =>
-                                _buildCategoryChip(categories[index])
-                                    .fadeSlideIn(index: index).cascadeIn(index),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 28, 20, 8),
-                  child: _buildSectionHeader(AppLocalizations.of(context).exploreAllServices),
-                ),
-              ),
-              if (allServices.isEmpty)
+                // ── Featured helpers ──────────────────────────────
+                if (featuredProviders.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 26),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: LkSectionHeader(title: l10n.exploreFeaturedProfessionals),
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            height: 104,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              clipBehavior: Clip.none,
+                              padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                              itemCount: featuredProviders.length,
+                              separatorBuilder: (_, __) => const SizedBox(width: 12),
+                              itemBuilder: (context, index) =>
+                                  _buildFeaturedProviderCard(featuredProviders[index])
+                                      .fadeSlideIn(index: index, dy: 0.15)
+                                      .cascadeIn(index),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                // ── All services ──────────────────────────────────
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: _buildEmptyState(
-                      icon: Icons.storefront_outlined,
-                      title: AppLocalizations.of(context).noServicesFound,
-                      subtitle: AppLocalizations.of(context).noServicesFoundSubtitle,
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+                    child: LkSectionHeader(
+                      title: l10n.exploreAllServices,
                     ),
                   ),
-                )
-              else
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) => _buildServiceCard(allServices[index]),
-                    childCount: allServices.length,
-                  ),
                 ),
-              const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                if (allServices.isEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: _buildEmptyState(
+                        icon: Icons.storefront_outlined,
+                        title: l10n.noServicesFound,
+                        subtitle: l10n.noServicesFoundSubtitle,
+                      ),
+                    ),
+                  )
+                else
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) => _buildServiceCard(allServices[index]),
+                      childCount: allServices.length,
+                    ),
+                  ),
+                const SliverToBoxAdapter(child: SizedBox(height: 120)),
+              ],
             ],
-          ],
           ),
         ),
       ),
@@ -766,19 +549,6 @@ class _ServicesListScreenState extends State<ServicesListScreen>
     );
   }
 
-  Widget _buildSectionHeader(String title) {
-    return Text(
-      title,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: GoogleFonts.poppins(
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        color: Colors.black87,
-      ),
-    );
-  }
-
   Future<void> _openCategory(dynamic category) async {
     await Navigator.push(
       context,
@@ -813,9 +583,13 @@ class _ServicesListScreenState extends State<ServicesListScreen>
     final providerId = (provider['id'] ?? '').toString();
     final providerName = (provider['full_name'] ?? 'Professional').toString();
     final providerPic = provider['profile_picture_url']?.toString();
-    final tier = (provider['subscription_tier'] ?? 'pro')
-        .toString()
-        .toUpperCase();
+    final initials = providerName
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .take(2)
+        .map((p) => p[0].toUpperCase())
+        .join();
 
     return Pressable(
       onTap: () {
@@ -832,133 +606,133 @@ class _ServicesListScreenState extends State<ServicesListScreen>
         );
       },
       child: Container(
-        width: 220,
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFFBF3),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFE1BF5A), width: 1.3),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
+        width: 250,
+        padding: const EdgeInsets.all(14),
+        decoration: Lk.card(),
+        child: Row(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 60,
+                  height: 60,
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Lk.blush,
                   ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    tier,
-                    style: GoogleFonts.poppins(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
-                    ),
+                  child: CircleAvatar(
+                    backgroundColor: CategoryIcons.circle(providerName),
+                    backgroundImage: providerPic != null && providerPic.startsWith('http')
+                        ? CachedNetworkImageProvider(providerPic)
+                        : null,
+                    child: providerPic != null && providerPic.startsWith('http')
+                        ? null
+                        : Text(
+                            initials.isEmpty ? '?' : initials,
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 17,
+                            ),
+                          ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              CircleAvatar(
-                radius: 32,
-                backgroundColor: Colors.grey.shade100,
-                backgroundImage: providerPic != null
-                    ? CachedNetworkImageProvider(providerPic)
-                    : null,
-                child: providerPic == null
-                    ? const Icon(Icons.person, color: Colors.grey)
-                    : null,
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Flexible(
-                    child: Text(
-                    providerName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  ),
-                  const SizedBox(width: 4),
-                  NationalityFlag(provider['nationality'] as String?, size: 14),
-                ],
-              ),
-              const SizedBox(height: 4),
-              // A call to action instead of repeating the section title.
-              Row(
-                children: [
-                  Text(
-                    AppLocalizations.of(context).exploreViewProfile,
-                    style: GoogleFonts.poppins(
-                      fontSize: 11.5,
+                Positioned(
+                  right: -3,
+                  bottom: -3,
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
                       color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2),
                     ),
+                    alignment: Alignment.center,
+                    child: const LineGlyph(Lk.gCheck, size: 11, stroke: 3.2),
                   ),
-                  const SizedBox(width: 2),
-                  const Icon(Icons.arrow_forward_rounded, size: 13, color: AppColors.primary),
+                ),
+              ],
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          providerName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Lk.ink,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      NationalityFlag(provider['nationality'] as String?, size: 13),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          AppLocalizations.of(context).exploreViewProfile,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      const LineGlyph(Lk.gArrow, size: 13, color: AppColors.primary, stroke: 2.2),
+                    ],
+                  ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
+  /// Home-style category bubble with its name underneath.
   Widget _buildCategoryChip(dynamic category) {
+    final name = (category['name'] ?? '').toString();
     return Pressable(
       onTap: () => _openCategory(category),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.grey.shade200),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(
-                color: CategoryIcons.background(category['name']),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                CategoryIcons.icon(category['name']),
-                color: CategoryIcons.tint(category['name']),
-                size: 15,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              category['name'] ?? 'Category',
+      child: Column(
+        children: [
+          CategoryIcons.bubble(name, size: 56),
+          const SizedBox(height: 7),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Text(
+              name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                height: 1.2,
+                color: Lk.ink,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -1030,18 +804,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
         opacity: isOwn ? 0.75 : 1.0,
         child: Container(
           margin: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.grey.shade100),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
+          decoration: Lk.card(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1049,23 +812,15 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                 children: [
                   ClipRRect(
                     borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(20),
+                      top: Radius.circular(24),
                     ),
                     child: SizedBox(
                       height: 170,
                       width: double.infinity,
-                      child: coverImage != null
-                          ? CachedNetworkImage(
-                              imageUrl: coverImage,
-                              fit: BoxFit.cover,
-                            )
-                          : Container(
-                              color: Colors.grey.shade200,
-                              child: const Icon(
-                                Icons.image,
-                                color: Colors.grey,
-                              ),
-                            ),
+                      child: ServiceCover(
+                        imageUrl: coverImage,
+                        categoryName: ServiceCover.categoryOf(service),
+                      ),
                     ),
                   ),
                   Positioned(
@@ -1115,11 +870,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          size: 16,
-                          color: Colors.amber,
-                        ),
+                        const LineGlyph(Lk.gStar, size: 15, color: Color(0xFFE8A93B), stroke: 2),
                         const SizedBox(width: 4),
                         Text(
                           rating == 0 ? "New" : rating.toStringAsFixed(1),
@@ -1192,31 +943,22 @@ class _ServicesListScreenState extends State<ServicesListScreen>
 
   Widget _buildSwappableBadge() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF22C55E), Color(0xFF16A34A)],
-        ),
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF22C55E).withOpacity(0.45),
-            blurRadius: 8,
-            spreadRadius: 1,
-          ),
-        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('🔄', style: TextStyle(fontSize: 10)),
+          const LineGlyph(Lk.gSwap, size: 12, color: AppColors.primary, stroke: 2.4),
           const SizedBox(width: 4),
           Text(
             AppLocalizations.of(context).badgeSwappable,
             style: GoogleFonts.poppins(
-              color: Colors.white,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],

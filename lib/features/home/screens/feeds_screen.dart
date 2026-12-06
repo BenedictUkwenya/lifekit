@@ -27,6 +27,8 @@ import '../../services/screens/service_booking_detail_screen.dart';
 import '../../services/screens/skill_swap_dashboard_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
+import '../../../core/utils/category_icons.dart' show LineGlyph;
+import '../../../core/widgets/lk_ui.dart';
 
 // ─────────────────────────────────────────────
 // FEEDS SCREEN
@@ -157,153 +159,114 @@ class _FeedsScreenState extends State<FeedsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFEEEEF3),
-      body: SafeArea(
-        child: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) => [
-            SliverAppBar(
-              backgroundColor: Colors.white,
-              surfaceTintColor: Colors.white,
-              elevation: 0,
-              shadowColor: Colors.black12,
-              pinned: true,
-              floating: true,
-              centerTitle: false,
-              // Back arrow only when pushed (e.g. from a notification), not as a tab.
-              automaticallyImplyLeading: Navigator.canPop(context),
-              title: Text(
-                AppLocalizations.of(context).navFeeds,
-                style: GoogleFonts.poppins(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 24,
-                ),
-              ),
-              actions: [
-                Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(
-                        Icons.bookmark_border_rounded,
-                        color: Colors.black87,
-                      ),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const SavedPostsScreen(),
-                        ),
-                      ),
+      backgroundColor: Colors.transparent,
+      body: LkBackground(
+        child: SafeArea(
+          bottom: false,
+          child: NestedScrollView(
+            headerSliverBuilder: (context, innerBoxIsScrolled) => [
+              SliverAppBar(
+                backgroundColor: Colors.transparent,
+                surfaceTintColor: Colors.transparent,
+                scrolledUnderElevation: 0,
+                elevation: 0,
+                floating: true,
+                snap: true,
+                centerTitle: false,
+                toolbarHeight: 72,
+                titleSpacing: 20,
+                // Back arrow only when pushed (e.g. from a notification), not as a tab.
+                automaticallyImplyLeading: Navigator.canPop(context),
+                title: Text(l10n.navFeeds, style: Lk.title()),
+                actions: [
+                  LkRoundButton(
+                    glyph: 'M6 3h12v18l-6-4-6 4z',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SavedPostsScreen()),
                     ),
-                    Stack(
-                      children: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.notifications_outlined,
-                            color: Colors.black87,
-                          ),
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const NotificationsScreen(),
-                            ),
-                          ).then((_) => _fetchData()),
-                        ),
-                        if (unreadNotifications > 0)
-                          Positioned(
-                            right: 10,
-                            top: 10,
-                            child: Container(
-                              width: 9,
-                              height: 9,
-                              decoration: BoxDecoration(
-                                color: Colors.red,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: Colors.white,
-                                  width: 1.5,
+                  ),
+                  const SizedBox(width: 10),
+                  LkRoundButton(
+                    glyph: Lk.gBell,
+                    tooltip: l10n.notificationsTitle,
+                    dot: unreadNotifications > 0,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                    ).then((_) => _fetchData()),
+                  ),
+                  const SizedBox(width: 20),
+                ],
+                bottom: PreferredSize(
+                  preferredSize: const Size.fromHeight(64),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                    child: Container(
+                      height: 52,
+                      padding: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(26),
+                        boxShadow: Lk.shadow(),
+                      ),
+                      child: Row(
+                        children: List.generate(2, (i) {
+                          final labels = [l10n.feedsTabFeeds, l10n.feedsTabEvents];
+                          final glyphs = [Lk.gGrid, 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4'];
+                          final isSelected = _tabController.index == i;
+                          return Expanded(
+                            child: Pressable(
+                              onTap: () {
+                                _tabController.animateTo(i);
+                                setState(() {});
+                              },
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 220),
+                                curve: Curves.easeOut,
+                                decoration: BoxDecoration(
+                                  color: isSelected ? AppColors.primary : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(21),
+                                ),
+                                alignment: Alignment.center,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    LineGlyph(
+                                      glyphs[i],
+                                      size: 17,
+                                      color: isSelected ? Colors.white : Lk.muted,
+                                    ),
+                                    const SizedBox(width: 7),
+                                    Text(
+                                      labels[i],
+                                      style: GoogleFonts.poppins(
+                                        color: isSelected ? Colors.white : Lk.muted,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 13.5,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
-                          ),
-                      ],
+                          );
+                        }),
+                      ),
                     ),
-                    const SizedBox(width: 8),
-                  ],
-                ),
-              ],
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(52),
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    border: Border(
-                      bottom: BorderSide(color: Color(0xFFEEEEF3), width: 1),
-                    ),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    children: List.generate(2, (i) {
-                      final l10n = AppLocalizations.of(context);
-                      final labels = [l10n.feedsTabFeeds, l10n.feedsTabEvents];
-                      final isSelected = _tabController.index == i;
-                      return GestureDetector(
-                        onTap: () {
-                          _tabController.animateTo(i);
-                          setState(() {});
-                        },
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          margin: const EdgeInsets.only(right: 10),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? AppColors.primary
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(25),
-                            border: isSelected
-                                ? null
-                                : Border.all(
-                                    color: const Color(0xFFDDDDE5),
-                                    width: 1,
-                                  ),
-                          ),
-                          child: Text(
-                            labels[i],
-                            style: GoogleFonts.poppins(
-                              color: isSelected
-                                  ? Colors.white
-                                  : Colors.grey[600],
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
                   ),
                 ),
               ),
-            ),
-          ],
-          body: isLoading
-              ? const _FeedSkeleton()
-              : Column(
-                  children: [
-                    Expanded(
-                      child: TabBarView(
-                        controller: _tabController,
-                        children: [_buildFeedsList(), _buildEventsTab()],
-                      ),
-                    ),
-                  ],
-                ),
+            ],
+            body: isLoading
+                ? const _FeedSkeleton()
+                : TabBarView(
+                    controller: _tabController,
+                    children: [_buildFeedsList(), _buildEventsTab()],
+                  ),
+          ),
         ),
       ),
     );
@@ -366,7 +329,7 @@ class _FeedsScreenState extends State<FeedsScreen>
       color: AppColors.primary,
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
         itemCount: posts.length + 2 + (_hasMorePosts && posts.isNotEmpty ? 1 : 0),
         itemBuilder: (context, index) => Builder(builder: (context) {
           // index 0 = compose box
@@ -414,104 +377,95 @@ class _FeedsScreenState extends State<FeedsScreen>
   }
 
   Widget _buildComposeBox() {
-    return GestureDetector(
+    final l10n = AppLocalizations.of(context);
+    return Pressable(
       onTap: _openComposeSheet,
+      pressedScale: 0.98,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
+        margin: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+        decoration: Lk.card(radius: 28),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-              child: Row(
-                children: [
-                  CircleAvatar(
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: const BoxDecoration(color: Lk.blush, shape: BoxShape.circle),
+                  child: CircleAvatar(
                     radius: 20,
-                    backgroundColor: AppColors.primary.withOpacity(0.10),
-                    backgroundImage: _myPic != null
-                        ? CachedNetworkImageProvider(_myPic!)
-                        : null,
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.10),
+                    backgroundImage: _myPic != null ? CachedNetworkImageProvider(_myPic!) : null,
                     child: _myPic != null
                         ? null
-                        : const Icon(
-                            Icons.person_rounded,
-                            color: AppColors.primary,
+                        : const LineGlyph(
+                            'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7',
                             size: 20,
+                            color: AppColors.primary,
                           ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 11,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0F0F5),
-                        borderRadius: BorderRadius.circular(26),
-                      ),
-                      child: Text(
-                        AppLocalizations.of(context).feedsWhatsOnYourMind,
-                        style: GoogleFonts.poppins(
-                          color: Colors.grey[400],
-                          fontSize: 13.5,
-                        ),
-                      ),
-                    ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.feedsWhatsOnYourMind,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.poppins(color: Colors.grey[500], fontSize: 13.5),
                   ),
-                ],
-              ),
+                ),
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.3),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: const LineGlyph(Lk.gPlus, size: 20, stroke: 2.2),
+                ),
+              ],
             ),
-            Container(height: 1, color: const Color(0xFFF0F0F5)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Row(
-                children: [
-                  _ComposeQuickBtn(
-                    icon: Icons.photo_library_rounded,
-                    label: AppLocalizations.of(context).feedsPhoto,
-                    color: const Color(0xFF22C55E),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                _ComposeQuickBtn(
+                  glyph: 'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 9.5a1.5 1.5 0 1 0 0-.01',
+                  label: l10n.feedsPhoto,
+                  color: const Color(0xFF8DC7A0),
+                ),
+                const SizedBox(width: 10),
+                _ComposeQuickBtn(
+                  glyph: 'M3 12V3h9l9 9-9 9z M7.5 7.5h.01',
+                  label: l10n.feedsTag,
+                  color: const Color(0xFF8FB1E6),
+                ),
+                const Spacer(),
+                Container(
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(18),
                   ),
-                  const SizedBox(width: 16),
-                  _ComposeQuickBtn(
-                    icon: Icons.sell_rounded,
-                    label: AppLocalizations.of(context).feedsTag,
-                    color: const Color(0xFF3B82F6),
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppColors.primary, Color(0xFFB74B5C)],
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      AppLocalizations.of(context).feedsPost,
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  child: Text(
+                    l10n.feedsPost,
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),
@@ -522,88 +476,55 @@ class _FeedsScreenState extends State<FeedsScreen>
   Widget _buildTrendingStrip() {
     final l10n = AppLocalizations.of(context);
     final trending = [
-      ('🔥', l10n.feedsTrending, const Color(0xFFFF6B6B)),
-      ('🔧', l10n.feedsTrendingSkillOffer, const Color(0xFF3B82F6)),
-      ('💡', l10n.feedsTrendingTips, const Color(0xFFA855F7)),
-      ('🤝', l10n.feedsTrendingSwap, AppColors.primary),
-      ('🔍', l10n.feedsTrendingLookingFor, const Color(0xFFF97316)),
-      ('💼', l10n.feedsTrendingServices, const Color(0xFF22C55E)),
+      (_TagChip.glyphs['trending']!, l10n.feedsTrending, AppColors.primary),
+      (_TagChip.glyphs['skill_offer']!, l10n.feedsTrendingSkillOffer, _TagChip.colors['skill_offer']!),
+      (_TagChip.glyphs['tip']!, l10n.feedsTrendingTips, _TagChip.colors['tip']!),
+      (_TagChip.glyphs['swap']!, l10n.feedsTrendingSwap, _TagChip.colors['swap']!),
+      (_TagChip.glyphs['looking_for']!, l10n.feedsTrendingLookingFor, _TagChip.colors['looking_for']!),
+      (_TagChip.glyphs['service']!, l10n.feedsTrendingServices, _TagChip.colors['service']!),
     ];
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                l10n.feedsTrending,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13.5,
-                  color: Colors.black87,
-                ),
-              ),
-              const SizedBox(width: 6),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        child: Row(
+          children: [
+            for (final (i, t) in trending.indexed)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                margin: const EdgeInsets.only(right: 8),
+                height: 40,
+                padding: const EdgeInsets.only(left: 5, right: 14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF6B6B).withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(8),
+                  color: i == 0 ? Lk.blush : Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: Lk.shadow(0.7),
                 ),
-                child: Text(
-                  l10n.feedsLive,
-                  style: GoogleFonts.poppins(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFFFF6B6B),
-                    letterSpacing: 0.5,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(color: t.$3, shape: BoxShape.circle),
+                      alignment: Alignment.center,
+                      child: LineGlyph(t.$1, size: 15, stroke: 2),
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      t.$2,
+                      style: GoogleFonts.poppins(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: i == 0 ? AppColors.primary : Lk.ink,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: trending.map((t) {
-                final (emoji, label, color) = t;
-                return Container(
-                  margin: const EdgeInsets.only(right: 8),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: color.withOpacity(0.10),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: color.withOpacity(0.25),
-                      width: 1,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(emoji, style: const TextStyle(fontSize: 13)),
-                      const SizedBox(width: 5),
-                      Text(
-                        label,
-                        style: GoogleFonts.poppins(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          color: color,
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1135,18 +1056,8 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
         child: GestureDetector(
           onTap: widget.onTap,
           child: Container(
-            margin: const EdgeInsets.only(bottom: 14),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
+            margin: const EdgeInsets.only(bottom: 16),
+            decoration: Lk.card(radius: 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1158,15 +1069,15 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                     children: [
                       CircleAvatar(
                         radius: 21,
-                        backgroundColor: const Color(0xFFF0F0F5),
+                        backgroundColor: Lk.blush,
                         backgroundImage: pic != null
                             ? CachedNetworkImageProvider(pic)
                             : null,
                         child: pic == null
-                            ? const Icon(
-                                Icons.person_rounded,
-                                color: Colors.grey,
-                                size: 21,
+                            ? const LineGlyph(
+                                'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7',
+                                color: AppColors.primary,
+                                size: 20,
                               )
                             : null,
                       ),
@@ -1276,12 +1187,6 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                 if (widget.post['service_id'] != null)
                   _ServiceCTABlock(post: widget.post),
 
-                // ── Divider ──
-                Container(
-                  height: 1,
-                  color: const Color(0xFFF0F0F5),
-                  margin: const EdgeInsets.symmetric(horizontal: 14),
-                ),
 
                 // ── Footer ──
                 Padding(
@@ -1293,7 +1198,7 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
                         label: '$likeCount',
-                        color: isLiked ? Colors.red : Colors.grey[500]!,
+                        color: isLiked ? AppColors.primary : Lk.muted,
                         active: isLiked,
                         onTap: _handleLike,
                       ),
@@ -1301,7 +1206,7 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                       _ActionBtn(
                         icon: Icons.chat_bubble_outline_rounded,
                         label: '$commentsCount',
-                        color: Colors.grey[500]!,
+                        color: Lk.muted,
                         active: false,
                         onTap: () => showModalBottomSheet(
                           context: context,
@@ -1320,7 +1225,7 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                         builder: (btnContext) => _ActionBtn(
                           icon: Icons.ios_share_rounded,
                           label: AppLocalizations.of(context).feedsShare,
-                          color: Colors.grey[500]!,
+                          color: Lk.muted,
                           active: false,
                           onTap: () => _sharePost(btnContext),
                         ),
@@ -1520,30 +1425,45 @@ class _ServiceCTABlock extends StatelessWidget {
 // COMPOSE QUICK BUTTON
 // ─────────────────────────────────────────────
 class _ComposeQuickBtn extends StatelessWidget {
-  final IconData icon;
+  final String glyph;
   final String label;
   final Color color;
   const _ComposeQuickBtn({
-    required this.icon,
+    required this.glyph,
     required this.label,
     required this.color,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, size: 18, color: color),
-        const SizedBox(width: 5),
-        Text(
-          label,
-          style: GoogleFonts.poppins(
-            color: color,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w600,
+    return Container(
+      height: 36,
+      padding: const EdgeInsets.only(left: 4, right: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F3F4),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: LineGlyph(glyph, size: 15, stroke: 2),
           ),
-        ),
-      ],
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: GoogleFonts.poppins(
+              color: Lk.ink,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1572,9 +1492,9 @@ class _ActionBtn extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: Motion.fast,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: active ? color.withValues(alpha: 0.10) : Colors.transparent,
+          color: active ? color.withValues(alpha: 0.10) : const Color(0xFFF7F3F4),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
@@ -2056,42 +1976,59 @@ class _TagChip extends StatelessWidget {
   final String tag;
   const _TagChip({required this.tag});
 
-  static const _labels = {
-    'general': '✦ General',
-    'skill_offer': '🔧 Skill Offer',
-    'service': '💼 Service',
-    'looking_for': '🔍 Looking For',
-    'tip': '💡 Tip',
-    'swap': '🤝 Swap',
+  static const glyphs = {
+    'trending': 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+    'skill_offer': 'M14.5 4.5a4 4 0 0 0 5 5L11 18a2.1 2.1 0 0 1-3-3z M14.5 4.5l2 2',
+    'service': 'M4 8h16v12H4z M9 8V5h6v3 M4 13h16',
+    'looking_for': 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4',
+    'tip': 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z',
+    'swap': 'M7 7h12l-3-3 M17 17H5l3 3',
   };
 
-  static const _colors = {
-    'general': Color(0xFF9E9E9E),
-    'skill_offer': Color(0xFF3B82F6),
-    'service': Color(0xFF22C55E),
-    'looking_for': Color(0xFFF97316),
-    'tip': Color(0xFFA855F7),
-    'swap': AppColors.primary,
+  static const colors = {
+    'general': Color(0xFFA7B4C6),
+    'skill_offer': Color(0xFF8FB1E6),
+    'service': Color(0xFF8DC7A0),
+    'looking_for': Color(0xFFF2A97C),
+    'tip': Color(0xFFEFBE63),
+    'swap': Color(0xFFA99BE0),
   };
+
+  String _label(AppLocalizations l10n) => switch (tag) {
+        'skill_offer' => l10n.feedsTrendingSkillOffer,
+        'service' => l10n.feedsTrendingServices,
+        'looking_for' => l10n.feedsTrendingLookingFor,
+        'tip' => l10n.feedsTrendingTips,
+        'swap' => l10n.feedsTrendingSwap,
+        _ => tag,
+      };
 
   @override
   Widget build(BuildContext context) {
-    if (tag == 'general') return const SizedBox.shrink();
-    final label = _labels[tag] ?? tag;
-    final color = _colors[tag] ?? Colors.grey;
+    if (tag == 'general' || !glyphs.containsKey(tag)) return const SizedBox.shrink();
+    final color = colors[tag] ?? Colors.grey;
+    final deep = Color.lerp(color, Colors.black, 0.35)!;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      padding: const EdgeInsets.fromLTRB(6, 3, 9, 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(
-        label,
-        style: GoogleFonts.poppins(
-          color: color,
-          fontSize: 10,
-          fontWeight: FontWeight.w600,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          LineGlyph(glyphs[tag]!, size: 11, color: deep, stroke: 2.2),
+          const SizedBox(width: 4),
+          Text(
+            _label(AppLocalizations.of(context)),
+            maxLines: 1,
+            style: GoogleFonts.poppins(
+              color: deep,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }

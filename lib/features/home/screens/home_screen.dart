@@ -53,6 +53,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
 import '../../../core/utils/category_icons.dart';
+import '../../../core/widgets/service_cover.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -1593,14 +1594,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               builder: (_) => const ServicesListScreen(),
                             ),
                           ),
-                          child: CachedNetworkImage(
-                            imageUrl:
-                                o['image_url'] ??
-                                'https://via.placeholder.com/400x200',
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                            errorWidget: (_, __, ___) =>
-                                Container(color: Colors.grey[200]),
+                          child: ServiceCover(
+                            imageUrl: o['image_url']?.toString(),
+                            categoryName: o['title']?.toString(),
                           ),
                         ),
                       )
@@ -1709,10 +1705,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final l10n = AppLocalizations.of(context)!;
     List<Widget> items = [
       _ServiceItem(
-        color: Colors.green,
-        icon: Icons.add,
+        color: const Color(0xFF7CC48A),
+        glyph: CategoryIcons.addGlyph,
         label: l10n.createService,
-        isIconWhite: true,
         onTap: () {
           final isProvider = userProfile?['is_service_provider'] == true;
           if (isProvider) {
@@ -1734,10 +1729,8 @@ class _HomeScreenState extends State<HomeScreen> {
           .take(4)
           .map(
             (cat) => _ServiceItem(
-              // Full-strength tint: _ServiceItem draws it at 50% opacity.
-              color: CategoryIcons.tint(cat['name']).withValues(alpha: 0.24),
-              icon: CategoryIcons.icon(cat['name']),
-              iconColor: CategoryIcons.tint(cat['name']),
+              color: CategoryIcons.circle(cat['name']),
+              glyph: CategoryIcons.path(cat['name']),
               label: cat['name'],
               onTap: () => Navigator.push(
                 context,
@@ -1751,10 +1744,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
       _ServiceItem(
-        color: const Color(0xFFF3E5F5),
-        icon: Icons.grid_view_rounded,
+        color: const Color(0xFFD98A9B),
+        glyph: CategoryIcons.gridGlyph,
         label: l10n.homeMoreServices,
-        iconColor: Colors.purple,
         onTap: () => Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const ServicesListScreen()),
@@ -2253,19 +2245,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(20),
                               ),
-                              child: Hero(tag: 'home-pop-$sId', child: CachedNetworkImage(
+                              child: Hero(tag: 'home-pop-$sId', child: ServiceCover(
                                 imageUrl: coverImage,
+                                categoryName: ServiceCover.categoryOf(service),
                                 height: 110,
-                                width: double.infinity,
-                                fit: BoxFit.cover,
-                                errorWidget: (_, __, ___) => Container(
-                                  height: 110,
-                                  color: Colors.grey[200],
-                                  child: const Icon(
-                                    Icons.image_not_supported,
-                                    color: Colors.grey,
-                                  ),
-                                ),
                               )),
                             ),
                             Positioned(
@@ -2918,19 +2901,15 @@ class _CircleIconBtn extends StatelessWidget {
 // ─────────────────────────────────────────────
 class _ServiceItem extends StatelessWidget {
   final Color color;
-  final IconData? icon;
+  final String glyph;
   final String label;
   final VoidCallback onTap;
-  final bool isIconWhite;
-  final Color? iconColor;
 
   const _ServiceItem({
     required this.color,
-    this.icon,
+    required this.glyph,
     required this.label,
     required this.onTap,
-    this.isIconWhite = false,
-    this.iconColor,
   });
 
   @override
@@ -2943,14 +2922,18 @@ class _ServiceItem extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: isIconWhite ? color : color.withOpacity(0.5),
+              color: color,
               shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: 0.35),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
-            child: Icon(
-              icon,
-              color: isIconWhite ? Colors.white : iconColor,
-              size: 26,
-            ),
+            alignment: Alignment.center,
+            child: LineGlyph(glyph, size: 26),
           ),
           const SizedBox(height: 8),
           SizedBox(

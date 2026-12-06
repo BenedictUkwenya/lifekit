@@ -70,19 +70,7 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.all(10),
-        leading: Container(
-          width: 50,
-          height: 50,
-          decoration: BoxDecoration(
-            color: CategoryIcons.background(cat['name']),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Icon(
-            CategoryIcons.icon(cat['name']),
-            color: CategoryIcons.tint(cat['name']),
-            size: 26,
-          ),
-        ),
+        leading: CategoryIcons.bubble(cat['name'], size: 50),
         title: Text(
           cat['name'],
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 15),
