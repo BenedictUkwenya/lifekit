@@ -5387,4 +5387,39 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get pcFileTooBig => 'ფაილი 10 მბ-ზე დიდია. სცადე უფრო პატარა ან ფოტო.';
+
+  @override
+  String get cardPayTitle => 'ბარათით გადახდა';
+
+  @override
+  String get cardPayBody =>
+      'თანხას ბარათზე დავბლოკავთ და ჩამოგეჭრებათ მხოლოდ მომსახურების დასრულების შემდეგ. თუ 24 საათით ან მეტით ადრე გააუქმებთ, არაფერს გადაიხდით.';
+
+  @override
+  String get cardPayButton => 'გადახდაზე გადასვლა';
+
+  @override
+  String get cardPayWaitingTitle => 'დაასრულეთ გადახდა';
+
+  @override
+  String get cardPayWaitingBody =>
+      'დაასრულეთ გადახდა Flitt-ის დაცულ გვერდზე. ეს ეკრანი თავად განახლდება.';
+
+  @override
+  String get cardPayReopen => 'გადახდის გვერდის გახსნა';
+
+  @override
+  String get cardPayCancel => 'გაუქმება';
+
+  @override
+  String get cardPayDeclined => 'ბარათი უარყოფილია. თანხა არ ჩამოგეჭრათ.';
+
+  @override
+  String get cardPayExpired => 'გადახდა არ დასრულდა. თანხა არ ჩამოგეჭრათ.';
+
+  @override
+  String get cardPaySecure => 'დაცული გადახდა Flitt-ით (TBC)';
+
+  @override
+  String get exploreCityTbilisi => 'თბილისი';
 }

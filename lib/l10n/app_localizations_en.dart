@@ -5402,4 +5402,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pcFileTooBig =>
       'That file is over 10 MB. Try a smaller one or a photo.';
+
+  @override
+  String get cardPayTitle => 'Pay by card';
+
+  @override
+  String get cardPayBody =>
+      'We hold the amount on your card and only take it when the service is done. Cancel 24 hours or more before and you pay nothing.';
+
+  @override
+  String get cardPayButton => 'Continue to payment';
+
+  @override
+  String get cardPayWaitingTitle => 'Finish your payment';
+
+  @override
+  String get cardPayWaitingBody =>
+      'Complete the payment on the secure Flitt page. This screen updates by itself.';
+
+  @override
+  String get cardPayReopen => 'Open payment page';
+
+  @override
+  String get cardPayCancel => 'Cancel';
+
+  @override
+  String get cardPayDeclined => 'Your card was declined. No money was taken.';
+
+  @override
+  String get cardPayExpired =>
+      'The payment was not completed. No money was taken.';
+
+  @override
+  String get cardPaySecure => 'Secure payment by Flitt (TBC)';
+
+  @override
+  String get exploreCityTbilisi => 'Tbilisi';
 }

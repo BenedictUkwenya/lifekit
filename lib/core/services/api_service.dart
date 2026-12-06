@@ -870,7 +870,11 @@ class ApiService {
   // BOOKINGS & REVIEWS
   // ===========================================================================
 
-  Future<void> createBooking({
+  /// Creates a booking. When card payments are on, the server answers with
+  /// `payment_required: true` and a `checkout` ({id, checkout_url, amount}):
+  /// the booking is created once Flitt confirms the hold (see
+  /// [getCardCheckout]).
+  Future<Map<String, dynamic>> createBooking({
     required String serviceId,
     required String scheduledTime,
     required String locationDetails,
@@ -878,18 +882,31 @@ class ApiService {
     String? serviceType,
     String? comments,
   }) async {
-    await _authenticatedPost('/bookings', {
+    final result = await _authenticatedPost('/bookings', {
       "service_id": serviceId,
       "scheduled_time": scheduledTime,
       "location_details": locationDetails,
       "total_price": totalPrice,
       "service_type": serviceType,
       "comments": comments,
+      // This build can pay by card on Flitt's page (CardCheckoutScreen).
+      "card_checkout": true,
     });
     // The new booking must show up straight away, and the wallet was charged.
     AppCache.instance.invalidate('client_bookings');
     AppCache.instance.invalidate('provider_requests');
     AppCache.instance.invalidate('wallet');
+    return result is Map ? Map<String, dynamic>.from(result) : <String, dynamic>{};
+  }
+
+  /// Card checkout state: pending | paid | declined | expired | failed.
+  /// The server asks Flitt when it is still pending.
+  Future<Map<String, dynamic>> getCardCheckout(String checkoutId) async {
+    final result = await _authenticatedGet('/payments/checkouts/$checkoutId');
+    if (result is Map && result['status'] == 'paid') {
+      AppCache.instance.invalidate('client_bookings');
+    }
+    return result is Map ? Map<String, dynamic>.from(result) : <String, dynamic>{};
   }
 
   Future<List<dynamic>> getClientBookings() async {

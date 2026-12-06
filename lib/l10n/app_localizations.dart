@@ -9927,6 +9927,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That file is over 10 MB. Try a smaller one or a photo.'**
   String get pcFileTooBig;
+
+  /// No description provided for @cardPayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by card'**
+  String get cardPayTitle;
+
+  /// No description provided for @cardPayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We hold the amount on your card and only take it when the service is done. Cancel 24 hours or more before and you pay nothing.'**
+  String get cardPayBody;
+
+  /// No description provided for @cardPayButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get cardPayButton;
+
+  /// No description provided for @cardPayWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your payment'**
+  String get cardPayWaitingTitle;
+
+  /// No description provided for @cardPayWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the payment on the secure Flitt page. This screen updates by itself.'**
+  String get cardPayWaitingBody;
+
+  /// No description provided for @cardPayReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open payment page'**
+  String get cardPayReopen;
+
+  /// No description provided for @cardPayCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cardPayCancel;
+
+  /// No description provided for @cardPayDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card was declined. No money was taken.'**
+  String get cardPayDeclined;
+
+  /// No description provided for @cardPayExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not completed. No money was taken.'**
+  String get cardPayExpired;
+
+  /// No description provided for @cardPaySecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment by Flitt (TBC)'**
+  String get cardPaySecure;
+
+  /// No description provided for @exploreCityTbilisi.
+  ///
+  /// In en, this message translates to:
+  /// **'Tbilisi'**
+  String get exploreCityTbilisi;
 }
 
 class _AppLocalizationsDelegate

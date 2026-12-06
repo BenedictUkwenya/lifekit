@@ -13,6 +13,7 @@ import '../../../core/services/api_service.dart';
 import '../../home/screens/home_screen.dart';
 import '../../../core/widgets/success_screen.dart';
 import 'bookings_screen.dart';
+import 'card_checkout_screen.dart';
 import '../../wallet/screens/add_money_screen.dart';
 import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/utils/store_rules.dart';
@@ -30,23 +31,31 @@ class PaymentScreen extends StatefulWidget {
 class _PaymentScreenState extends State<PaymentScreen> {
   final ApiService _apiService = ApiService();
   double walletBalance = 0.0;
-  bool isLoading = true;
+  // Only the legacy wallet build waits for data; otherwise the screen shows
+  // at once and switches to card checkout when settings say so.
+  bool isLoading = StoreRules.inAppPayments;
   double _serviceFeePercent = 0;
   /// The bank's card commission, paid by the customer. Only charged when
   /// paying by card in the app (StoreRules.inAppPayments), never on direct
   /// payments to the Helper.
   double _bankFeePercent = 0;
 
+  /// Card payments through Flitt, switched on by the server (settings
+  /// `card_payments`). The card is held at booking and charged on completion.
+  bool _cardPayments = false;
+
+  /// LifeKit takes the payment (card, or the legacy wallet build flag).
+  bool get _inApp => _cardPayments || StoreRules.inAppPayments;
+
+  /// Legacy wallet checkout; never used when card payments are on.
+  bool get _useWallet => StoreRules.inAppPayments && !_cardPayments;
+
   @override
   void initState() {
     super.initState();
-    // While LifeKit doesn't take payments, clients pay the provider directly:
-    // no wallet to read, no fee to show and nothing to charge here.
-    if (StoreRules.inAppPayments) {
-      _loadPricing();
-    } else {
-      isLoading = false;
-    }
+    // The server says whether checkout takes the card. Until then (and while
+    // LifeKit doesn't take payments) clients pay the provider directly.
+    _loadPricing();
   }
 
   /// The fee comes from platform settings, so an admin change reaches checkout
@@ -56,16 +65,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
       final settings = await _apiService.getPlatformSettings();
       final percent = double.tryParse('${settings['service_fee_percent']}');
       final bank = double.tryParse('${settings['bank_fee_percent']}');
-      if (mounted && percent != null) {
+      if (mounted) {
         setState(() {
-          _serviceFeePercent = percent;
+          _cardPayments = settings['card_payments'] == true;
+          if (percent != null) _serviceFeePercent = percent;
           if (bank != null) _bankFeePercent = bank;
         });
       }
     } catch (_) {
       // The server still prices the booking; only the preview stays simple.
     }
-    await _fetchWallet();
+    if (_useWallet) {
+      await _fetchWallet();
+    } else if (mounted) {
+      setState(() => isLoading = false);
+    }
   }
 
   Future<void> _fetchWallet() async {
@@ -107,7 +121,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   /// Bank fee per booking on (price + service fee), as the backend computes it.
   double get _bankFee {
-    if (!StoreRules.inAppPayments || _bankFeePercent <= 0) return 0;
+    if (!_inApp || _bankFeePercent <= 0) return 0;
     return _roundTetri(
       widget.itemsToBook.fold<double>(0, (sum, item) {
         final price = item.price * item.quantity;
@@ -132,15 +146,26 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Future<void> _processPayment() async {
     final total = _total;
 
-    if (StoreRules.inAppPayments && walletBalance < total) {
+    if (_useWallet && walletBalance < total) {
       _showInsufficientFundsDialog(total);
       return;
     }
 
     setState(() => isLoading = true);
 
+    // widget.itemsToBook is the cart's own list: loop over a copy and only
+    // take paid items out of the cart if a later payment stops the flow.
+    final items = List<CartItem>.of(widget.itemsToBook);
+    final booked = <String>[];
+    void dropBooked() {
+      final cart = Provider.of<CartProvider>(context, listen: false);
+      for (final id in booked) {
+        cart.removeFromCart(id);
+      }
+    }
+
     try {
-      for (var item in widget.itemsToBook) {
+      for (var item in items) {
         // Now passing real data from the CartItem to the API
         // The chosen day plus the chosen time slot, sent as UTC. Sending only
         // item.date saved "now" (for Today) or midnight instead of the slot.
@@ -151,7 +176,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           item.time.hour,
           item.time.minute,
         );
-        await _apiService.createBooking(
+        final result = await _apiService.createBooking(
           serviceId: item.serviceId,
           scheduledTime: scheduled.toUtc().toIso8601String(),
           locationDetails: (item.location?.trim().isNotEmpty ?? false)
@@ -161,6 +186,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
           serviceType: item.serviceType, // REAL DATA
           comments: item.comments, // REAL DATA
         );
+
+        // Card: pay on Flitt's page; the booking exists once the hold is
+        // confirmed. Items already paid for leave the cart either way.
+        final checkout = result['checkout'];
+        if (result['payment_required'] == true && checkout is Map) {
+          if (!mounted) return;
+          final outcome = await CardCheckoutScreen.open(context, checkout);
+          if (!mounted) return;
+          if (outcome != 'paid') {
+            dropBooked();
+            final l10n = AppLocalizations.of(context);
+            if (outcome == 'declined') AppToast.error(context, l10n.cardPayDeclined);
+            if (outcome == 'expired' || outcome == 'failed') AppToast.info(context, l10n.cardPayExpired);
+            return;
+          }
+        }
+        booked.add(item.id);
       }
 
       if (mounted) {
@@ -169,6 +211,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       }
     } catch (e) {
       if (!mounted) return;
+      dropBooked();
       if (e is ApiException && e.code == 'account_checks_required') {
         setState(() => isLoading = false);
         AppToast.info(context, e.message);
@@ -309,7 +352,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       context,
       MaterialPageRoute(
         builder: (ctx) => SuccessScreen(
-          title: StoreRules.inAppPayments ? l10n.paymentSuccess : l10n.bookingRequestSent,
+          title: _inApp ? l10n.paymentSuccess : l10n.bookingRequestSent,
           subtitle: l10n.bookingSuccessSub,
           primaryLabel: l10n.viewMyBookings,
           onPrimary: () {
@@ -322,6 +365,59 @@ class _PaymentScreenState extends State<PaymentScreen> {
         ),
       ),
       (route) => false,
+    );
+  }
+
+  /// How card payment works, in one card: held now, taken when done.
+  Widget _cardPayBox(AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.credit_card_rounded, color: AppColors.primary, size: 20),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.cardPayTitle,
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 14),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.cardPayBody,
+                  style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[700], height: 1.45),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Icon(Icons.lock_rounded, size: 13, color: Colors.grey[600]),
+                    const SizedBox(width: 4),
+                    Text(
+                      l10n.cardPaySecure,
+                      style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600]),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -351,7 +447,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final totalAmount = StoreRules.inAppPayments ? _total : _serviceTotal;
+    final totalAmount = _inApp ? _total : _serviceTotal;
 
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
@@ -362,7 +458,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         leading: const BackButton(color: Colors.black),
         centerTitle: true,
         title: Text(
-          StoreRules.inAppPayments ? l10n.paymentTitle : l10n.checkoutTitle,
+          _inApp ? l10n.paymentTitle : l10n.checkoutTitle,
           style: GoogleFonts.poppins(
             color: Colors.black,
             fontWeight: FontWeight.bold,
@@ -393,7 +489,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          StoreRules.inAppPayments ? l10n.cartTotal : l10n.checkoutPriceLabel,
+                          _inApp ? l10n.cartTotal : l10n.checkoutPriceLabel,
                           style: GoogleFonts.poppins(
                             color: Colors.white70,
                             fontSize: 12,
@@ -489,7 +585,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   // LifeKit takes the payment; on a direct booking the fee is
                   // not collected, so adding it to the customer's total would
                   // charge them for something nobody receives.
-                  if (StoreRules.inAppPayments) ...[
+                  if (_inApp) ...[
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
@@ -530,7 +626,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     ),
                     const SizedBox(height: 20),
                   ],
-                  if (StoreRules.inAppPayments)
+                  if (_cardPayments)
+                    _cardPayBox(l10n)
+                  else if (_useWallet)
                     Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -650,7 +748,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         shadowColor: AppColors.primary.withOpacity(0.4),
                       )),
                     child: Text(
-                      StoreRules.inAppPayments ? l10n.paymentConfirm : l10n.checkoutSendRequest,
+                      _cardPayments
+                          ? l10n.cardPayButton
+                          : _inApp
+                              ? l10n.paymentConfirm
+                              : l10n.checkoutSendRequest,
                       style: GoogleFonts.poppins(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,

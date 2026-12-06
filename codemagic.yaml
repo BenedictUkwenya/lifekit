@@ -11,7 +11,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.rosclan.lifekit
       # Pinned to the version the app was tested with.
-      flutter: 3.35.2
+      flutter: 3.38.9
       xcode: latest
       cocoapods: default
     scripts:

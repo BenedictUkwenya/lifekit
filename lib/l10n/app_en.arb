@@ -2498,5 +2498,16 @@
   "plansStoreNote": "Billed by {store}. Renews automatically; cancel anytime in your {store} subscriptions.",
   "@plansStoreNote": {"placeholders":{"store":{"type":"String"}}},
   "pcPdfFile": "PDF file",
-  "pcFileTooBig": "That file is over 10 MB. Try a smaller one or a photo."
+  "pcFileTooBig": "That file is over 10 MB. Try a smaller one or a photo.",
+  "cardPayTitle": "Pay by card",
+  "cardPayBody": "We hold the amount on your card and only take it when the service is done. Cancel 24 hours or more before and you pay nothing.",
+  "cardPayButton": "Continue to payment",
+  "cardPayWaitingTitle": "Finish your payment",
+  "cardPayWaitingBody": "Complete the payment on the secure Flitt page. This screen updates by itself.",
+  "cardPayReopen": "Open payment page",
+  "cardPayCancel": "Cancel",
+  "cardPayDeclined": "Your card was declined. No money was taken.",
+  "cardPayExpired": "The payment was not completed. No money was taken.",
+  "cardPaySecure": "Secure payment by Flitt (TBC)",
+  "exploreCityTbilisi": "Tbilisi"
 }

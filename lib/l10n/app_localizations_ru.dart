@@ -5436,4 +5436,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pcFileTooBig => 'Файл больше 10 МБ. Выберите поменьше или фото.';
+
+  @override
+  String get cardPayTitle => 'Оплата картой';
+
+  @override
+  String get cardPayBody =>
+      'Мы заблокируем сумму на карте и спишем её только после оказания услуги. При отмене за 24 часа и более вы ничего не платите.';
+
+  @override
+  String get cardPayButton => 'Перейти к оплате';
+
+  @override
+  String get cardPayWaitingTitle => 'Завершите оплату';
+
+  @override
+  String get cardPayWaitingBody =>
+      'Завершите оплату на защищённой странице Flitt. Этот экран обновится сам.';
+
+  @override
+  String get cardPayReopen => 'Открыть страницу оплаты';
+
+  @override
+  String get cardPayCancel => 'Отмена';
+
+  @override
+  String get cardPayDeclined => 'Карта отклонена. Деньги не списаны.';
+
+  @override
+  String get cardPayExpired => 'Оплата не завершена. Деньги не списаны.';
+
+  @override
+  String get cardPaySecure => 'Безопасная оплата через Flitt (TBC)';
+
+  @override
+  String get exploreCityTbilisi => 'Тбилиси';
 }
