@@ -44,9 +44,11 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
   bool _isLoading = false;
 
   // Edit limit enforcement
-  static const int _maxEdits = 2;
+  // Edits allowed on a live listing, from the admin setting
+  // service_edit_limit (0 = no limit). Edits still wait for review.
+  int _maxEdits = 0;
   int get _editCount => (widget.service['edit_count'] as num?)?.toInt() ?? 0;
-  bool get _isLocked => _editCount >= _maxEdits;
+  bool get _isLocked => _maxEdits > 0 && _editCount >= _maxEdits;
 
   List<String> _locationOptions = [];
   bool _isStandalone = false;
@@ -67,6 +69,10 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
   void initState() {
     super.initState();
     _initializeData();
+    _apiService.getPlatformSettings().then((s) {
+      final limit = (s['service_edit_limit'] as num?)?.toInt() ?? 0;
+      if (mounted && limit != _maxEdits) setState(() => _maxEdits = limit);
+    }).catchError((_) {});
   }
 
   @override
@@ -801,7 +807,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
       child: Column(
         children: [
           // ── Edit limit indicators (not on a brand-new draft) ──
-          if (!_isNewDraft) _buildEditLimitBadge(),
+          if (!_isNewDraft && _maxEdits > 0) _buildEditLimitBadge(),
           if (_isLocked) _buildLockedBanner(),
 
           // ── Image gallery ─────────────────────

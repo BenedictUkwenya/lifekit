@@ -22,10 +22,13 @@ class StoreRules {
   static bool get showUpgrades =>
       inAppPayments && (kIsWeb || !Platform.isIOS);
 
-  /// The plans page itself (prices and what each plan includes). Shown even
-  /// while buying is off, with "coming soon" instead of the buy button. Not
-  /// on iOS, where paid digital plans must go through In-App Purchase.
-  static bool get showPlans => kIsWeb || !Platform.isIOS || storeBillingLive;
+  /// The plans page itself (prices and what each plan includes). Only when
+  /// plans can be bought through the store (Apple / Google billing loaded).
+  /// Otherwise plans are sold on lifekithub.com and the app only shows the
+  /// plan someone has: Apple and Google forbid prices, buy buttons or links
+  /// that lead to paying outside their billing. Tell people about the website
+  /// by email instead (the backend sends receipts and renewal reminders).
+  static bool get showPlans => kIsWeb || storeBillingLive;
 
   /// Set at start-up when paid plans are on and the App Store / Google Play
   /// products loaded; then iOS can show plans too (bought through Apple).
