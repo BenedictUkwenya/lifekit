@@ -208,6 +208,14 @@ class _HomeScreenState extends State<HomeScreen> {
   // ── AI Greeting bubble ────────────────────────────────────────────────────
   Future<void> _triggerAiGreeting() async {
     if (!mounted) return;
+    // Gracy greets once a day, not on every visit to Home.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final today = DateTime.now().toIso8601String().substring(0, 10);
+      if (prefs.getString('ai_greeting_day') == today) return;
+      await prefs.setString('ai_greeting_day', today);
+    } catch (_) {}
+    if (!mounted) return;
     String message;
     try {
       // Lightweight endpoint, cached on the device for the day.

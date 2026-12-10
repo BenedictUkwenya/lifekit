@@ -126,6 +126,35 @@ class ApiService {
   static String? _cachedRefreshToken;
   static Future<String?>? _refreshingToken;
 
+  /// When this person last signed in with a password / code / social login
+  /// (not token refreshes). The app asks for a fresh sign-in after
+  /// session_max_days (admin setting), so a lost phone doesn't stay signed in.
+  static const _signedInAtKey = 'signed_in_at';
+
+  Future<void> _markSignedIn() =>
+      storage.write(key: _signedInAtKey, value: DateTime.now().toUtc().toIso8601String());
+
+  /// True when the session is older than session_max_days. Sessions from
+  /// before this check existed start counting today.
+  Future<bool> sessionTooOld() async {
+    try {
+      final raw = await storage.read(key: _signedInAtKey);
+      final at = raw == null ? null : DateTime.tryParse(raw);
+      if (at == null) {
+        await _markSignedIn();
+        return false;
+      }
+      int maxDays = 30;
+      try {
+        maxDays = ((await getPlatformSettings())['session_max_days'] as num?)?.toInt() ?? 30;
+      } catch (_) {}
+      if (maxDays <= 0) return false;
+      return DateTime.now().toUtc().difference(at).inDays >= maxDays;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _saveTokens(String access, String refresh) async {
     _cachedAccessToken = access;
     _cachedRefreshToken = refresh;
@@ -458,6 +487,7 @@ class ApiService {
           data['session']['access_token'],
           data['session']['refresh_token'],
         );
+        await _markSignedIn();
       }
       return data;
     });
@@ -476,6 +506,7 @@ class ApiService {
           data['session']['access_token'],
           data['session']['refresh_token'],
         );
+        await _markSignedIn();
       }
       return data;
     });
@@ -1593,6 +1624,7 @@ class ApiService {
   /// Saves OAuth tokens from a Supabase social sign-in.
   Future<void> saveOAuthTokens(String accessToken, String refreshToken) async {
     await _saveTokens(accessToken, refreshToken);
+    await _markSignedIn();
   }
 
   /// Upserts the profile row for a social (OAuth) user.

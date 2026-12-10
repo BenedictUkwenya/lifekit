@@ -5471,4 +5471,62 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exploreCityTbilisi => 'Тбилиси';
+
+  @override
+  String checksProgress(Object done, Object total) {
+    return 'Выполнено $done из $total шагов';
+  }
+
+  @override
+  String get checksAllDone => 'Вы полностью проверены';
+
+  @override
+  String checksNextStep(Object step) {
+    return 'Далее: $step';
+  }
+
+  @override
+  String get checksContinue => 'Продолжить';
+
+  @override
+  String get checksNextBadge => 'Далее';
+
+  @override
+  String get plansOutcomeHelper => 'Больше заказов, меньше забот';
+
+  @override
+  String get plansOutcomeHelperSub =>
+      'Больше объявлений, место в подборке и инструменты, которые превращают просмотры в заказы.';
+
+  @override
+  String get plansOutcomeNewcomer => 'Обустройтесь в Тбилиси быстрее';
+
+  @override
+  String get plansOutcomeNewcomerSub =>
+      'Gracy спланирует ваши первые недели, а вы получите безлимитные группы и ранний доступ к событиям.';
+
+  @override
+  String get plansFaqTitle => 'Вопросы';
+
+  @override
+  String get plansFaqCancelQ => 'Можно отменить в любой момент?';
+
+  @override
+  String get plansFaqCancelA =>
+      'Да. Отмените в подписках App Store или Google Play — план останется до конца оплаченного периода.';
+
+  @override
+  String get plansFaqDowngradeQ =>
+      'Что будет с объявлениями, если я вернусь на бесплатный план?';
+
+  @override
+  String get plansFaqDowngradeA =>
+      'Ничего не удаляется. Объявления сверх бесплатного лимита скрываются и вернутся, как только вы снова повысите план, или вы сами выберете, какие оставить.';
+
+  @override
+  String get plansFaqFreeQ => 'Что бесплатно для всех?';
+
+  @override
+  String get plansFaqFreeA =>
+      'Проверка, отзывы и контроль справедливых цен бесплатны на любом плане. Для заказа исполнителя платный план не нужен.';
 }

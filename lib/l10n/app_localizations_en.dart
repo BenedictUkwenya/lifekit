@@ -5438,4 +5438,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exploreCityTbilisi => 'Tbilisi';
+
+  @override
+  String checksProgress(Object done, Object total) {
+    return '$done of $total steps done';
+  }
+
+  @override
+  String get checksAllDone => 'You\'re fully verified';
+
+  @override
+  String checksNextStep(Object step) {
+    return 'Next: $step';
+  }
+
+  @override
+  String get checksContinue => 'Continue';
+
+  @override
+  String get checksNextBadge => 'Next';
+
+  @override
+  String get plansOutcomeHelper => 'Get booked more, worry less';
+
+  @override
+  String get plansOutcomeHelperSub =>
+      'More listings, a featured spot and tools that turn visits into bookings.';
+
+  @override
+  String get plansOutcomeNewcomer => 'Settle into Tbilisi faster';
+
+  @override
+  String get plansOutcomeNewcomerSub =>
+      'Gracy plans your first weeks, and you get unlimited groups and early event access.';
+
+  @override
+  String get plansFaqTitle => 'Questions';
+
+  @override
+  String get plansFaqCancelQ => 'Can I cancel anytime?';
+
+  @override
+  String get plansFaqCancelA =>
+      'Yes. Cancel in your App Store or Google Play subscriptions and you keep the plan until the end of the period you paid for.';
+
+  @override
+  String get plansFaqDowngradeQ =>
+      'What happens to my listings if I go back to free?';
+
+  @override
+  String get plansFaqDowngradeA =>
+      'Nothing is deleted. Listings over the free limit are hidden and come back as soon as you upgrade again, or you choose which stay live.';
+
+  @override
+  String get plansFaqFreeQ => 'What stays free for everyone?';
+
+  @override
+  String get plansFaqFreeA =>
+      'Verification, reviews and fair price checks are free on every plan. Booking a Helper never needs a paid plan.';
 }

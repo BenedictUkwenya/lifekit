@@ -15,6 +15,9 @@ import '../../../core/widgets/app_lottie.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/celebrate.dart';
 import '../../../core/widgets/chunky.dart';
+import '../../../core/widgets/lk_ui.dart';
+import '../../../core/widgets/motion.dart';
+import '../../../core/utils/category_icons.dart' show LineGlyph;
 import '../../../l10n/app_localizations.dart';
 import '../widgets/compliance_widgets.dart' show formatDay;
 import 'identity_verification_screen.dart';
@@ -140,176 +143,320 @@ class _VerificationCenterScreenState extends State<VerificationCenterScreen> {
     final payout = '${_c?['payout_status'] ?? 'none'}';
     final certState = _c?['certificate_state'];
 
+    final everyone = <_Step>[
+      _Step(Icons.mark_email_read_outlined, l10n.checksEmail, l10n.checksEmailSub, _done('email'), null),
+      _Step(Icons.sms_outlined, l10n.checksPhone,
+          _done('phone') ? '${_c?['verified_phone'] ?? ''}' : l10n.checksPhoneSub, _done('phone'), _phone),
+      _Step(Icons.cake_outlined, l10n.checksAdultTitle, l10n.checksAdultSub, _done('adult'), _confirmAge),
+    ];
+    final provider = <_Step>[
+      if (widget.showProviderSteps) ...[
+        _Step(
+          Icons.badge_outlined,
+          l10n.kycTitle,
+          switch (idStatus) {
+            'review' => l10n.kycReviewTitle,
+            'rejected' => l10n.kycRejectedTitle,
+            'pending' => l10n.kycPendingTitle,
+            _ => l10n.checksIdentitySub,
+          },
+          _done('identity'),
+          _identity,
+          warn: idStatus == 'rejected',
+        ),
+        if (req['skill_proof'] == true)
+          _Step(Icons.workspace_premium_outlined, l10n.checksSkills, l10n.pcSkillsSub, _done('skills'),
+              () => _openAndReload(const ProviderDocumentsScreen()), alwaysTap: true),
+        if (req['criminal_record'] == true)
+          _Step(
+            Icons.shield_outlined,
+            l10n.pcCertTitle,
+            switch (certState) {
+              'expired' => l10n.pcCertExpired,
+              'expiring' => l10n.pcCertExpiring(formatDay(context, '${_c?['certificate_expires_on'] ?? ''}')),
+              _ => l10n.pcCertSub,
+            },
+            _done('certificate'),
+            () => _openAndReload(const ProviderDocumentsScreen()),
+            warn: certState == 'expired',
+            alwaysTap: true,
+          ),
+        _Step(
+          Icons.draw_outlined,
+          l10n.pcAgreementTitle,
+          !_done('agreement') && _c?['agreement_version'] != null ? l10n.checksAgreementNew : l10n.checksAgreementSub,
+          _done('agreement'),
+          () => _openAndReload(const ProviderAgreementScreen()),
+          alwaysTap: true,
+        ),
+        _Step(
+          Icons.account_balance_outlined,
+          l10n.pcPayoutTitle,
+          switch (payout) {
+            'mismatch' => l10n.checksPayoutMismatch,
+            'pending' => l10n.pcPayoutPending,
+            'approved' => l10n.pcPayoutApproved,
+            'rejected' => l10n.pcPayoutRejected,
+            _ => l10n.checksPayoutSub,
+          },
+          _done('payout'),
+          () => _openAndReload(const PayoutAccountScreen()),
+          warn: payout == 'rejected',
+          alwaysTap: true,
+        ),
+        _Step(
+          Icons.verified_outlined,
+          l10n.checksReview,
+          switch (review) {
+            'pending' => l10n.checksReviewPending,
+            'approved' => l10n.checksReviewApproved,
+            'rejected' => '${l10n.checksReviewRejected} ${_c?['review_reason'] ?? ''}',
+            _ => l10n.checksReviewSub,
+          },
+          _done('review'),
+          null,
+          warn: review == 'rejected',
+        ),
+      ],
+    ];
+    final all = [...everyone, ...provider];
+    final doneCount = all.where((s) => s.done).length;
+    // The first open step that can be acted on is "next".
+    final next = all.where((s) => !s.done && s.onTap != null).firstOrNull;
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) Navigator.pop(context, customerReady);
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFFAF7F8),
-        appBar: AppBar(
-          title: Text(l10n.checksTitle, style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-        ),
-        body: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : RefreshIndicator(
-                onRefresh: () {
-        AppCache.instance.clear(); // a pull means fresh data
-        return _load();
-      },
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-                  children: [
-                    Text(l10n.checksIntro, style: GoogleFonts.poppins(fontSize: 13.5, color: Colors.black54, height: 1.45)),
-                    const SizedBox(height: 16),
-                    _section(l10n.checksForEveryone),
-                    _step(0, Icons.mark_email_read_outlined, l10n.checksEmail, l10n.checksEmailSub, _done('email'), null),
-                    _step(1, Icons.sms_outlined, l10n.checksPhone,
-                        _done('phone') ? '${_c?['verified_phone'] ?? ''}' : l10n.checksPhoneSub, _done('phone'), _phone),
-                    _step(2, Icons.cake_outlined, l10n.checksAdultTitle, l10n.checksAdultSub, _done('adult'), _confirmAge),
-                    if (widget.showProviderSteps) ...[
-                      const SizedBox(height: 18),
-                      _section(l10n.checksForProviders),
-                      _step(
-                        3,
-                        Icons.badge_outlined,
-                        l10n.kycTitle,
-                        switch (idStatus) {
-                          'review' => l10n.kycReviewTitle,
-                          'rejected' => l10n.kycRejectedTitle,
-                          'pending' => l10n.kycPendingTitle,
-                          _ => l10n.checksIdentitySub,
-                        },
-                        _done('identity'),
-                        _identity,
-                      ),
-                      if (req['skill_proof'] == true)
-                        _step(4, Icons.workspace_premium_outlined, l10n.checksSkills, l10n.pcSkillsSub, _done('skills'),
-                            () => _openAndReload(const ProviderDocumentsScreen()), alwaysTap: true),
-                      if (req['criminal_record'] == true)
-                        _step(
-                          5,
-                          Icons.shield_outlined,
-                          l10n.pcCertTitle,
-                          switch (certState) {
-                            'expired' => l10n.pcCertExpired,
-                            'expiring' => l10n.pcCertExpiring(formatDay(context, '${_c?['certificate_expires_on'] ?? ''}')),
-                            _ => l10n.pcCertSub,
-                          },
-                          _done('certificate'),
-                          () => _openAndReload(const ProviderDocumentsScreen()),
-                          warn: certState == 'expired',
-                          alwaysTap: true,
-                        ),
-                      _step(
-                        6,
-                        Icons.draw_outlined,
-                        l10n.pcAgreementTitle,
-                        !_done('agreement') && _c?['agreement_version'] != null ? l10n.checksAgreementNew : l10n.checksAgreementSub,
-                        _done('agreement'),
-                        () => _openAndReload(const ProviderAgreementScreen()),
-                        alwaysTap: true,
-                      ),
-                      _step(
-                        7,
-                        Icons.account_balance_outlined,
-                        l10n.pcPayoutTitle,
-                        switch (payout) {
-                          'mismatch' => l10n.checksPayoutMismatch,
-                          'pending' => l10n.pcPayoutPending,
-                          'approved' => l10n.pcPayoutApproved,
-                          'rejected' => l10n.pcPayoutRejected,
-                          _ => l10n.checksPayoutSub,
-                        },
-                        _done('payout'),
-                        () => _openAndReload(const PayoutAccountScreen()),
-                        warn: payout == 'rejected',
-                        alwaysTap: true,
-                      ),
-                      _step(
-                        8,
-                        Icons.verified_outlined,
-                        l10n.checksReview,
-                        switch (review) {
-                          'pending' => l10n.checksReviewPending,
-                          'approved' => l10n.checksReviewApproved,
-                          'rejected' => '${l10n.checksReviewRejected} ${_c?['review_reason'] ?? ''}',
-                          _ => l10n.checksReviewSub,
-                        },
-                        _done('review'),
-                        null,
-                        warn: review == 'rejected',
-                      ),
-                      if (_c?['provider_can_submit'] == true) ...[
-                        const SizedBox(height: 14),
-                        SizedBox(
-                          height: 54,
-                          child: ElevatedButton(
-                            onPressed: _busy ? null : _submit,
-                            style: chunky(ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                            )),
-                            child: Text(l10n.checksSubmit,
-                                style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 15.5, color: Colors.white)),
+        backgroundColor: Colors.transparent,
+        body: LkBackground(
+          child: SafeArea(
+            bottom: false,
+            child: _loading
+                ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                : RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: () {
+                      AppCache.instance.clear(); // a pull means fresh data
+                      return _load();
+                    },
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+                      children: [
+                        Row(children: [
+                          LkRoundButton(
+                            glyph: 'M15 5l-7 7 7 7',
+                            onTap: () => Navigator.pop(context, customerReady),
                           ),
-                        ).animate().fadeIn().scale(begin: const Offset(0.96, 0.96)),
+                          const SizedBox(width: 14),
+                          Expanded(child: Text(l10n.checksTitle, style: Lk.title(24))),
+                        ]),
+                        const SizedBox(height: 18),
+                        _progressCard(l10n, doneCount, all.length, next).animate().fadeIn().slideY(begin: 0.06, end: 0),
+                        const SizedBox(height: 22),
+                        _section(l10n.checksForEveryone),
+                        _group(everyone, next, 0),
+                        if (provider.isNotEmpty) ...[
+                          const SizedBox(height: 22),
+                          _section(l10n.checksForProviders),
+                          _group(provider, next, everyone.length),
+                        ],
+                        if (_c?['provider_can_submit'] == true) ...[
+                          const SizedBox(height: 18),
+                          SizedBox(
+                            height: 56,
+                            child: ElevatedButton(
+                              onPressed: _busy ? null : _submit,
+                              style: chunky(ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                              )),
+                              child: Text(l10n.checksSubmit,
+                                  style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 15.5, color: Colors.white)),
+                            ),
+                          ).animate().fadeIn().scale(begin: const Offset(0.96, 0.96)),
+                        ],
+                        const SizedBox(height: 18),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: Text(l10n.checksIntro,
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.poppins(fontSize: 12, color: Lk.muted, height: 1.5)),
+                        ),
                       ],
-                    ],
-                  ],
-                ),
-              ),
+                    ),
+                  ),
+          ),
+        ),
       ),
     );
   }
 
+  /// Dark card with a progress ring and what to do next.
+  Widget _progressCard(AppLocalizations l10n, int done, int total, _Step? next) {
+    final all = done >= total;
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF2B0B14), Color(0xFF6B1F33)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        boxShadow: [
+          BoxShadow(color: const Color(0xFF2B0B14).withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 12)),
+        ],
+      ),
+      child: Row(children: [
+        SizedBox(
+          width: 76,
+          height: 76,
+          child: Stack(alignment: Alignment.center, children: [
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: total == 0 ? 0 : done / total),
+              duration: const Duration(milliseconds: 900),
+              curve: Curves.easeOutCubic,
+              builder: (_, v, __) => SizedBox.expand(
+                child: CircularProgressIndicator(
+                  value: v,
+                  strokeWidth: 7,
+                  strokeCap: StrokeCap.round,
+                  backgroundColor: Colors.white.withValues(alpha: 0.14),
+                  color: all ? const Color(0xFF8FE0A6) : const Color(0xFFF6B3C1),
+                ),
+              ),
+            ),
+            Text('$done/$total',
+                style: GoogleFonts.poppins(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w700)),
+          ]),
+        ),
+        const SizedBox(width: 18),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(
+              all ? l10n.checksAllDone : l10n.checksProgress(done, total),
+              style: GoogleFonts.poppins(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w700, height: 1.25),
+            ),
+            if (!all && next != null) ...[
+              const SizedBox(height: 6),
+              Text(l10n.checksNextStep(next.title),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(color: Colors.white.withValues(alpha: 0.75), fontSize: 12.5, height: 1.35)),
+              const SizedBox(height: 12),
+              Pressable(
+                onTap: _busy ? null : next.onTap,
+                child: Container(
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(l10n.checksContinue,
+                        style: GoogleFonts.poppins(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w700)),
+                    const SizedBox(width: 6),
+                    const LineGlyph(Lk.gArrow, size: 15, color: AppColors.primary, stroke: 2.2),
+                  ]),
+                ),
+              ),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
+
   Widget _section(String t) => Padding(
-        padding: const EdgeInsets.only(bottom: 8, left: 2),
-        child: Text(t.toUpperCase(),
-            style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: Colors.black45)),
+        padding: const EdgeInsets.only(bottom: 10, left: 4),
+        child: Text(t, style: Lk.title(17)),
       );
 
-  Widget _step(int i, IconData icon, String title, String sub, bool done, VoidCallback? onTap,
-      {bool warn = false, bool alwaysTap = false}) {
-    final color = done ? const Color(0xFF16A34A) : (warn ? Colors.red.shade600 : AppColors.primary);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: (done && !alwaysTap) || _busy ? null : onTap,
-          child: Container(
-            padding: const EdgeInsets.all(14),
+  /// One white card holding a group of steps, separated by thin lines.
+  Widget _group(List<_Step> steps, _Step? next, int offset) => Container(
+        decoration: Lk.card(radius: 26),
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(children: [
+          for (final (i, s) in steps.indexed) ...[
+            if (i > 0) const Divider(height: 1, thickness: 1, indent: 72, endIndent: 18, color: Color(0xFFF2ECEE)),
+            _step(offset + i, s, identical(s, next)),
+          ],
+        ]),
+      );
+
+  Widget _step(int i, _Step s, bool isNext) {
+    final l10n = AppLocalizations.of(context);
+    const green = Color(0xFF22A060);
+    final tone = s.done ? green : (s.warn ? const Color(0xFFE0524F) : AppColors.primary);
+    final tappable = !_busy && s.onTap != null && (!s.done || s.alwaysTap);
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: tappable ? s.onTap : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+        child: Row(children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: color.withValues(alpha: done ? 0.35 : 0.15)),
+              shape: BoxShape.circle,
+              color: s.done ? green : tone.withValues(alpha: isNext ? 0.14 : 0.08),
+              border: isNext ? Border.all(color: tone.withValues(alpha: 0.45), width: 1.5) : null,
             ),
-            child: Row(children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.10), shape: BoxShape.circle),
-                child: Icon(done ? Icons.check_rounded : icon, color: color, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: GoogleFonts.poppins(fontSize: 14.5, fontWeight: FontWeight.w600, color: Colors.black87)),
-                  if (sub.trim().isNotEmpty)
-                    Text(sub, style: GoogleFonts.poppins(fontSize: 12, color: warn ? Colors.red.shade600 : Colors.black45)),
-                ]),
-              ),
-              if ((!done || alwaysTap) && onTap != null) Icon(Icons.chevron_right_rounded, color: color),
+            child: Icon(s.done ? Icons.check_rounded : s.icon, color: s.done ? Colors.white : tone, size: 21),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Flexible(
+                  child: Text(s.title,
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: s.done ? Lk.muted : Lk.ink,
+                      )),
+                ),
+                if (isNext) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    decoration: BoxDecoration(color: Lk.blush, borderRadius: BorderRadius.circular(10)),
+                    child: Text(l10n.checksNextBadge,
+                        style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                  ),
+                ],
+              ]),
+              if (s.sub.trim().isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(s.sub,
+                    style: GoogleFonts.poppins(
+                        fontSize: 12, height: 1.35, color: s.warn ? const Color(0xFFE0524F) : const Color(0xFF8A8A8A))),
+              ],
             ]),
           ),
-        ),
+          if (tappable) ...[
+            const SizedBox(width: 8),
+            LineGlyph(Lk.gChevron, size: 18, color: s.done ? const Color(0xFFB5B5B5) : tone, stroke: 2.2),
+          ],
+        ]),
       ),
-    ).animate().fadeIn(delay: (60 * i).ms).slideX(begin: 0.04, end: 0);
+    ).animate().fadeIn(delay: (50 * i).ms).slideX(begin: 0.03, end: 0);
   }
+}
+
+class _Step {
+  final IconData icon;
+  final String title;
+  final String sub;
+  final bool done;
+  final VoidCallback? onTap;
+  final bool warn;
+  final bool alwaysTap;
+  const _Step(this.icon, this.title, this.sub, this.done, this.onTap, {this.warn = false, this.alwaysTap = false});
 }
 
 /// Enter number -> get SMS code -> enter code. Pops with the new checks.

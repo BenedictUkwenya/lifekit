@@ -12,7 +12,10 @@ workflows:
         bundle_identifier: com.rosclan.lifekit
       # Pinned to the version the app was tested with.
       flutter: 3.38.9
-      xcode: latest
+      # Pinned to Xcode 26: apps built with the iOS 27 SDK must use the UIScene
+      # lifecycle or they crash at launch on iOS 27 (build 16 did). Move to
+      # latest only after migrating ios/Runner to UIScene.
+      xcode: 26.6
       cocoapods: default
     scripts:
       - name: Get Flutter packages

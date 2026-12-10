@@ -9993,6 +9993,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tbilisi'**
   String get exploreCityTbilisi;
+
+  /// No description provided for @checksProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} steps done'**
+  String checksProgress(Object done, Object total);
+
+  /// No description provided for @checksAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re fully verified'**
+  String get checksAllDone;
+
+  /// No description provided for @checksNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {step}'**
+  String checksNextStep(Object step);
+
+  /// No description provided for @checksContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get checksContinue;
+
+  /// No description provided for @checksNextBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get checksNextBadge;
+
+  /// No description provided for @plansOutcomeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Get booked more, worry less'**
+  String get plansOutcomeHelper;
+
+  /// No description provided for @plansOutcomeHelperSub.
+  ///
+  /// In en, this message translates to:
+  /// **'More listings, a featured spot and tools that turn visits into bookings.'**
+  String get plansOutcomeHelperSub;
+
+  /// No description provided for @plansOutcomeNewcomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle into Tbilisi faster'**
+  String get plansOutcomeNewcomer;
+
+  /// No description provided for @plansOutcomeNewcomerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracy plans your first weeks, and you get unlimited groups and early event access.'**
+  String get plansOutcomeNewcomerSub;
+
+  /// No description provided for @plansFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get plansFaqTitle;
+
+  /// No description provided for @plansFaqCancelQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I cancel anytime?'**
+  String get plansFaqCancelQ;
+
+  /// No description provided for @plansFaqCancelA.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Cancel in your App Store or Google Play subscriptions and you keep the plan until the end of the period you paid for.'**
+  String get plansFaqCancelA;
+
+  /// No description provided for @plansFaqDowngradeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to my listings if I go back to free?'**
+  String get plansFaqDowngradeQ;
+
+  /// No description provided for @plansFaqDowngradeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted. Listings over the free limit are hidden and come back as soon as you upgrade again, or you choose which stay live.'**
+  String get plansFaqDowngradeA;
+
+  /// No description provided for @plansFaqFreeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays free for everyone?'**
+  String get plansFaqFreeQ;
+
+  /// No description provided for @plansFaqFreeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification, reviews and fair price checks are free on every plan. Booking a Helper never needs a paid plan.'**
+  String get plansFaqFreeA;
 }
 
 class _AppLocalizationsDelegate

@@ -14,6 +14,8 @@ import '../../../core/utils/error_handler.dart';
 import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/motion.dart';
+import '../../../core/widgets/lk_ui.dart';
+import '../../../core/utils/category_icons.dart' show LineGlyph;
 import '../../../l10n/app_localizations.dart';
 import '../models/plan_catalog.dart';
 
@@ -43,6 +45,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
   String? _rawTier;
   DateTime? _trialEnd;
   String? _buying;
+  String? _selectedId;
   String? _newcomerTier;
   DateTime? _newcomerExpiry;
   StreamSubscription<StorePurchaseResult>? _storeSub;
@@ -209,127 +212,127 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
 
   // ── Build ───────────────────────────────────────────────────────────────
 
+  /// The plan the big button acts on: the one tapped, else the current paid
+  /// plan, else the popular one.
+  PlanOption? _selected(List<PlanOption> plans) {
+    if (plans.isEmpty) return null;
+    for (final p in plans) {
+      if (p.id == _selectedId) return p;
+    }
+    final current = plans.where((p) => p.id == _currentId && !p.isFree).firstOrNull;
+    return current ?? plans.where((p) => p.popular).firstOrNull ?? plans.last;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final plans = _side == PlanSide.newcomer ? _catalog.newcomer : _catalog.helper;
+    final selected = _selected(plans);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F9FA),
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        leading: const BackButton(color: AppColors.textDark),
-        title: Text(
-          l10n.plansTitle,
-          style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textDark),
-        ),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
-        children: [
-          _hero(l10n).fadeSlideIn(index: 0),
-          const SizedBox(height: 18),
-          _sideToggle(l10n).fadeSlideIn(index: 1),
-          const SizedBox(height: 12),
-          _billingToggle(l10n).fadeSlideIn(index: 2),
-          if (!_catalog.paidPlansEnabled) ...[
-            const SizedBox(height: 14),
-            _note(
-              icon: Icons.schedule_rounded,
-              text: l10n.plansComingSoonBanner,
-              bg: const Color(0xFFFFF7E6),
-              fg: const Color(0xFF7A5200),
-              iconColor: const Color(0xFFB7791F),
-            ).fadeSlideIn(index: 3),
-          ],
-          if (_side == PlanSide.helper && _trialActive) ...[
-            const SizedBox(height: 10),
-            _note(
-              icon: Icons.card_giftcard_rounded,
-              text: l10n.plansTrialNote(
-                DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(_trialEnd!),
-              ),
-              bg: AppColors.primary.withValues(alpha: 0.07),
-              fg: AppColors.primary,
-              iconColor: AppColors.primary,
-            ),
-          ],
-          const SizedBox(height: 16),
-          AnimatedSwitcher(
-            duration: Motion.medium,
-            switchInCurve: Motion.curve,
-            transitionBuilder: (child, a) => FadeTransition(
-              opacity: a,
-              child: SlideTransition(
-                position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(a),
-                child: child,
-              ),
-            ),
-            child: Column(
-              key: ValueKey(_side),
-              children: [
-                for (var i = 0; i < plans.length; i++)
-                  _planCard(l10n, plans[i], previous: i > 0 ? plans[i - 1] : null).cascadeIn(i),
-              ],
-            ),
-          ),
-          if (_storeLive) ...[
-            const SizedBox(height: 4),
-            Text(
-              l10n.plansStoreNote(_storeName),
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey.shade600, height: 1.4),
-            ),
-            Center(
-              child: TextButton(
-                onPressed: _restore,
-                child: Text(l10n.plansRestore, style: GoogleFonts.poppins(fontWeight: FontWeight.w600, color: AppColors.primary)),
-              ),
-            ),
-          ],
-          const SizedBox(height: 6),
-          _alwaysFree(l10n),
-          const SizedBox(height: 14),
-          _note(
-            icon: Icons.receipt_long_rounded,
-            text: [
-              l10n.plansFeeNote(percentLabel(_catalog.serviceFeePercent)),
-              if (StoreRules.inAppPayments && _catalog.bankFeePercent > 0)
-                l10n.plansBankNote(percentLabel(_catalog.bankFeePercent)),
-              if (_side == PlanSide.helper && _catalog.commissionPercent > 0)
-                l10n.plansCommissionNote(
-                  percentLabel(_catalog.commissionPercent),
-                  _catalog.commissionLaunchDays,
+      backgroundColor: Colors.transparent,
+      bottomNavigationBar: selected == null ? null : _bottomBar(l10n, selected),
+      body: LkBackground(
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+            children: [
+              Row(children: [
+                LkRoundButton(glyph: 'M15 5l-7 7 7 7', onTap: () => Navigator.maybePop(context)),
+                const SizedBox(width: 14),
+                Expanded(child: Text(l10n.plansTitle, style: Lk.title(24))),
+              ]),
+              const SizedBox(height: 18),
+              _hero(l10n).fadeSlideIn(index: 0),
+              const SizedBox(height: 16),
+              _sideToggle(l10n).fadeSlideIn(index: 1),
+              const SizedBox(height: 12),
+              _billingToggle(l10n).fadeSlideIn(index: 2),
+              if (_side == PlanSide.helper && _trialActive) ...[
+                const SizedBox(height: 10),
+                _note(
+                  icon: Icons.card_giftcard_rounded,
+                  text: l10n.plansTrialNote(
+                    DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(_trialEnd!),
+                  ),
+                  bg: Lk.blush,
+                  fg: AppColors.primary,
+                  iconColor: AppColors.primary,
                 ),
-            ].join(' '),
-            bg: Colors.white,
-            fg: Colors.grey.shade700,
-            iconColor: Colors.grey.shade500,
+              ],
+              const SizedBox(height: 16),
+              AnimatedSwitcher(
+                duration: Motion.medium,
+                switchInCurve: Motion.curve,
+                transitionBuilder: (child, a) => FadeTransition(
+                  opacity: a,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(a),
+                    child: child,
+                  ),
+                ),
+                child: Column(
+                  key: ValueKey(_side),
+                  children: [
+                    for (var i = 0; i < plans.length; i++)
+                      _planCard(l10n, plans[i], previous: i > 0 ? plans[i - 1] : null, selected: identical(plans[i], selected))
+                          .cascadeIn(i),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              _alwaysFree(l10n),
+              const SizedBox(height: 22),
+              _faq(l10n),
+              const SizedBox(height: 16),
+              _note(
+                icon: Icons.receipt_long_rounded,
+                text: [
+                  l10n.plansFeeNote(percentLabel(_catalog.serviceFeePercent)),
+                  if (StoreRules.inAppPayments && _catalog.bankFeePercent > 0)
+                    l10n.plansBankNote(percentLabel(_catalog.bankFeePercent)),
+                  if (_side == PlanSide.helper && _catalog.commissionPercent > 0)
+                    l10n.plansCommissionNote(
+                      percentLabel(_catalog.commissionPercent),
+                      _catalog.commissionLaunchDays,
+                    ),
+                ].join(' '),
+                bg: Colors.white,
+                fg: Colors.grey.shade700,
+                iconColor: Colors.grey.shade500,
+              ),
+              if (_storeLive)
+                Center(
+                  child: TextButton(
+                    onPressed: _restore,
+                    child: Text(l10n.plansRestore,
+                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600, color: AppColors.primary)),
+                  ),
+                ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
+  /// Outcome first: what this side of LifeKit gets you.
   Widget _hero(AppLocalizations l10n) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 16, 20),
+    final helper = _side == PlanSide.helper;
+    return AnimatedContainer(
+      duration: Motion.medium,
+      padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(28),
         gradient: const LinearGradient(
-          colors: [AppColors.primary, AppColors.primaryBright],
+          colors: [Color(0xFF2B0B14), Color(0xFF6B1F33)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.25),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
+          BoxShadow(color: const Color(0xFF2B0B14).withValues(alpha: 0.25), blurRadius: 24, offset: const Offset(0, 12)),
         ],
       ),
       child: Row(
@@ -339,42 +342,33 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.plansHeroTitle,
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                    height: 1.25,
-                  ),
+                  helper ? l10n.plansOutcomeHelper : l10n.plansOutcomeNewcomer,
+                  style: GoogleFonts.poppins(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700, height: 1.22),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
-                  l10n.plansHeroSub,
-                  style: GoogleFonts.poppins(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 12.5,
-                    height: 1.45,
-                  ),
+                  helper ? l10n.plansOutcomeHelperSub : l10n.plansOutcomeNewcomerSub,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(color: Colors.white.withValues(alpha: 0.78), fontSize: 12.5, height: 1.45),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 12),
           Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 32),
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: LineGlyph(helper ? 'M3 17l6-6 4 4 8-8 M15 7h6v6' : Lk.gSparkle, size: 28, color: const Color(0xFFF6B3C1)),
           ).popIn(delay: const Duration(milliseconds: 200)),
         ],
       ),
     );
   }
 
-  /// Big two-way switch: "I'm new here" / "I'm a Helper".
+  /// "I'm new here" / "I'm a Helper", as a white segmented pill.
   Widget _sideToggle(AppLocalizations l10n) {
     Widget option(PlanSide side, IconData icon, String label) {
       final selected = _side == side;
@@ -385,25 +379,32 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
           onTap: () {
             if (selected) return;
             HapticFeedback.selectionClick();
-            setState(() => _side = side);
+            setState(() {
+              _side = side;
+              _selectedId = null;
+            });
           },
-          child: SizedBox(
-            height: 48,
+          child: AnimatedContainer(
+            duration: Motion.fast,
+            height: 44,
+            decoration: BoxDecoration(
+              color: selected ? AppColors.primary : Colors.transparent,
+              borderRadius: BorderRadius.circular(22),
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 18, color: selected ? Colors.white : Colors.grey.shade600),
+                Icon(icon, size: 17, color: selected ? Colors.white : Lk.muted),
                 const SizedBox(width: 6),
                 Flexible(
-                  child: AnimatedDefaultTextStyle(
-                    duration: Motion.fast,
-                    style: GoogleFonts.poppins(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
-                      color: selected ? Colors.white : Colors.grey.shade700,
-                    ),
-                    child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  ),
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: selected ? Colors.white : Lk.muted,
+                      )),
                 ),
               ],
             ),
@@ -413,49 +414,18 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
     }
 
     return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Stack(
-        children: [
-          AnimatedAlign(
-            duration: Motion.medium,
-            curve: Curves.easeOutBack,
-            alignment: _side == PlanSide.newcomer ? Alignment.centerLeft : Alignment.centerRight,
-            child: FractionallySizedBox(
-              widthFactor: 0.5,
-              child: Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.3),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Row(
-            children: [
-              option(PlanSide.newcomer, Icons.waving_hand_rounded, l10n.plansSideNewcomer),
-              option(PlanSide.helper, Icons.storefront_rounded, l10n.plansSideHelper),
-            ],
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(27), boxShadow: Lk.shadow()),
+      child: Row(children: [
+        option(PlanSide.newcomer, Icons.waving_hand_rounded, l10n.plansSideNewcomer),
+        option(PlanSide.helper, Icons.storefront_rounded, l10n.plansSideHelper),
+      ]),
     );
   }
 
-  /// Monthly / Yearly, with the yearly saving called out.
+  /// Monthly / Yearly; the yearly saving sits on the Yearly option itself.
   Widget _billingToggle(AppLocalizations l10n) {
+    final freeMonths = _catalog.freeMonthsOnYearly;
     Widget chip(bool yearly, String label) {
       final selected = _yearly == yearly;
       return GestureDetector(
@@ -467,158 +437,134 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
         },
         child: AnimatedContainer(
           duration: Motion.fast,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          height: 38,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
-            color: selected ? AppColors.textDark : Colors.transparent,
-            borderRadius: BorderRadius.circular(12),
+            color: selected ? Lk.ink : Colors.transparent,
+            borderRadius: BorderRadius.circular(19),
           ),
-          child: Text(
-            label,
-            style: GoogleFonts.poppins(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: selected ? Colors.white : Colors.grey.shade700,
-            ),
-          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(label,
+                style: GoogleFonts.poppins(
+                    fontSize: 12.5, fontWeight: FontWeight.w600, color: selected ? Colors.white : Lk.muted)),
+            if (yearly && freeMonths > 0) ...[
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(color: const Color(0xFF22A060), borderRadius: BorderRadius.circular(10)),
+                child: Text(l10n.plansFreeMonths(freeMonths),
+                    style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+              ),
+            ],
+          ]),
         ),
       );
     }
 
-    final freeMonths = _catalog.freeMonthsOnYearly;
-    return Wrap(
-      alignment: WrapAlignment.center,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 10,
-      runSpacing: 8,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade200.withValues(alpha: 0.7),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [chip(false, l10n.plansMonthly), chip(true, l10n.plansYearly)],
-          ),
+    // Scales down on narrow phones / long translations instead of overflowing.
+    return Center(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Container(
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(23), boxShadow: Lk.shadow(0.8)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [chip(false, l10n.plansMonthly), chip(true, l10n.plansYearly)]),
         ),
-        if (freeMonths > 0)
-          AnimatedScale(
-            scale: _yearly ? 1.08 : 1,
-            duration: Motion.medium,
-            curve: Curves.elasticOut,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: _green.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.celebration_rounded, size: 14, color: _green),
-                  const SizedBox(width: 4),
-                  Text(
-                    l10n.plansFreeMonths(freeMonths),
-                    style: GoogleFonts.poppins(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF047857),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
+      ),
     );
   }
 
-  Widget _planCard(AppLocalizations l10n, PlanOption plan, {PlanOption? previous}) {
+  /// A selectable plan: tap to choose, the big button acts on the choice.
+  Widget _planCard(AppLocalizations l10n, PlanOption plan, {PlanOption? previous, required bool selected}) {
     final isCurrent = plan.id == _currentId;
-    final highlight = plan.popular;
     final name = _name(l10n, _side, plan.id);
     final price = plan.price(yearlyBilling: _yearly);
+    final storePrice = _store.product(_productId(plan))?.price;
+    final accent = isCurrent ? _green : AppColors.primary;
 
-    final borderColor = isCurrent
-        ? _green
-        : highlight
-            ? AppColors.primary
-            : Colors.grey.shade200;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: borderColor, width: (isCurrent || highlight) ? 1.6 : 1),
-        boxShadow: [
-          BoxShadow(
-            color: (highlight ? AppColors.primary : Colors.black).withValues(alpha: highlight ? 0.12 : 0.04),
-            blurRadius: highlight ? 20 : 12,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+    return GestureDetector(
+      key: Key('plans_card_${_side.name}_${plan.id}'),
+      onTap: () {
+        if (selected) return;
+        HapticFeedback.selectionClick();
+        setState(() => _selectedId = plan.id);
+      },
+      child: AnimatedContainer(
+        duration: Motion.fast,
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: selected ? accent : Colors.transparent, width: 2),
+          boxShadow: selected
+              ? [BoxShadow(color: accent.withValues(alpha: 0.16), blurRadius: 24, offset: const Offset(0, 10))]
+              : Lk.shadow(),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Badges first so names never get squeezed.
-            if (highlight || plan.includesLifekitPlus || isCurrent)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    if (isCurrent) _badge(Icons.check_circle_rounded, l10n.plansYourPlan, _green, const Color(0xFF047857)),
-                    if (highlight) _badge(Icons.star_rounded, l10n.plansPopular, AppColors.primary, AppColors.primary),
-                    if (plan.includesLifekitPlus)
-                      _badge(Icons.workspace_premium_rounded, l10n.plansIncludesPlus, _gold, const Color(0xFF92400E)),
-                  ],
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (plan.popular || plan.includesLifekitPlus || isCurrent)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Wrap(spacing: 6, runSpacing: 6, children: [
+                            if (isCurrent) _badge(Icons.check_circle_rounded, l10n.plansYourPlan, _green, const Color(0xFF047857)),
+                            if (plan.popular) _badge(Icons.star_rounded, l10n.plansPopular, AppColors.primary, AppColors.primary),
+                            if (plan.includesLifekitPlus)
+                              _badge(Icons.workspace_premium_rounded, l10n.plansIncludesPlus, _gold, const Color(0xFF92400E)),
+                          ]),
+                        ),
+                      Text(name, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700, color: Lk.ink)),
+                      Text(_tagline(l10n, _side, plan.id),
+                          style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey.shade600)),
+                    ],
+                  ),
                 ),
-              ),
-            Text(
-              name,
-              style: GoogleFonts.poppins(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.textDark),
-            ),
-            Text(
-              _tagline(l10n, _side, plan.id),
-              style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey.shade600),
+                const SizedBox(width: 10),
+                // Radio: which plan the button below will get.
+                AnimatedContainer(
+                  duration: Motion.fast,
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: selected ? accent : Colors.transparent,
+                    border: Border.all(color: selected ? accent : const Color(0xFFD9D2D4), width: 2),
+                  ),
+                  child: selected ? const Icon(Icons.check_rounded, size: 16, color: Colors.white) : null,
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                if (_store.product(_productId(plan)) != null)
-                  Text(
-                    // The store's own price, in the buyer's currency.
-                    _store.product(_productId(plan))!.price,
+                if (storePrice != null)
+                  Text(storePrice,
+                      style: GoogleFonts.poppins(fontSize: 28, height: 1, fontWeight: FontWeight.w800, color: AppColors.primary))
+                else
+                  AnimatedCount(
+                    value: price,
+                    format: _money,
+                    duration: Motion.slow,
                     style: GoogleFonts.poppins(
-                      fontSize: 30,
+                      fontSize: 28,
                       height: 1,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: plan.isFree ? Lk.ink : AppColors.primary,
                     ),
-                  )
-                else
-                AnimatedCount(
-                  value: price,
-                  format: _money,
-                  duration: Motion.slow,
-                  style: GoogleFonts.poppins(
-                    fontSize: 30,
-                    height: 1,
-                    fontWeight: FontWeight.w800,
-                    color: plan.isFree ? AppColors.textDark : AppColors.primary,
                   ),
-                ),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Padding(
-                    padding: const EdgeInsets.only(bottom: 3),
+                    padding: const EdgeInsets.only(bottom: 2),
                     child: Text(
                       plan.isFree ? l10n.plansFreeForever : (_yearly ? l10n.plansPerYear : l10n.plansPerMonth),
                       maxLines: 2,
@@ -636,26 +582,20 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
               ),
             ],
             if (_side == PlanSide.helper) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               _listingsStat(l10n, plan.listings),
             ],
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
             if (previous != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
                   l10n.plansEverythingIn(_name(l10n, _side, previous.id)),
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade700,
-                  ),
+                  style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
                 ),
               ),
             for (final key in plan.features)
               if (_feature(l10n, key, plan) case (final icon, final text)) _featureRow(icon, text),
-            const SizedBox(height: 8),
-            _cta(l10n, plan, name, isCurrent),
           ],
         ),
       ),
@@ -665,17 +605,10 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
   Widget _listingsStat(AppLocalizations l10n, int? listings) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(color: Lk.blush, borderRadius: BorderRadius.circular(14)),
       child: Row(
         children: [
-          Icon(
-            listings == null ? Icons.all_inclusive_rounded : Icons.view_agenda_rounded,
-            size: 18,
-            color: AppColors.primary,
-          ),
+          Icon(listings == null ? Icons.all_inclusive_rounded : Icons.view_agenda_rounded, size: 18, color: AppColors.primary),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -695,22 +628,16 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 26,
-            height: 26,
-            decoration: BoxDecoration(
-              color: _green.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, size: 15, color: const Color(0xFF059669)),
+            width: 24,
+            height: 24,
+            decoration: const BoxDecoration(color: Color(0xFF8DC7A0), shape: BoxShape.circle),
+            child: const Icon(Icons.check_rounded, size: 15, color: Colors.white),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Text(
-                text,
-                style: GoogleFonts.poppins(fontSize: 13, height: 1.4, color: AppColors.textDark),
-              ),
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(text, style: GoogleFonts.poppins(fontSize: 13, height: 1.4, color: Lk.ink)),
             ),
           ),
         ],
@@ -721,10 +648,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
   Widget _badge(IconData icon, String label, Color tint, Color fg) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: tint.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: BoxDecoration(color: tint.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -736,74 +660,133 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
     );
   }
 
-  Widget _cta(AppLocalizations l10n, PlanOption plan, String name, bool isCurrent) {
+  /// One big button for the chosen plan, always within thumb reach.
+  Widget _bottomBar(AppLocalizations l10n, PlanOption plan) {
+    final isCurrent = plan.id == _currentId;
+    final name = _name(l10n, _side, plan.id);
     final buyable = _canBuy(plan) && !plan.isFree && !isCurrent;
     final loading = _buying == plan.id;
+    final storePrice = _store.product(_productId(plan))?.price;
+    final priceText = storePrice ?? _money(plan.price(yearlyBilling: _yearly));
     final String label;
     if (isCurrent) {
       label = l10n.plansYourPlan;
     } else if (plan.isFree) {
       label = l10n.plansIncludedForAll;
     } else if (buyable) {
-      label = l10n.plansGetPlan(name);
+      label = '${l10n.plansGetPlan(name)} · $priceText';
     } else {
       label = l10n.plansComingSoon;
     }
-    final filled = buyable || (!plan.isFree && !isCurrent && plan.popular);
+    final String? note = buyable
+        ? l10n.plansStoreNote(_storeName)
+        : !_catalog.paidPlansEnabled
+            ? l10n.plansComingSoonBanner
+            : null;
 
-    return Pressable(
-      key: Key('plans_cta_${_side.name}_${plan.id}'),
-      onTap: buyable && _buying == null ? () => _buy(plan) : null,
-      child: AnimatedContainer(
-        duration: Motion.fast,
-        height: 50,
-        width: double.infinity,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: filled
-              ? (buyable ? AppColors.primary : AppColors.primary.withValues(alpha: 0.12))
-              : Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(14),
-          border: isCurrent ? Border.all(color: _green.withValues(alpha: 0.5)) : null,
-        ),
-        child: loading
-            ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white),
-              )
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (!buyable && !plan.isFree && !isCurrent) ...[
-                    Icon(Icons.schedule_rounded, size: 16, color: filled ? AppColors.primary : Colors.grey.shade600),
-                    const SizedBox(width: 6),
-                  ],
-                  if (isCurrent) ...[
-                    const Icon(Icons.check_rounded, size: 18, color: Color(0xFF047857)),
-                    const SizedBox(width: 6),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: buyable
-                            ? Colors.white
-                            : isCurrent
-                                ? const Color(0xFF047857)
-                                : filled
-                                    ? AppColors.primary
-                                    : Colors.grey.shade700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+    return Container(
+      padding: EdgeInsets.fromLTRB(18, 12, 18, 12 + MediaQuery.of(context).padding.bottom),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 24, offset: const Offset(0, -6))],
       ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Pressable(
+            key: Key('plans_cta_${_side.name}_${plan.id}'),
+            onTap: buyable && _buying == null ? () => _buy(plan) : null,
+            child: AnimatedContainer(
+              duration: Motion.fast,
+              height: 56,
+              width: double.infinity,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: buyable ? AppColors.primary : (isCurrent ? _green.withValues(alpha: 0.12) : Lk.blush),
+                borderRadius: BorderRadius.circular(28),
+                boxShadow: buyable
+                    ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.3), blurRadius: 16, offset: const Offset(0, 8))]
+                    : null,
+              ),
+              child: loading
+                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
+                  : Row(mainAxisSize: MainAxisSize.min, children: [
+                      if (isCurrent) ...[
+                        const Icon(Icons.check_rounded, size: 19, color: Color(0xFF047857)),
+                        const SizedBox(width: 6),
+                      ] else if (!buyable && !plan.isFree) ...[
+                        const Icon(Icons.schedule_rounded, size: 17, color: AppColors.primary),
+                        const SizedBox(width: 6),
+                      ],
+                      Flexible(
+                        child: Text(label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: buyable ? Colors.white : (isCurrent ? const Color(0xFF047857) : AppColors.primary),
+                            )),
+                      ),
+                    ]),
+            ),
+          ),
+          if (note != null) ...[
+            const SizedBox(height: 8),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(buyable ? Icons.verified_user_rounded : Icons.schedule_rounded,
+                  size: 14, color: buyable ? const Color(0xFF22A060) : const Color(0xFFB7791F)),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(note,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey.shade600, height: 1.35)),
+              ),
+            ]),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Common questions, answered before anyone has to ask.
+  Widget _faq(AppLocalizations l10n) {
+    final items = [
+      (l10n.plansFaqCancelQ, l10n.plansFaqCancelA),
+      (l10n.plansFaqDowngradeQ, l10n.plansFaqDowngradeA),
+      (l10n.plansFaqFreeQ, l10n.plansFaqFreeA),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(padding: const EdgeInsets.only(left: 4, bottom: 10), child: Text(l10n.plansFaqTitle, style: Lk.title(18))),
+        Container(
+          decoration: Lk.card(radius: 24),
+          child: Column(children: [
+            for (final (i, q) in items.indexed) ...[
+              if (i > 0) const Divider(height: 1, thickness: 1, indent: 18, endIndent: 18, color: Color(0xFFF2ECEE)),
+              Theme(
+                data: Theme.of(context).copyWith(dividerColor: Colors.transparent, splashColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: const EdgeInsets.symmetric(horizontal: 18),
+                  childrenPadding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
+                  iconColor: AppColors.primary,
+                  collapsedIconColor: Lk.muted,
+                  title: Text(q.$1, style: GoogleFonts.poppins(fontSize: 13.5, fontWeight: FontWeight.w600, color: Lk.ink)),
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(q.$2, style: GoogleFonts.poppins(fontSize: 12.5, height: 1.5, color: Colors.grey.shade700)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ]),
+        ),
+      ],
     );
   }
 
@@ -832,11 +815,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
+      decoration: Lk.card(radius: 24),
       child: Column(
         children: [
           Text(

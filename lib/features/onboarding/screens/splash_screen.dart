@@ -100,7 +100,11 @@ class _SplashScreenState extends State<SplashScreen>
         ? const LoginScreen()
         : const OnboardingScreen();
 
-    if (hasSession) {
+    // Ask for a fresh sign-in once the session is older than the admin
+    // setting session_max_days (default 30).
+    if (hasSession && await api.sessionTooOld()) {
+      await api.clearSession();
+    } else if (hasSession) {
       try {
         await api.getUserProfile();
         nextScreen = const HomeScreen();

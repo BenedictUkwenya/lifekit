@@ -5422,4 +5422,62 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get exploreCityTbilisi => 'თბილისი';
+
+  @override
+  String checksProgress(Object done, Object total) {
+    return '$done / $total ნაბიჯი შესრულებულია';
+  }
+
+  @override
+  String get checksAllDone => 'სრულად ვერიფიცირებული ხართ';
+
+  @override
+  String checksNextStep(Object step) {
+    return 'შემდეგი: $step';
+  }
+
+  @override
+  String get checksContinue => 'გაგრძელება';
+
+  @override
+  String get checksNextBadge => 'შემდეგი';
+
+  @override
+  String get plansOutcomeHelper => 'მეტი ჯავშანი, ნაკლები საზრუნავი';
+
+  @override
+  String get plansOutcomeHelperSub =>
+      'მეტი განცხადება, გამორჩეული ადგილი და ხელსაწყოები, რომლებიც ნახვებს ჯავშნებად აქცევს.';
+
+  @override
+  String get plansOutcomeNewcomer => 'თბილისში უფრო სწრაფად მოეწყვეთ';
+
+  @override
+  String get plansOutcomeNewcomerSub =>
+      'Gracy დაგეგმავს თქვენს პირველ კვირებს, ხოლო თქვენ მიიღებთ შეუზღუდავ ჯგუფებს და ღონისძიებებზე ადრეულ წვდომას.';
+
+  @override
+  String get plansFaqTitle => 'კითხვები';
+
+  @override
+  String get plansFaqCancelQ => 'შემიძლია ნებისმიერ დროს გაუქმება?';
+
+  @override
+  String get plansFaqCancelA =>
+      'დიახ. გააუქმეთ App Store-ის ან Google Play-ის გამოწერებში და გეგმა დარჩება გადახდილი პერიოდის ბოლომდე.';
+
+  @override
+  String get plansFaqDowngradeQ =>
+      'რა მოუვა ჩემს განცხადებებს, თუ უფასოზე დავბრუნდები?';
+
+  @override
+  String get plansFaqDowngradeA =>
+      'არაფერი წაიშლება. უფასო ლიმიტის ზემოთ განცხადებები დაიმალება და დაბრუნდება, როგორც კი ხელახლა გააუმჯობესებთ, ან თავად აირჩევთ, რომელი დარჩეს აქტიური.';
+
+  @override
+  String get plansFaqFreeQ => 'რა რჩება უფასო ყველასთვის?';
+
+  @override
+  String get plansFaqFreeA =>
+      'ვერიფიკაცია, შეფასებები და სამართლიანი ფასის შემოწმება უფასოა ყველა გეგმაზე. დამხმარის დაჯავშნას ფასიანი გეგმა არასოდეს სჭირდება.';
 }

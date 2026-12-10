@@ -816,7 +816,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 else
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
+                  padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
                   // Light card: the burgundy hero above already carries the
                   // brand colour; two heavy blocks in a row felt crowded.
                   decoration: BoxDecoration(
@@ -852,9 +852,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         crossAxisCount: 4,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        mainAxisSpacing: 8,
+                        // No inherited padding: the page extends under the
+                        // floating nav bar, which left a big empty gap here.
+                        padding: EdgeInsets.zero,
+                        mainAxisSpacing: 10,
                         crossAxisSpacing: 4,
-                        childAspectRatio: 0.78,
+                        childAspectRatio: 0.95,
                         children: [
                           _buildToolItem(
                             Icons.dashboard_outlined,
@@ -1273,8 +1276,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         children: [
           Container(
-            width: 52,
-            height: 52,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               color: _tone(icon),
               shape: BoxShape.circle,
@@ -1286,7 +1289,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ],
             ),
-            child: Icon(icon, color: Colors.white, size: 24),
+            child: Icon(icon, color: Colors.white, size: 21),
           ),
           const SizedBox(height: 7),
           Text(
