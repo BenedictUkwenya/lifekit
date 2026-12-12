@@ -1486,13 +1486,15 @@ class ApiService {
 
   /// One page of the ranked feed. Only the first page is cached; [force]
   /// skips the cache (pull-to-refresh).
-  Future<List<dynamic>> getFeeds({int offset = 0, bool force = false}) async {
-    const key = 'feeds';
+  /// [tag] filters by post topic (skill_offer, tip, swap, looking_for, service).
+  Future<List<dynamic>> getFeeds({int offset = 0, bool force = false, String? tag}) async {
+    final key = tag == null ? 'feeds' : 'feeds_$tag';
     if (offset == 0 && !force) {
       final cached = AppCache.instance.get<List<dynamic>>(key);
       if (cached != null) return cached;
     }
-    final data = await _authenticatedGet('/feeds/posts?limit=$feedPageSize&offset=$offset');
+    final tagQuery = tag == null ? '' : '&tag=${Uri.encodeQueryComponent(tag)}';
+    final data = await _authenticatedGet('/feeds/posts?limit=$feedPageSize&offset=$offset$tagQuery');
     final result = data is List ? data : [];
     if (offset == 0) AppCache.instance.set(key, result, ttl: AppCache.ttlMedium);
     return result;

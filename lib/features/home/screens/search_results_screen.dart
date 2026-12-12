@@ -1,7 +1,9 @@
 import 'package:lifekit_frontend/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../../core/widgets/app_toast.dart';
+import '../../../core/utils/error_handler.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
-import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -114,11 +116,94 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     );
   }
 
+  /// Nothing found: let the person ask for it. Requests land in the admin
+  /// panel's requested categories, so the team knows what to bring in.
+  bool _requested = false;
+  bool _requesting = false;
+
+  Future<void> _requestService() async {
+    setState(() => _requesting = true);
+    try {
+      await _apiService.requestNewCategory(widget.query.trim(), 'Requested from search by a customer');
+      if (mounted) {
+        HapticFeedback.mediumImpact();
+        setState(() => _requested = true);
+      }
+    } catch (e) {
+      if (mounted) AppToast.error(context, appErrorMessage(context, e));
+    } finally {
+      if (mounted) setState(() => _requesting = false);
+    }
+  }
+
   Widget _buildEmptyState() {
-    return EmptyState(
-      icon: Icons.search_off_rounded,
-      anim: AppAnim.search,
-      title: AppLocalizations.of(context).noResults,
+    final l10n = AppLocalizations.of(context);
+    final q = widget.query.trim();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+      children: [
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 450),
+          transitionBuilder: (child, a) => FadeTransition(
+            opacity: a,
+            child: ScaleTransition(scale: Tween(begin: 0.92, end: 1.0).animate(a), child: child),
+          ),
+          child: _requested
+              ? Column(
+                  key: const ValueKey('done'),
+                  children: [
+                    const AppLottie(AppAnim.confetti, size: 170, repeat: false),
+                    Text(l10n.searchRequestDoneTitle,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 8),
+                    Text(l10n.searchRequestDoneBody(q),
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(fontSize: 13.5, height: 1.5, color: Colors.grey.shade600)),
+                  ],
+                )
+              : Column(
+                  key: const ValueKey('ask'),
+                  children: [
+                    const AppLottie(AppAnim.search, size: 170),
+                    Text(l10n.searchRequestTitle(q),
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w700, height: 1.3)),
+                    const SizedBox(height: 8),
+                    Text(l10n.searchRequestBody,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(fontSize: 13.5, height: 1.5, color: Colors.grey.shade600)),
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 56,
+                      child: ElevatedButton.icon(
+                        key: const Key('search_request_service'),
+                        onPressed: _requesting || q.isEmpty ? null : _requestService,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                        ),
+                        icon: _requesting
+                            ? const SizedBox(
+                                width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white))
+                            : const Icon(Icons.add_circle_outline_rounded),
+                        label: Text(l10n.searchRequestButton(q),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(l10n.searchRequestHint,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey.shade500)),
+                  ],
+                ),
+        ),
+      ],
     );
   }
 

@@ -52,6 +52,7 @@ import '../../services/screens/skill_swap_screens.dart'
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
+import '../../profile/screens/provider_profile_screen.dart';
 import '../../../core/utils/category_icons.dart';
 import '../../../core/widgets/service_cover.dart';
 
@@ -1094,6 +1095,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         _buildPopularServices().fadeSlideIn(index: 10),
                         const SizedBox(height: 28),
 
+                        // Popular Providers: people, not listings
+                        if (_popularProviders.isNotEmpty) ...[
+                          _buildPopularProviders().fadeSlideIn(index: 10),
+                          const SizedBox(height: 28),
+                        ],
+
                         // Recent Searches
                         if (recentSearches.isNotEmpty) ...[
                           _buildRecentSearchesHeader().fadeSlideIn(index: 11),
@@ -1406,6 +1413,17 @@ class _HomeScreenState extends State<HomeScreen> {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const PlacesListScreen()),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Always reachable, even before joining a group (the Communities
+          // section below only shows once someone is in one).
+          _buildQuickChip(
+            icon: Icons.groups_outlined,
+            label: l10n.communities,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const CommunitiesScreen()),
             ),
           ),
         ],
@@ -2141,21 +2159,31 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(AppLocalizations.of(context)!.popularProviders, () {
+        _buildSectionHeader(AppLocalizations.of(context)!.popularServices, () {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const ServicesListScreen()),
           );
         }),
         const SizedBox(height: 12),
+        // Slides on its own every few seconds so Home feels alive; swiping
+        // still works and pauses it.
         SizedBox(
           height: 220,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
+          child: CarouselSlider.builder(
             itemCount: popularServices.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 14),
-            itemBuilder: (_, i) {
+            options: CarouselOptions(
+              height: 220,
+              viewportFraction: 199 / (MediaQuery.of(context).size.width - 40),
+              padEnds: false,
+              enableInfiniteScroll: popularServices.length > 2,
+              autoPlay: popularServices.length > 2,
+              autoPlayInterval: const Duration(seconds: 4),
+              autoPlayAnimationDuration: const Duration(milliseconds: 700),
+              autoPlayCurve: Curves.easeInOutCubic,
+              pauseAutoPlayOnTouch: true,
+            ),
+            itemBuilder: (_, i, __) {
               final service = popularServices[i];
               final provider = service['profiles'] ?? {};
               final providerName = provider['full_name'] ?? 'Unknown';
@@ -2233,6 +2261,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   opacity: isOwn ? 0.75 : 1.0,
                   child: Container(
                     width: 185,
+                    // Gap between carousel pages (each page is 199 wide).
+                    margin: const EdgeInsets.only(right: 14),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
@@ -2350,6 +2380,174 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ── Recent Searches ───────────────────────
+  /// Providers behind the popular services: one entry per person, with up to
+  /// three of their service photos for a collage, best rated first.
+  List<Map<String, dynamic>> get _popularProviders {
+    final byId = <String, Map<String, dynamic>>{};
+    for (final s in popularServices) {
+      final id = '${s['provider_id'] ?? ''}';
+      if (id.isEmpty || id == '${userProfile?['id']}') continue;
+      final p = (s['profiles'] is Map) ? s['profiles'] as Map : const {};
+      final e = byId.putIfAbsent(id, () => {
+            'id': id,
+            'name': '${p['full_name'] ?? ''}'.trim(),
+            'pic': p['profile_picture_url']?.toString(),
+            'nationality': p['nationality'],
+            'covers': <Map<String, String?>>[],
+            'count': 0,
+            'rating': 0.0,
+          });
+      e['count'] = (e['count'] as int) + 1;
+      final r = double.tryParse('${s['average_rating'] ?? 0}') ?? 0;
+      if (r > (e['rating'] as double)) e['rating'] = r;
+      final covers = e['covers'] as List<Map<String, String?>>;
+      if (covers.length < 3) {
+        covers.add({'url': _getSafeImage(s, fallback: ''), 'category': ServiceCover.categoryOf(s)});
+      }
+    }
+    final list = byId.values.where((e) => (e['name'] as String).isNotEmpty).toList()
+      ..sort((a, b) {
+        final r = (b['rating'] as double).compareTo(a['rating'] as double);
+        return r != 0 ? r : (b['count'] as int).compareTo(a['count'] as int);
+      });
+    return list.take(10).toList();
+  }
+
+  Widget _buildPopularProviders() {
+    final providers = _popularProviders;
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionHeader(l10n.popularProviders, null),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 206,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            clipBehavior: Clip.none,
+            itemCount: providers.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 14),
+            itemBuilder: (_, i) => _providerCard(providers[i]).cascadeIn(i),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _providerCard(Map<String, dynamic> p) {
+    final covers = p['covers'] as List<Map<String, String?>>;
+    final name = p['name'] as String;
+    final pic = p['pic'] as String?;
+    final rating = p['rating'] as double;
+    final count = p['count'] as int;
+    final l10n = AppLocalizations.of(context)!;
+    final initials = name.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2).map((w) => w[0].toUpperCase()).join();
+
+    Widget cover(int i, {double? h}) => i < covers.length
+        ? ServiceCover(imageUrl: covers[i]['url'], categoryName: covers[i]['category'], height: h)
+        : Container(color: const Color(0xFFF6E6EA));
+
+    return Pressable(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ProviderProfileScreen(providerId: p['id'] as String, providerName: name, providerPic: pic),
+        ),
+      ),
+      child: Container(
+        width: 168,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 12, offset: const Offset(0, 4))],
+        ),
+        child: Column(
+          children: [
+            // Collage of their services, avatar overlapping the bottom edge.
+            SizedBox(
+              height: 96,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+                      child: covers.length <= 1
+                          ? cover(0, h: 96)
+                          : Row(children: [
+                              Expanded(child: cover(0, h: 96)),
+                              const SizedBox(width: 2),
+                              Expanded(
+                                child: Column(children: [
+                                  Expanded(child: SizedBox.expand(child: cover(1))),
+                                  const SizedBox(height: 2),
+                                  Expanded(child: SizedBox.expand(child: cover(2))),
+                                ]),
+                              ),
+                            ]),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: -26,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                        child: CircleAvatar(
+                          radius: 25,
+                          backgroundColor: CategoryIcons.circle(name),
+                          backgroundImage: pic != null && pic.startsWith('http') ? CachedNetworkImageProvider(pic) : null,
+                          child: pic != null && pic.startsWith('http')
+                              ? null
+                              : Text(initials, style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w700)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 32),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Text(name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(fontSize: 13.5, fontWeight: FontWeight.w700)),
+                  ),
+                  const SizedBox(width: 4),
+                  NationalityFlag(p['nationality'] as String?, size: 12),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.star_rounded, size: 15, color: Colors.amber),
+                const SizedBox(width: 3),
+                Text(
+                  rating > 0 ? rating.toStringAsFixed(1) : l10n.swapRatingNew,
+                  style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w600),
+                ),
+                Text('  ·  ${l10n.homeProviderServices(count)}',
+                    style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey.shade600)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildRecentSearchesHeader() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

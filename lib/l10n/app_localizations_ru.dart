@@ -5529,4 +5529,66 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get plansFaqFreeA =>
       'Проверка, отзывы и контроль справедливых цен бесплатны на любом плане. Для заказа исполнителя платный план не нужен.';
+
+  @override
+  String get popularServices => 'Популярные услуги';
+
+  @override
+  String homeProviderServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count услуги',
+      many: '$count услуг',
+      few: '$count услуги',
+      one: '1 услуга',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchRequestTitle(Object query) {
+    return 'Не нашли «$query»?';
+  }
+
+  @override
+  String get searchRequestBody =>
+      'Расскажите нам, и мы найдём проверенных исполнителей в Тбилиси.';
+
+  @override
+  String searchRequestButton(Object query) {
+    return 'Запросить «$query»';
+  }
+
+  @override
+  String get searchRequestHint => 'Бесплатно, в одно касание.';
+
+  @override
+  String get searchRequestDoneTitle => 'Запрос отправлен!';
+
+  @override
+  String searchRequestDoneBody(Object query) {
+    return 'Спасибо! Постараемся добавить «$query» в LifeKit и сообщим вам.';
+  }
+
+  @override
+  String get plansVerifyFirstTitle => 'Сначала подтвердите аккаунт';
+
+  @override
+  String get plansVerifyFirstHelper =>
+      'Тарифы для исполнителей — только для проверенных. Подтвердите личность (около 2 минут), затем выберите тариф.';
+
+  @override
+  String get plansVerifyFirstNewcomer =>
+      'Перед покупкой тарифа завершите проверку аккаунта (почта и возраст). Это займёт минуту.';
+
+  @override
+  String get plansVerifyFirstCta => 'Перейти к проверке';
+
+  @override
+  String get editAvailabilityTitle => 'Расписание на неделю';
+
+  @override
+  String get editAvailabilityEmpty =>
+      'Клиенты могут бронировать только время, когда вы свободны. Включите дни ниже, укажите часы и сохраните.';
 }

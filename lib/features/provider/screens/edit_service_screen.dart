@@ -161,9 +161,14 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
               orElse: () => {},
             );
             if (localDay.isNotEmpty) {
-              localDay['active'] = dbDay['is_active'];
-              localDay['start'] = dbDay['start_time'];
-              localDay['end'] = dbDay['end_time'];
+              // The database stores "09:00:00"; the picker and rows use "09:00".
+              String hm(dynamic t, String fallback) {
+                final s = '${t ?? ''}';
+                return RegExp(r'^\d{1,2}:\d{2}').hasMatch(s) ? s.substring(0, s.indexOf(':') + 3).padLeft(5, '0') : fallback;
+              }
+              localDay['active'] = dbDay['is_active'] == true;
+              localDay['start'] = hm(dbDay['start_time'], localDay['start']);
+              localDay['end'] = hm(dbDay['end_time'], localDay['end']);
             }
           }
         }
@@ -926,7 +931,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                 _buildCard(
                   children: [
                     _buildSectionHeader(
-                      'Weekly Availability',
+                      AppLocalizations.of(context).editAvailabilityTitle,
                       Icons.calendar_month_outlined,
                     ),
                     const SizedBox(height: 4),
@@ -1855,12 +1860,34 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
   // AVAILABILITY
   // ─────────────────────────────────────────
   Widget _buildAvailabilitySection() {
+    final noDays = !_weeklySchedule.any((d) => d['active'] == true);
     return Column(
-      children: _weeklySchedule
-          .asMap()
-          .entries
-          .map((e) => _buildDayRow(e.key))
-          .toList(),
+      children: [
+        // Nobody can book a listing with no available days: say so plainly.
+        if (noDays)
+          Container(
+            margin: const EdgeInsets.only(top: 6, bottom: 6),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF7E6),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.info_outline_rounded, size: 18, color: Color(0xFFB7791F)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context).editAvailabilityEmpty,
+                    style: GoogleFonts.poppins(fontSize: 12.5, height: 1.45, color: const Color(0xFF7A5200)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ..._weeklySchedule.asMap().entries.map((e) => _buildDayRow(e.key)),
+      ],
     );
   }
 

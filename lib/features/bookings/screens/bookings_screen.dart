@@ -55,6 +55,12 @@ class _BookingsScreenState extends State<BookingsScreen>
   bool _autoTabDone = false;
   bool isLoading = true;
 
+  /// Provider side of the account: offers a service, or has received a
+  /// request or swap. Client-only accounts just see "My bookings".
+  bool _isProviderAccount = false;
+  bool get _showProviderTabs =>
+      _isProviderAccount || widget.initialTab > 0 || providerRequests.isNotEmpty || _swaps.isNotEmpty;
+
   @override
   void initState() {
     super.initState();
@@ -97,6 +103,11 @@ class _BookingsScreenState extends State<BookingsScreen>
   }
 
   Future<void> _fetchData() async {
+    // Non-blocking: whether to show the provider tabs.
+    _apiService.getUserProfile().then((p) {
+      final provider = p['profile']?['is_service_provider'] == true;
+      if (mounted && provider != _isProviderAccount) setState(() => _isProviderAccount = provider);
+    }).catchError((_) {});
     try {
       final results = await Future.wait([
         _apiService.getClientBookings(),
@@ -271,7 +282,7 @@ class _BookingsScreenState extends State<BookingsScreen>
             fontWeight: FontWeight.bold,
           ),
         ),
-        bottom: PreferredSize(
+        bottom: !_showProviderTabs ? null : PreferredSize(
           preferredSize: const Size.fromHeight(58),
           child: Container(
             height: 46,
@@ -313,6 +324,8 @@ class _BookingsScreenState extends State<BookingsScreen>
       ),
       body: isLoading
           ? const SkeletonList()
+          : !_showProviderTabs
+          ? _buildClientView()
           : TabBarView(
               controller: _tabController,
               children: [

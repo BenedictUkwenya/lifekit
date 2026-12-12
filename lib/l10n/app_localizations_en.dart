@@ -5496,4 +5496,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get plansFaqFreeA =>
       'Verification, reviews and fair price checks are free on every plan. Booking a Helper never needs a paid plan.';
+
+  @override
+  String get popularServices => 'Popular Services';
+
+  @override
+  String homeProviderServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '1 service',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchRequestTitle(Object query) {
+    return 'Can\'t find \"$query\"?';
+  }
+
+  @override
+  String get searchRequestBody =>
+      'Tell us and we\'ll look for trusted Helpers who offer it in Tbilisi.';
+
+  @override
+  String searchRequestButton(Object query) {
+    return 'Request \"$query\"';
+  }
+
+  @override
+  String get searchRequestHint => 'Free, and it takes one tap.';
+
+  @override
+  String get searchRequestDoneTitle => 'Request sent!';
+
+  @override
+  String searchRequestDoneBody(Object query) {
+    return 'Thanks! We\'ll work on bringing \"$query\" to LifeKit and let you know when it\'s here.';
+  }
+
+  @override
+  String get plansVerifyFirstTitle => 'Verify your account first';
+
+  @override
+  String get plansVerifyFirstHelper =>
+      'Helper plans are for verified Helpers. Verify your identity (about 2 minutes), then come back to choose your plan.';
+
+  @override
+  String get plansVerifyFirstNewcomer =>
+      'Finish your account checks (email and age) before buying a plan. It only takes a moment.';
+
+  @override
+  String get plansVerifyFirstCta => 'Go to verification';
+
+  @override
+  String get editAvailabilityTitle => 'Weekly availability';
+
+  @override
+  String get editAvailabilityEmpty =>
+      'Customers can only book the times you\'re available. Switch on your days below and set the hours, then save.';
 }

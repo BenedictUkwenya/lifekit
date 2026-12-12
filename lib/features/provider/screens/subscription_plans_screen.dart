@@ -18,6 +18,7 @@ import '../../../core/widgets/lk_ui.dart';
 import '../../../core/utils/category_icons.dart' show LineGlyph;
 import '../../../l10n/app_localizations.dart';
 import '../models/plan_catalog.dart';
+import '../../profile/screens/verification_center_screen.dart';
 
 /// Which side of LifeKit a plan belongs to.
 enum PlanSide { newcomer, helper }
@@ -172,10 +173,78 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
 
   // ── Buying (only once paid plans are on) ───────────────────────────────
 
+  /// Paid plans need a verified account first: the customer checks for
+  /// LifeKit Plus, a verified identity for Helper plans (a Helper plan is
+  /// no use until the person can be booked).
+  Future<bool> _verifiedFor(PlanSide side) async {
+    try {
+      final c = await _api.getAccountChecks();
+      final steps = (c['steps'] as Map?) ?? const {};
+      final ok = side == PlanSide.helper ? steps['identity'] == true : c['customer_ready'] == true;
+      if (ok || !mounted) return ok;
+    } catch (_) {
+      return true; // can't check right now: don't block on our own error
+    }
+    final l10n = AppLocalizations.of(context);
+    final go = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        margin: const EdgeInsets.all(12),
+        padding: const EdgeInsets.fromLTRB(22, 24, 22, 18),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
+        child: SafeArea(
+          top: false,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: const BoxDecoration(color: Lk.blush, shape: BoxShape.circle),
+              child: const Icon(Icons.verified_user_rounded, color: AppColors.primary, size: 32),
+            ),
+            const SizedBox(height: 14),
+            Text(l10n.plansVerifyFirstTitle,
+                textAlign: TextAlign.center, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Text(side == PlanSide.helper ? l10n.plansVerifyFirstHelper : l10n.plansVerifyFirstNewcomer,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(fontSize: 13, height: 1.5, color: Colors.grey.shade600)),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              height: 54,
+              child: ElevatedButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)),
+                ),
+                child: Text(l10n.plansVerifyFirstCta,
+                    style: GoogleFonts.poppins(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 15)),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel,
+                  style: GoogleFonts.poppins(color: Colors.grey.shade700)),
+            ),
+          ]),
+        ),
+      ),
+    );
+    if (go == true && mounted) {
+      await VerificationCenterScreen.open(context, provider: side == PlanSide.helper);
+    }
+    return false;
+  }
+
   Future<void> _buy(PlanOption plan) async {
     final id = _productId(plan);
     if (id == null) return;
     HapticFeedback.selectionClick();
+    if (!await _verifiedFor(_side)) return;
+    if (!mounted) return;
     setState(() => _buying = plan.id);
     final opened = await _store.buy(id);
     if (!opened && mounted) setState(() => _buying = null);

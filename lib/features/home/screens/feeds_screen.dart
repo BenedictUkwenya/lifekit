@@ -111,9 +111,34 @@ class _FeedsScreenState extends State<FeedsScreen>
     super.dispose();
   }
 
+  /// Topic chip in use (null = everything / Trending).
+  String? _topic;
+  bool _topicLoading = false;
+
+  Future<void> _selectTopic(String? topic) async {
+    if (topic == _topic) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _topic = topic;
+      _topicLoading = true;
+    });
+    try {
+      final page = await _apiService.getFeeds(tag: topic);
+      if (!mounted || _topic != topic) return;
+      setState(() {
+        posts = page;
+        _hasMorePosts = page.length >= ApiService.feedPageSize;
+      });
+    } catch (e) {
+      if (mounted) AppToast.error(context, appErrorMessage(context, e));
+    } finally {
+      if (mounted && _topic == topic) setState(() => _topicLoading = false);
+    }
+  }
+
   Future<void> _fetchData({bool force = false}) async {
     try {
-      final postsData = await _apiService.getFeeds(force: force);
+      final postsData = await _apiService.getFeeds(force: force, tag: _topic);
       final eventsData = await _apiService.getEvents();
       final counts = await _apiService.getUnreadCounts();
 
@@ -293,7 +318,7 @@ class _FeedsScreenState extends State<FeedsScreen>
     if (_loadingMorePosts || !_hasMorePosts) return;
     _loadingMorePosts = true;
     try {
-      final page = await _apiService.getFeeds(offset: posts.length);
+      final page = await _apiService.getFeeds(offset: posts.length, tag: _topic);
       if (!mounted) return;
       final known = posts.map((p) => p['id']).toSet();
       setState(() {
@@ -473,58 +498,82 @@ class _FeedsScreenState extends State<FeedsScreen>
     );
   }
 
+  /// Topic chips: tap to see only that kind of post; "Trending" shows all.
   Widget _buildTrendingStrip() {
     final l10n = AppLocalizations.of(context);
-    final trending = [
-      (_TagChip.glyphs['trending']!, l10n.feedsTrending, AppColors.primary),
-      (_TagChip.glyphs['skill_offer']!, l10n.feedsTrendingSkillOffer, _TagChip.colors['skill_offer']!),
-      (_TagChip.glyphs['tip']!, l10n.feedsTrendingTips, _TagChip.colors['tip']!),
-      (_TagChip.glyphs['swap']!, l10n.feedsTrendingSwap, _TagChip.colors['swap']!),
-      (_TagChip.glyphs['looking_for']!, l10n.feedsTrendingLookingFor, _TagChip.colors['looking_for']!),
-      (_TagChip.glyphs['service']!, l10n.feedsTrendingServices, _TagChip.colors['service']!),
+    final topics = <(String?, String, String, Color)>[
+      (null, _TagChip.glyphs['trending']!, l10n.feedsTrending, AppColors.primary),
+      ('skill_offer', _TagChip.glyphs['skill_offer']!, l10n.feedsTrendingSkillOffer, _TagChip.colors['skill_offer']!),
+      ('tip', _TagChip.glyphs['tip']!, l10n.feedsTrendingTips, _TagChip.colors['tip']!),
+      ('swap', _TagChip.glyphs['swap']!, l10n.feedsTrendingSwap, _TagChip.colors['swap']!),
+      ('looking_for', _TagChip.glyphs['looking_for']!, l10n.feedsTrendingLookingFor, _TagChip.colors['looking_for']!),
+      ('service', _TagChip.glyphs['service']!, l10n.feedsTrendingServices, _TagChip.colors['service']!),
     ];
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        child: Row(
-          children: [
-            for (final (i, t) in trending.indexed)
-              Container(
-                margin: const EdgeInsets.only(right: 8),
-                height: 40,
-                padding: const EdgeInsets.only(left: 5, right: 14),
-                decoration: BoxDecoration(
-                  color: i == 0 ? Lk.blush : Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: Lk.shadow(0.7),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(color: t.$3, shape: BoxShape.circle),
-                      alignment: Alignment.center,
-                      child: LineGlyph(t.$1, size: 15, stroke: 2),
-                    ),
-                    const SizedBox(width: 7),
-                    Text(
-                      t.$2,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: i == 0 ? AppColors.primary : Lk.ink,
+      child: Column(
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            child: Row(
+              children: [
+                for (final t in topics)
+                  Pressable(
+                    key: Key('feed_topic_${t.$1 ?? 'all'}'),
+                    onTap: () => _selectTopic(t.$1),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      margin: const EdgeInsets.only(right: 8),
+                      height: 40,
+                      padding: const EdgeInsets.only(left: 5, right: 14),
+                      decoration: BoxDecoration(
+                        color: _topic == t.$1 ? AppColors.primary : Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: _topic == t.$1
+                            ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.28), blurRadius: 12, offset: const Offset(0, 5))]
+                            : Lk.shadow(0.7),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              color: _topic == t.$1 ? Colors.white.withValues(alpha: 0.22) : t.$4,
+                              shape: BoxShape.circle,
+                            ),
+                            alignment: Alignment.center,
+                            child: LineGlyph(t.$2, size: 15, stroke: 2),
+                          ),
+                          const SizedBox(width: 7),
+                          Text(
+                            t.$3,
+                            style: GoogleFonts.poppins(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: _topic == t.$1 ? Colors.white : Lk.ink,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
-          ],
-        ),
+                  ),
+              ],
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            child: _topicLoading
+                ? const Padding(
+                    padding: EdgeInsets.only(top: 12),
+                    child: LinearProgressIndicator(minHeight: 3, color: AppColors.primary, backgroundColor: Lk.blush),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
       ),
     );
   }

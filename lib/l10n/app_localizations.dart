@@ -10089,6 +10089,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verification, reviews and fair price checks are free on every plan. Booking a Helper never needs a paid plan.'**
   String get plansFaqFreeA;
+
+  /// No description provided for @popularServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Services'**
+  String get popularServices;
+
+  /// No description provided for @homeProviderServices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 service} other{{count} services}}'**
+  String homeProviderServices(int count);
+
+  /// No description provided for @searchRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find \"{query}\"?'**
+  String searchRequestTitle(Object query);
+
+  /// No description provided for @searchRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us and we\'ll look for trusted Helpers who offer it in Tbilisi.'**
+  String get searchRequestBody;
+
+  /// No description provided for @searchRequestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Request \"{query}\"'**
+  String searchRequestButton(Object query);
+
+  /// No description provided for @searchRequestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, and it takes one tap.'**
+  String get searchRequestHint;
+
+  /// No description provided for @searchRequestDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent!'**
+  String get searchRequestDoneTitle;
+
+  /// No description provided for @searchRequestDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! We\'ll work on bringing \"{query}\" to LifeKit and let you know when it\'s here.'**
+  String searchRequestDoneBody(Object query);
+
+  /// No description provided for @plansVerifyFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your account first'**
+  String get plansVerifyFirstTitle;
+
+  /// No description provided for @plansVerifyFirstHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Helper plans are for verified Helpers. Verify your identity (about 2 minutes), then come back to choose your plan.'**
+  String get plansVerifyFirstHelper;
+
+  /// No description provided for @plansVerifyFirstNewcomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your account checks (email and age) before buying a plan. It only takes a moment.'**
+  String get plansVerifyFirstNewcomer;
+
+  /// No description provided for @plansVerifyFirstCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to verification'**
+  String get plansVerifyFirstCta;
+
+  /// No description provided for @editAvailabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly availability'**
+  String get editAvailabilityTitle;
+
+  /// No description provided for @editAvailabilityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can only book the times you\'re available. Switch on your days below and set the hours, then save.'**
+  String get editAvailabilityEmpty;
 }
 
 class _AppLocalizationsDelegate

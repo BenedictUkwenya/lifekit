@@ -5480,4 +5480,64 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get plansFaqFreeA =>
       'ვერიფიკაცია, შეფასებები და სამართლიანი ფასის შემოწმება უფასოა ყველა გეგმაზე. დამხმარის დაჯავშნას ფასიანი გეგმა არასოდეს სჭირდება.';
+
+  @override
+  String get popularServices => 'პოპულარული სერვისები';
+
+  @override
+  String homeProviderServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count სერვისი',
+      one: '1 სერვისი',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchRequestTitle(Object query) {
+    return 'ვერ პოულობთ „$query“-ს?';
+  }
+
+  @override
+  String get searchRequestBody =>
+      'გვითხარით და მოვძებნით სანდო დამხმარეებს, ვინც ამას თბილისში სთავაზობს.';
+
+  @override
+  String searchRequestButton(Object query) {
+    return 'მოითხოვეთ „$query“';
+  }
+
+  @override
+  String get searchRequestHint => 'უფასოა და ერთი შეხებაა საჭირო.';
+
+  @override
+  String get searchRequestDoneTitle => 'მოთხოვნა გაიგზავნა!';
+
+  @override
+  String searchRequestDoneBody(Object query) {
+    return 'გმადლობთ! ვეცდებით „$query“ LifeKit-ზე დავამატოთ და შეგატყობინებთ.';
+  }
+
+  @override
+  String get plansVerifyFirstTitle => 'ჯერ ანგარიში დაადასტურეთ';
+
+  @override
+  String get plansVerifyFirstHelper =>
+      'დამხმარის გეგმები ვერიფიცირებული დამხმარეებისთვისაა. დაადასტურეთ პირადობა (დაახლოებით 2 წუთი) და შემდეგ აირჩიეთ გეგმა.';
+
+  @override
+  String get plansVerifyFirstNewcomer =>
+      'გეგმის ყიდვამდე დაასრულეთ ანგარიშის შემოწმება (ელფოსტა და ასაკი). ერთ წუთს წაიღებს.';
+
+  @override
+  String get plansVerifyFirstCta => 'ვერიფიკაციაზე გადასვლა';
+
+  @override
+  String get editAvailabilityTitle => 'კვირის განრიგი';
+
+  @override
+  String get editAvailabilityEmpty =>
+      'მომხმარებლებს მხოლოდ თქვენს თავისუფალ დროს შეუძლიათ დაჯავშნა. ქვემოთ ჩართეთ დღეები, მიუთითეთ საათები და შეინახეთ.';
 }

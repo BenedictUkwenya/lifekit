@@ -102,6 +102,8 @@ class _VerificationCenterScreenState extends State<VerificationCenterScreen> {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (_) => const _PhoneSheet(),
     );
+    // The sheet's field had focus: close the keyboard however it was closed.
+    FocusManager.instance.primaryFocus?.unfocus();
     if (c != null && mounted) {
       setState(() => _c = c);
       AppToast.success(context, AppLocalizations.of(context).checksPhoneDone);
@@ -145,8 +147,10 @@ class _VerificationCenterScreenState extends State<VerificationCenterScreen> {
 
     final everyone = <_Step>[
       _Step(Icons.mark_email_read_outlined, l10n.checksEmail, l10n.checksEmailSub, _done('email'), null),
-      _Step(Icons.sms_outlined, l10n.checksPhone,
-          _done('phone') ? '${_c?['verified_phone'] ?? ''}' : l10n.checksPhoneSub, _done('phone'), _phone),
+      // Only while an admin requires phone codes (needs the SMS provider live).
+      if (req['phone'] != false || _done('phone'))
+        _Step(Icons.sms_outlined, l10n.checksPhone,
+            _done('phone') ? '${_c?['verified_phone'] ?? ''}' : l10n.checksPhoneSub, _done('phone'), _phone),
       _Step(Icons.cake_outlined, l10n.checksAdultTitle, l10n.checksAdultSub, _done('adult'), _confirmAge),
     ];
     final provider = <_Step>[
@@ -476,6 +480,8 @@ class _PhoneSheetState extends State<_PhoneSheet> {
 
   @override
   void dispose() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
     _phone.dispose();
     _code.dispose();
     super.dispose();

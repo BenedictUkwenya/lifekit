@@ -11,6 +11,9 @@ import '../../../core/utils/store_rules.dart';
 import 'select_main_category_screen.dart';
 import 'my_services_list_screen.dart';
 import '../../bookings/screens/bookings_screen.dart';
+import '../../profile/screens/provider_statement_screen.dart';
+import '../../../core/widgets/lk_ui.dart';
+import '../../../core/widgets/motion.dart';
 
 class ProviderDashboardScreen extends StatefulWidget {
   const ProviderDashboardScreen({super.key});
@@ -117,7 +120,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF1F4F9),
+      backgroundColor: const Color(0xFFF7F3F4),
       body: isLoading
           ? const Center(
               child: CircularProgressIndicator(color: Color(0xFF89273B)),
@@ -485,7 +488,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
       _QuickAction(
         icon: Icons.add_circle_outline_rounded,
         label: AppLocalizations.of(context).dashAddService,
-        color: const Color(0xFF89273B),
+        color: const Color(0xFF8DC7A0),
         bgColor: const Color(0xFFFDF0F2),
         onTap: () => Navigator.push(
           context,
@@ -495,7 +498,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
       _QuickAction(
         icon: Icons.handyman_outlined,
         label: AppLocalizations.of(context).dashMyServices,
-        color: Colors.blue.shade600,
+        color: const Color(0xFFF4A086),
         bgColor: Colors.blue.shade50,
         onTap: () => Navigator.push(
           context,
@@ -505,7 +508,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
       _QuickAction(
         icon: Icons.calendar_today_rounded,
         label: AppLocalizations.of(context).dashBookings,
-        color: Colors.purple.shade600,
+        color: const Color(0xFF8FB1E6),
         bgColor: Colors.purple.shade50,
         onTap: () => Navigator.push(
           context,
@@ -515,67 +518,61 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
           ),
         ),
       ),
+      _QuickAction(
+        icon: Icons.receipt_long_outlined,
+        label: AppLocalizations.of(context).pcStatementTitle,
+        color: const Color(0xFFEFBE63),
+        bgColor: const Color(0xFFFFF7E6),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ProviderStatementScreen()),
+        ),
+      ),
     ];
 
-    return Row(
-      children: actions
-          .map(
-            (a) => Expanded(
-              child: GestureDetector(
+    // Home-style bubbles in one white card; every tile presses down and
+    // gives haptic feedback, and labels wrap instead of squeezing.
+    return Container(
+      padding: const EdgeInsets.fromLTRB(8, 16, 8, 12),
+      decoration: Lk.card(radius: 24),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final a in actions)
+            Expanded(
+              child: Pressable(
                 onTap: a.onTap,
-                child: Container(
-                  margin: EdgeInsets.only(right: a == actions.last ? 0 : 10),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 16,
-                    horizontal: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: a.color,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(color: a.color.withValues(alpha: 0.32), blurRadius: 10, offset: const Offset(0, 4)),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: a.bgColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(a.icon, color: a.color, size: 22),
+                      child: Icon(a.icon, color: Colors.white, size: 23),
+                    ),
+                    const SizedBox(height: 8),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Text(
+                        a.label,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: Lk.ink, height: 1.25),
                       ),
-                      const SizedBox(height: 8),
-                      // Two-line slot so one-line labels don't make a shorter tile.
-                      SizedBox(
-                        height: 28,
-                        child: Center(
-                          child: Text(
-                            a.label,
-                            maxLines: 2,
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
-                              height: 1.3,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          )
-          .toList(),
+        ],
+      ),
     );
   }
 
