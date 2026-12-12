@@ -10173,6 +10173,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customers can only book the times you\'re available. Switch on your days below and set the hours, then save.'**
   String get editAvailabilityEmpty;
+
+  /// No description provided for @homeGreetMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String homeGreetMorning(Object name);
+
+  /// No description provided for @homeGreetAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String homeGreetAfternoon(Object name);
+
+  /// No description provided for @homeGreetEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String homeGreetEvening(Object name);
+
+  /// No description provided for @heroEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get heroEvent;
+
+  /// No description provided for @heroService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get heroService;
+
+  /// No description provided for @heroSeeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'See event'**
+  String get heroSeeEvent;
+
+  /// No description provided for @heroBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get heroBook;
+
+  /// No description provided for @heroFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {price}'**
+  String heroFrom(Object price);
+
+  /// No description provided for @storyViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get storyViewProfile;
+
+  /// No description provided for @storyViewEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'View event'**
+  String get storyViewEvent;
+
+  /// No description provided for @actBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone booked {category} in {area}'**
+  String actBooking(Object category, Object area);
+
+  /// No description provided for @actBookingNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone just booked {category}'**
+  String actBookingNoArea(Object category);
+
+  /// No description provided for @actBookingAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone just booked a Helper'**
+  String get actBookingAny;
+
+  /// No description provided for @actHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'A new Helper joined LifeKit'**
+  String get actHelper;
+
+  /// No description provided for @actEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New event: {title}'**
+  String actEvent(Object title);
+
+  /// No description provided for @actEventAny.
+  ///
+  /// In en, this message translates to:
+  /// **'A new event was added'**
+  String get actEventAny;
+
+  /// No description provided for @actPost.
+  ///
+  /// In en, this message translates to:
+  /// **'New post in the community'**
+  String get actPost;
+
+  /// No description provided for @nextBookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next booking'**
+  String get nextBookingTitle;
+
+  /// No description provided for @nextBookingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get nextBookingNow;
+
+  /// No description provided for @nextBookingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'in {time}'**
+  String nextBookingIn(Object time);
+
+  /// No description provided for @nextBookingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String nextBookingToday(Object time);
+
+  /// No description provided for @nextBookingTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow, {time}'**
+  String nextBookingTomorrow(Object time);
+
+  /// No description provided for @durHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @durMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

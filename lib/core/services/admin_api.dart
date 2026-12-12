@@ -54,6 +54,70 @@ extension AdminApi on ApiService {
         'reason': ?reason,
       });
 
+  // ── Listing approval (new listings and edits to live ones) ──────────────
+  /// [status]: pending (new + edits), rejected or hidden.
+  Future<List<dynamic>> adminListings({String status = 'pending'}) async =>
+      _asList(await _authenticatedGet('/admin/listings?status=$status'));
+
+  /// [decision] is `approve` or `reject` (reject needs a reason).
+  Future<void> adminListingDecision(String id, String decision, {String? reason}) =>
+      _authenticatedPost('/admin/listings/$id/decision', {'decision': decision, 'reason': ?reason});
+
+  // ── Provider verification ───────────────────────────────────────────────
+  /// [status]: pending | payout | documents | identity | approved | rejected | all.
+  Future<List<dynamic>> adminVerifications({String status = 'pending'}) async =>
+      _asList(await _authenticatedGet('/admin/verifications?status=$status'));
+
+  Future<void> adminVerificationDecision(String userId, String decision, {String? reason}) =>
+      _authenticatedPost('/admin/verifications/$userId/decision', {'decision': decision, 'reason': ?reason});
+
+  Future<void> adminIdentityDecision(String id, String decision) =>
+      _authenticatedPost('/admin/identity/$id/decision', {'decision': decision});
+
+  Future<void> adminDocumentDecision(String id, String decision, {String? reason}) =>
+      _authenticatedPost('/admin/documents/$id/decision', {'decision': decision, 'reason': ?reason});
+
+  Future<void> adminPayoutAccountDecision(String userId, String decision, {String? reason}) =>
+      _authenticatedPost('/admin/payout-accounts/$userId/decision', {'decision': decision, 'reason': ?reason});
+
+  // ── Reports and flags ───────────────────────────────────────────────────
+  Future<Map<String, dynamic>> adminModeration() async =>
+      _asMap(await _authenticatedGet('/admin/moderation'));
+
+  /// [action]: dismiss | warn | suspend | unsuspend | remove (a listing).
+  Future<void> adminModerationAction(String action,
+          {String? reportId, String? userId, String? serviceId, String? note}) =>
+      _authenticatedPost('/admin/moderation/action', {
+        'action': action,
+        'report_id': ?reportId,
+        'user_id': ?userId,
+        'service_id': ?serviceId,
+        'note': ?note,
+      });
+
+  // ── Alerts, certificates, payouts ───────────────────────────────────────
+  Future<Map<String, dynamic>> adminPaymentAlerts() async =>
+      _asMap(await _authenticatedGet('/admin/payment-alerts'));
+
+  Future<List<dynamic>> adminCertificates() async =>
+      _asList(await _authenticatedGet('/admin/certificates'));
+
+  Future<dynamic> adminPayouts() async => await _authenticatedGet('/admin/payouts');
+
+  Future<dynamic> adminBuildPayouts() => _authenticatedPost('/admin/payouts/build', {});
+
+  Future<void> adminMarkPayoutSent(String batchId) =>
+      _authenticatedPost('/admin/payouts/$batchId/sent', {});
+
+  // ── Business settings ───────────────────────────────────────────────────
+  Future<List<dynamic>> adminSettings() async =>
+      _asList(_asMap(await _authenticatedGet('/settings/admin'))['settings']);
+
+  Future<void> adminSetSetting(String key, dynamic value) async {
+    await _authenticatedPut('/settings/admin/$key', {'value': value});
+    AppCache.instance.invalidatePrefix('platform_settings');
+  }
+
   // ── Bookings ────────────────────────────────────────────────────────────
   Future<Map<String, dynamic>> adminBookings({int limit = 100}) async =>
       _asMap(await _authenticatedGet('/admin/bookings/all?limit=$limit'));

@@ -671,6 +671,17 @@ class ApiService {
     return data['services'] ?? [];
   }
 
+  /// Home "pulse": photo slides, stories and recent anonymous activity.
+  Future<Map<String, dynamic>> getHomePulse() async {
+    final key = 'home_pulse_${_lang}';
+    final cached = AppCache.instance.get<Map<String, dynamic>>(key);
+    if (cached != null) return cached;
+    final response = await _net.get(Uri.parse('$baseUrl/home/pulse'), headers: _langHeader());
+    final data = Map<String, dynamic>.from(await _processResponse(response) as Map);
+    AppCache.instance.set(key, data, ttl: AppCache.ttlMedium);
+    return data;
+  }
+
   Future<Map<String, dynamic>> getExplore() async {
     final key = 'explore_${_lang}';
     final cached = AppCache.instance.get<Map<String, dynamic>>(key);

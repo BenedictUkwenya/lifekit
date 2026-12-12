@@ -16,11 +16,18 @@ import '../../services/screens/skill_swap_dashboard_screen.dart';
 import '../screens/chats_list_screen.dart';
 import '../screens/feeds_screen.dart';
 import '../screens/notifications_screen.dart';
+import '../../admin/screens/admin_bookings_screen.dart' show AdminDisputesScreen;
+import '../../admin/screens/admin_catalog_screen.dart';
+import '../../admin/screens/admin_review_screens.dart';
+import '../../admin/screens/admin_support_screen.dart';
 
 /// Icon, colour and destination for each notification type. Shared by the
 /// inbox, the live popup and push taps so they always agree.
 class NotificationRouter {
   static ({IconData icon, Color color}) style(String type) {
+    if (_adminTarget(type) != null) {
+      return (icon: Icons.admin_panel_settings_rounded, color: AppColors.primary);
+    }
     if (type == 'chat_message') {
       return (icon: Icons.chat_bubble_rounded, color: const Color(0xFF2F80ED));
     }
@@ -51,6 +58,19 @@ class NotificationRouter {
     return (icon: Icons.notifications_rounded, color: AppColors.primary);
   }
 
+  /// Alerts sent to admins (backend notifyAdmins): which admin screen opens.
+  static Widget? _adminTarget(String type) => switch (type) {
+        'admin_listing' => const AdminListingsScreen(),
+        'admin_verification' || 'admin_document' || 'admin_payout_account' => const AdminVerificationsScreen(),
+        'admin_dispute' => const AdminDisputesScreen(),
+        'admin_report' => const AdminModerationScreen(),
+        'admin_request' => const AdminCatalogScreen(),
+        'admin_support' => const AdminSupportScreen(),
+        'admin_payment_alert' || 'admin_certificate' => const AdminAlertsScreen(),
+        'admin_payout_batch' => const AdminPayoutsScreen(),
+        _ => null,
+      };
+
   /// True when tapping the notification leads somewhere.
   static bool isActionable(String type) =>
       !{'system', 'payment', 'earning', 'refund'}.contains(type);
@@ -59,9 +79,11 @@ class NotificationRouter {
   static Future<void> open(NavigatorState nav, Map<String, dynamic> n) async {
     final type = '${n['type'] ?? ''}';
     final ref = '${n['reference_id'] ?? ''}';
-    Widget? target;
+    Widget? target = _adminTarget(type);
 
-    if (type == 'chat_message') {
+    if (target != null) {
+      // Admin queue alerts: handled above.
+    } else if (type == 'chat_message') {
       target = const ChatsListScreen();
     } else if (type.startsWith('booking') ||
         type == 'event_ticket' ||

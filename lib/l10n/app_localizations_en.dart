@@ -5556,4 +5556,100 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get editAvailabilityEmpty =>
       'Customers can only book the times you\'re available. Switch on your days below and set the hours, then save.';
+
+  @override
+  String homeGreetMorning(Object name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGreetAfternoon(Object name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGreetEvening(Object name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get heroEvent => 'Event';
+
+  @override
+  String get heroService => 'Service';
+
+  @override
+  String get heroSeeEvent => 'See event';
+
+  @override
+  String get heroBook => 'Book';
+
+  @override
+  String heroFrom(Object price) {
+    return 'from $price';
+  }
+
+  @override
+  String get storyViewProfile => 'View profile';
+
+  @override
+  String get storyViewEvent => 'View event';
+
+  @override
+  String actBooking(Object category, Object area) {
+    return 'Someone booked $category in $area';
+  }
+
+  @override
+  String actBookingNoArea(Object category) {
+    return 'Someone just booked $category';
+  }
+
+  @override
+  String get actBookingAny => 'Someone just booked a Helper';
+
+  @override
+  String get actHelper => 'A new Helper joined LifeKit';
+
+  @override
+  String actEvent(Object title) {
+    return 'New event: $title';
+  }
+
+  @override
+  String get actEventAny => 'A new event was added';
+
+  @override
+  String get actPost => 'New post in the community';
+
+  @override
+  String get nextBookingTitle => 'Your next booking';
+
+  @override
+  String get nextBookingNow => 'Now';
+
+  @override
+  String nextBookingIn(Object time) {
+    return 'in $time';
+  }
+
+  @override
+  String nextBookingToday(Object time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String nextBookingTomorrow(Object time) {
+    return 'Tomorrow, $time';
+  }
+
+  @override
+  String durHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String durMinutes(int minutes) {
+    return '$minutes min';
+  }
 }

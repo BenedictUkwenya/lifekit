@@ -5540,4 +5540,100 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get editAvailabilityEmpty =>
       'მომხმარებლებს მხოლოდ თქვენს თავისუფალ დროს შეუძლიათ დაჯავშნა. ქვემოთ ჩართეთ დღეები, მიუთითეთ საათები და შეინახეთ.';
+
+  @override
+  String homeGreetMorning(Object name) {
+    return 'დილა მშვიდობისა, $name';
+  }
+
+  @override
+  String homeGreetAfternoon(Object name) {
+    return 'შუადღე მშვიდობისა, $name';
+  }
+
+  @override
+  String homeGreetEvening(Object name) {
+    return 'საღამო მშვიდობისა, $name';
+  }
+
+  @override
+  String get heroEvent => 'ღონისძიება';
+
+  @override
+  String get heroService => 'სერვისი';
+
+  @override
+  String get heroSeeEvent => 'ნახვა';
+
+  @override
+  String get heroBook => 'დაჯავშნა';
+
+  @override
+  String heroFrom(Object price) {
+    return '$price-დან';
+  }
+
+  @override
+  String get storyViewProfile => 'პროფილის ნახვა';
+
+  @override
+  String get storyViewEvent => 'ღონისძიების ნახვა';
+
+  @override
+  String actBooking(Object category, Object area) {
+    return 'ვიღაცამ დაჯავშნა $category — $area';
+  }
+
+  @override
+  String actBookingNoArea(Object category) {
+    return 'ვიღაცამ ახლახან დაჯავშნა $category';
+  }
+
+  @override
+  String get actBookingAny => 'ვიღაცამ ახლახან დაჯავშნა დამხმარე';
+
+  @override
+  String get actHelper => 'LifeKit-ს ახალი დამხმარე შეუერთდა';
+
+  @override
+  String actEvent(Object title) {
+    return 'ახალი ღონისძიება: $title';
+  }
+
+  @override
+  String get actEventAny => 'დაემატა ახალი ღონისძიება';
+
+  @override
+  String get actPost => 'ახალი პოსტი საზოგადოებაში';
+
+  @override
+  String get nextBookingTitle => 'თქვენი შემდეგი ჯავშანი';
+
+  @override
+  String get nextBookingNow => 'ახლა';
+
+  @override
+  String nextBookingIn(Object time) {
+    return '$time-ში';
+  }
+
+  @override
+  String nextBookingToday(Object time) {
+    return 'დღეს, $time';
+  }
+
+  @override
+  String nextBookingTomorrow(Object time) {
+    return 'ხვალ, $time';
+  }
+
+  @override
+  String durHoursMinutes(int hours, int minutes) {
+    return '$hours სთ $minutes წთ';
+  }
+
+  @override
+  String durMinutes(int minutes) {
+    return '$minutes წთ';
+  }
 }

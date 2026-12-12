@@ -53,6 +53,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
 import '../../profile/screens/provider_profile_screen.dart';
+import '../widgets/home_alive.dart';
 import '../../../core/utils/category_icons.dart';
 import '../../../core/widgets/service_cover.dart';
 
@@ -72,6 +73,11 @@ class _HomeScreenState extends State<HomeScreen> {
   List<dynamic> categories = [];
   List<String> recentSearches = [];
   List<dynamic> popularServices = [];
+
+  // Home "pulse": photo slides, stories, recent activity (GET /home/pulse).
+  List<Map<String, dynamic>> _heroSlides = [];
+  List<Map<String, dynamic>> _stories = [];
+  List<Map<String, dynamic>> _activity = [];
   List<dynamic> nearbyPlaces = [];
   List<dynamic> homeGroups = [];
   bool isLoading = true;
@@ -558,7 +564,66 @@ class _HomeScreenState extends State<HomeScreen> {
     await Future.wait([_fetchAllData(), _fetchCounts(), _refreshProfile()]);
   }
 
+  /// Non-blocking: Home works without it, it only adds life.
+  Future<void> _fetchPulse() async {
+    try {
+      final p = await _apiService.getHomePulse();
+      List<Map<String, dynamic>> list(String k) =>
+          ((p[k] as List?) ?? const []).whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList();
+      if (!mounted) return;
+      setState(() {
+        _heroSlides = list('hero');
+        _stories = list('stories');
+        _activity = list('activity');
+      });
+    } catch (_) {}
+  }
+
+  void _openHeroSlide(Map<String, dynamic> s) {
+    HapticFeedback.selectionClick();
+    if (s['type'] == 'event' && s['event'] != null) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => EventDetailScreen(event: s['event'])));
+      return;
+    }
+    final sId = '${s['id'] ?? ''}';
+    final pId = '${s['provider_id'] ?? ''}';
+    if (sId.isEmpty || pId.isEmpty) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ServiceBookingDetailScreen(
+          serviceId: sId,
+          providerId: pId,
+          providerName: '${s['provider_name'] ?? ''}',
+          providerPic: s['provider_pic']?.toString(),
+          serviceTitle: '${s['title'] ?? ''}',
+          heroImageUrl: s['image']?.toString(),
+        ),
+      ),
+    );
+  }
+
+  void _openStory(Map<String, dynamic> s) {
+    if (s['type'] == 'event' && s['event'] != null) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => EventDetailScreen(event: s['event'])));
+      return;
+    }
+    final id = '${s['id'] ?? ''}';
+    if (id.isEmpty) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProviderProfileScreen(
+          providerId: id,
+          providerName: '${s['name'] ?? ''}',
+          providerPic: s['avatar']?.toString(),
+        ),
+      ),
+    );
+  }
+
   Future<void> _fetchAllData() async {
+    _fetchPulse();
     try {
       final results = await Future.wait([
         _apiService.getUserProfile(),
@@ -1036,11 +1101,26 @@ class _HomeScreenState extends State<HomeScreen> {
                         _buildHeader().fadeSlideIn(index: 0),
                         const SizedBox(height: 22),
                         _buildSearchBar().fadeSlideIn(index: 1),
+                        // Stories: faces of Helpers and events.
+                        if (_stories.isNotEmpty) ...[
+                          const SizedBox(height: 18),
+                          HomeStories(stories: _stories, onAction: _openStory).fadeSlideIn(index: 2),
+                        ],
                         const SizedBox(height: 16),
                         _buildQuickActionBar().fadeSlideIn(index: 2),
+                        // What's happening on LifeKit right now.
+                        if (_activity.isNotEmpty) ...[
+                          const SizedBox(height: 14),
+                          ActivityTicker(items: _activity).fadeSlideIn(index: 3),
+                        ],
                         if (_nearestBooking != null) ...[
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 14),
                           _buildUpcomingBanner().fadeSlideIn(index: 3),
+                        ],
+                        // Photo hero: slow zoom + crossfade.
+                        if (_heroSlides.isNotEmpty) ...[
+                          const SizedBox(height: 18),
+                          HomeHero(slides: _heroSlides, onTap: _openHeroSlide).fadeSlideIn(index: 4),
                         ],
                         const SizedBox(height: 22),
 
@@ -1134,113 +1214,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ── Upcoming Banner Helpers ───────────────────────────────────────────────
 
-  /// Returns relative time info for the home banner.
-  /// Returns null if the booking is too far away (> 2 days).
-  Map<String, dynamic>? _getRelativeTimeLabelHome(DateTime scheduledTime) {
-    final now = DateTime.now();
-    final diff = scheduledTime.difference(now);
-    if (diff.inMinutes < -30) return null;
 
-    final todayMidnight = DateTime(now.year, now.month, now.day);
-    final scheduledMidnight = DateTime(
-      scheduledTime.year,
-      scheduledTime.month,
-      scheduledTime.day,
-    );
-    final dayDiff = scheduledMidnight.difference(todayMidnight).inDays;
-
-    if (diff.inMinutes <= 120) {
-      return {'text': 'happening right now!', 'emoji': '🔴', 'isUrgent': true};
-    } else if (dayDiff == 0) {
-      final timeStr =
-          '${scheduledTime.hour % 12 == 0 ? 12 : scheduledTime.hour % 12}:${scheduledTime.minute.toString().padLeft(2, '0')} ${scheduledTime.hour >= 12 ? 'PM' : 'AM'}';
-      return {'text': 'today at $timeStr', 'emoji': '⏰', 'isUrgent': true};
-    } else if (dayDiff == 1) {
-      return {'text': 'tomorrow', 'emoji': '📅', 'isUrgent': false};
-    } else if (dayDiff == 2) {
-      return {'text': 'in 2 days', 'emoji': '🗓️', 'isUrgent': false};
-    }
-    return null;
-  }
-
+  /// Next booking with a live countdown (localised; the old labels were English only).
   Widget _buildUpcomingBanner() {
     if (_nearestBooking == null) return const SizedBox.shrink();
-
-    final scheduledTime = DateTime.tryParse(
-      _nearestBooking!['scheduled_time'] ?? '',
-    )?.toLocal();
-    if (scheduledTime == null) return const SizedBox.shrink();
-
-    final label = _getRelativeTimeLabelHome(scheduledTime);
-    if (label == null) return const SizedBox.shrink();
-
-    final serviceTitle =
-        (_nearestBooking!['services']?['title'] ?? 'a service') as String;
-    final bool isUrgent = label['isUrgent'] == true;
-    final String emoji = label['emoji'] as String;
-    final String timeText = label['text'] as String;
-
-    final List<Color> gradientColors = isUrgent
-        ? [AppColors.primary, const Color(0xFFFF5C5C)]
-        : [const Color(0xFFFF8C42), const Color(0xFFFFBF69)];
-
-    return Pressable(
+    final scheduledTime = DateTime.tryParse('${_nearestBooking!['scheduled_time'] ?? ''}')?.toLocal();
+    if (scheduledTime == null || !NextBookingCard.shows(scheduledTime)) return const SizedBox.shrink();
+    final title = '${_nearestBooking!['services']?['title'] ?? ''}'.trim();
+    return NextBookingCard(
+      when: scheduledTime,
+      title: title.isEmpty ? AppLocalizations.of(context)!.myBookings : title,
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const BookingsScreen()),
-      ),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(colors: gradientColors),
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              color: gradientColors.last.withOpacity(0.35),
-              blurRadius: 14,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Text(emoji, style: const TextStyle(fontSize: 22)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    isUrgent ? 'Service is $timeText!' : 'Reminder',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.2,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '"$serviceTitle" is $timeText',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-            const Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: Colors.white70,
-              size: 14,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -1269,13 +1255,24 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                AppLocalizations.of(context)!.homeHelloGreeting(firstName),
-                style: GoogleFonts.poppins(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black87,
-                ),
+              // "Good morning / afternoon / evening, Name" + a hand that waves.
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      timeGreeting(AppLocalizations.of(context)!, firstName),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const WavingHand(size: 17),
+                ],
               ),
               Text(
                 AppLocalizations.of(context)!.homeWelcomeTagline,

@@ -8,6 +8,7 @@ import 'admin_analytics_screen.dart';
 import 'admin_bookings_screen.dart';
 import 'admin_catalog_screen.dart';
 import 'admin_content_screen.dart';
+import 'admin_review_screens.dart';
 import 'admin_services_screen.dart';
 import 'admin_support_screen.dart';
 import 'admin_team_screen.dart';
@@ -51,11 +52,18 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
         builder: (context, o, reload) {
           int n(String k) => (o[k] as num?)?.toInt() ?? 0;
           final attention = <_AttentionItem>[
+            // New listings and edits to live ones both wait here.
             _AttentionItem(
               Icons.fact_check_outlined,
-              t('serviceReviews'),
+              t('listingsToApprove'),
               n('pending_reviews'),
-              () => _open(const AdminServicesScreen()),
+              () => _open(const AdminListingsScreen()),
+            ),
+            _AttentionItem(
+              Icons.verified_user_outlined,
+              t('providersToVerify'),
+              n('pending_verifications'),
+              () => _open(const AdminVerificationsScreen()),
             ),
             _AttentionItem(
               Icons.gavel_rounded,
@@ -64,9 +72,21 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               () => _open(const AdminDisputesScreen()),
             ),
             _AttentionItem(
+              Icons.flag_outlined,
+              t('reportsAndFlags'),
+              n('pending_reports'),
+              () => _open(const AdminModerationScreen()),
+            ),
+            _AttentionItem(
+              Icons.notification_important_outlined,
+              t('paymentAlerts'),
+              n('payment_alerts') + n('expiring_certificates'),
+              () => _open(const AdminAlertsScreen()),
+            ),
+            _AttentionItem(
               Icons.support_agent_rounded,
               t('support'),
-              n('open_tickets') + n('pending_reports'),
+              n('open_tickets'),
               () => _open(const AdminSupportScreen()),
             ),
             _AttentionItem(
@@ -136,7 +156,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                     value: '${n('pending_reviews')}',
                     tint: AdminPalette.tintAmber,
                     caption: t('liveData'),
-                    onTap: () => _open(const AdminServicesScreen()),
+                    onTap: () => _open(const AdminListingsScreen()),
                   ),
                   AdminStatTile(
                     icon: Icons.people_outline_rounded,
@@ -205,6 +225,21 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                     Icons.admin_panel_settings_outlined,
                     t('team'),
                     () => _open(const AdminTeamScreen()),
+                  ),
+                  _ModuleTile(
+                    Icons.account_balance_outlined,
+                    t('payouts'),
+                    () => _open(const AdminPayoutsScreen()),
+                  ),
+                  _ModuleTile(
+                    Icons.tune_rounded,
+                    t('businessSettings'),
+                    () => _open(const AdminSettingsScreen()),
+                  ),
+                  _ModuleTile(
+                    Icons.design_services_outlined,
+                    t('serviceReviews'),
+                    () => _open(const AdminServicesScreen()),
                   ),
                 ],
               ),
