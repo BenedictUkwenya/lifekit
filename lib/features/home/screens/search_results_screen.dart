@@ -10,6 +10,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
+import '../../profile/screens/provider_profile_screen.dart';
+import '../../../core/utils/category_icons.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
 
 class SearchResultsScreen extends StatefulWidget {
@@ -522,20 +524,33 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
 
   // Simple tile for direct provider matches (if any)
   Widget _buildSimpleProviderTile(dynamic provider) {
+    final name = '${provider['full_name'] ?? ''}'.trim();
+    final pic = provider['profile_picture_url']?.toString();
+    final hasPic = pic != null && pic.startsWith('http');
+    final initials = name.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2).map((w) => w[0].toUpperCase()).join();
     return ListTile(
       leading: CircleAvatar(
-        backgroundImage: CachedNetworkImageProvider(
-          provider['profile_picture_url'] ?? '',
-        ),
-        backgroundColor: Colors.grey[200],
+        backgroundImage: hasPic ? CachedNetworkImageProvider(pic) : null,
+        backgroundColor: CategoryIcons.circle(name),
+        child: hasPic
+            ? null
+            : Text(initials, style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w700)),
       ),
       title: Text(
-        provider['full_name'],
+        name,
         style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
       ),
       trailing: const Icon(Icons.chevron_right),
+      // Opens the person's profile.
       onTap: () {
-        // Navigate to provider profile if needed
+        final id = '${provider['id'] ?? ''}';
+        if (id.isEmpty) return;
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ProviderProfileScreen(providerId: id, providerName: name, providerPic: hasPic ? pic : null),
+          ),
+        );
       },
     );
   }

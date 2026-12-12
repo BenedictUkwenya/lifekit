@@ -27,6 +27,9 @@ import '../../services/screens/service_booking_detail_screen.dart';
 import '../../services/screens/skill_swap_dashboard_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/dates.dart';
+import '../../groups/widgets/all_groups_tab.dart';
+import '../../groups/screens/create_group_screen.dart';
+import '../../profile/screens/provider_profile_screen.dart';
 import '../../../core/utils/category_icons.dart' show LineGlyph;
 import '../../../core/widgets/lk_ui.dart';
 
@@ -72,7 +75,7 @@ class _FeedsScreenState extends State<FeedsScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _tabController.addListener(() {
       if (mounted) setState(() {});
     });
@@ -193,7 +196,9 @@ class _FeedsScreenState extends State<FeedsScreen>
           child: NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) => [
               SliverAppBar(
-                backgroundColor: Colors.transparent,
+                // Solid: the header slides back over the posts when scrolling
+                // up, and a see-through one made "Feeds" overlap the cards.
+                backgroundColor: const Color(0xFFF3E3E7),
                 surfaceTintColor: Colors.transparent,
                 scrolledUnderElevation: 0,
                 elevation: 0,
@@ -238,9 +243,13 @@ class _FeedsScreenState extends State<FeedsScreen>
                         boxShadow: Lk.shadow(),
                       ),
                       child: Row(
-                        children: List.generate(2, (i) {
-                          final labels = [l10n.feedsTabFeeds, l10n.feedsTabEvents];
-                          final glyphs = [Lk.gGrid, 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4'];
+                        children: List.generate(3, (i) {
+                          final labels = [l10n.feedsTabFeeds, l10n.feedsTabEvents, l10n.homeTabGroups];
+                          final glyphs = [
+                            Lk.gGrid,
+                            'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',
+                            'M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6 M16 4.3a3.5 3.5 0 0 1 0 6.4 M18 14.5c2.4.8 4 2.8 4 5.5',
+                          ];
                           final isSelected = _tabController.index == i;
                           return Expanded(
                             child: Pressable(
@@ -289,7 +298,7 @@ class _FeedsScreenState extends State<FeedsScreen>
                 ? const _FeedSkeleton()
                 : TabBarView(
                     controller: _tabController,
-                    children: [_buildFeedsList(), _buildEventsTab()],
+                    children: [_buildFeedsList(), _buildEventsTab(), _buildGroupsTab()],
                   ),
           ),
         ),
@@ -579,6 +588,70 @@ class _FeedsScreenState extends State<FeedsScreen>
   }
 
   // ─── TAB 2: EVENTS ──────────────────────────
+  // ─── TAB 3: GROUPS (Communities) ────────────
+  List<dynamic>? _groups;
+
+  Future<void> _loadGroups() async {
+    try {
+      final data = await _apiService.getGroups();
+      if (mounted) setState(() => _groups = data);
+    } catch (_) {
+      if (mounted) setState(() => _groups ??= []);
+    }
+  }
+
+  Widget _buildGroupsTab() {
+    if (_groups == null) {
+      // Paint cached groups at once, refresh behind them.
+      _groups = AppCache.instance.get<List<dynamic>>('groups');
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadGroups());
+      if (_groups == null) return const SkeletonList(count: 4);
+    }
+    final l10n = AppLocalizations.of(context);
+    return RefreshIndicator(
+      color: AppColors.primary,
+      onRefresh: () {
+        AppCache.instance.invalidatePrefix('groups');
+        return _loadGroups();
+      },
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            child: Pressable(
+              onTap: () async {
+                final created = await Navigator.push<bool>(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CreateGroupScreen()),
+                );
+                if (created == true) _loadGroups();
+              },
+              child: Container(
+                height: 52,
+                decoration: Lk.card(radius: 26),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 30,
+                      height: 30,
+                      decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                      child: const Icon(Icons.add_rounded, color: Colors.white, size: 19),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(l10n.groupsCreateGroup,
+                        style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: Lk.ink)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(child: AllGroupsTab(groups: _groups!, onRefresh: _loadGroups)),
+        ],
+      ),
+    );
+  }
+
   Widget _buildEventsTab() {
     return RefreshIndicator(
       onRefresh: () {
@@ -768,6 +841,18 @@ class _FeedCard extends StatefulWidget {
 }
 
 class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
+  void _openAuthor(String name, String? pic) {
+    final id = '${widget.post['user_id'] ?? ''}';
+    if (id.isEmpty) return;
+    HapticFeedback.selectionClick();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProviderProfileScreen(providerId: id, providerName: name, providerPic: pic),
+      ),
+    );
+  }
+
   final ApiService _apiService = ApiService();
   bool isLiked = false;
   int likeCount = 0;
@@ -1116,19 +1201,23 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      CircleAvatar(
-                        radius: 21,
-                        backgroundColor: Lk.blush,
-                        backgroundImage: pic != null
-                            ? CachedNetworkImageProvider(pic)
-                            : null,
-                        child: pic == null
-                            ? const LineGlyph(
-                                'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7',
-                                color: AppColors.primary,
-                                size: 20,
-                              )
-                            : null,
+                      // Photo and name open the author's profile.
+                      GestureDetector(
+                        onTap: () => _openAuthor(name, pic),
+                        child: CircleAvatar(
+                          radius: 21,
+                          backgroundColor: Lk.blush,
+                          backgroundImage: pic != null
+                              ? CachedNetworkImageProvider(pic)
+                              : null,
+                          child: pic == null
+                              ? const LineGlyph(
+                                  'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7',
+                                  color: AppColors.primary,
+                                  size: 20,
+                                )
+                              : null,
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -1138,13 +1227,16 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
                             Row(
                               children: [
                                 Flexible(
-                                  child: Text(
-                                    name,
-                                    style: GoogleFonts.poppins(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 14.5,
+                                  child: GestureDetector(
+                                    onTap: () => _openAuthor(name, pic),
+                                    child: Text(
+                                      name,
+                                      style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 14.5,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                                 const SizedBox(width: 6),
