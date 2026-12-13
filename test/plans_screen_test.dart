@@ -104,6 +104,12 @@ void main() {
       await t.scrollUntilVisible(find.text(l10n.proSwitchStep2), 200);
       await t.pump(const Duration(seconds: 1));
       expect(find.text(l10n.proSwitchStep2), findsOneWidget);
+      // The bank step (4 steps now) makes the page longer: let its staggered
+      // entrance animations finish before the test ends.
+      await t.pump(const Duration(seconds: 3));
+      expect(find.text(l10n.proSwitchStepBank), findsOneWidget);
+      // Items built lazily in the last frame start short entrance timers.
+      await t.pump(const Duration(seconds: 2));
       expect(t.takeException(), isNull);
     });
   }

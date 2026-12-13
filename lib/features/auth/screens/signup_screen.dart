@@ -583,8 +583,8 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
             onTap: () async {
               final XFile? image = await ImagePicker().pickImage(
                 source: ImageSource.gallery,
-                maxWidth: 1024,
-                imageQuality: 85,
+                maxWidth: 800,
+                imageQuality: 80,
               );
               if (image != null && mounted) {
                 setState(() => _imageFile = File(image.path));

@@ -52,8 +52,8 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     final picker = ImagePicker();
     final image = await picker.pickImage(
       source: ImageSource.gallery,
-      maxWidth: 1600,
-      imageQuality: 80,
+      maxWidth: 1280,
+      imageQuality: 75,
     );
     if (image != null) setState(() => _imageFile = File(image.path));
   }

@@ -114,8 +114,8 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
     final picker = ImagePicker();
     final picked = await picker.pickImage(
       source: ImageSource.gallery,
-      maxWidth: 1600,
-      imageQuality: 80,
+      maxWidth: 1280,
+      imageQuality: 75,
     );
     if (picked == null) return;
     setState(() => _pendingImageFile = File(picked.path));

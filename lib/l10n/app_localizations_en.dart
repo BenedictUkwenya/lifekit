@@ -5652,4 +5652,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String durMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get proSwitchStepBank =>
+      'Add your Georgian bank account (IBAN) in your own name';
+
+  @override
+  String get proBankTitle => 'Last step: how we pay you';
+
+  @override
+  String get proBankBody =>
+      'Add a Georgian bank account (IBAN) in your own name and a screenshot or statement that shows it. The name must match your ID. You can be booked once we\'ve approved it.';
+
+  @override
+  String get proBankCta => 'Add bank account';
+
+  @override
+  String get proBankLater => 'Later';
 }

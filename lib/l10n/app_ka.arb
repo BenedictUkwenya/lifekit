@@ -2720,5 +2720,10 @@
   "nextBookingToday": "დღეს, {time}",
   "nextBookingTomorrow": "ხვალ, {time}",
   "durHoursMinutes": "{hours} სთ {minutes} წთ",
-  "durMinutes": "{minutes} წთ"
+  "durMinutes": "{minutes} წთ",
+  "proSwitchStepBank": "დაამატეთ საქართველოს ბანკის ანგარიში (IBAN) თქვენს სახელზე",
+  "proBankTitle": "ბოლო ნაბიჯი: როგორ გადაგიხდით",
+  "proBankBody": "დაამატეთ საქართველოს ბანკის ანგარიში (IBAN) თქვენს სახელზე და ამონაწერი ან სქრინშოტი, სადაც ის ჩანს. სახელი უნდა ემთხვეოდეს პირადობას. დაჯავშნა შესაძლებელი გახდება დამტკიცების შემდეგ.",
+  "proBankCta": "ანგარიშის დამატება",
+  "proBankLater": "მოგვიანებით"
 }

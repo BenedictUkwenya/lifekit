@@ -12,6 +12,7 @@ import '../../../core/widgets/motion.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/plan_catalog.dart';
 import 'my_services_list_screen.dart';
+import '../../profile/screens/payout_account_screen.dart';
 import 'subscription_plans_screen.dart';
 
 /// "Switch to a professional account": what you get, how it works, then one
@@ -52,6 +53,13 @@ class _ProviderOnboardingIntroScreenState extends State<ProviderOnboardingIntroS
         buttonLabel: l10n.proSwitchDoneCta,
       );
       if (!mounted) return;
+      // Payments brief step 5: the bank account is part of signing up.
+      final addBank = await _askBankAccount(l10n);
+      if (!mounted) return;
+      if (addBank == true) {
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PayoutAccountScreen()));
+        if (!mounted) return;
+      }
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const MyServicesListScreen()),
@@ -63,6 +71,58 @@ class _ProviderOnboardingIntroScreenState extends State<ProviderOnboardingIntroS
       if (mounted) setState(() => isLoading = false);
     }
   }
+
+  /// "Last step: add your bank account so we can pay you." Later is allowed,
+  /// but listings can't be booked until the account is approved.
+  Future<bool?> _askBankAccount(AppLocalizations l10n) => showModalBottomSheet<bool>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: false,
+        builder: (ctx) => Container(
+          margin: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 14),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
+          child: SafeArea(
+            top: false,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: const BoxDecoration(color: Color(0xFFE6F2EA), shape: BoxShape.circle),
+                child: const Icon(Icons.account_balance_rounded, color: Color(0xFF2E7D4F), size: 30),
+              ),
+              const SizedBox(height: 14),
+              Text(l10n.proBankTitle,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textDark)),
+              const SizedBox(height: 8),
+              Text(l10n.proBankBody,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(fontSize: 13, height: 1.5, color: Colors.grey.shade700)),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: ElevatedButton(
+                  key: const Key('pro_add_bank'),
+                  onPressed: () => Navigator.pop(ctx, true),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)),
+                  ),
+                  child: Text(l10n.proBankCta,
+                      style: GoogleFonts.poppins(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 15)),
+                ),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(l10n.proBankLater, style: GoogleFonts.poppins(color: Colors.grey.shade700)),
+              ),
+            ]),
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -273,9 +333,10 @@ class _ProviderOnboardingIntroScreenState extends State<ProviderOnboardingIntroS
     );
   }
 
-  /// Three numbered steps joined by a line.
+  /// Numbered steps joined by a line.
   Widget _howItWorks(AppLocalizations l10n) {
-    final steps = [l10n.proSwitchStep1, l10n.proSwitchStep2, l10n.proSwitchStep3];
+    // The bank step is part of sign-up: providers can't be booked until it's approved.
+    final steps = [l10n.proSwitchStep1, l10n.proSwitchStep2, l10n.proSwitchStepBank, l10n.proSwitchStep3];
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
       decoration: BoxDecoration(

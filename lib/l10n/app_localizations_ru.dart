@@ -5687,4 +5687,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String durMinutes(int minutes) {
     return '$minutes мин';
   }
+
+  @override
+  String get proSwitchStepBank =>
+      'Добавьте грузинский банковский счёт (IBAN) на своё имя';
+
+  @override
+  String get proBankTitle => 'Последний шаг: как мы вам платим';
+
+  @override
+  String get proBankBody =>
+      'Добавьте грузинский банковский счёт (IBAN) на своё имя и выписку или скриншот, где он виден. Имя должно совпадать с документом. Бронировать вас смогут после нашего одобрения.';
+
+  @override
+  String get proBankCta => 'Добавить счёт';
+
+  @override
+  String get proBankLater => 'Позже';
 }

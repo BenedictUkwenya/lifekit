@@ -48,6 +48,30 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
           ),
           AdminField(t('scheduledFor'), adminDate(ctx, b['scheduled_time'], withTime: true)),
           AdminField(t('created'), adminDate(ctx, b['created_at'], withTime: true)),
+          // Where the money goes (payments brief step 4).
+          if (b['money'] is Map) ...() {
+            final m = b['money'] as Map;
+            final card = m['payment_method'] == 'card';
+            return <Widget>[
+              const Divider(height: 24),
+              AdminSectionTitle(t('moneyBreakdown')),
+              AdminField(t('servicePrice'), adminMoney(m['service_price'])),
+              AdminField(t('lifekitFee'), adminMoney(m['service_fee'])),
+              if (card) ...[
+                AdminField(t('captured'), m['captured'] == null ? t('heldOnCard') : adminMoney(m['captured'])),
+                AdminField(
+                  '${t('flittFee')}${m['flitt_fee_estimated'] == true ? ' (${t('estimated')})' : ''}',
+                  adminMoney(m['flitt_fee']),
+                ),
+                if ((m['refunded'] as num? ?? 0) > 0) AdminField(t('refunded'), adminMoney(m['refunded'])),
+              ] else
+                AdminField(t('payment'), t('paidDirectly')),
+              AdminField(t('providerShare'), adminMoney(m['provider_share'])),
+              if (card && m['captured'] != null)
+                AdminField(t('lifekitNet'), adminMoney(m['lifekit_net']), valueColor: AdminPalette.primary),
+              if (m['flitt_reference'] != null) AdminField(t('flittRef'), '${m['flitt_reference']}'),
+            ];
+          }(),
           if (overdue) ...[
             Container(
               padding: const EdgeInsets.all(12),

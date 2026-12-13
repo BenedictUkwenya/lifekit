@@ -369,8 +369,9 @@ class ApiService {
             contentType: MediaType(mimeTypeData[0], mimeTypeData[1]),
           ),
         );
+        // Photos on slow mobile data can take a while: give uploads 2 minutes.
         final streamed = await request.send().timeout(
-          const Duration(seconds: 60),
+          const Duration(seconds: 120),
         );
         return http.Response.fromStream(streamed);
       }

@@ -5636,4 +5636,21 @@ class AppLocalizationsKa extends AppLocalizations {
   String durMinutes(int minutes) {
     return '$minutes წთ';
   }
+
+  @override
+  String get proSwitchStepBank =>
+      'დაამატეთ საქართველოს ბანკის ანგარიში (IBAN) თქვენს სახელზე';
+
+  @override
+  String get proBankTitle => 'ბოლო ნაბიჯი: როგორ გადაგიხდით';
+
+  @override
+  String get proBankBody =>
+      'დაამატეთ საქართველოს ბანკის ანგარიში (IBAN) თქვენს სახელზე და ამონაწერი ან სქრინშოტი, სადაც ის ჩანს. სახელი უნდა ემთხვეოდეს პირადობას. დაჯავშნა შესაძლებელი გახდება დამტკიცების შემდეგ.';
+
+  @override
+  String get proBankCta => 'ანგარიშის დამატება';
+
+  @override
+  String get proBankLater => 'მოგვიანებით';
 }

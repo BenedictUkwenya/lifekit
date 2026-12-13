@@ -243,6 +243,19 @@ class AdminStrings {
     'doc_payout_proof': 'Bank account proof',
     'verificationsQueue': 'Providers to verify',
     'paymentAlerts': 'Payment & certificate alerts',
+    'moneyBreakdown': 'Money',
+    'servicePrice': 'Service price',
+    'lifekitFee': 'LifeKit fee',
+    'captured': 'Captured',
+    'heldOnCard': 'Held on card',
+    'flittFee': 'Flitt fee',
+    'estimated': 'est.',
+    'refunded': 'Refunded',
+    'payment': 'Payment',
+    'paidDirectly': 'Paid directly to provider',
+    'providerShare': 'Provider share',
+    'lifekitNet': 'LifeKit net',
+    'flittRef': 'Flitt reference',
   };
 
   static const Map<String, String> _ka = {
@@ -451,6 +464,19 @@ class AdminStrings {
     'doc_payout_proof': 'ანგარიშის დამადასტურებელი',
     'verificationsQueue': 'შესამოწმებელი პროვაიდერები',
     'paymentAlerts': 'გადახდისა და ცნობების გაფრთხილებები',
+    'moneyBreakdown': 'თანხები',
+    'servicePrice': 'სერვისის ფასი',
+    'lifekitFee': 'LifeKit-ის საკომისიო',
+    'captured': 'ჩამოჭრილი',
+    'heldOnCard': 'დაბლოკილია ბარათზე',
+    'flittFee': 'Flitt-ის საკომისიო',
+    'estimated': 'სავარაუდო',
+    'refunded': 'დაბრუნებული',
+    'payment': 'გადახდა',
+    'paidDirectly': 'პირდაპირ პროვაიდერს',
+    'providerShare': 'პროვაიდერის წილი',
+    'lifekitNet': 'LifeKit-ის წმინდა',
+    'flittRef': 'Flitt-ის ნომერი',
   };
 
   static const Map<String, String> _ru = {
@@ -659,5 +685,18 @@ class AdminStrings {
     'doc_payout_proof': 'Подтверждение счёта',
     'verificationsQueue': 'Исполнители на проверку',
     'paymentAlerts': 'Платежи и справки',
+    'moneyBreakdown': 'Деньги',
+    'servicePrice': 'Цена услуги',
+    'lifekitFee': 'Сбор LifeKit',
+    'captured': 'Списано',
+    'heldOnCard': 'Заблокировано на карте',
+    'flittFee': 'Комиссия Flitt',
+    'estimated': 'оценка',
+    'refunded': 'Возвращено',
+    'payment': 'Оплата',
+    'paidDirectly': 'Напрямую исполнителю',
+    'providerShare': 'Доля исполнителя',
+    'lifekitNet': 'Чистыми LifeKit',
+    'flittRef': 'Номер Flitt',
   };
 }

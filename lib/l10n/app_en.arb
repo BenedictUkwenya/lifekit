@@ -2581,5 +2581,10 @@
   "durHoursMinutes": "{hours} h {minutes} min",
   "@durHoursMinutes": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
   "durMinutes": "{minutes} min",
-  "@durMinutes": {"placeholders": {"minutes": {"type": "int"}}}
+  "@durMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "proSwitchStepBank": "Add your Georgian bank account (IBAN) in your own name",
+  "proBankTitle": "Last step: how we pay you",
+  "proBankBody": "Add a Georgian bank account (IBAN) in your own name and a screenshot or statement that shows it. The name must match your ID. You can be booked once we've approved it.",
+  "proBankCta": "Add bank account",
+  "proBankLater": "Later"
 }

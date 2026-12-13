@@ -10317,6 +10317,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min'**
   String durMinutes(int minutes);
+
+  /// No description provided for @proSwitchStepBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your Georgian bank account (IBAN) in your own name'**
+  String get proSwitchStepBank;
+
+  /// No description provided for @proBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last step: how we pay you'**
+  String get proBankTitle;
+
+  /// No description provided for @proBankBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Georgian bank account (IBAN) in your own name and a screenshot or statement that shows it. The name must match your ID. You can be booked once we\'ve approved it.'**
+  String get proBankBody;
+
+  /// No description provided for @proBankCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bank account'**
+  String get proBankCta;
+
+  /// No description provided for @proBankLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get proBankLater;
 }
 
 class _AppLocalizationsDelegate

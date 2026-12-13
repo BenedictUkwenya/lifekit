@@ -244,8 +244,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     if (isChatLocked || _sendingPhoto) return;
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
-      maxWidth: 1600,
-      imageQuality: 80,
+      maxWidth: 1280,
+      imageQuality: 75,
     );
     if (picked == null || !mounted) return;
     HapticFeedback.selectionClick();

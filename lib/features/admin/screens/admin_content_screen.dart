@@ -110,8 +110,8 @@ class _ImagePickTile extends StatelessWidget {
 Future<File?> _pickImage() async {
   final x = await ImagePicker().pickImage(
     source: ImageSource.gallery,
-    maxWidth: 1600,
-    imageQuality: 85,
+    maxWidth: 1280,
+    imageQuality: 75,
   );
   return x == null ? null : File(x.path);
 }

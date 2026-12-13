@@ -2720,5 +2720,10 @@
   "nextBookingToday": "Сегодня, {time}",
   "nextBookingTomorrow": "Завтра, {time}",
   "durHoursMinutes": "{hours} ч {minutes} мин",
-  "durMinutes": "{minutes} мин"
+  "durMinutes": "{minutes} мин",
+  "proSwitchStepBank": "Добавьте грузинский банковский счёт (IBAN) на своё имя",
+  "proBankTitle": "Последний шаг: как мы вам платим",
+  "proBankBody": "Добавьте грузинский банковский счёт (IBAN) на своё имя и выписку или скриншот, где он виден. Имя должно совпадать с документом. Бронировать вас смогут после нашего одобрения.",
+  "proBankCta": "Добавить счёт",
+  "proBankLater": "Позже"
 }
