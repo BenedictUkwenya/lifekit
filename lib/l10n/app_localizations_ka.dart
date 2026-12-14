@@ -5653,4 +5653,162 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get proBankLater => 'მოგვიანებით';
+
+  @override
+  String get placesCatAll => 'ყველა';
+
+  @override
+  String get placesCatFood => 'საჭმელი';
+
+  @override
+  String get placesCatCafe => 'კაფეები';
+
+  @override
+  String get placesCatSights => 'ღირსშესანიშნაობები';
+
+  @override
+  String get placesCatNightlife => 'ღამის ცხოვრება';
+
+  @override
+  String get placesCatWellness => 'ველნესი';
+
+  @override
+  String get placesCatShopping => 'შოპინგი';
+
+  @override
+  String get placesCatStays => 'სასტუმროები';
+
+  @override
+  String get placesCatEssentials => 'აუცილებელი';
+
+  @override
+  String get placesColTopRated => 'საუკეთესო შეფასებით ახლოს';
+
+  @override
+  String get placesColOpenNow => 'ახლა ღიაა';
+
+  @override
+  String get placesColHiddenGems => 'ფარული მარგალიტები';
+
+  @override
+  String get placesColCafe => 'ყავა და ბრანჩი';
+
+  @override
+  String get placesColFood => 'სად ვჭამოთ';
+
+  @override
+  String get placesColSights => 'აუცილებლად სანახავი';
+
+  @override
+  String get placesColNightlife => 'საღამოს გასართობი';
+
+  @override
+  String get placesColWellness => 'დაისვენე და აღიდგინე ძალები';
+
+  @override
+  String get placesAllNearby => 'ყველა ადგილი ახლოს';
+
+  @override
+  String get placesOpenNow => 'ახლა ღიაა';
+
+  @override
+  String get placesClosedNow => 'ახლა დაკეტილია';
+
+  @override
+  String placesReviewsCount(Object count) {
+    return '$count შეფასება';
+  }
+
+  @override
+  String get placesReviews => 'რას ამბობენ';
+
+  @override
+  String get placesAmenities => 'კარგია იცოდე';
+
+  @override
+  String get placesOpenInMaps => 'Google Maps-ში გახსნა';
+
+  @override
+  String get placesGoogleCredit =>
+      'შეფასებები, მიმოხილვები და ფოტოები Google-იდან';
+
+  @override
+  String placesPhotoBy(Object names) {
+    return 'ფოტოები: $names';
+  }
+
+  @override
+  String get placesDiscoverTitle => 'აღმოაჩინე თბილისი';
+
+  @override
+  String get placesDiscoverSub =>
+      'საუკეთესო ადგილები ახლოს, ნამდვილი შეფასებებით';
+
+  @override
+  String get placesSearchHint => 'მოძებნე კაფე, რესტორანი, ღირსშესანიშნაობა…';
+
+  @override
+  String get placesNearYou => 'შენთან ახლოს';
+
+  @override
+  String get placesToday => 'დღეს';
+
+  @override
+  String get placesAmDineIn => 'ადგილზე კვება';
+
+  @override
+  String get placesAmTakeout => 'წასაღებად';
+
+  @override
+  String get placesAmDelivery => 'მიტანა';
+
+  @override
+  String get placesAmOutdoor => 'გარე სივრცე';
+
+  @override
+  String get placesAmReservations => 'ჯავშანი შესაძლებელია';
+
+  @override
+  String get placesAmVegetarian => 'ვეგეტარიანული კერძები';
+
+  @override
+  String get placesAmBreakfast => 'საუზმე';
+
+  @override
+  String get placesAmBrunch => 'ბრანჩი';
+
+  @override
+  String get placesAmCoffee => 'კარგი ყავა';
+
+  @override
+  String get placesAmWine => 'ღვინო';
+
+  @override
+  String get placesAmKids => 'ბავშვებისთვის კარგია';
+
+  @override
+  String get placesAmGroups => 'ჯგუფებისთვის კარგია';
+
+  @override
+  String get placesAmDogs => 'ძაღლებით შესვლა შეიძლება';
+
+  @override
+  String get placesAmLiveMusic => 'ცოცხალი მუსიკა';
+
+  @override
+  String get placesAmWheelchair => 'ეტლით მისაწვდომი';
+
+  @override
+  String get placesAmCards => 'ბარათით გადახდა';
+
+  @override
+  String get placesAmParking => 'პარკინგი';
+
+  @override
+  String placesDiscoverCity(Object city) {
+    return 'აღმოაჩინე: $city';
+  }
+
+  @override
+  String get placesFeatured => 'ადგილობრივების რჩეული';
 }

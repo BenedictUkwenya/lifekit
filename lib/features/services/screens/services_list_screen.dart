@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_toast.dart';
-import 'package:intl/intl.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/skeleton.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -32,6 +31,10 @@ import 'package:lifekit_frontend/core/widgets/nationality.dart';
 import '../../../core/utils/category_icons.dart';
 import '../../../core/widgets/lk_ui.dart';
 import '../../../core/widgets/service_cover.dart';
+import '../../places/screens/places_list_screen.dart';
+import '../../places/screens/place_detail_screen.dart';
+import '../../places/widgets/place_widgets.dart';
+import '../../../core/services/app_location.dart';
 
 class ServicesListScreen extends StatefulWidget {
   const ServicesListScreen({super.key});
@@ -55,9 +58,9 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   int _unreadNotifications = 0;
   String? _currentUserId;
 
-  // AI City Pulse
-  String? _cityPulseInsight;
-  String? _cityPulseCategorySuggestion;
+  // Discover Tbilisi (Google places: top rated near the city centre)
+  List<dynamic> _discoverPlaces = [];
+  String? _discoverCity;
 
   @override
   void initState() {
@@ -90,31 +93,17 @@ class _ServicesListScreenState extends State<ServicesListScreen>
         });
       }
 
-      // Non-critical: AI City Pulse
+      // Non-critical: Discover Tbilisi row
       try {
-        // e.g. "Tuesday 18:40 (evening)" — lets the AI tailor the insight.
-        final now = DateTime.now();
-        final part = now.hour < 12
-            ? 'morning'
-            : now.hour < 17
-            ? 'afternoon'
-            : 'evening';
-        final String timeOfDay =
-            '${DateFormat('EEEE HH:mm').format(now)} ($part)';
-        // profiles has no city column; country is the best location we have.
-        final String userCity =
-            (profileData['profile']?['country'] ?? '').toString().trim().isNotEmpty
-            ? profileData['profile']['country'].toString()
-            : 'your area';
-        final pulseData = await _apiService.getCityPulse(
-          city: userCity,
-          localTime: timeOfDay,
-        );
+        // The user's own city (GPS if already allowed, else their connection).
+        final loc = await AppLocation.current();
+        final r = await _apiService.getPlacesDiscover(loc.lat, loc.lng);
+        final rows = (r['collections'] as List).cast<Map>();
+        final top = rows.firstWhere((c) => c['key'] == 'top_rated', orElse: () => const {});
         if (mounted) {
           setState(() {
-            _cityPulseInsight = pulseData['insight'] as String?;
-            _cityPulseCategorySuggestion =
-                pulseData['category_suggestion'] as String?;
+            _discoverPlaces = (top['places'] as List?) ?? [];
+            _discoverCity = (r['area'] as Map?)?['city'] as String? ?? loc.city;
           });
         }
       } catch (_) {}
@@ -355,11 +344,28 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                   child: SizedBox(height: 600, child: SkeletonList(count: 5)),
                 )
               else ...[
-                if (_cityPulseInsight != null)
+                if (_discoverPlaces.isNotEmpty)
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-                      child: _buildCityPulseBanner(),
+                      padding: const EdgeInsets.only(top: 22),
+                      child: PlaceCarousel(
+                        title: _discoverCity != null
+                            ? l10n.placesDiscoverCity(_discoverCity!)
+                            : l10n.placesDiscoverTitle,
+                        places: _discoverPlaces,
+                        heroPrefix: 'explore',
+                        cardWidth: 190,
+                        cardHeight: 240,
+                        actionLabel: l10n.seeAll,
+                        onAction: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const PlacesListScreen()),
+                        ),
+                        onOpen: (p, tag) => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => PlaceDetailScreen(place: p, heroTag: tag)),
+                        ),
+                      ),
                     ),
                   ),
                 // ── Categories card ───────────────────────────────
@@ -470,84 +476,6 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   }
 
   // ── AI City Pulse Banner ──────────────────────────────────────────────────
-  Widget _buildCityPulseBanner() {
-    return Pressable(
-      onTap: () {
-        final suggestion = _cityPulseCategorySuggestion;
-        if (suggestion != null && suggestion.isNotEmpty) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => SearchResultsScreen(query: suggestion),
-            ),
-          );
-        }
-      },
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF0F7FF),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFBBD9F5), width: 1),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFDDEEFD),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(
-                Icons.lightbulb_outline_rounded,
-                color: Color(0xFF1A78C2),
-                size: 18,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppLocalizations.of(context).exploreCityPulse,
-                    style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFF1A78C2),
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    _cityPulseInsight ?? '',
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      color: const Color(0xFF1A2D40),
-                      height: 1.45,
-                    ),
-                  ),
-                  if (_cityPulseCategorySuggestion != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      AppLocalizations.of(context).exploreTapToExplore(_cityPulseCategorySuggestion!),
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        color: const Color(0xFF1A78C2),
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   Future<void> _openCategory(dynamic category) async {
     await Navigator.push(

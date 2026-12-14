@@ -5669,4 +5669,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proBankLater => 'Later';
+
+  @override
+  String get placesCatAll => 'All';
+
+  @override
+  String get placesCatFood => 'Food';
+
+  @override
+  String get placesCatCafe => 'Cafés';
+
+  @override
+  String get placesCatSights => 'Sights';
+
+  @override
+  String get placesCatNightlife => 'Nightlife';
+
+  @override
+  String get placesCatWellness => 'Wellness';
+
+  @override
+  String get placesCatShopping => 'Shopping';
+
+  @override
+  String get placesCatStays => 'Stays';
+
+  @override
+  String get placesCatEssentials => 'Essentials';
+
+  @override
+  String get placesColTopRated => 'Top rated near you';
+
+  @override
+  String get placesColOpenNow => 'Open right now';
+
+  @override
+  String get placesColHiddenGems => 'Hidden gems';
+
+  @override
+  String get placesColCafe => 'Coffee & brunch';
+
+  @override
+  String get placesColFood => 'Where to eat';
+
+  @override
+  String get placesColSights => 'Must-see sights';
+
+  @override
+  String get placesColNightlife => 'Nights out';
+
+  @override
+  String get placesColWellness => 'Relax & recharge';
+
+  @override
+  String get placesAllNearby => 'All places nearby';
+
+  @override
+  String get placesOpenNow => 'Open now';
+
+  @override
+  String get placesClosedNow => 'Closed now';
+
+  @override
+  String placesReviewsCount(Object count) {
+    return '$count reviews';
+  }
+
+  @override
+  String get placesReviews => 'What people say';
+
+  @override
+  String get placesAmenities => 'Good to know';
+
+  @override
+  String get placesOpenInMaps => 'Open in Google Maps';
+
+  @override
+  String get placesGoogleCredit => 'Ratings, reviews and photos from Google';
+
+  @override
+  String placesPhotoBy(Object names) {
+    return 'Photos: $names';
+  }
+
+  @override
+  String get placesDiscoverTitle => 'Discover Tbilisi';
+
+  @override
+  String get placesDiscoverSub => 'Top-rated spots near you, with real reviews';
+
+  @override
+  String get placesSearchHint => 'Search cafés, restaurants, sights…';
+
+  @override
+  String get placesNearYou => 'Near you';
+
+  @override
+  String get placesToday => 'Today';
+
+  @override
+  String get placesAmDineIn => 'Dine-in';
+
+  @override
+  String get placesAmTakeout => 'Takeaway';
+
+  @override
+  String get placesAmDelivery => 'Delivery';
+
+  @override
+  String get placesAmOutdoor => 'Outdoor seating';
+
+  @override
+  String get placesAmReservations => 'Takes reservations';
+
+  @override
+  String get placesAmVegetarian => 'Vegetarian options';
+
+  @override
+  String get placesAmBreakfast => 'Breakfast';
+
+  @override
+  String get placesAmBrunch => 'Brunch';
+
+  @override
+  String get placesAmCoffee => 'Great coffee';
+
+  @override
+  String get placesAmWine => 'Wine';
+
+  @override
+  String get placesAmKids => 'Good for kids';
+
+  @override
+  String get placesAmGroups => 'Good for groups';
+
+  @override
+  String get placesAmDogs => 'Dogs allowed';
+
+  @override
+  String get placesAmLiveMusic => 'Live music';
+
+  @override
+  String get placesAmWheelchair => 'Wheelchair accessible';
+
+  @override
+  String get placesAmCards => 'Cards accepted';
+
+  @override
+  String get placesAmParking => 'Parking';
+
+  @override
+  String placesDiscoverCity(Object city) {
+    return 'Discover $city';
+  }
+
+  @override
+  String get placesFeatured => 'Loved by locals';
 }

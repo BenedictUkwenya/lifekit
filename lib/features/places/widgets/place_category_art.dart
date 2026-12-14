@@ -27,6 +27,10 @@ PlaceCategoryStyle placeCategoryStyle(String? category) {
       return const PlaceCategoryStyle(Icons.local_pharmacy_rounded, Color(0xFF1F9D8B));
     case 'Finance':
       return const PlaceCategoryStyle(Icons.account_balance_wallet_rounded, Color(0xFF4A5A6A));
+    case 'Wellness':
+      return const PlaceCategoryStyle(Icons.spa_rounded, Color(0xFFB0507A));
+    case 'Shopping':
+      return const PlaceCategoryStyle(Icons.shopping_bag_rounded, Color(0xFF5B5BD6));
     case 'Worship':
       return const PlaceCategoryStyle(Icons.church_rounded, Color(0xFF8C6D1F));
     default:

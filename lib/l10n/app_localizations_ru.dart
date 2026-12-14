@@ -5704,4 +5704,160 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get proBankLater => 'Позже';
+
+  @override
+  String get placesCatAll => 'Все';
+
+  @override
+  String get placesCatFood => 'Еда';
+
+  @override
+  String get placesCatCafe => 'Кафе';
+
+  @override
+  String get placesCatSights => 'Достопримечательности';
+
+  @override
+  String get placesCatNightlife => 'Ночная жизнь';
+
+  @override
+  String get placesCatWellness => 'Велнес';
+
+  @override
+  String get placesCatShopping => 'Шопинг';
+
+  @override
+  String get placesCatStays => 'Отели';
+
+  @override
+  String get placesCatEssentials => 'Самое нужное';
+
+  @override
+  String get placesColTopRated => 'Лучшие рядом с вами';
+
+  @override
+  String get placesColOpenNow => 'Открыто сейчас';
+
+  @override
+  String get placesColHiddenGems => 'Скрытые жемчужины';
+
+  @override
+  String get placesColCafe => 'Кофе и бранч';
+
+  @override
+  String get placesColFood => 'Где поесть';
+
+  @override
+  String get placesColSights => 'Что обязательно увидеть';
+
+  @override
+  String get placesColNightlife => 'Куда сходить вечером';
+
+  @override
+  String get placesColWellness => 'Отдых и восстановление';
+
+  @override
+  String get placesAllNearby => 'Все места рядом';
+
+  @override
+  String get placesOpenNow => 'Открыто';
+
+  @override
+  String get placesClosedNow => 'Закрыто';
+
+  @override
+  String placesReviewsCount(Object count) {
+    return 'Отзывов: $count';
+  }
+
+  @override
+  String get placesReviews => 'Что говорят люди';
+
+  @override
+  String get placesAmenities => 'Полезно знать';
+
+  @override
+  String get placesOpenInMaps => 'Открыть в Google Maps';
+
+  @override
+  String get placesGoogleCredit => 'Оценки, отзывы и фото из Google';
+
+  @override
+  String placesPhotoBy(Object names) {
+    return 'Фото: $names';
+  }
+
+  @override
+  String get placesDiscoverTitle => 'Откройте Тбилиси';
+
+  @override
+  String get placesDiscoverSub => 'Лучшие места рядом с реальными отзывами';
+
+  @override
+  String get placesSearchHint => 'Ищите кафе, рестораны, места…';
+
+  @override
+  String get placesNearYou => 'Рядом с вами';
+
+  @override
+  String get placesToday => 'Сегодня';
+
+  @override
+  String get placesAmDineIn => 'Можно поесть на месте';
+
+  @override
+  String get placesAmTakeout => 'Еда навынос';
+
+  @override
+  String get placesAmDelivery => 'Доставка';
+
+  @override
+  String get placesAmOutdoor => 'Летняя терраса';
+
+  @override
+  String get placesAmReservations => 'Можно забронировать';
+
+  @override
+  String get placesAmVegetarian => 'Вегетарианские блюда';
+
+  @override
+  String get placesAmBreakfast => 'Завтраки';
+
+  @override
+  String get placesAmBrunch => 'Бранч';
+
+  @override
+  String get placesAmCoffee => 'Хороший кофе';
+
+  @override
+  String get placesAmWine => 'Вино';
+
+  @override
+  String get placesAmKids => 'Подходит для детей';
+
+  @override
+  String get placesAmGroups => 'Подходит для компаний';
+
+  @override
+  String get placesAmDogs => 'Можно с собаками';
+
+  @override
+  String get placesAmLiveMusic => 'Живая музыка';
+
+  @override
+  String get placesAmWheelchair => 'Доступно для колясок';
+
+  @override
+  String get placesAmCards => 'Оплата картой';
+
+  @override
+  String get placesAmParking => 'Парковка';
+
+  @override
+  String placesDiscoverCity(Object city) {
+    return 'Откройте город: $city';
+  }
+
+  @override
+  String get placesFeatured => 'Любимые места местных';
 }

@@ -10347,6 +10347,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get proBankLater;
+
+  /// No description provided for @placesCatAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get placesCatAll;
+
+  /// No description provided for @placesCatFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get placesCatFood;
+
+  /// No description provided for @placesCatCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Cafés'**
+  String get placesCatCafe;
+
+  /// No description provided for @placesCatSights.
+  ///
+  /// In en, this message translates to:
+  /// **'Sights'**
+  String get placesCatSights;
+
+  /// No description provided for @placesCatNightlife.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightlife'**
+  String get placesCatNightlife;
+
+  /// No description provided for @placesCatWellness.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness'**
+  String get placesCatWellness;
+
+  /// No description provided for @placesCatShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get placesCatShopping;
+
+  /// No description provided for @placesCatStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays'**
+  String get placesCatStays;
+
+  /// No description provided for @placesCatEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials'**
+  String get placesCatEssentials;
+
+  /// No description provided for @placesColTopRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated near you'**
+  String get placesColTopRated;
+
+  /// No description provided for @placesColOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open right now'**
+  String get placesColOpenNow;
+
+  /// No description provided for @placesColHiddenGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems'**
+  String get placesColHiddenGems;
+
+  /// No description provided for @placesColCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee & brunch'**
+  String get placesColCafe;
+
+  /// No description provided for @placesColFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to eat'**
+  String get placesColFood;
+
+  /// No description provided for @placesColSights.
+  ///
+  /// In en, this message translates to:
+  /// **'Must-see sights'**
+  String get placesColSights;
+
+  /// No description provided for @placesColNightlife.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights out'**
+  String get placesColNightlife;
+
+  /// No description provided for @placesColWellness.
+  ///
+  /// In en, this message translates to:
+  /// **'Relax & recharge'**
+  String get placesColWellness;
+
+  /// No description provided for @placesAllNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'All places nearby'**
+  String get placesAllNearby;
+
+  /// No description provided for @placesOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get placesOpenNow;
+
+  /// No description provided for @placesClosedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed now'**
+  String get placesClosedNow;
+
+  /// No description provided for @placesReviewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reviews'**
+  String placesReviewsCount(Object count);
+
+  /// No description provided for @placesReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'What people say'**
+  String get placesReviews;
+
+  /// No description provided for @placesAmenities.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get placesAmenities;
+
+  /// No description provided for @placesOpenInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps'**
+  String get placesOpenInMaps;
+
+  /// No description provided for @placesGoogleCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings, reviews and photos from Google'**
+  String get placesGoogleCredit;
+
+  /// No description provided for @placesPhotoBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos: {names}'**
+  String placesPhotoBy(Object names);
+
+  /// No description provided for @placesDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Tbilisi'**
+  String get placesDiscoverTitle;
+
+  /// No description provided for @placesDiscoverSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-rated spots near you, with real reviews'**
+  String get placesDiscoverSub;
+
+  /// No description provided for @placesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cafés, restaurants, sights…'**
+  String get placesSearchHint;
+
+  /// No description provided for @placesNearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get placesNearYou;
+
+  /// No description provided for @placesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get placesToday;
+
+  /// No description provided for @placesAmDineIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dine-in'**
+  String get placesAmDineIn;
+
+  /// No description provided for @placesAmTakeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Takeaway'**
+  String get placesAmTakeout;
+
+  /// No description provided for @placesAmDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get placesAmDelivery;
+
+  /// No description provided for @placesAmOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor seating'**
+  String get placesAmOutdoor;
+
+  /// No description provided for @placesAmReservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes reservations'**
+  String get placesAmReservations;
+
+  /// No description provided for @placesAmVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian options'**
+  String get placesAmVegetarian;
+
+  /// No description provided for @placesAmBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get placesAmBreakfast;
+
+  /// No description provided for @placesAmBrunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Brunch'**
+  String get placesAmBrunch;
+
+  /// No description provided for @placesAmCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Great coffee'**
+  String get placesAmCoffee;
+
+  /// No description provided for @placesAmWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine'**
+  String get placesAmWine;
+
+  /// No description provided for @placesAmKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for kids'**
+  String get placesAmKids;
+
+  /// No description provided for @placesAmGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for groups'**
+  String get placesAmGroups;
+
+  /// No description provided for @placesAmDogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Dogs allowed'**
+  String get placesAmDogs;
+
+  /// No description provided for @placesAmLiveMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Live music'**
+  String get placesAmLiveMusic;
+
+  /// No description provided for @placesAmWheelchair.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheelchair accessible'**
+  String get placesAmWheelchair;
+
+  /// No description provided for @placesAmCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards accepted'**
+  String get placesAmCards;
+
+  /// No description provided for @placesAmParking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get placesAmParking;
+
+  /// No description provided for @placesDiscoverCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover {city}'**
+  String placesDiscoverCity(Object city);
+
+  /// No description provided for @placesFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Loved by locals'**
+  String get placesFeatured;
 }
 
 class _AppLocalizationsDelegate

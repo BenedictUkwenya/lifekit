@@ -1658,10 +1658,18 @@ class ApiService {
     }
   }
 
-  // Get Nearby Places (Auto-fills from Google/OSM)
-  Future<List<dynamic>> getNearbyPlaces(double lat, double lng) async {
+  // Places (Google when the server has a key, else OpenStreetMap).
+  // Coordinates are snapped to the server's ~5 km grid so nearby users share
+  // the same cached answer (Google bills per request).
+  String _placesAt(double lat, double lng) {
+    String s(double v) => ((v / 0.05).round() * 0.05).toStringAsFixed(2);
+    return 'lat=${s(lat)}&lng=${s(lng)}&lang=$_lang';
+  }
+
+  Future<List<dynamic>> getNearbyPlaces(double lat, double lng, {String category = 'all'}) async {
     final response = await _net.get(
-      Uri.parse('$baseUrl/places/nearby?lat=$lat&lng=$lng'),
+      Uri.parse('$baseUrl/places/nearby?${_placesAt(lat, lng)}&category=$category'),
+      headers: _langHeader(),
     );
     final data = await _processResponse(response);
     return data['places'] ?? [];
@@ -1669,10 +1677,35 @@ class ApiService {
 
   Future<List<dynamic>> getPopularPlaces(double lat, double lng) async {
     final response = await _net.get(
-      Uri.parse('$baseUrl/places/popular?lat=$lat&lng=$lng'),
+      Uri.parse('$baseUrl/places/popular?${_placesAt(lat, lng)}'),
+      headers: _langHeader(),
     );
     final data = await _processResponse(response);
     return data['places'] ?? [];
+  }
+
+  /// Curated rows (top rated, open now, cafés, food, sights, nightlife…) and
+  /// the area they are in: {collections: [...], area: {city, country}}.
+  Future<Map<String, dynamic>> getPlacesDiscover(double lat, double lng) async {
+    final response = await _net.get(
+      Uri.parse('$baseUrl/places/discover?${_placesAt(lat, lng)}'),
+      headers: _langHeader(),
+    );
+    final data = await _processResponse(response);
+    return {
+      'collections': (data['collections'] as List?) ?? const [],
+      'area': data['area'],
+    };
+  }
+
+  /// Full Google details: photos, reviews, hours, phone, amenities.
+  Future<Map<String, dynamic>?> getPlaceDetails(String placeId) async {
+    final response = await _net.get(
+      Uri.parse('$baseUrl/places/g/${Uri.encodeComponent(placeId)}?lang=$_lang'),
+      headers: _langHeader(),
+    );
+    final data = await _processResponse(response);
+    return data['place'] as Map<String, dynamic>?;
   }
 
   Future<List<dynamic>> getGroups() async {

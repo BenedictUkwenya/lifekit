@@ -4,6 +4,7 @@ import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/motion.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/services/push_service.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../core/widgets/app_toast.dart';
@@ -39,7 +40,8 @@ import '../../profile/screens/profile_screen.dart';
 import 'search_results_screen.dart';
 import '../../places/screens/places_list_screen.dart';
 import '../../places/screens/place_detail_screen.dart';
-import '../../places/widgets/place_category_art.dart';
+import '../../places/widgets/place_widgets.dart';
+import '../../../core/services/app_location.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
 import '../../bookings/screens/bookings_screen.dart';
 import '../../bookings/screens/cart_screen.dart';
@@ -85,15 +87,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _currentNavIndex = 0;
   int _currentBannerIndex = 0;
 
-  // Places filter
-  final List<String> _placeFilters = [
-    'Nearby',
-    'Popular',
-    'Local',
-    'Convenient',
-    'Central',
-  ];
-  String _selectedPlaceFilter = 'Nearby';
+  // Places category on Home (server category key)
+  String _placeCat = 'all';
+  final Map<String, List<dynamic>> _placesByCat = {};
+  String? _placesCity; // shown as "Discover <city>"
+  bool _placesLoading = false;
 
   // Country flag (resolved from IP, defaults to Georgia)
   String _countryCode = 'GE';
@@ -659,8 +657,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
       // Non-critical: places
       try {
-        final placesData = await _apiService.getNearbyPlaces(41.7151, 44.8271);
-        if (mounted) setState(() => nearbyPlaces = placesData);
+        final loc = await AppLocation.current();
+        final placesData = await _apiService.getNearbyPlaces(loc.lat, loc.lng, category: _placeCat);
+        _placesByCat[_placeCat] = placesData;
+        if (mounted) {
+          setState(() {
+            nearbyPlaces = placesData;
+            _placesCity = _cityOf(placesData) ?? loc.city ?? _placesCity;
+          });
+        }
       } catch (_) {}
 
       // Non-critical: AI Discovery recommendations
@@ -1190,15 +1195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
 
                         // Places
-                        _buildSectionHeader(
-                          AppLocalizations.of(context)!.placesTitle,
-                          () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const PlacesListScreen(),
-                            ),
-                          ),
-                        ),
+                        _buildPlacesHeader().fadeSlideIn(index: 13),
                         const SizedBox(height: 14),
                         _buildPlaceFilterChips().fadeSlideIn(index: 13),
                         const SizedBox(height: 14),
@@ -2663,53 +2660,131 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ── Places Filter Chips ───────────────────
-  String _localisedFilter(String id) {
-    final l10n = AppLocalizations.of(context)!;
-    switch (id) {
-      case 'Nearby':     return l10n.homeCategoryNearby;
-      case 'Popular':    return l10n.popular;
-      case 'Local':      return l10n.homeCategoryLocal;
-      case 'Convenient': return l10n.homeCategoryConvenient;
-      case 'Central':    return l10n.homeCategoryCentral;
-      default:           return id;
+  // ── Places category chips ─────────────────
+  Future<void> _selectPlaceCat(String key) async {
+    setState(() => _placeCat = key);
+    if (_placesByCat.containsKey(key)) {
+      setState(() => nearbyPlaces = _placesByCat[key]!);
+      return;
     }
+    setState(() => _placesLoading = true);
+    try {
+      final loc = await AppLocation.current();
+      final places = await _apiService.getNearbyPlaces(loc.lat, loc.lng, category: key);
+      _placesByCat[key] = places;
+      if (mounted && _placeCat == key) setState(() => nearbyPlaces = places);
+    } catch (_) {}
+    if (mounted) setState(() => _placesLoading = false);
+  }
+
+  /// The city most of these places are in (Google gives it per place).
+  String? _cityOf(List<dynamic> places) {
+    final counts = <String, int>{};
+    for (final p in places) {
+      final c = p is Map ? p['city'] : null;
+      if (c is String && c.trim().isNotEmpty) counts[c] = (counts[c] ?? 0) + 1;
+    }
+    if (counts.isEmpty) return null;
+    return (counts.entries.toList()..sort((a, b) => b.value - a.value)).first.key;
+  }
+
+  /// "Near you" + animated "Discover <city>" title + See all.
+  Widget _buildPlacesHeader() {
+    final l10n = AppLocalizations.of(context);
+    final city = _placesCity;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const PulseDot(color: AppColors.primary, size: 6),
+              const SizedBox(width: 2),
+              Text(l10n.placesNearYou,
+                  style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey[600])),
+            ]),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 450),
+              switchInCurve: Curves.easeOutCubic,
+              transitionBuilder: (c, a) => FadeTransition(
+                opacity: a,
+                child: SlideTransition(
+                  position: Tween(begin: const Offset(0, 0.35), end: Offset.zero).animate(a),
+                  child: c,
+                ),
+              ),
+              layoutBuilder: (cur, prev) => Stack(alignment: Alignment.centerLeft, children: [...prev, if (cur != null) cur]),
+              child: Text(
+                city == null ? l10n.placesTitle : l10n.placesDiscoverCity(city),
+                key: ValueKey(city),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF1A1A2E)),
+              ),
+            ),
+          ]),
+        ),
+        const SizedBox(width: 8),
+        Pressable(
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => PlacesListScreen(initialCategory: _placeCat)),
+          ),
+          child: Container(
+            height: 34,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(17),
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 3))],
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(l10n.seeAll,
+                  style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary)),
+              const SizedBox(width: 4),
+              const Icon(Icons.arrow_forward_rounded, size: 15, color: AppColors.primary),
+            ]),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildPlaceFilterChips() {
+    final l10n = AppLocalizations.of(context);
+    final cats = placeCats.take(6).toList();
     return SizedBox(
-      height: 36,
+      height: 40,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        itemCount: _placeFilters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        itemCount: cats.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (_, i) {
-          final filter = _placeFilters[i];
-          final selected = _selectedPlaceFilter == filter;
+          final c = cats[i];
+          final selected = _placeCat == c.key;
           return Pressable(
-            onTap: () => setState(() => _selectedPlaceFilter = filter),
+            onTap: () => _selectPlaceCat(c.key),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: selected ? AppColors.primary : Colors.white,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
-                    blurRadius: 6,
+                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 6)],
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(c.icon, size: 15, color: selected ? Colors.white : AppColors.primary),
+                const SizedBox(width: 6),
+                Text(
+                  c.label(l10n),
+                  style: GoogleFonts.poppins(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: selected ? Colors.white : Colors.black87,
                   ),
-                ],
-              ),
-              child: Text(
-                _localisedFilter(filter),
-                style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                  color: selected ? Colors.white : Colors.black87,
                 ),
-              ),
+              ]),
             ),
           );
         },
@@ -2908,6 +2983,34 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ── Places List ───────────────────────────
   Widget _buildPlacesList() {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 380),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeIn,
+      transitionBuilder: (c, a) => FadeTransition(
+        opacity: a,
+        child: SlideTransition(
+          position: Tween(begin: const Offset(0.06, 0), end: Offset.zero).animate(a),
+          child: c,
+        ),
+      ),
+      child: KeyedSubtree(
+        key: ValueKey('$_placeCat|${_placesLoading && nearbyPlaces.isEmpty}|${nearbyPlaces.length}'),
+        child: _placesLoading && !_placesByCat.containsKey(_placeCat)
+            ? const SizedBox(
+                height: 246,
+                child: Row(children: [
+                  SkeletonBox(width: 180, height: 230, radius: 24),
+                  SizedBox(width: 14),
+                  Expanded(child: SkeletonBox(height: 230, radius: 24)),
+                ]),
+              )
+            : _buildPlacesRow(),
+      ),
+    );
+  }
+
+  Widget _buildPlacesRow() {
     if (nearbyPlaces.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(32),
@@ -2933,106 +3036,31 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    final displayPlaces = nearbyPlaces.take(6).toList();
+    // Photos and ratings first (Google), best-known places at the front.
+    final displayPlaces = nearbyPlaces.take(10).toList();
 
     return SizedBox(
-      height: 230,
+      height: 246,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
+        clipBehavior: Clip.none,
+        padding: const EdgeInsets.only(bottom: 16),
         itemCount: displayPlaces.length,
         separatorBuilder: (_, __) => const SizedBox(width: 14),
         itemBuilder: (_, i) {
           final place = displayPlaces[i];
-          // Real data only: no invented rating or distance, no stock photo.
-          final images = (place['image_urls'] as List?)?.whereType<String>().toList() ?? const <String>[];
-          final style = placeCategoryStyle(place['category']?.toString());
-          final city = [place['address'], place['city']]
-              .where((s) => s != null && '$s'.trim().isNotEmpty && s != 'Nearby')
-              .join(', ');
-
-          return Pressable(
+          final tag = placeHeroTag('home', place);
+          return PlacePosterCard(
+            place: place,
+            width: 180,
+            height: 230,
+            heroTag: tag,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => PlaceDetailScreen(place: place),
-              ),
+              MaterialPageRoute(builder: (_) => PlaceDetailScreen(place: place, heroTag: tag)),
             ),
-            child: Container(
-              width: 185,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 14,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(20),
-                    ),
-                    child: images.isNotEmpty
-                        ? CachedNetworkImage(
-                            imageUrl: images.first,
-                            height: 130,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                            errorWidget: (_, __, ___) => PlaceCategoryArt(style: style, height: 130),
-                          )
-                        : PlaceCategoryArt(style: style, height: 130),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                place['name'] ?? '',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                city.isNotEmpty ? city : '${place['category'] ?? ''}',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 11,
-                                  color: Colors.grey[500],
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            Icon(style.icon, size: 13, color: style.color),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
+          ).cascadeIn(i);
         },
       ),
     );
