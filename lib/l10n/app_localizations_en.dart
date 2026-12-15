@@ -5825,4 +5825,474 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placesFeatured => 'Loved by locals';
+
+  @override
+  String get trackProviderCancelTitle => 'Cancel this booking?';
+
+  @override
+  String get trackProviderCancelBody =>
+      'The client will be told right away. They may have planned their day around it, so please only cancel if you really can\'t make it.';
+
+  @override
+  String get trackProviderCancelled =>
+      'Booking cancelled. The client has been told.';
+
+  @override
+  String get swapNotFound => 'This swap isn\'t available anymore.';
+
+  @override
+  String get swapAcceptTitle => 'Agree to this swap?';
+
+  @override
+  String swapAcceptBody(Object name) {
+    return 'You and $name will each get a session at the times shown. You can still cancel later if something comes up.';
+  }
+
+  @override
+  String get swapAcceptCta => 'Accept swap';
+
+  @override
+  String get swapAcceptedSub =>
+      'Both sessions are booked. Find them here in Skill Swap.';
+
+  @override
+  String get swapPickYourService => 'Which of your services will you give?';
+
+  @override
+  String swapAskedToast(Object name) {
+    return 'Asked $name for something else';
+  }
+
+  @override
+  String swapCounterSentToast(Object name) {
+    return 'Counter offer sent to $name';
+  }
+
+  @override
+  String get swapDeclineTitle => 'Decline this swap?';
+
+  @override
+  String get swapReasonNotInterested => 'Not what I need';
+
+  @override
+  String get swapReasonBadTime => 'Time doesn\'t work';
+
+  @override
+  String get swapReasonTooFar => 'Too far away';
+
+  @override
+  String get swapReasonOther => 'Something else';
+
+  @override
+  String get swapCancelAcceptedTitle => 'Cancel this swap?';
+
+  @override
+  String get swapCancelOfferTitle => 'Withdraw this offer?';
+
+  @override
+  String swapCancelAcceptedBody(Object name) {
+    return 'Both sessions will be cancelled and $name will be told right away.';
+  }
+
+  @override
+  String get swapReasonCantMakeIt => 'I can\'t make it';
+
+  @override
+  String get swapReasonChangedMind => 'Changed my mind';
+
+  @override
+  String get swapReasonFoundOther => 'Found another swap';
+
+  @override
+  String get swapCancelCta => 'Yes, cancel';
+
+  @override
+  String get swapReasonOptional => 'Tell them why (optional)';
+
+  @override
+  String get swapReasonOtherHint => 'Write a short reason';
+
+  @override
+  String get swapKeepIt => 'Keep it';
+
+  @override
+  String get swapDetailTitle => 'Skill swap';
+
+  @override
+  String swapFairnessTip(Object mine, Object theirs) {
+    return 'Heads up: you give $mine and get $theirs. If that feels uneven, suggest a different length.';
+  }
+
+  @override
+  String get swapSafetyTip =>
+      'First swap together? Meeting somewhere public, or online, is a good idea.';
+
+  @override
+  String get swapEditMyWants => 'Edit what I\'m looking for';
+
+  @override
+  String get swapCancelSwap => 'Cancel swap';
+
+  @override
+  String get swapCancelOffer => 'Withdraw offer';
+
+  @override
+  String get swapStatusYourTurn => 'Your turn — accept, counter or decline';
+
+  @override
+  String swapStatusWaiting(Object name) {
+    return 'Waiting for $name to answer';
+  }
+
+  @override
+  String get swapStatusOn => 'Swap is on!';
+
+  @override
+  String get swapStatusDone => 'Swap completed';
+
+  @override
+  String get swapStatusExpired => 'This offer expired';
+
+  @override
+  String get swapYou => 'You';
+
+  @override
+  String swapRound(Object n) {
+    return 'Round $n';
+  }
+
+  @override
+  String swapExpiresIn(Object time) {
+    return 'Expires in $time';
+  }
+
+  @override
+  String swapDays(Object n) {
+    return '$n days';
+  }
+
+  @override
+  String swapHours(Object n) {
+    return '$n h';
+  }
+
+  @override
+  String swapMinutes(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String swapHoursMinutes(Object h, Object m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get swapAtYourPlace => 'At your place';
+
+  @override
+  String swapAtTheirPlace(Object name) {
+    return 'At $name\'s place';
+  }
+
+  @override
+  String get swapPlaceOnline => 'Online';
+
+  @override
+  String get swapPlaceMeet => 'Meet up';
+
+  @override
+  String get swapPlaceTbd => 'Place to agree';
+
+  @override
+  String get swapYouGive => 'You give';
+
+  @override
+  String swapYouGet(Object name) {
+    return '$name gives you';
+  }
+
+  @override
+  String swapAnyIn(Object category) {
+    return 'Anything in $category';
+  }
+
+  @override
+  String get swapNotChosen => 'Not chosen yet';
+
+  @override
+  String swapUsuallyCosts(Object price) {
+    return 'Usually $price ₾ — free in this swap';
+  }
+
+  @override
+  String get swapTimeTbd => 'Time to agree';
+
+  @override
+  String get swapLengthTbd => 'Length to agree';
+
+  @override
+  String get swapChat => 'Chat';
+
+  @override
+  String get swapOpenSession => 'Open session';
+
+  @override
+  String get swapChangedBadge => 'CHANGED';
+
+  @override
+  String get swapSessionDone => 'Done';
+
+  @override
+  String get swapSessionCancelled => 'Cancelled';
+
+  @override
+  String get swapSessionDisputed => 'Problem reported';
+
+  @override
+  String get swapSessionUpcoming => 'Upcoming';
+
+  @override
+  String get swapViewProfile => 'Profile';
+
+  @override
+  String swapReviewsN(Object n) {
+    return '$n reviews';
+  }
+
+  @override
+  String get swapSwapsDone => 'swaps done';
+
+  @override
+  String get swapMemberSince => 'member since';
+
+  @override
+  String swapLookingFor(Object name) {
+    return '$name is looking for';
+  }
+
+  @override
+  String swapNoWantsYet(Object name) {
+    return '$name hasn\'t added anything yet.';
+  }
+
+  @override
+  String get swapYouHaveWhatTheyWant =>
+      '✨ You offer something they\'re looking for!';
+
+  @override
+  String get swapTimeline => 'How it\'s going';
+
+  @override
+  String swapEvProposed(Object name) {
+    return '$name sent the offer';
+  }
+
+  @override
+  String swapEvCountered(Object name) {
+    return '$name sent a counter offer';
+  }
+
+  @override
+  String swapEvAskedInstead(Object name) {
+    return '$name asked for something else';
+  }
+
+  @override
+  String swapEvAccepted(Object name) {
+    return '$name accepted 🎉';
+  }
+
+  @override
+  String swapEvDeclined(Object name) {
+    return '$name declined';
+  }
+
+  @override
+  String swapEvCancelled(Object name) {
+    return '$name cancelled';
+  }
+
+  @override
+  String get swapHalfYours => 'your session';
+
+  @override
+  String swapHalfTheirs(Object name) {
+    return '$name\'s session';
+  }
+
+  @override
+  String swapChgYourService(Object service) {
+    return 'You give: $service';
+  }
+
+  @override
+  String swapChgTheirService(Object name, Object service) {
+    return '$name gives: $service';
+  }
+
+  @override
+  String swapChgTime(Object half, Object time) {
+    return 'New time for $half: $time';
+  }
+
+  @override
+  String swapChgLength(Object half, Object length) {
+    return 'New length for $half: $length';
+  }
+
+  @override
+  String swapChgPlace(Object half) {
+    return 'New place for $half';
+  }
+
+  @override
+  String swapAskQuestion(Object name) {
+    return 'Ask $name something…';
+  }
+
+  @override
+  String get swapAskInstead => 'Ask for something else';
+
+  @override
+  String get swapCounter => 'Counter offer';
+
+  @override
+  String swapWaitingHint(Object name) {
+    return 'Your offer is with $name. You\'ll get a notification when they answer — they can accept, counter or ask for something else.';
+  }
+
+  @override
+  String get swapOnHint =>
+      'Each session has its own chat. After each one, both of you mark it done. If someone doesn\'t show up, open the session and report a problem.';
+
+  @override
+  String get swapCounterNothing => 'Change something or add a message first.';
+
+  @override
+  String swapAskInsteadHint(Object name) {
+    return 'Pick another service $name offers.';
+  }
+
+  @override
+  String get swapCounterTitle => 'Counter offer';
+
+  @override
+  String swapCounterSub(Object name) {
+    return 'Change anything — $name answers next';
+  }
+
+  @override
+  String get swapCounterNote => 'Message (optional)';
+
+  @override
+  String swapCounterNoteHint(Object name) {
+    return 'e.g. Could we do Saturday instead, $name?';
+  }
+
+  @override
+  String get swapAskInsteadSend => 'Send request';
+
+  @override
+  String get swapCounterSend => 'Send counter offer';
+
+  @override
+  String get swapNoServices => 'No active services.';
+
+  @override
+  String get swapPlaceMine => 'My place';
+
+  @override
+  String swapPlaceTheirs(Object name) {
+    return '$name\'s place';
+  }
+
+  @override
+  String get swapPickTime => 'Pick a day and time';
+
+  @override
+  String get swapChange => 'Change';
+
+  @override
+  String get swapLength => 'How long';
+
+  @override
+  String get swapWhere => 'Where';
+
+  @override
+  String get swapPlaceOnlineHint => 'Link or app (optional)';
+
+  @override
+  String get swapPlaceHint => 'Address or meeting spot (optional)';
+
+  @override
+  String get swapWantsEmpty =>
+      'Add skills you\'d like to get. People who offer them will see you\'re a match.';
+
+  @override
+  String get swapWantsAddFirst => 'Add what you\'re looking for';
+
+  @override
+  String get swapWantsAdd => 'Add';
+
+  @override
+  String get swapWantsHint => 'e.g. Guitar lessons, English, Haircut';
+
+  @override
+  String get swapWantsDone => 'Done';
+
+  @override
+  String get swapWantsIdeas => 'Ideas';
+
+  @override
+  String get swapWantsTitle => 'I\'m looking for';
+
+  @override
+  String get swapWantsSub =>
+      'Change it any time — it updates your matches straight away';
+
+  @override
+  String get swapCounterShort => 'Counter';
+
+  @override
+  String swapTheyReplied(Object name) {
+    return '$name replied — review';
+  }
+
+  @override
+  String get swapStatusExpiredPill => 'Expired';
+
+  @override
+  String get swapYourTurnPill => 'Your turn';
+
+  @override
+  String get swapOpen => 'Open';
+
+  @override
+  String get swapPlaceGiver => 'At the giver\'s place';
+
+  @override
+  String get swapPlaceLater => 'Decide later';
+
+  @override
+  String get swapCanChangeLater =>
+      'You can both change times, places and lengths before agreeing.';
+
+  @override
+  String get swapMatchMutual => 'You both match';
+
+  @override
+  String get swapMatchYourWants => 'On your wants list';
+
+  @override
+  String get swapMatchTheyWantYours => 'Wants what you offer';
+
+  @override
+  String get swapWantsProfileTitle => 'Skill Swap: I\'m looking for';
+
+  @override
+  String get trackSwapCancelHint =>
+      'This is part of a skill swap. To cancel, open the swap — both sessions are cancelled together.';
+
+  @override
+  String get swapOpenSwap => 'Open the swap';
 }

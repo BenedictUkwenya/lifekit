@@ -19,6 +19,7 @@ import '../booking_progress.dart';
 import '../widgets/booking_payment_card.dart';
 import '../widgets/dispute_sheets.dart';
 import '../../../core/utils/dates.dart';
+import '../../services/screens/swap_detail_screen.dart';
 
 class BookingTrackingScreen extends StatefulWidget {
   final dynamic booking;
@@ -93,6 +94,43 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   /// Money held in LifeKit (old wallet bookings) vs paid to the provider directly.
   bool get _paidInApp =>
       computeBookingProgress(_currentBooking as Map, isClient: widget.isClient).paidInApp;
+
+  /// The Helper cancels a booking they already accepted (any time before it
+  /// starts). The client is told and any held money goes back in full.
+  Future<void> _cancelAsProvider() async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text(l10n.trackProviderCancelTitle, style: GoogleFonts.poppins(fontWeight: FontWeight.w700)),
+        content: Text(l10n.trackProviderCancelBody, style: GoogleFonts.poppins(height: 1.45)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.trackKeepBooking)),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.trackCancelBooking, style: TextStyle(color: Colors.red[700], fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _isLoading = true);
+    try {
+      await _apiService.updateBookingStatus('${_currentBooking['id']}', BookingStatus.cancelled);
+      if (!mounted) return;
+      setState(() {
+        _currentBooking = {..._currentBooking, 'status': BookingStatus.cancelled};
+        _isLoading = false;
+        _liveRev++;
+      });
+      AppToast.info(context, l10n.trackProviderCancelled);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      AppToast.error(context, appErrorMessage(context, e));
+    }
+  }
 
   Future<void> _cancelAsClient() async {
     final l10n = AppLocalizations.of(context);
@@ -389,8 +427,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         !now.isBefore(scheduled) &&
         now.isBefore(scheduled.add(const Duration(hours: 48)));
     // Customer may cancel an accepted booking until it starts (free or late).
-    final bool canCancelBooked =
-        widget.isClient && status == BookingStatus.booked && now.isBefore(scheduled);
+    final bool canCancelBooked = !progress.isSwap && status == BookingStatus.booked && now.isBefore(scheduled);
 
     // Provider confirmed but the client hasn't acted — 48h auto-release clock.
     final bool showEscrowWarning = widget.isClient &&
@@ -469,10 +506,37 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  onPressed: _isLoading ? null : _cancelAsClient,
+                  onPressed: _isLoading ? null : (widget.isClient ? _cancelAsClient : _cancelAsProvider),
                   style: chunky(OutlinedButton.styleFrom(foregroundColor: Colors.red[700])),
                   icon: const Icon(Icons.close_rounded, size: 18),
                   label: Text(l10n.trackCancelBooking),
+                ),
+              ),
+            ],
+            // Swap halves are cancelled together, from the swap itself.
+            if (progress.isSwap &&
+                _currentBooking['swap_id'] != null &&
+                (status == BookingStatus.booked || status == BookingStatus.requested)) ...[
+              const SizedBox(height: 14),
+              _Banner(
+                color: Colors.amber,
+                icon: Icons.swap_horiz_rounded,
+                title: l10n.swapDetailTitle,
+                body: l10n.trackSwapCancelHint,
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => SwapDetailScreen(swapId: '${_currentBooking['swap_id']}'),
+                    ),
+                  ),
+                  style: chunky(OutlinedButton.styleFrom(foregroundColor: const Color(0xFFB45309))),
+                  icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                  label: Text(l10n.swapOpenSwap),
                 ),
               ),
             ],

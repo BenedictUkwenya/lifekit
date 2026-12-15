@@ -13,6 +13,7 @@ import '../../bookings/screens/bookings_screen.dart';
 import '../../provider/screens/my_services_list_screen.dart';
 import '../../provider/screens/subscription_plans_screen.dart';
 import '../../services/screens/skill_swap_dashboard_screen.dart';
+import '../../services/screens/swap_detail_screen.dart';
 import '../screens/chats_list_screen.dart';
 import '../screens/feeds_screen.dart';
 import '../screens/notifications_screen.dart';
@@ -115,7 +116,8 @@ class NotificationRouter {
         type == 'ai_city_pulse') {
       target = const FeedsScreen();
     } else if (type.startsWith('swap')) {
-      target = const SkillSwapDashboardScreen();
+      // Straight to that swap (details, counter, timeline); else the hub.
+      target = ref.isNotEmpty ? SwapDetailScreen(swapId: ref) : const SkillSwapDashboardScreen();
     }
 
     if (target != null) {

@@ -3,6 +3,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/utils/share_profile.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../services/widgets/swap_wants.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lifekit_frontend/features/profile/screens/service_profile_screen.dart';
 import '../../../core/constants/app_colors.dart';
@@ -34,6 +35,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen>
   bool isLoading = true;
   List<dynamic> services = [];
   Map<String, dynamic>? profileData;
+  List<String> _wants = [];
 
   // Dynamic values
   String calculatedRating = "New";
@@ -44,6 +46,9 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen>
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
     _fetchProviderDetails();
+    _apiService.getSwapWantsOf(widget.providerId).then((w) {
+      if (mounted) setState(() => _wants = w.map((e) => '${(e as Map)['label']}').toList());
+    }).catchError((_) {});
   }
 
   Future<void> _fetchProviderDetails() async {
@@ -188,6 +193,17 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen>
                               fontSize: 13,
                             ),
                           ),
+                          if (_wants.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            Text(
+                              AppLocalizations.of(context).swapLookingFor(
+                                '${profileData?['full_name'] ?? widget.providerName}'.split(' ').first,
+                              ),
+                              style: GoogleFonts.poppins(fontSize: 12.5, fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 6),
+                            Center(child: SwapWantsChips(wants: _wants)),
+                          ],
                           const SizedBox(height: 24),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

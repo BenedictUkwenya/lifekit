@@ -5811,4 +5811,473 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get placesFeatured => 'ადგილობრივების რჩეული';
+
+  @override
+  String get trackProviderCancelTitle => 'გავაუქმოთ ჯავშანი?';
+
+  @override
+  String get trackProviderCancelBody =>
+      'კლიენტი მაშინვე მიიღებს შეტყობინებას. შესაძლოა მათ დღე ამ ჯავშანზე დაგეგმეს, ამიტომ გააუქმეთ მხოლოდ მაშინ, თუ ნამდვილად ვერ ახერხებთ.';
+
+  @override
+  String get trackProviderCancelled => 'ჯავშანი გაუქმდა. კლიენტს ეცნობა.';
+
+  @override
+  String get swapNotFound => 'ეს გაცვლა აღარ არის ხელმისაწვდომი.';
+
+  @override
+  String get swapAcceptTitle => 'ეთანხმებით ამ გაცვლას?';
+
+  @override
+  String swapAcceptBody(Object name) {
+    return 'თქვენ და $name თითოეული მიიღებთ სესიას მითითებულ დროს. თუ რამე შეიცვლება, მოგვიანებით მაინც შეგიძლიათ გაუქმება.';
+  }
+
+  @override
+  String get swapAcceptCta => 'გაცვლის მიღება';
+
+  @override
+  String get swapAcceptedSub =>
+      'ორივე სესია დაჯავშნილია. იპოვით აქ, უნარების გაცვლაში.';
+
+  @override
+  String get swapPickYourService => 'თქვენი რომელი სერვისით გაცვლით?';
+
+  @override
+  String swapAskedToast(Object name) {
+    return '$name-ს სხვა რამ სთხოვეთ';
+  }
+
+  @override
+  String swapCounterSentToast(Object name) {
+    return 'კონტრშეთავაზება გაეგზავნა: $name';
+  }
+
+  @override
+  String get swapDeclineTitle => 'უარს ამბობთ გაცვლაზე?';
+
+  @override
+  String get swapReasonNotInterested => 'ეს არ მჭირდება';
+
+  @override
+  String get swapReasonBadTime => 'დრო არ მაწყობს';
+
+  @override
+  String get swapReasonTooFar => 'ძალიან შორსაა';
+
+  @override
+  String get swapReasonOther => 'სხვა მიზეზი';
+
+  @override
+  String get swapCancelAcceptedTitle => 'გავაუქმოთ გაცვლა?';
+
+  @override
+  String get swapCancelOfferTitle => 'გავიწვიოთ შეთავაზება?';
+
+  @override
+  String swapCancelAcceptedBody(Object name) {
+    return 'ორივე სესია გაუქმდება და $name მაშინვე მიიღებს შეტყობინებას.';
+  }
+
+  @override
+  String get swapReasonCantMakeIt => 'ვერ მოვახერხებ';
+
+  @override
+  String get swapReasonChangedMind => 'გადავიფიქრე';
+
+  @override
+  String get swapReasonFoundOther => 'სხვა გაცვლა ვიპოვე';
+
+  @override
+  String get swapCancelCta => 'დიახ, გაუქმება';
+
+  @override
+  String get swapReasonOptional => 'მიუთითეთ მიზეზი (არასავალდებულო)';
+
+  @override
+  String get swapReasonOtherHint => 'დაწერეთ მოკლედ მიზეზი';
+
+  @override
+  String get swapKeepIt => 'დატოვება';
+
+  @override
+  String get swapDetailTitle => 'უნარების გაცვლა';
+
+  @override
+  String swapFairnessTip(Object mine, Object theirs) {
+    return 'ყურადღება: თქვენ გასცემთ $mine-ს და იღებთ $theirs-ს. თუ ეს არათანაბრად გეჩვენებათ, შესთავაზეთ სხვა ხანგრძლივობა.';
+  }
+
+  @override
+  String get swapSafetyTip =>
+      'პირველი ერთობლივი გაცვლაა? კარგი იდეაა შეხვედრა საჯარო ადგილას ან ონლაინ.';
+
+  @override
+  String get swapEditMyWants => 'რას ვეძებ — რედაქტირება';
+
+  @override
+  String get swapCancelSwap => 'გაცვლის გაუქმება';
+
+  @override
+  String get swapCancelOffer => 'შეთავაზების გაწვევა';
+
+  @override
+  String get swapStatusYourTurn =>
+      'თქვენი ჯერია — მიიღეთ, შესთავაზეთ ცვლილება ან უარი თქვით';
+
+  @override
+  String swapStatusWaiting(Object name) {
+    return 'ველოდებით $name-ის პასუხს';
+  }
+
+  @override
+  String get swapStatusOn => 'გაცვლა შედგა!';
+
+  @override
+  String get swapStatusDone => 'გაცვლა დასრულდა';
+
+  @override
+  String get swapStatusExpired => 'შეთავაზებას ვადა გაუვიდა';
+
+  @override
+  String get swapYou => 'თქვენ';
+
+  @override
+  String swapRound(Object n) {
+    return 'რაუნდი $n';
+  }
+
+  @override
+  String swapExpiresIn(Object time) {
+    return 'ვადა იწურება $time-ში';
+  }
+
+  @override
+  String swapDays(Object n) {
+    return '$n დღე';
+  }
+
+  @override
+  String swapHours(Object n) {
+    return '$n სთ';
+  }
+
+  @override
+  String swapMinutes(Object n) {
+    return '$n წთ';
+  }
+
+  @override
+  String swapHoursMinutes(Object h, Object m) {
+    return '$h სთ $m წთ';
+  }
+
+  @override
+  String get swapAtYourPlace => 'თქვენთან';
+
+  @override
+  String swapAtTheirPlace(Object name) {
+    return '$name-სთან';
+  }
+
+  @override
+  String get swapPlaceOnline => 'ონლაინ';
+
+  @override
+  String get swapPlaceMeet => 'შეხვედრა';
+
+  @override
+  String get swapPlaceTbd => 'ადგილი შესათანხმებელია';
+
+  @override
+  String get swapYouGive => 'თქვენ გასცემთ';
+
+  @override
+  String swapYouGet(Object name) {
+    return '$name გაძლევთ';
+  }
+
+  @override
+  String swapAnyIn(Object category) {
+    return 'ნებისმიერი კატეგორიიდან: $category';
+  }
+
+  @override
+  String get swapNotChosen => 'ჯერ არ არის არჩეული';
+
+  @override
+  String swapUsuallyCosts(Object price) {
+    return 'ჩვეულებრივ $price ₾ — ამ გაცვლაში უფასოა';
+  }
+
+  @override
+  String get swapTimeTbd => 'დრო შესათანხმებელია';
+
+  @override
+  String get swapLengthTbd => 'ხანგრძლივობა შესათანხმებელია';
+
+  @override
+  String get swapChat => 'ჩატი';
+
+  @override
+  String get swapOpenSession => 'სესიის გახსნა';
+
+  @override
+  String get swapChangedBadge => 'შეიცვალა';
+
+  @override
+  String get swapSessionDone => 'შესრულდა';
+
+  @override
+  String get swapSessionCancelled => 'გაუქმდა';
+
+  @override
+  String get swapSessionDisputed => 'პრობლემა დაფიქსირდა';
+
+  @override
+  String get swapSessionUpcoming => 'მომავალი';
+
+  @override
+  String get swapViewProfile => 'პროფილი';
+
+  @override
+  String swapReviewsN(Object n) {
+    return '$n შეფასება';
+  }
+
+  @override
+  String get swapSwapsDone => 'გაცვლა შესრულდა';
+
+  @override
+  String get swapMemberSince => 'წევრია';
+
+  @override
+  String swapLookingFor(Object name) {
+    return '$name ეძებს';
+  }
+
+  @override
+  String swapNoWantsYet(Object name) {
+    return '$name-ს ჯერ არაფერი დაუმატებია.';
+  }
+
+  @override
+  String get swapYouHaveWhatTheyWant => '✨ თქვენ გაქვთ ის, რასაც ეძებენ!';
+
+  @override
+  String get swapTimeline => 'როგორ მიდის';
+
+  @override
+  String swapEvProposed(Object name) {
+    return '$name-მ გაგზავნა შეთავაზება';
+  }
+
+  @override
+  String swapEvCountered(Object name) {
+    return '$name-მ გაგზავნა კონტრშეთავაზება';
+  }
+
+  @override
+  String swapEvAskedInstead(Object name) {
+    return '$name-მ სხვა რამ ითხოვა';
+  }
+
+  @override
+  String swapEvAccepted(Object name) {
+    return '$name-მ მიიღო 🎉';
+  }
+
+  @override
+  String swapEvDeclined(Object name) {
+    return '$name-მ უარი თქვა';
+  }
+
+  @override
+  String swapEvCancelled(Object name) {
+    return '$name-მ გააუქმა';
+  }
+
+  @override
+  String get swapHalfYours => 'თქვენი სესია';
+
+  @override
+  String swapHalfTheirs(Object name) {
+    return '$name-ის სესია';
+  }
+
+  @override
+  String swapChgYourService(Object service) {
+    return 'თქვენ გასცემთ: $service';
+  }
+
+  @override
+  String swapChgTheirService(Object name, Object service) {
+    return '$name გასცემს: $service';
+  }
+
+  @override
+  String swapChgTime(Object half, Object time) {
+    return 'ახალი დრო ($half): $time';
+  }
+
+  @override
+  String swapChgLength(Object half, Object length) {
+    return 'ახალი ხანგრძლივობა ($half): $length';
+  }
+
+  @override
+  String swapChgPlace(Object half) {
+    return 'ახალი ადგილი ($half)';
+  }
+
+  @override
+  String swapAskQuestion(Object name) {
+    return 'ჰკითხეთ $name-ს რამე…';
+  }
+
+  @override
+  String get swapAskInstead => 'სხვა რამის თხოვნა';
+
+  @override
+  String get swapCounter => 'კონტრშეთავაზება';
+
+  @override
+  String swapWaitingHint(Object name) {
+    return 'თქვენი შეთავაზება $name-თანაა. პასუხისას შეტყობინებას მიიღებთ — შეუძლიათ მიიღონ, შემოგთავაზონ ცვლილება ან სხვა რამ გთხოვონ.';
+  }
+
+  @override
+  String get swapOnHint =>
+      'ყოველ სესიას საკუთარი ჩატი აქვს. ყოველი სესიის შემდეგ ორივე აღნიშნავთ, რომ შესრულდა. თუ ვინმე არ გამოცხადდა, გახსენით სესია და შეგვატყობინეთ პრობლემის შესახებ.';
+
+  @override
+  String get swapCounterNothing => 'ჯერ შეცვალეთ რამე ან დაამატეთ შეტყობინება.';
+
+  @override
+  String swapAskInsteadHint(Object name) {
+    return 'აირჩიეთ $name-ის სხვა სერვისი.';
+  }
+
+  @override
+  String get swapCounterTitle => 'კონტრშეთავაზება';
+
+  @override
+  String swapCounterSub(Object name) {
+    return 'შეცვალეთ ნებისმიერი რამ — შემდეგ $name უპასუხებს';
+  }
+
+  @override
+  String get swapCounterNote => 'შეტყობინება (არასავალდებულო)';
+
+  @override
+  String swapCounterNoteHint(Object name) {
+    return 'მაგ. შაბათს ხომ ვერ მოვახერხებთ, $name?';
+  }
+
+  @override
+  String get swapAskInsteadSend => 'თხოვნის გაგზავნა';
+
+  @override
+  String get swapCounterSend => 'კონტრშეთავაზების გაგზავნა';
+
+  @override
+  String get swapNoServices => 'აქტიური სერვისები არ არის.';
+
+  @override
+  String get swapPlaceMine => 'ჩემთან';
+
+  @override
+  String swapPlaceTheirs(Object name) {
+    return '$name-სთან';
+  }
+
+  @override
+  String get swapPickTime => 'აირჩიეთ დღე და დრო';
+
+  @override
+  String get swapChange => 'შეცვლა';
+
+  @override
+  String get swapLength => 'ხანგრძლივობა';
+
+  @override
+  String get swapWhere => 'სად';
+
+  @override
+  String get swapPlaceOnlineHint => 'ბმული ან აპლიკაცია (არასავალდებულო)';
+
+  @override
+  String get swapPlaceHint => 'მისამართი ან შეხვედრის ადგილი (არასავალდებულო)';
+
+  @override
+  String get swapWantsEmpty =>
+      'დაამატეთ უნარები, რომლებიც გსურთ. ვინც მათ სთავაზობს, დაინახავს, რომ ერთმანეთს შეესაბამებით.';
+
+  @override
+  String get swapWantsAddFirst => 'დაამატეთ, რას ეძებთ';
+
+  @override
+  String get swapWantsAdd => 'დამატება';
+
+  @override
+  String get swapWantsHint => 'მაგ. გიტარის გაკვეთილები, ინგლისური, თმის შეჭრა';
+
+  @override
+  String get swapWantsDone => 'მზადაა';
+
+  @override
+  String get swapWantsIdeas => 'იდეები';
+
+  @override
+  String get swapWantsTitle => 'ვეძებ';
+
+  @override
+  String get swapWantsSub =>
+      'შეცვალეთ ნებისმიერ დროს — დამთხვევები მაშინვე განახლდება';
+
+  @override
+  String get swapCounterShort => 'შეთავაზება';
+
+  @override
+  String swapTheyReplied(Object name) {
+    return '$name-მ გიპასუხათ — ნახეთ';
+  }
+
+  @override
+  String get swapStatusExpiredPill => 'ვადაგასული';
+
+  @override
+  String get swapYourTurnPill => 'თქვენი ჯერია';
+
+  @override
+  String get swapOpen => 'გახსნა';
+
+  @override
+  String get swapPlaceGiver => 'გამცემთან';
+
+  @override
+  String get swapPlaceLater => 'მოგვიანებით გადავწყვეტთ';
+
+  @override
+  String get swapCanChangeLater =>
+      'შეთანხმებამდე ორივეს შეგიძლიათ შეცვალოთ დრო, ადგილი და ხანგრძლივობა.';
+
+  @override
+  String get swapMatchMutual => 'ერთმანეთს შეესაბამებით';
+
+  @override
+  String get swapMatchYourWants => 'თქვენს სიაშია';
+
+  @override
+  String get swapMatchTheyWantYours => 'ეძებს იმას, რასაც სთავაზობთ';
+
+  @override
+  String get swapWantsProfileTitle => 'უნარების გაცვლა: ვეძებ';
+
+  @override
+  String get trackSwapCancelHint =>
+      'ეს უნარების გაცვლის ნაწილია. გასაუქმებლად გახსენით გაცვლა — ორივე სესია ერთად გაუქმდება.';
+
+  @override
+  String get swapOpenSwap => 'გაცვლის გახსნა';
 }

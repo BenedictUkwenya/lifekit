@@ -32,6 +32,7 @@ import '../../onboarding/screens/ai_onboarding_screen.dart';
 import '../../admin/admin_strings.dart';
 import '../../admin/screens/admin_home_screen.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../services/widgets/swap_wants.dart';
 import 'provider_statement_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -708,6 +709,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     usageText: usageText,
                     renewalDays: showRenewalCountdown ? renewalDays : null,
                     l10n: l10n,
+                  ).fadeSlideIn(index: 1),
+                  // Skill Swap: what I'm looking for (edit in place).
+                  const SizedBox(height: 14),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(7),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFE8A020).withValues(alpha: 0.14),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.swap_horiz_rounded, color: Color(0xFFE8A020), size: 18),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(l10n.swapWantsProfileTitle,
+                                      style: GoogleFonts.poppins(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                                  Text(l10n.swapWantsSub,
+                                      style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600])),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        const SwapWantsEditor(compact: true),
+                      ],
+                    ),
                   ).fadeSlideIn(index: 1),
                 ],
                 if (StoreRules.inAppPayments) ...[

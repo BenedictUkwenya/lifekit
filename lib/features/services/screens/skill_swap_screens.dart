@@ -21,6 +21,8 @@ import '../../bookings/screens/booking_tracking_screen.dart';
 import '../../home/screens/chat_detail_screen.dart';
 import '../../profile/screens/provider_profile_screen.dart';
 import 'service_booking_detail_screen.dart';
+import 'swap_detail_screen.dart';
+import '../widgets/swap_wants.dart';
 import '../../provider/screens/select_main_category_screen.dart';
 import 'package:lifekit_frontend/core/services/app_cache.dart';
 
@@ -2575,6 +2577,8 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
   final TextEditingController _notesCtrl = TextEditingController();
   bool isSending = false;
   String? selectedDate;
+  int _minutes = 60;
+  String? _placeType; // null = agree later
   List<Map<String, dynamic>> availableDates = [];
   bool isLoadingDates = true;
 
@@ -2607,7 +2611,13 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
           dates.add({
             'label': '$dName, ${_monthName(d.month)} ${d.day}',
             'time': '${sched['start_time']} \u2013 ${sched['end_time']}',
-            'iso': d.toIso8601String(),
+            // Start of their working hours that day, not "now" on that day.
+            'iso': () {
+              final p = '${sched['start_time'] ?? ''}'.split(':');
+              final h = int.tryParse(p.isNotEmpty ? p[0] : '') ?? 10;
+              final m = int.tryParse(p.length > 1 ? p[1] : '') ?? 0;
+              return DateTime(d.year, d.month, d.day, h, m).toUtc().toIso8601String();
+            }(),
           });
         }
         if (dates.length >= 4) break;
@@ -2661,6 +2671,12 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
         targetCategoryName: widget.targetCategoryName,
         notes: _notesCtrl.text.trim().isEmpty ? null : _notesCtrl.text.trim(),
         scheduledTime: selectedDate,
+        terms: {
+          'proposer_minutes': _minutes,
+          'target_minutes': _minutes,
+          if (_placeType != null) 'proposer_place_type': _placeType,
+          if (_placeType != null) 'target_place_type': _placeType,
+        },
         aiMatchScore: score,
         aiMatchReason: widget.targetMatch['match_reason'] ?? '',
       );
@@ -2909,6 +2925,57 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
                       }).toList(),
                     ),
 
+              const SizedBox(height: 16),
+              Text(
+                l10n.swapLength,
+                style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final m in const [30, 60, 90, 120])
+                    ChoiceChip(
+                      label: Text(m < 60 ? l10n.swapMinutes(m) : (m % 60 == 0 ? l10n.swapHours(m ~/ 60) : l10n.swapHoursMinutes(m ~/ 60, m % 60)),
+                          style: GoogleFonts.poppins(fontSize: 12)),
+                      selected: _minutes == m,
+                      showCheckmark: false,
+                      selectedColor: AppColors.primary.withOpacity(0.15),
+                      side: BorderSide(color: _minutes == m ? AppColors.primary : Colors.grey.shade300),
+                      onSelected: (_) => setState(() => _minutes = m),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(
+                l10n.swapWhere,
+                style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final p in [
+                    ('provider', l10n.swapPlaceGiver, Icons.home_rounded),
+                    ('online', l10n.swapPlaceOnline, Icons.videocam_rounded),
+                    ('meet', l10n.swapPlaceMeet, Icons.place_rounded),
+                    (null, l10n.swapPlaceLater, Icons.chat_bubble_outline_rounded),
+                  ])
+                    ChoiceChip(
+                      avatar: Icon(p.$3, size: 16, color: _placeType == p.$1 ? AppColors.primary : Colors.grey[600]),
+                      label: Text(p.$2, style: GoogleFonts.poppins(fontSize: 12)),
+                      selected: _placeType == p.$1,
+                      showCheckmark: false,
+                      selectedColor: AppColors.primary.withOpacity(0.15),
+                      side: BorderSide(color: _placeType == p.$1 ? AppColors.primary : Colors.grey.shade300),
+                      onSelected: (_) => setState(() => _placeType = p.$1),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(l10n.swapCanChangeLater, style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[500])),
               const SizedBox(height: 16),
 
               Text(
@@ -3209,7 +3276,10 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final pendingCount = incomingSwaps
-        .where((s) => s['status'] == 'pending')
+        .where((s) => s['status'] == 'pending' && s['my_turn'] != false)
+        .length;
+    final outgoingTurn = outgoingSwaps
+        .where((s) => s['status'] == 'pending' && s['my_turn'] == true)
         .length;
 
     return Scaffold(
@@ -3219,6 +3289,16 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
         elevation: 0,
         surfaceTintColor: Colors.white,
         leading: const BackButton(color: Colors.black87),
+        actions: [
+          IconButton(
+            tooltip: l10n.swapEditMyWants,
+            icon: const Icon(Icons.manage_search_rounded, color: _kGold),
+            onPressed: () async {
+              await showSwapWantsSheet(context);
+              _loadBoard();
+            },
+          ),
+        ],
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -3280,7 +3360,25 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                 ],
               ),
             ),
-            Tab(text: l10n.swapTabOutgoing),
+            Tab(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l10n.swapTabOutgoing),
+                  if (outgoingTurn > 0) ...[
+                    const SizedBox(width: 5),
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: const BoxDecoration(color: _kGold, shape: BoxShape.circle),
+                      child: Text(
+                        '$outgoingTurn',
+                        style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -3611,6 +3709,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                           color: Colors.grey[500],
                         ),
                       ),
+                      if (!isOwn) _matchLine(service, l10n),
                       const SizedBox(height: 6),
                       Row(
                         children: [
@@ -3653,6 +3752,27 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
         ),
       ),
     ); // end GestureDetector
+  }
+
+  /// Why this service is a good swap for me (from both wants lists).
+  Widget _matchLine(dynamic service, AppLocalizations l10n) {
+    final (text, color) = service['mutual_match'] == true
+        ? ('🤝 ${l10n.swapMatchMutual}', const Color(0xFF059669))
+        : service['matches_my_wants'] == true
+            ? ('✨ ${l10n.swapMatchYourWants}', _kGold)
+            : service['wants_what_i_offer'] == true
+                ? ('💡 ${l10n.swapMatchTheyWantYours}', _kBlue)
+                : ('', Colors.grey);
+    if (text.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 3),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: GoogleFonts.poppins(fontSize: 10.5, fontWeight: FontWeight.w700, color: color),
+      ),
+    );
   }
 
   Widget _swapPlaceholder() {
@@ -3892,7 +4012,22 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
     );
   }
 
-  Widget _buildIncomingCard(dynamic swap) {
+  /// Every swap card opens the full swap screen (details, counters, timeline).
+  Future<void> _openDetail(dynamic swap) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => SwapDetailScreen(swapId: '${swap['id']}')),
+    );
+    _loadMine();
+  }
+
+  Widget _buildIncomingCard(dynamic swap) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _openDetail(swap),
+        child: _buildIncomingCardBody(swap),
+      );
+
+  Widget _buildIncomingCardBody(dynamic swap) {
     final l10n = AppLocalizations.of(context)!;
     final proposer = swap['proposer'] ?? {};
     final service = swap['proposer_service'] ?? {};
@@ -3962,7 +4097,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                   ],
                 ),
               ),
-              _statusPill(status),
+              _statusPill(status == 'pending' && swap['my_turn'] == true ? 'your_turn' : status),
             ],
           ),
 
@@ -3997,7 +4132,8 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
             ),
           ],
 
-          if (isPending) ...[
+          if (isPending && swap['my_turn'] == false) _waitingLine(swap, l10n),
+          if (isPending && swap['my_turn'] != false) ...[
             const SizedBox(height: 14),
             Row(
               children: [
@@ -4017,7 +4153,28 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => _openDetail(swap),
+                    style: chunky(OutlinedButton.styleFrom(
+                      foregroundColor: _kBlue,
+                      side: const BorderSide(color: _kBlue),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    )),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        l10n.swapCounterShort,
+                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () => _acceptSwap(swap['id']),
@@ -4108,7 +4265,13 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
     );
   }
 
-  Widget _buildOutgoingCard(dynamic swap) {
+  Widget _buildOutgoingCard(dynamic swap) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _openDetail(swap),
+        child: _buildOutgoingCardBody(swap),
+      );
+
+  Widget _buildOutgoingCardBody(dynamic swap) {
     final target = swap['target_user'] ?? {};
     final service = swap['proposer_service'] ?? {};
     final l10n = AppLocalizations.of(context);
@@ -4174,7 +4337,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                   ],
                 ),
               ),
-              _statusPill(status),
+              _statusPill(status == 'pending' && swap['my_turn'] == true ? 'your_turn' : status),
             ],
           ),
 
@@ -4195,7 +4358,29 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
             ],
           ),
 
-          if (status == 'pending') ...[
+          if (status == 'pending' && swap['my_turn'] == true) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => _openDetail(swap),
+                icon: const Icon(Icons.sync_alt_rounded, size: 18),
+                label: Text(
+                  l10n.swapTheyReplied(name.toString().split(' ').first),
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                ),
+                style: chunky(ElevatedButton.styleFrom(
+                  backgroundColor: _kGold,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                )),
+              ),
+            ),
+          ],
+          if (status == 'pending' && swap['my_turn'] != true) ...[
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
@@ -4310,20 +4495,21 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
   /// obvious at a glance what needs an answer.
   Widget _sectionedList(List<dynamic> swaps, Widget Function(dynamic) card, {required bool incoming}) {
     final l10n = AppLocalizations.of(context);
-    final groups = <int, List<dynamic>>{0: [], 1: [], 2: []};
+    final groups = <int, List<dynamic>>{0: [], 1: [], 2: [], 3: []};
     for (final sw in swaps) {
       groups[_statusRank(sw)]!.add(sw);
     }
     final titles = {
-      0: incoming ? l10n.swapSectionNeedsAnswer : l10n.swapSectionAwaitingThem,
-      1: l10n.swapSectionActive,
-      2: l10n.swapSectionPast,
+      0: l10n.swapSectionNeedsAnswer,
+      1: l10n.swapSectionAwaitingThem,
+      2: l10n.swapSectionActive,
+      3: l10n.swapSectionPast,
     };
-    final icons = {0: Icons.mark_email_unread_outlined, 1: Icons.handshake_outlined, 2: Icons.history_rounded};
-    final colors = {0: const Color(0xFFE08A00), 1: AppColors.primary, 2: Colors.grey};
+    final icons = {0: Icons.mark_email_unread_outlined, 1: Icons.hourglass_top_rounded, 2: Icons.handshake_outlined, 3: Icons.history_rounded};
+    final colors = {0: const Color(0xFFE08A00), 1: _kBlue, 2: AppColors.primary, 3: Colors.grey};
     final children = <Widget>[];
     var n = 0;
-    for (final rank in [0, 1, 2]) {
+    for (final rank in [0, 1, 2, 3]) {
       final items = groups[rank]!;
       if (items.isEmpty) continue;
       children.add(Padding(
@@ -4332,7 +4518,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
           Icon(icons[rank], size: 17, color: colors[rank]),
           const SizedBox(width: 8),
           Text(titles[rank]!,
-              style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: rank == 2 ? Colors.grey[600] : Colors.black87)),
+              style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: rank == 3 ? Colors.grey[600] : Colors.black87)),
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
@@ -4344,7 +4530,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
       ));
       for (final sw in items) {
         final c = card(sw);
-        children.add((rank == 2 ? Opacity(opacity: 0.6, child: c) : c).cascadeIn(n++));
+        children.add((rank == 3 ? Opacity(opacity: 0.6, child: c) : c).cascadeIn(n++));
       }
     }
     return ListView(
@@ -4355,10 +4541,33 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
   }
 
   int _statusRank(dynamic swap) => switch (_effectiveStatus(swap)) {
-        'pending' => 0,
-        'accepted' => 1,
-        _ => 2,
+        'pending' => swap['my_turn'] == false ? 1 : 0,
+        'accepted' => 2,
+        _ => 3,
       };
+
+  /// "Waiting for Nino" under a pending swap where the other person answers.
+  Widget _waitingLine(dynamic swap, AppLocalizations l10n) {
+    final other = (swap['my_role'] == 'proposer' ? swap['target_user'] : swap['proposer']) ?? {};
+    final first = '${other['full_name'] ?? ''}'.split(' ').first;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Row(
+        children: [
+          const Icon(Icons.hourglass_top_rounded, size: 15, color: _kBlue),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              l10n.swapStatusWaiting(first),
+              style: GoogleFonts.poppins(fontSize: 12, color: _kBlue, fontWeight: FontWeight.w600),
+            ),
+          ),
+          Text(l10n.swapOpen, style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600])),
+          Icon(Icons.chevron_right_rounded, size: 18, color: Colors.grey[500]),
+        ],
+      ),
+    );
+  }
 
   /// What they asked for: a specific service if one was picked, else a category.
   String _wantedLabel(dynamic swap) =>
@@ -4390,6 +4599,16 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
         bg = Colors.grey.shade100;
         fg = Colors.grey;
         label = l10n.swapStatusCancelled;
+        break;
+      case 'expired':
+        bg = Colors.grey.shade100;
+        fg = Colors.grey;
+        label = l10n.swapStatusExpiredPill;
+        break;
+      case 'your_turn':
+        bg = _kGold.withOpacity(0.15);
+        fg = const Color(0xFFB45309);
+        label = l10n.swapYourTurnPill;
         break;
       default:
         bg = AppColors.primary.withOpacity(0.1);

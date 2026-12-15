@@ -15,6 +15,8 @@ import '../../../core/services/api_service.dart';
 import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/service_action_sheet.dart';
 import 'skill_swap_screens.dart';
+import 'swap_detail_screen.dart';
+import '../widgets/swap_wants.dart';
 import 'service_booking_detail_screen.dart';
 import '../../provider/screens/subscription_plans_screen.dart';
 import 'package:lifekit_frontend/core/services/app_cache.dart';
@@ -46,10 +48,13 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
   bool _isLoading = true;
   String? _currentUserId;
 
-  int get _pendingIncoming =>
-      _incoming.where((s) => s['status'] == 'pending').length;
+  int get _pendingIncoming => _myTurn.length;
+  List<dynamic> get _myTurn => [
+        ..._incoming.where((s) => s['status'] == 'pending' && s['my_turn'] != false),
+        ..._outgoing.where((s) => s['status'] == 'pending' && s['my_turn'] == true),
+      ];
   int get _pendingOutgoing =>
-      _outgoing.where((s) => s['status'] == 'pending').length;
+      [..._incoming, ..._outgoing].where((s) => s['status'] == 'pending' && s['my_turn'] == false).length;
   int get _activeSwaps =>
       // Accepted swaps are stored as 'accepted' ('confirmed' is a booking status).
       _incoming.where((s) => s['status'] == 'accepted').length +
@@ -163,6 +168,8 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildStatsRow(),
+                      const SizedBox(height: 20),
+                      _buildWantsCard().fadeSlideIn(index: 1),
                       const SizedBox(height: 24),
                       _buildAiMatchCta(),
                       if (_pendingIncoming > 0) ...[
@@ -492,7 +499,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
 
   // ── PENDING PROPOSALS ─────────────────────────────────────────
   Widget _buildPendingSection() {
-    final pending = _incoming.where((s) => s['status'] == 'pending').toList();
+    final pending = _myTurn;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -541,8 +548,63 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
     );
   }
 
-  Widget _buildPendingCard(dynamic swap) {
-    final proposer = swap['proposer'] ?? {};
+  Future<void> _openSwap(dynamic swap) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => SwapDetailScreen(swapId: '${swap['id']}')),
+    );
+    _load();
+  }
+
+  /// "I'm looking for" — edit right here; matches update straight away.
+  Widget _buildWantsCard() {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _kGold.withValues(alpha: 0.25)),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 12, offset: const Offset(0, 4))],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(color: _kGold.withValues(alpha: 0.14), shape: BoxShape.circle),
+                child: const Icon(Icons.manage_search_rounded, color: _kGold, size: 18),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.swapWantsTitle, style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700)),
+                    Text(l10n.swapWantsSub, style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600])),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const SwapWantsEditor(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPendingCard(dynamic swap) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _openSwap(swap),
+        child: _buildPendingCardBody(swap),
+      );
+
+  Widget _buildPendingCardBody(dynamic swap) {
+    final mine = swap['my_role'] == 'proposer';
+    final proposer = (mine ? swap['target_user'] : swap['proposer']) ?? {};
     final name = (proposer['full_name'] ?? 'Someone').toString();
     final pic = proposer['profile_picture_url']?.toString();
     final offerTitle = (swap['proposer_service']?['title'] ?? 'Their Service')

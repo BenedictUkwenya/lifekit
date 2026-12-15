@@ -1391,8 +1391,10 @@ class ApiService {
     String? scheduledTime,
     double aiMatchScore = 0,
     String aiMatchReason = '',
+    Map<String, dynamic>? terms,
   }) async {
     final result = await _authenticatedPost('/swap-requests', {
+      ...?terms,
       'proposer_service_id': proposerServiceId,
       'target_user_id': targetUserId,
       if (targetServiceId != null) 'target_service_id': targetServiceId,
@@ -1471,16 +1473,70 @@ class ApiService {
     return result;
   }
 
-  Future<void> declineSwap(String swapId) async {
-    await _authenticatedPut('/swap-requests/$swapId/decline', {});
+  void _swapsChanged() {
     AppCache.instance.invalidate('incoming_swaps');
     AppCache.instance.invalidate('outgoing_swaps');
+    AppCache.instance.invalidate('client_bookings');
+    AppCache.instance.invalidate('provider_requests');
   }
 
-  Future<void> cancelSwap(String swapId) async {
-    await _authenticatedPut('/swap-requests/$swapId/cancel', {});
-    AppCache.instance.invalidate('incoming_swaps');
-    AppCache.instance.invalidate('outgoing_swaps');
+  Future<void> declineSwap(String swapId, {String? reason}) async {
+    await _authenticatedPut('/swap-requests/$swapId/decline', {
+      if (reason != null && reason.isNotEmpty) 'reason': reason,
+    });
+    _swapsChanged();
+  }
+
+  /// Either person, any time before the swap is done. Open sessions are
+  /// cancelled with it.
+  Future<void> cancelSwap(String swapId, {String? reason}) async {
+    await _authenticatedPut('/swap-requests/$swapId/cancel', {
+      if (reason != null && reason.isNotEmpty) 'reason': reason,
+    });
+    _swapsChanged();
+  }
+
+  /// Counter offer: change services, times, places or lengths of either half.
+  /// [askedInstead] marks it as "can you offer this instead?".
+  Future<Map<String, dynamic>> counterSwap(
+    String swapId,
+    Map<String, dynamic> terms, {
+    String? note,
+    bool askedInstead = false,
+  }) async {
+    final r = await _authenticatedPut('/swap-requests/$swapId/counter', {
+      ...terms,
+      if (note != null && note.isNotEmpty) 'note': note,
+      if (askedInstead) 'kind': 'asked_instead',
+    });
+    _swapsChanged();
+    return (r is Map ? r['swap'] : null) as Map<String, dynamic>? ?? {};
+  }
+
+  Future<void> sendSwapNote(String swapId, String note) async {
+    await _authenticatedPost('/swap-requests/$swapId/note', {'note': note});
+    _swapsChanged();
+  }
+
+  /// My wants list (skills I'm looking for).
+  Future<List<dynamic>> getMySwapWants() async {
+    return (await _authenticatedGet('/swap-requests/wants'))['wants'] ?? [];
+  }
+
+  Future<List<dynamic>> getSwapWantsOf(String userId) async {
+    return (await _authenticatedGet('/swap-requests/wants/of/$userId'))['wants'] ?? [];
+  }
+
+  Future<Map<String, dynamic>> addSwapWant(String label, {String? categoryId}) async {
+    final r = await _authenticatedPost('/swap-requests/wants', {
+      'label': label,
+      if (categoryId != null) 'category_id': categoryId,
+    });
+    return (r['want'] as Map?)?.cast<String, dynamic>() ?? {};
+  }
+
+  Future<void> removeSwapWant(String wantId) async {
+    await _authenticatedDelete('/swap-requests/wants/$wantId');
   }
 
   Future<List<dynamic>> getAiSkillSwapMatches({

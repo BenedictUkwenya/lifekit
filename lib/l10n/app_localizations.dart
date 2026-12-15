@@ -10647,6 +10647,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loved by locals'**
   String get placesFeatured;
+
+  /// No description provided for @trackProviderCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get trackProviderCancelTitle;
+
+  /// No description provided for @trackProviderCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The client will be told right away. They may have planned their day around it, so please only cancel if you really can\'t make it.'**
+  String get trackProviderCancelBody;
+
+  /// No description provided for @trackProviderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled. The client has been told.'**
+  String get trackProviderCancelled;
+
+  /// No description provided for @swapNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This swap isn\'t available anymore.'**
+  String get swapNotFound;
+
+  /// No description provided for @swapAcceptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to this swap?'**
+  String get swapAcceptTitle;
+
+  /// No description provided for @swapAcceptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} will each get a session at the times shown. You can still cancel later if something comes up.'**
+  String swapAcceptBody(Object name);
+
+  /// No description provided for @swapAcceptCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept swap'**
+  String get swapAcceptCta;
+
+  /// No description provided for @swapAcceptedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Both sessions are booked. Find them here in Skill Swap.'**
+  String get swapAcceptedSub;
+
+  /// No description provided for @swapPickYourService.
+  ///
+  /// In en, this message translates to:
+  /// **'Which of your services will you give?'**
+  String get swapPickYourService;
+
+  /// No description provided for @swapAskedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked {name} for something else'**
+  String swapAskedToast(Object name);
+
+  /// No description provided for @swapCounterSentToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter offer sent to {name}'**
+  String swapCounterSentToast(Object name);
+
+  /// No description provided for @swapDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this swap?'**
+  String get swapDeclineTitle;
+
+  /// No description provided for @swapReasonNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not what I need'**
+  String get swapReasonNotInterested;
+
+  /// No description provided for @swapReasonBadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time doesn\'t work'**
+  String get swapReasonBadTime;
+
+  /// No description provided for @swapReasonTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Too far away'**
+  String get swapReasonTooFar;
+
+  /// No description provided for @swapReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get swapReasonOther;
+
+  /// No description provided for @swapCancelAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this swap?'**
+  String get swapCancelAcceptedTitle;
+
+  /// No description provided for @swapCancelOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this offer?'**
+  String get swapCancelOfferTitle;
+
+  /// No description provided for @swapCancelAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Both sessions will be cancelled and {name} will be told right away.'**
+  String swapCancelAcceptedBody(Object name);
+
+  /// No description provided for @swapReasonCantMakeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t make it'**
+  String get swapReasonCantMakeIt;
+
+  /// No description provided for @swapReasonChangedMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed my mind'**
+  String get swapReasonChangedMind;
+
+  /// No description provided for @swapReasonFoundOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Found another swap'**
+  String get swapReasonFoundOther;
+
+  /// No description provided for @swapCancelCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, cancel'**
+  String get swapCancelCta;
+
+  /// No description provided for @swapReasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell them why (optional)'**
+  String get swapReasonOptional;
+
+  /// No description provided for @swapReasonOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short reason'**
+  String get swapReasonOtherHint;
+
+  /// No description provided for @swapKeepIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get swapKeepIt;
+
+  /// No description provided for @swapDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill swap'**
+  String get swapDetailTitle;
+
+  /// No description provided for @swapFairnessTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Heads up: you give {mine} and get {theirs}. If that feels uneven, suggest a different length.'**
+  String swapFairnessTip(Object mine, Object theirs);
+
+  /// No description provided for @swapSafetyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'First swap together? Meeting somewhere public, or online, is a good idea.'**
+  String get swapSafetyTip;
+
+  /// No description provided for @swapEditMyWants.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit what I\'m looking for'**
+  String get swapEditMyWants;
+
+  /// No description provided for @swapCancelSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel swap'**
+  String get swapCancelSwap;
+
+  /// No description provided for @swapCancelOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw offer'**
+  String get swapCancelOffer;
+
+  /// No description provided for @swapStatusYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn — accept, counter or decline'**
+  String get swapStatusYourTurn;
+
+  /// No description provided for @swapStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to answer'**
+  String swapStatusWaiting(Object name);
+
+  /// No description provided for @swapStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap is on!'**
+  String get swapStatusOn;
+
+  /// No description provided for @swapStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap completed'**
+  String get swapStatusDone;
+
+  /// No description provided for @swapStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer expired'**
+  String get swapStatusExpired;
+
+  /// No description provided for @swapYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get swapYou;
+
+  /// No description provided for @swapRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n}'**
+  String swapRound(Object n);
+
+  /// No description provided for @swapExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {time}'**
+  String swapExpiresIn(Object time);
+
+  /// No description provided for @swapDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String swapDays(Object n);
+
+  /// No description provided for @swapHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h'**
+  String swapHours(Object n);
+
+  /// No description provided for @swapMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String swapMinutes(Object n);
+
+  /// No description provided for @swapHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String swapHoursMinutes(Object h, Object m);
+
+  /// No description provided for @swapAtYourPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'At your place'**
+  String get swapAtYourPlace;
+
+  /// No description provided for @swapAtTheirPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'At {name}\'s place'**
+  String swapAtTheirPlace(Object name);
+
+  /// No description provided for @swapPlaceOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get swapPlaceOnline;
+
+  /// No description provided for @swapPlaceMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet up'**
+  String get swapPlaceMeet;
+
+  /// No description provided for @swapPlaceTbd.
+  ///
+  /// In en, this message translates to:
+  /// **'Place to agree'**
+  String get swapPlaceTbd;
+
+  /// No description provided for @swapYouGive.
+  ///
+  /// In en, this message translates to:
+  /// **'You give'**
+  String get swapYouGive;
+
+  /// No description provided for @swapYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gives you'**
+  String swapYouGet(Object name);
+
+  /// No description provided for @swapAnyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything in {category}'**
+  String swapAnyIn(Object category);
+
+  /// No description provided for @swapNotChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get swapNotChosen;
+
+  /// No description provided for @swapUsuallyCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually {price} ₾ — free in this swap'**
+  String swapUsuallyCosts(Object price);
+
+  /// No description provided for @swapTimeTbd.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to agree'**
+  String get swapTimeTbd;
+
+  /// No description provided for @swapLengthTbd.
+  ///
+  /// In en, this message translates to:
+  /// **'Length to agree'**
+  String get swapLengthTbd;
+
+  /// No description provided for @swapChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get swapChat;
+
+  /// No description provided for @swapOpenSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Open session'**
+  String get swapOpenSession;
+
+  /// No description provided for @swapChangedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'CHANGED'**
+  String get swapChangedBadge;
+
+  /// No description provided for @swapSessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get swapSessionDone;
+
+  /// No description provided for @swapSessionCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get swapSessionCancelled;
+
+  /// No description provided for @swapSessionDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem reported'**
+  String get swapSessionDisputed;
+
+  /// No description provided for @swapSessionUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get swapSessionUpcoming;
+
+  /// No description provided for @swapViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get swapViewProfile;
+
+  /// No description provided for @swapReviewsN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} reviews'**
+  String swapReviewsN(Object n);
+
+  /// No description provided for @swapSwapsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'swaps done'**
+  String get swapSwapsDone;
+
+  /// No description provided for @swapMemberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'member since'**
+  String get swapMemberSince;
+
+  /// No description provided for @swapLookingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is looking for'**
+  String swapLookingFor(Object name);
+
+  /// No description provided for @swapNoWantsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn\'t added anything yet.'**
+  String swapNoWantsYet(Object name);
+
+  /// No description provided for @swapYouHaveWhatTheyWant.
+  ///
+  /// In en, this message translates to:
+  /// **'✨ You offer something they\'re looking for!'**
+  String get swapYouHaveWhatTheyWant;
+
+  /// No description provided for @swapTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'How it\'s going'**
+  String get swapTimeline;
+
+  /// No description provided for @swapEvProposed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent the offer'**
+  String swapEvProposed(Object name);
+
+  /// No description provided for @swapEvCountered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a counter offer'**
+  String swapEvCountered(Object name);
+
+  /// No description provided for @swapEvAskedInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked for something else'**
+  String swapEvAskedInstead(Object name);
+
+  /// No description provided for @swapEvAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted 🎉'**
+  String swapEvAccepted(Object name);
+
+  /// No description provided for @swapEvDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined'**
+  String swapEvDeclined(Object name);
+
+  /// No description provided for @swapEvCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled'**
+  String swapEvCancelled(Object name);
+
+  /// No description provided for @swapHalfYours.
+  ///
+  /// In en, this message translates to:
+  /// **'your session'**
+  String get swapHalfYours;
+
+  /// No description provided for @swapHalfTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s session'**
+  String swapHalfTheirs(Object name);
+
+  /// No description provided for @swapChgYourService.
+  ///
+  /// In en, this message translates to:
+  /// **'You give: {service}'**
+  String swapChgYourService(Object service);
+
+  /// No description provided for @swapChgTheirService.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gives: {service}'**
+  String swapChgTheirService(Object name, Object service);
+
+  /// No description provided for @swapChgTime.
+  ///
+  /// In en, this message translates to:
+  /// **'New time for {half}: {time}'**
+  String swapChgTime(Object half, Object time);
+
+  /// No description provided for @swapChgLength.
+  ///
+  /// In en, this message translates to:
+  /// **'New length for {half}: {length}'**
+  String swapChgLength(Object half, Object length);
+
+  /// No description provided for @swapChgPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'New place for {half}'**
+  String swapChgPlace(Object half);
+
+  /// No description provided for @swapAskQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} something…'**
+  String swapAskQuestion(Object name);
+
+  /// No description provided for @swapAskInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for something else'**
+  String get swapAskInstead;
+
+  /// No description provided for @swapCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter offer'**
+  String get swapCounter;
+
+  /// No description provided for @swapWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your offer is with {name}. You\'ll get a notification when they answer — they can accept, counter or ask for something else.'**
+  String swapWaitingHint(Object name);
+
+  /// No description provided for @swapOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each session has its own chat. After each one, both of you mark it done. If someone doesn\'t show up, open the session and report a problem.'**
+  String get swapOnHint;
+
+  /// No description provided for @swapCounterNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Change something or add a message first.'**
+  String get swapCounterNothing;
+
+  /// No description provided for @swapAskInsteadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another service {name} offers.'**
+  String swapAskInsteadHint(Object name);
+
+  /// No description provided for @swapCounterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter offer'**
+  String get swapCounterTitle;
+
+  /// No description provided for @swapCounterSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Change anything — {name} answers next'**
+  String swapCounterSub(Object name);
+
+  /// No description provided for @swapCounterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get swapCounterNote;
+
+  /// No description provided for @swapCounterNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Could we do Saturday instead, {name}?'**
+  String swapCounterNoteHint(Object name);
+
+  /// No description provided for @swapAskInsteadSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get swapAskInsteadSend;
+
+  /// No description provided for @swapCounterSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send counter offer'**
+  String get swapCounterSend;
+
+  /// No description provided for @swapNoServices.
+  ///
+  /// In en, this message translates to:
+  /// **'No active services.'**
+  String get swapNoServices;
+
+  /// No description provided for @swapPlaceMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My place'**
+  String get swapPlaceMine;
+
+  /// No description provided for @swapPlaceTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s place'**
+  String swapPlaceTheirs(Object name);
+
+  /// No description provided for @swapPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day and time'**
+  String get swapPickTime;
+
+  /// No description provided for @swapChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get swapChange;
+
+  /// No description provided for @swapLength.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get swapLength;
+
+  /// No description provided for @swapWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get swapWhere;
+
+  /// No description provided for @swapPlaceOnlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link or app (optional)'**
+  String get swapPlaceOnlineHint;
+
+  /// No description provided for @swapPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Address or meeting spot (optional)'**
+  String get swapPlaceHint;
+
+  /// No description provided for @swapWantsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add skills you\'d like to get. People who offer them will see you\'re a match.'**
+  String get swapWantsEmpty;
+
+  /// No description provided for @swapWantsAddFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you\'re looking for'**
+  String get swapWantsAddFirst;
+
+  /// No description provided for @swapWantsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get swapWantsAdd;
+
+  /// No description provided for @swapWantsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Guitar lessons, English, Haircut'**
+  String get swapWantsHint;
+
+  /// No description provided for @swapWantsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get swapWantsDone;
+
+  /// No description provided for @swapWantsIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas'**
+  String get swapWantsIdeas;
+
+  /// No description provided for @swapWantsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m looking for'**
+  String get swapWantsTitle;
+
+  /// No description provided for @swapWantsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it any time — it updates your matches straight away'**
+  String get swapWantsSub;
+
+  /// No description provided for @swapCounterShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get swapCounterShort;
+
+  /// No description provided for @swapTheyReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} replied — review'**
+  String swapTheyReplied(Object name);
+
+  /// No description provided for @swapStatusExpiredPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get swapStatusExpiredPill;
+
+  /// No description provided for @swapYourTurnPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get swapYourTurnPill;
+
+  /// No description provided for @swapOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get swapOpen;
+
+  /// No description provided for @swapPlaceGiver.
+  ///
+  /// In en, this message translates to:
+  /// **'At the giver\'s place'**
+  String get swapPlaceGiver;
+
+  /// No description provided for @swapPlaceLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide later'**
+  String get swapPlaceLater;
+
+  /// No description provided for @swapCanChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can both change times, places and lengths before agreeing.'**
+  String get swapCanChangeLater;
+
+  /// No description provided for @swapMatchMutual.
+  ///
+  /// In en, this message translates to:
+  /// **'You both match'**
+  String get swapMatchMutual;
+
+  /// No description provided for @swapMatchYourWants.
+  ///
+  /// In en, this message translates to:
+  /// **'On your wants list'**
+  String get swapMatchYourWants;
+
+  /// No description provided for @swapMatchTheyWantYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants what you offer'**
+  String get swapMatchTheyWantYours;
+
+  /// No description provided for @swapWantsProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Swap: I\'m looking for'**
+  String get swapWantsProfileTitle;
+
+  /// No description provided for @trackSwapCancelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is part of a skill swap. To cancel, open the swap — both sessions are cancelled together.'**
+  String get trackSwapCancelHint;
+
+  /// No description provided for @swapOpenSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the swap'**
+  String get swapOpenSwap;
 }
 
 class _AppLocalizationsDelegate
