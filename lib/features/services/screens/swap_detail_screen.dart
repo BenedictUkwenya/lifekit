@@ -71,6 +71,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
         _swap = s.isEmpty ? null : s;
         _error = s.isEmpty ? AppLocalizations.of(context).swapNotFound : null;
       });
+      _checkReportWindows();
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = appErrorMessage(context, e));
@@ -215,15 +216,34 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
     await _load();
   }
 
+  /// Sessions whose report window is open, as the server says (it uses the
+  /// admin's dispute window setting).
+  final Map<String, bool> _reportOpen = {};
+
+  bool _sessionStarted(Map? b) {
+    if (b == null) return false;
+    final st = '${b['status']}';
+    if (st != 'booked' && st != 'awaiting_confirmation') return false;
+    final at = b['scheduled_time'] != null ? parseApiDate(b['scheduled_time']) : null;
+    return at != null && !DateTime.now().isBefore(at);
+  }
+
+  Future<void> _checkReportWindows() async {
+    for (final side in const ['proposer', 'target']) {
+      final b = _bookingFor(side);
+      final id = _bookingIdFor(side);
+      if (id == null || !_sessionStarted(b)) continue;
+      try {
+        final d = await _api.getBookingDispute(id);
+        if (mounted) setState(() => _reportOpen[id] = d['can_open'] == true);
+      } catch (_) {}
+    }
+  }
+
   /// A session can be reported from its start until the report window closes.
   bool _canReport(Map? booking) {
-    if (booking == null) return false;
-    final st = '${booking['status']}';
-    if (st != 'booked' && st != 'awaiting_confirmation') return false;
-    final at = booking['scheduled_time'] != null ? parseApiDate(booking['scheduled_time']) : null;
-    if (at == null) return false;
-    final now = DateTime.now();
-    return !now.isBefore(at) && now.isBefore(at.add(const Duration(hours: 48)));
+    if (!_sessionStarted(booking)) return false;
+    return _reportOpen['${booking!['id']}'] == true;
   }
 
   /// When one side's listing usually costs much more (2x+), say so, so

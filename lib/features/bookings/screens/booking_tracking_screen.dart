@@ -49,6 +49,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     super.initState();
     _currentBooking = widget.booking;
     _loadReviewedFlag();
+    _checkReportWindow();
     NotificationCenter.instance.addListener(_onLiveNotification);
   }
 
@@ -78,6 +79,25 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         _currentBooking = merged;
         _liveRev++;
       });
+      _checkReportWindow();
+    } catch (_) {}
+  }
+
+  /// Whether "Report a problem" is open right now. The server decides from
+  /// the admin's dispute window setting, so the app never assumes a length.
+  bool _reportOpen = false;
+
+  Future<void> _checkReportWindow() async {
+    final status = BookingStatus.normalize(_currentBooking['status']);
+    final at = _currentBooking['scheduled_time'] != null ? parseApiDate(_currentBooking['scheduled_time']) : null;
+    final started = at != null && !DateTime.now().isBefore(at);
+    if (!started || (status != BookingStatus.booked && status != BookingStatus.awaitingConfirmation)) {
+      if (_reportOpen && mounted) setState(() => _reportOpen = false);
+      return;
+    }
+    try {
+      final d = await _apiService.getBookingDispute('${_currentBooking['id']}');
+      if (mounted) setState(() => _reportOpen = d['can_open'] == true);
     } catch (_) {}
   }
 
@@ -418,15 +438,12 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         .toString();
     final iHaveConfirmed = progress.iConfirmed;
 
-    // "Report a problem": the customer, from the booking time until 48h after
-    // (the server enforces the window from settings).
+    // "Report a problem" (customer) or "didn't show up" (provider): open
+    // from the booking time for as long as the server's window allows.
     final scheduled = parseApiDate(_currentBooking['scheduled_time']);
     final now = DateTime.now();
-    // The customer reports a problem; the provider can report a no-show.
-    final bool canReportIssue =
-        (status == BookingStatus.booked || status == BookingStatus.awaitingConfirmation) &&
-        !now.isBefore(scheduled) &&
-        now.isBefore(scheduled.add(const Duration(hours: 48)));
+    final bool canReportIssue = _reportOpen &&
+        (status == BookingStatus.booked || status == BookingStatus.awaitingConfirmation);
     // Customer may cancel an accepted booking until it starts (free or late).
     final bool canCancelBooked = !progress.isSwap && status == BookingStatus.booked && now.isBefore(scheduled);
 
