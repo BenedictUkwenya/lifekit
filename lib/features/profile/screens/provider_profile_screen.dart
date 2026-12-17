@@ -5,7 +5,7 @@ import '../../../core/utils/share_profile.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../services/widgets/swap_wants.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:lifekit_frontend/features/profile/screens/service_profile_screen.dart';
+import 'package:lifekit_frontend/features/services/screens/service_booking_detail_screen.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/dates.dart';
@@ -336,11 +336,14 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen>
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ServiceProfileScreen(
-              service: service,
+            builder: (_) => ServiceBookingDetailScreen(
+              serviceId: '${service['id']}',
+              serviceTitle: '${service['title'] ?? ''}',
               providerId: widget.providerId,
               providerName: widget.providerName,
               providerPic: widget.providerPic,
+              heroImageUrl: imageUrl.startsWith('http') && !imageUrl.contains('placeholder') ? imageUrl : null,
+              initialService: Map<String, dynamic>.from(service),
             ),
           ),
         );

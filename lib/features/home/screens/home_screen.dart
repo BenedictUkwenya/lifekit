@@ -559,7 +559,11 @@ class _HomeScreenState extends State<HomeScreen> {
     HapticFeedback.lightImpact();
     // An explicit pull means "fresh data": skip every cached response.
     AppCache.instance.clear();
-    await Future.wait([_fetchAllData(), _fetchCounts(), _refreshProfile()]);
+    // The spinner only waits for the main feed (capped), so it never hangs
+    // on slow extras; places, AI picks, groups and bookings fill in after.
+    _fetchCounts();
+    _refreshProfile();
+    await _fetchAllData().timeout(const Duration(seconds: 8), onTimeout: () {});
   }
 
   /// Non-blocking: Home works without it, it only adds life.
@@ -655,7 +659,16 @@ class _HomeScreenState extends State<HomeScreen> {
         popular: popData,
       );
 
-      // Non-critical: places
+      // Extras load side by side in the background, not one after another.
+      _fetchExtras();
+    } catch (_) {
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
+
+  /// Non-critical sections. Each fails quietly and fills in when ready.
+  void _fetchExtras() {
+    () async {
       try {
         final loc = await AppLocation.current();
         final placesData = await _apiService.getNearbyPlaces(loc.lat, loc.lng, category: _placeCat);
@@ -667,21 +680,25 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         }
       } catch (_) {}
+    }();
 
-      // Non-critical: AI Discovery recommendations
+    () async {
       try {
         final discoveryData = await _apiService.getAiDiscovery();
         final recs = discoveryData['recommendations'] as List<dynamic>? ?? [];
         if (mounted) setState(() => aiRecommendations = recs);
       } catch (_) {}
+    }();
 
-      // Non-critical: communities
+    () async {
       try {
         final groupsData = await _apiService.getGroups();
-        if (mounted) setState(() => homeGroups = groupsData ?? []);
+        if (mounted) setState(() => homeGroups = groupsData);
       } catch (_) {}
+    }();
 
-      // Non-critical: nearest confirmed booking for proactive banner
+    // Nearest confirmed booking for the proactive banner.
+    () async {
       try {
         final bookings = await _apiService.getClientBookings();
         final now = DateTime.now();
@@ -702,9 +719,7 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         }
       } catch (_) {}
-    } catch (_) {
-      if (mounted) setState(() => isLoading = false);
-    }
+    }();
   }
 
   // ── Local Flag Helpers ────────────────────

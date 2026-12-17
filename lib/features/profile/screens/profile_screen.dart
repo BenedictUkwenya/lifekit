@@ -433,8 +433,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required int? renewalDays,
     required AppLocalizations l10n,
   }) {
-    // The launch trial is 90 days; never show a negative or overfull bar.
-    final total = trialDaysLeft > 90 ? trialDaysLeft : 90;
+    // The trial is 30 days (older accounts had 90); never show a negative or overfull bar.
+    final total = trialDaysLeft > 30 ? trialDaysLeft : 30;
     final progress = isTrialActive ? (trialDaysLeft / total).clamp(0.0, 1.0) : 0.0;
     final gold = const Color(0xFFF59E0B);
 

@@ -11733,6 +11733,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customer\'s side'**
   String get disputeCustomerSide;
+
+  /// No description provided for @sdReportListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this listing'**
+  String get sdReportListing;
+
+  /// No description provided for @sdShareFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to feed'**
+  String get sdShareFeed;
+
+  /// No description provided for @sdNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get sdNew;
+
+  /// No description provided for @sdFromPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String sdFromPrice(String price);
+
+  /// No description provided for @sdStatRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sdStatRating;
+
+  /// No description provided for @sdStatServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get sdStatServices;
+
+  /// No description provided for @sdStatSwaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps'**
+  String get sdStatSwaps;
+
+  /// No description provided for @sdYourProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Your provider'**
+  String get sdYourProvider;
+
+  /// No description provided for @sdMemberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'On LifeKit since {date}'**
+  String sdMemberSince(String date);
+
+  /// No description provided for @sdViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get sdViewProfile;
+
+  /// No description provided for @sdAskShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get sdAskShort;
+
+  /// No description provided for @sdReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get sdReadMore;
+
+  /// No description provided for @sdShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get sdShowLess;
+
+  /// No description provided for @sdPricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices & options'**
+  String get sdPricesTitle;
+
+  /// No description provided for @sdOptionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 option} other{{count} options}}'**
+  String sdOptionsCount(int count);
+
+  /// No description provided for @sdFactFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price'**
+  String get sdFactFixed;
+
+  /// No description provided for @sdFactFixedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'One clear price, no surprises'**
+  String get sdFactFixedSub;
+
+  /// No description provided for @sdFactHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Priced per hour'**
+  String get sdFactHourly;
+
+  /// No description provided for @sdFactHourlySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how many hours when you book'**
+  String get sdFactHourlySub;
+
+  /// No description provided for @sdFactOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you need'**
+  String get sdFactOptions;
+
+  /// No description provided for @sdFactWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get sdFactWhere;
+
+  /// No description provided for @sdFactHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes to you'**
+  String get sdFactHome;
+
+  /// No description provided for @sdFactOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Meets outdoors'**
+  String get sdFactOutdoor;
+
+  /// No description provided for @sdFactBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place or outdoors'**
+  String get sdFactBoth;
+
+  /// No description provided for @sdFactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Request, then confirm'**
+  String get sdFactConfirm;
+
+  /// No description provided for @sdFactConfirmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} confirms your time before it\'s booked'**
+  String sdFactConfirmSub(String name);
+
+  /// No description provided for @sdFactCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation'**
+  String get sdFactCancel;
+
+  /// No description provided for @sdFactCancelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {hours} h before the start'**
+  String sdFactCancelSub(int hours);
+
+  /// No description provided for @sdFactPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the provider directly'**
+  String get sdFactPay;
+
+  /// No description provided for @sdFactPaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'As agreed with the provider'**
+  String get sdFactPaySub;
+
+  /// No description provided for @sdGoodToKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get sdGoodToKnow;
+
+  /// No description provided for @sdNoSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours aren\'t set yet. Send a request and {name} will confirm a time.'**
+  String sdNoSchedule(String name);
+
+  /// No description provided for @sdAvailableToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Available today · {hours}'**
+  String sdAvailableToday(String hours);
+
+  /// No description provided for @sdNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not working today'**
+  String get sdNotToday;
+
+  /// No description provided for @sdNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'next: {day}'**
+  String sdNextDay(String day);
+
+  /// No description provided for @sdDayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off'**
+  String get sdDayOff;
+
+  /// No description provided for @sdSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get sdSeeAll;
+
+  /// No description provided for @sdSeeAllReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} reviews'**
+  String sdSeeAllReviews(int count);
+
+  /// No description provided for @sdMoreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'More from {name}'**
+  String sdMoreFrom(String name);
+
+  /// No description provided for @sdStartingAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting at'**
+  String get sdStartingAt;
+
+  /// No description provided for @sdYourListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing'**
+  String get sdYourListing;
+
+  /// No description provided for @sdLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this listing. Check your connection and try again.'**
+  String get sdLoadFailed;
+
+  /// No description provided for @sdTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get sdTryAgain;
+
+  /// No description provided for @bkLegendOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Working day'**
+  String get bkLegendOpen;
+
+  /// No description provided for @bkLegendClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Day off'**
+  String get bkLegendClosed;
+
+  /// No description provided for @bkStepDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get bkStepDate;
+
+  /// No description provided for @bkStepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get bkStepTime;
+
+  /// No description provided for @bkStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get bkStepDetails;
+
+  /// No description provided for @bkPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get bkPickTime;
+
+  /// No description provided for @bkWorkingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours {hours}'**
+  String bkWorkingHours(String hours);
+
+  /// No description provided for @bkOtherTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Other time'**
+  String get bkOtherTime;
+
+  /// No description provided for @bkSlotsFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time free} other{{count} times free}}'**
+  String bkSlotsFree(int count);
+
+  /// No description provided for @bkDayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is fully booked'**
+  String get bkDayFull;
+
+  /// No description provided for @bkWithProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'with {name}'**
+  String bkWithProvider(String name);
+
+  /// No description provided for @bkSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String bkSelectedCount(int count);
+
+  /// No description provided for @bkDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get bkDuration;
+
+  /// No description provided for @bkHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String bkHours(int count);
+
+  /// No description provided for @bkSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking'**
+  String get bkSummaryTitle;
+
+  /// No description provided for @bkSummaryWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get bkSummaryWhen;
+
+  /// No description provided for @bkSummaryWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get bkSummaryWhat;
+
+  /// No description provided for @bkSummaryWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get bkSummaryWhere;
+
+  /// No description provided for @bkFeeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus a {percent}% LifeKit service fee, shown at checkout.'**
+  String bkFeeNote(String percent);
+
+  /// No description provided for @bkNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get bkNextTitle;
+
+  /// No description provided for @bkNext1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your cart and send the request'**
+  String get bkNext1;
+
+  /// No description provided for @bkNext2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} confirms the time'**
+  String bkNext2(String name);
+
+  /// No description provided for @bkNext3.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet {name} and pay them directly'**
+  String bkNext3(String name);
 }
 
 class _AppLocalizationsDelegate

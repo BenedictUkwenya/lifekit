@@ -6529,4 +6529,263 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get disputeCustomerSide => 'Версия клиента';
+
+  @override
+  String get sdReportListing => 'Пожаловаться на объявление';
+
+  @override
+  String get sdShareFeed => 'Поделиться в ленте';
+
+  @override
+  String get sdNew => 'Новое';
+
+  @override
+  String sdFromPrice(String price) {
+    return 'От $price';
+  }
+
+  @override
+  String get sdStatRating => 'Рейтинг';
+
+  @override
+  String get sdStatServices => 'Услуги';
+
+  @override
+  String get sdStatSwaps => 'Обмены';
+
+  @override
+  String get sdYourProvider => 'Ваш специалист';
+
+  @override
+  String sdMemberSince(String date) {
+    return 'На LifeKit с $date';
+  }
+
+  @override
+  String get sdViewProfile => 'Профиль';
+
+  @override
+  String get sdAskShort => 'Спросить';
+
+  @override
+  String get sdReadMore => 'Читать далее';
+
+  @override
+  String get sdShowLess => 'Свернуть';
+
+  @override
+  String get sdPricesTitle => 'Цены и варианты';
+
+  @override
+  String sdOptionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count варианта',
+      many: '$count вариантов',
+      few: '$count варианта',
+      one: '1 вариант',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sdFactFixed => 'Фиксированная цена';
+
+  @override
+  String get sdFactFixedSub => 'Одна понятная цена, без сюрпризов';
+
+  @override
+  String get sdFactHourly => 'Почасовая оплата';
+
+  @override
+  String get sdFactHourlySub => 'Выберите число часов при бронировании';
+
+  @override
+  String get sdFactOptions => 'Выберите нужное';
+
+  @override
+  String get sdFactWhere => 'Где';
+
+  @override
+  String get sdFactHome => 'Приедет к вам';
+
+  @override
+  String get sdFactOutdoor => 'Встреча на улице';
+
+  @override
+  String get sdFactBoth => 'У вас или на улице';
+
+  @override
+  String get sdFactConfirm => 'Запрос и подтверждение';
+
+  @override
+  String sdFactConfirmSub(String name) {
+    return '$name подтвердит время до бронирования';
+  }
+
+  @override
+  String get sdFactCancel => 'Бесплатная отмена';
+
+  @override
+  String sdFactCancelSub(int hours) {
+    return 'За $hours ч до начала';
+  }
+
+  @override
+  String get sdFactPay => 'Оплата напрямую специалисту';
+
+  @override
+  String get sdFactPaySub => 'По договорённости со специалистом';
+
+  @override
+  String get sdGoodToKnow => 'Полезно знать';
+
+  @override
+  String sdNoSchedule(String name) {
+    return 'Часы работы пока не указаны. Отправьте запрос, и $name подтвердит время.';
+  }
+
+  @override
+  String sdAvailableToday(String hours) {
+    return 'Доступен сегодня · $hours';
+  }
+
+  @override
+  String get sdNotToday => 'Сегодня не работает';
+
+  @override
+  String sdNextDay(String day) {
+    return 'следующий: $day';
+  }
+
+  @override
+  String get sdDayOff => 'Выходной';
+
+  @override
+  String get sdSeeAll => 'Все';
+
+  @override
+  String sdSeeAllReviews(int count) {
+    return 'Все отзывы ($count)';
+  }
+
+  @override
+  String sdMoreFrom(String name) {
+    return 'Ещё от $name';
+  }
+
+  @override
+  String get sdStartingAt => 'Цена от';
+
+  @override
+  String get sdYourListing => 'Ваше объявление';
+
+  @override
+  String get sdLoadFailed =>
+      'Не удалось загрузить объявление. Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get sdTryAgain => 'Повторить';
+
+  @override
+  String get bkLegendOpen => 'Рабочий день';
+
+  @override
+  String get bkLegendClosed => 'Выходной';
+
+  @override
+  String get bkStepDate => 'Дата';
+
+  @override
+  String get bkStepTime => 'Время';
+
+  @override
+  String get bkStepDetails => 'Детали';
+
+  @override
+  String get bkPickTime => 'Выберите время';
+
+  @override
+  String bkWorkingHours(String hours) {
+    return 'Часы работы $hours';
+  }
+
+  @override
+  String get bkOtherTime => 'Другое время';
+
+  @override
+  String bkSlotsFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count свободных слота',
+      many: '$count свободных слотов',
+      few: '$count свободных слота',
+      one: '1 свободное время',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkDayFull => 'Этот день полностью занят';
+
+  @override
+  String bkWithProvider(String name) {
+    return 'со специалистом $name';
+  }
+
+  @override
+  String bkSelectedCount(int count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get bkDuration => 'Длительность';
+
+  @override
+  String bkHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа',
+      many: '$count часов',
+      few: '$count часа',
+      one: '1 час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkSummaryTitle => 'Ваше бронирование';
+
+  @override
+  String get bkSummaryWhen => 'Когда';
+
+  @override
+  String get bkSummaryWhat => 'Что';
+
+  @override
+  String get bkSummaryWhere => 'Где';
+
+  @override
+  String bkFeeNote(String percent) {
+    return 'Плюс сервисный сбор LifeKit $percent%, при оформлении.';
+  }
+
+  @override
+  String get bkNextTitle => 'Что дальше';
+
+  @override
+  String get bkNext1 => 'Проверьте корзину и отправьте запрос';
+
+  @override
+  String bkNext2(String name) {
+    return '$name подтвердит время';
+  }
+
+  @override
+  String bkNext3(String name) {
+    return 'Встретьтесь с $name и оплатите напрямую';
+  }
 }

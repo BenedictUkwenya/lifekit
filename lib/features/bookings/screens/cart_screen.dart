@@ -9,7 +9,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/providers/cart_provider.dart';
 import 'payment_screen.dart';
-import '../../services/screens/provider_full_detail_screen.dart';
+import '../../services/screens/service_booking_detail_screen.dart';
 import '../../services/screens/all_categories_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -220,10 +220,11 @@ class CartScreen extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => ProviderFullDetailScreen(
+                builder: (_) => ServiceBookingDetailScreen(
                   providerId: item.providerId,
                   serviceId: item.serviceId,
-                  initialServiceTitle: item.title,
+                  serviceTitle: item.title,
+                  heroImageUrl: item.imageUrl.isEmpty ? null : item.imageUrl,
                 ),
               ),
             );

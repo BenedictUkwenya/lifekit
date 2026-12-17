@@ -6489,4 +6489,257 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disputeCustomerSide => 'Customer\'s side';
+
+  @override
+  String get sdReportListing => 'Report this listing';
+
+  @override
+  String get sdShareFeed => 'Share to feed';
+
+  @override
+  String get sdNew => 'New';
+
+  @override
+  String sdFromPrice(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String get sdStatRating => 'Rating';
+
+  @override
+  String get sdStatServices => 'Services';
+
+  @override
+  String get sdStatSwaps => 'Swaps';
+
+  @override
+  String get sdYourProvider => 'Your provider';
+
+  @override
+  String sdMemberSince(String date) {
+    return 'On LifeKit since $date';
+  }
+
+  @override
+  String get sdViewProfile => 'View profile';
+
+  @override
+  String get sdAskShort => 'Ask';
+
+  @override
+  String get sdReadMore => 'Read more';
+
+  @override
+  String get sdShowLess => 'Show less';
+
+  @override
+  String get sdPricesTitle => 'Prices & options';
+
+  @override
+  String sdOptionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count options',
+      one: '1 option',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sdFactFixed => 'Fixed price';
+
+  @override
+  String get sdFactFixedSub => 'One clear price, no surprises';
+
+  @override
+  String get sdFactHourly => 'Priced per hour';
+
+  @override
+  String get sdFactHourlySub => 'Choose how many hours when you book';
+
+  @override
+  String get sdFactOptions => 'Pick what you need';
+
+  @override
+  String get sdFactWhere => 'Where';
+
+  @override
+  String get sdFactHome => 'Comes to you';
+
+  @override
+  String get sdFactOutdoor => 'Meets outdoors';
+
+  @override
+  String get sdFactBoth => 'Your place or outdoors';
+
+  @override
+  String get sdFactConfirm => 'Request, then confirm';
+
+  @override
+  String sdFactConfirmSub(String name) {
+    return '$name confirms your time before it\'s booked';
+  }
+
+  @override
+  String get sdFactCancel => 'Free cancellation';
+
+  @override
+  String sdFactCancelSub(int hours) {
+    return 'Up to $hours h before the start';
+  }
+
+  @override
+  String get sdFactPay => 'Pay the provider directly';
+
+  @override
+  String get sdFactPaySub => 'As agreed with the provider';
+
+  @override
+  String get sdGoodToKnow => 'Good to know';
+
+  @override
+  String sdNoSchedule(String name) {
+    return 'Working hours aren\'t set yet. Send a request and $name will confirm a time.';
+  }
+
+  @override
+  String sdAvailableToday(String hours) {
+    return 'Available today · $hours';
+  }
+
+  @override
+  String get sdNotToday => 'Not working today';
+
+  @override
+  String sdNextDay(String day) {
+    return 'next: $day';
+  }
+
+  @override
+  String get sdDayOff => 'Day off';
+
+  @override
+  String get sdSeeAll => 'See all';
+
+  @override
+  String sdSeeAllReviews(int count) {
+    return 'See all $count reviews';
+  }
+
+  @override
+  String sdMoreFrom(String name) {
+    return 'More from $name';
+  }
+
+  @override
+  String get sdStartingAt => 'Starting at';
+
+  @override
+  String get sdYourListing => 'Your listing';
+
+  @override
+  String get sdLoadFailed =>
+      'We couldn\'t load this listing. Check your connection and try again.';
+
+  @override
+  String get sdTryAgain => 'Try again';
+
+  @override
+  String get bkLegendOpen => 'Working day';
+
+  @override
+  String get bkLegendClosed => 'Day off';
+
+  @override
+  String get bkStepDate => 'Date';
+
+  @override
+  String get bkStepTime => 'Time';
+
+  @override
+  String get bkStepDetails => 'Details';
+
+  @override
+  String get bkPickTime => 'Pick a time';
+
+  @override
+  String bkWorkingHours(String hours) {
+    return 'Working hours $hours';
+  }
+
+  @override
+  String get bkOtherTime => 'Other time';
+
+  @override
+  String bkSlotsFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times free',
+      one: '1 time free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkDayFull => 'This day is fully booked';
+
+  @override
+  String bkWithProvider(String name) {
+    return 'with $name';
+  }
+
+  @override
+  String bkSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get bkDuration => 'Duration';
+
+  @override
+  String bkHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkSummaryTitle => 'Your booking';
+
+  @override
+  String get bkSummaryWhen => 'When';
+
+  @override
+  String get bkSummaryWhat => 'What';
+
+  @override
+  String get bkSummaryWhere => 'Where';
+
+  @override
+  String bkFeeNote(String percent) {
+    return 'Plus a $percent% LifeKit service fee, shown at checkout.';
+  }
+
+  @override
+  String get bkNextTitle => 'What happens next';
+
+  @override
+  String get bkNext1 => 'Check your cart and send the request';
+
+  @override
+  String bkNext2(String name) {
+    return '$name confirms the time';
+  }
+
+  @override
+  String bkNext3(String name) {
+    return 'Meet $name and pay them directly';
+  }
 }

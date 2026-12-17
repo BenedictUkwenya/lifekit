@@ -358,13 +358,19 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
               const SizedBox(height: 16),
               _note(
                 icon: Icons.receipt_long_rounded,
-                text: [
-                  l10n.plansFeeNote(percentLabel(_catalog.serviceFeePercent)),
-                  if (StoreRules.inAppPayments && _catalog.bankFeePercent > 0)
-                    l10n.plansBankNote(percentLabel(_catalog.bankFeePercent)),
-                  if (_side == PlanSide.helper && _catalog.commissionPercent > 0)
-                    l10n.plansCommissionNote(percentLabel(_catalog.commissionPercent)),
-                ].join(' '),
+                // Each side sees only its own charges: helpers their commission,
+                // customers the service (and bank) fee they pay at checkout.
+                text: (_side == PlanSide.helper
+                        ? [
+                            if (_catalog.commissionPercent > 0)
+                              l10n.plansCommissionNote(percentLabel(_catalog.commissionPercent)),
+                          ]
+                        : [
+                            l10n.plansFeeNote(percentLabel(_catalog.serviceFeePercent)),
+                            if (StoreRules.inAppPayments && _catalog.bankFeePercent > 0)
+                              l10n.plansBankNote(percentLabel(_catalog.bankFeePercent)),
+                          ])
+                    .join(' '),
                 bg: Colors.white,
                 fg: Colors.grey.shade700,
                 iconColor: Colors.grey.shade500,

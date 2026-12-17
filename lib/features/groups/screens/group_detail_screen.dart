@@ -13,7 +13,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../profile/screens/service_profile_screen.dart';
+import '../../services/screens/service_booking_detail_screen.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import 'group_settings_screen.dart';
@@ -1403,13 +1403,15 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => ServiceProfileScreen(
-                          service: service,
+                        builder: (_) => ServiceBookingDetailScreen(
+                          serviceId: '${service['id']}',
+                          serviceTitle: '${service['title'] ?? ''}',
                           providerName:
                               provider?['full_name']?.toString() ?? 'Provider',
                           providerPic: provider?['profile_picture_url']
                               ?.toString(),
                           providerId: resolvedProviderId,
+                          initialService: Map<String, dynamic>.from(service),
                         ),
                       ),
                     );

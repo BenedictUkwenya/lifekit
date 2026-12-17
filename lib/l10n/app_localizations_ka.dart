@@ -6476,4 +6476,257 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get disputeCustomerSide => 'მომხმარებლის ვერსია';
+
+  @override
+  String get sdReportListing => 'განცხადებაზე ჩივილი';
+
+  @override
+  String get sdShareFeed => 'გაზიარება ფიდში';
+
+  @override
+  String get sdNew => 'ახალი';
+
+  @override
+  String sdFromPrice(String price) {
+    return '$price-დან';
+  }
+
+  @override
+  String get sdStatRating => 'რეიტინგი';
+
+  @override
+  String get sdStatServices => 'სერვისები';
+
+  @override
+  String get sdStatSwaps => 'გაცვლები';
+
+  @override
+  String get sdYourProvider => 'თქვენი სპეციალისტი';
+
+  @override
+  String sdMemberSince(String date) {
+    return 'LifeKit-ზე $date-დან';
+  }
+
+  @override
+  String get sdViewProfile => 'პროფილის ნახვა';
+
+  @override
+  String get sdAskShort => 'კითხვა';
+
+  @override
+  String get sdReadMore => 'მეტის ნახვა';
+
+  @override
+  String get sdShowLess => 'ნაკლების ჩვენება';
+
+  @override
+  String get sdPricesTitle => 'ფასები და ვარიანტები';
+
+  @override
+  String sdOptionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ვარიანტი',
+      one: '1 ვარიანტი',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sdFactFixed => 'ფიქსირებული ფასი';
+
+  @override
+  String get sdFactFixedSub => 'ერთი მკაფიო ფასი, სიურპრიზების გარეშე';
+
+  @override
+  String get sdFactHourly => 'საათობრივი ფასი';
+
+  @override
+  String get sdFactHourlySub => 'დაჯავშნისას აირჩიეთ საათების რაოდენობა';
+
+  @override
+  String get sdFactOptions => 'აირჩიეთ რაც გჭირდებათ';
+
+  @override
+  String get sdFactWhere => 'სად';
+
+  @override
+  String get sdFactHome => 'მოვა თქვენთან';
+
+  @override
+  String get sdFactOutdoor => 'შეხვედრა გარეთ';
+
+  @override
+  String get sdFactBoth => 'თქვენთან ან გარეთ';
+
+  @override
+  String get sdFactConfirm => 'მოთხოვნა და დადასტურება';
+
+  @override
+  String sdFactConfirmSub(String name) {
+    return '$name დაადასტურებს დროს დაჯავშნამდე';
+  }
+
+  @override
+  String get sdFactCancel => 'უფასო გაუქმება';
+
+  @override
+  String sdFactCancelSub(int hours) {
+    return 'დაწყებამდე $hours საათით ადრე';
+  }
+
+  @override
+  String get sdFactPay => 'გადაუხადეთ პირდაპირ სპეციალისტს';
+
+  @override
+  String get sdFactPaySub => 'სპეციალისტთან შეთანხმებით';
+
+  @override
+  String get sdGoodToKnow => 'კარგია იცოდეთ';
+
+  @override
+  String sdNoSchedule(String name) {
+    return 'სამუშაო საათები ჯერ არ არის მითითებული. გაგზავნეთ მოთხოვნა და $name დაადასტურებს დროს.';
+  }
+
+  @override
+  String sdAvailableToday(String hours) {
+    return 'დღეს ხელმისაწვდომია · $hours';
+  }
+
+  @override
+  String get sdNotToday => 'დღეს არ მუშაობს';
+
+  @override
+  String sdNextDay(String day) {
+    return 'შემდეგი: $day';
+  }
+
+  @override
+  String get sdDayOff => 'დასვენება';
+
+  @override
+  String get sdSeeAll => 'ყველა';
+
+  @override
+  String sdSeeAllReviews(int count) {
+    return 'ყველა შეფასება ($count)';
+  }
+
+  @override
+  String sdMoreFrom(String name) {
+    return 'მეტი $name-სგან';
+  }
+
+  @override
+  String get sdStartingAt => 'ფასი იწყება';
+
+  @override
+  String get sdYourListing => 'თქვენი განცხადება';
+
+  @override
+  String get sdLoadFailed =>
+      'განცხადება ვერ ჩაიტვირთა. შეამოწმეთ კავშირი და სცადეთ თავიდან.';
+
+  @override
+  String get sdTryAgain => 'თავიდან ცდა';
+
+  @override
+  String get bkLegendOpen => 'სამუშაო დღე';
+
+  @override
+  String get bkLegendClosed => 'დასვენება';
+
+  @override
+  String get bkStepDate => 'თარიღი';
+
+  @override
+  String get bkStepTime => 'დრო';
+
+  @override
+  String get bkStepDetails => 'დეტალები';
+
+  @override
+  String get bkPickTime => 'აირჩიეთ დრო';
+
+  @override
+  String bkWorkingHours(String hours) {
+    return 'სამუშაო საათები $hours';
+  }
+
+  @override
+  String get bkOtherTime => 'სხვა დრო';
+
+  @override
+  String bkSlotsFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count თავისუფალი დრო',
+      one: '1 თავისუფალი დრო',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkDayFull => 'ეს დღე სრულად დაკავებულია';
+
+  @override
+  String bkWithProvider(String name) {
+    return '$name';
+  }
+
+  @override
+  String bkSelectedCount(int count) {
+    return 'არჩეულია $count';
+  }
+
+  @override
+  String get bkDuration => 'ხანგრძლივობა';
+
+  @override
+  String bkHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count საათი',
+      one: '1 საათი',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkSummaryTitle => 'თქვენი ჯავშანი';
+
+  @override
+  String get bkSummaryWhen => 'როდის';
+
+  @override
+  String get bkSummaryWhat => 'რა';
+
+  @override
+  String get bkSummaryWhere => 'სად';
+
+  @override
+  String bkFeeNote(String percent) {
+    return 'პლუს LifeKit-ის $percent% მომსახურების საფასური, გადახდისას.';
+  }
+
+  @override
+  String get bkNextTitle => 'რა ხდება შემდეგ';
+
+  @override
+  String get bkNext1 => 'შეამოწმეთ კალათა და გაგზავნეთ მოთხოვნა';
+
+  @override
+  String bkNext2(String name) {
+    return '$name დაადასტურებს დროს';
+  }
+
+  @override
+  String bkNext3(String name) {
+    return 'შეხვდით $name-ს და გადაუხადეთ პირდაპირ';
+  }
 }
