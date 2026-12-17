@@ -315,7 +315,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   }
 
   Future<void> _openDisputeSheet() async {
-    final ok = await showReportProblemSheet(context, _currentBooking['id'].toString());
+    final ok = await showReportProblemSheet(context, _currentBooking['id'].toString(), asProvider: !widget.isClient);
     if (!ok || !mounted) return;
     setState(() => _currentBooking = {..._currentBooking, 'status': BookingStatus.disputed});
     AppToast.success(context, AppLocalizations.of(context).disputeSubmitted);
@@ -422,7 +422,8 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     // (the server enforces the window from settings).
     final scheduled = parseApiDate(_currentBooking['scheduled_time']);
     final now = DateTime.now();
-    final bool canReportIssue = widget.isClient &&
+    // The customer reports a problem; the provider can report a no-show.
+    final bool canReportIssue =
         (status == BookingStatus.booked || status == BookingStatus.awaitingConfirmation) &&
         !now.isBefore(scheduled) &&
         now.isBefore(scheduled.add(const Duration(hours: 48)));
@@ -756,7 +757,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                       : Icons.flag_outlined,
                   size: 18,
                 ),
-                label: Text(l10n.trackReportIssue),
+                label: Text(widget.isClient ? l10n.trackReportIssue : l10n.trackReportNoShow),
               ),
             ],
           ],

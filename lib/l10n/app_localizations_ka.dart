@@ -6371,4 +6371,109 @@ class AppLocalizationsKa extends AppLocalizations {
   String enqAbout(String service) {
     return 'თემა: $service';
   }
+
+  @override
+  String get swapTabMine => 'ჩემი გაცვლები';
+
+  @override
+  String get swapNoMine => 'გაცვლები ჯერ არ არის';
+
+  @override
+  String get swapMineHint =>
+      'გაგზავნილი და მიღებული შეთავაზებები და შეთანხმებული გაცვლები აქ გამოჩნდება.';
+
+  @override
+  String get swapStatusPartial => 'ნაწილობრივ';
+
+  @override
+  String get swapStatusPartialLong => 'მხოლოდ ერთი სესია ჩატარდა';
+
+  @override
+  String get swapPartialHint =>
+      'ერთი სესია ჩატარდა, მეორე გაუქმდა, ამიტომ გაცვლა დაიხურა. თუ რამე არასწორად მოხდა, შეატყობინეთ სესიაზე.';
+
+  @override
+  String swapExpiredHint(String name) {
+    return '$name-მ დროულად არ უპასუხა (ან შეთავაზებული დრო გავიდა), ამიტომ შეთავაზება დაიხურა. ახლის შეთავაზება ნებისმიერ დროს შეგიძლიათ.';
+  }
+
+  @override
+  String get swapCancelLocked =>
+      'ერთი სესია უკვე ჩატარდა, ამიტომ გაცვლის გაუქმება შეუძლებელია. თუ მეორე სესია არ შედგება, შეატყობინეთ იმ სესიაზე.';
+
+  @override
+  String swapReportNoShow(String name) {
+    return '$name არ მოვიდა';
+  }
+
+  @override
+  String get swapReportNotHappened => 'პრობლემის შეტყობინება';
+
+  @override
+  String swapPriceGapTip(String mine, String theirs) {
+    return 'თქვენი სერვისი ჩვეულებრივ $mine ღირს, მათი — $theirs. შეცვალეთ სესიების ხანგრძლივობა, რომ გაცვლა ორივესთვის სამართლიანი იყოს.';
+  }
+
+  @override
+  String get swapOpenToSwapTitle => 'ღიაა უნარების გაცვლისთვის';
+
+  @override
+  String get swapOpenToSwapBody =>
+      'გაცვალეთ თქვენი რომელიმე სერვისი ამაში, ფულის გარეშე.';
+
+  @override
+  String swapCompletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count დასრულებული გაცვლა',
+      one: '1 დასრულებული გაცვლა',
+    );
+    return '$_temp0 · ფულის გარეშე';
+  }
+
+  @override
+  String get swapProposeCta => 'შეთავაზება';
+
+  @override
+  String get swapStatYourTurn => 'თქვენი რიგი';
+
+  @override
+  String get swapStatWaiting => 'ელოდება';
+
+  @override
+  String get swapStatActive => 'აქტიური';
+
+  @override
+  String get swapActiveTitle => 'აქტიური გაცვლები';
+
+  @override
+  String swapNextSession(String time) {
+    return 'შემდეგი სესია: $time';
+  }
+
+  @override
+  String swapSessionsDone(int done, int total) {
+    return '$total-დან $done სესია ჩატარდა';
+  }
+
+  @override
+  String get disputeReasonNoShow => 'მომხმარებელი არ მოვიდა';
+
+  @override
+  String get trackReportNoShow => 'მომხმარებელი არ გამოცხადდა';
+
+  @override
+  String get disputeNoShowIntro =>
+      'მოგვიყევით, რა მოხდა. ჩვენი გუნდი გადაწყვეტილებამდე ორივე მხარეს ამოწმებს, მომხმარებელსაც შეუძლია თავისი ვერსიის დამატება.';
+
+  @override
+  String get disputeNoShowHint =>
+      'მაგ.: მისამართზე 30 წუთი ველოდე და ორჯერ დავურეკე…';
+
+  @override
+  String get disputeProviderReport => 'სპეციალისტის შეტყობინება';
+
+  @override
+  String get disputeCustomerSide => 'მომხმარებლის ვერსია';
 }

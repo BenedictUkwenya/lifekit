@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/error_handler.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -176,6 +177,10 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                         const SizedBox(height: 28),
                         _buildPendingSection(),
                       ],
+                      if (_active.isNotEmpty) ...[
+                        const SizedBox(height: 28),
+                        _buildActiveSection(),
+                      ],
                       const SizedBox(height: 24),
                       _buildBrowseBoardCard(),
                       if (_swappable.isNotEmpty) ...[
@@ -310,7 +315,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
     return Row(
       children: [
         _statCard(
-          'Incoming',
+          AppLocalizations.of(context).swapStatYourTurn,
           _pendingIncoming,
           Icons.call_received_rounded,
           _kGold,
@@ -318,14 +323,14 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
         ),
         const SizedBox(width: 12),
         _statCard(
-          'Outgoing',
+          AppLocalizations.of(context).swapStatWaiting,
           _pendingOutgoing,
           Icons.call_made_rounded,
           const Color(0xFF3B82F6),
         ),
         const SizedBox(width: 12),
         _statCard(
-          'Active',
+          AppLocalizations.of(context).swapStatActive,
           _activeSwaps,
           Icons.swap_horiz_rounded,
           const Color(0xFF22C55E),
@@ -345,7 +350,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
       child: GestureDetector(
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const SwapBoardScreen()),
+          MaterialPageRoute(builder: (_) => const SwapBoardScreen(initialTab: 1)),
         ).then((_) => _load()),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -529,7 +534,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
             TextButton(
               onPressed: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const SwapBoardScreen()),
+                MaterialPageRoute(builder: (_) => const SwapBoardScreen(initialTab: 1)),
               ).then((_) => _load()),
               child: Text(
                 AppLocalizations.of(context).txSeeAll,
@@ -544,6 +549,98 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
         ),
         const SizedBox(height: 8),
         ...pending.take(3).map((swap) => _buildPendingCard(swap)),
+      ],
+    );
+  }
+
+  /// Agreed swaps with sessions still to come, soonest first.
+  List<dynamic> get _active {
+    final list = [..._incoming, ..._outgoing].where((s) => s['status'] == 'accepted').toList();
+    DateTime next(dynamic s) {
+      final times = [s['booking'], s['reverse_booking']]
+          .whereType<Map>()
+          .where((b) => b['status'] == 'booked' || b['status'] == 'awaiting_confirmation')
+          .map((b) => DateTime.tryParse('${b['scheduled_time']}'))
+          .whereType<DateTime>()
+          .toList()
+        ..sort();
+      return times.isEmpty ? DateTime(9999) : times.first;
+    }
+    list.sort((a, b) => next(a).compareTo(next(b)));
+    return list;
+  }
+
+  Widget _buildActiveSection() {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [
+          Container(
+            width: 8,
+            height: 8,
+            margin: const EdgeInsets.only(right: 8),
+            decoration: const BoxDecoration(color: Color(0xFF22C55E), shape: BoxShape.circle),
+          ),
+          Text(l10n.swapActiveTitle, style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700)),
+        ]),
+        const SizedBox(height: 10),
+        ..._active.take(3).map((s) {
+          final other = (s['my_role'] == 'proposer' ? s['target_user'] : s['proposer']) as Map? ?? {};
+          final sessions = [s['booking'], s['reverse_booking']].whereType<Map>().toList();
+          final done = sessions.where((b) => b['status'] == 'completed').length;
+          final upcoming = sessions
+              .where((b) => b['status'] == 'booked')
+              .map((b) => DateTime.tryParse('${b['scheduled_time']}')?.toLocal())
+              .whereType<DateTime>()
+              .toList()
+            ..sort();
+          final pic = '${other['profile_picture_url'] ?? ''}';
+          return GestureDetector(
+            onTap: () => _openSwap(s),
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFF22C55E).withOpacity(0.25)),
+                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 3))],
+              ),
+              child: Row(children: [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundColor: const Color(0xFFECFDF5),
+                  backgroundImage: pic.isNotEmpty ? CachedNetworkImageProvider(pic) : null,
+                  child: pic.isEmpty ? const Icon(Icons.person_rounded, color: Color(0xFF059669)) : null,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('${other['full_name'] ?? ''}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                    Text(
+                      upcoming.isNotEmpty
+                          ? l10n.swapNextSession(DateFormat('EEE d MMM · HH:mm', locale).format(upcoming.first))
+                          : l10n.swapSessionsDone(done, sessions.length),
+                      style: GoogleFonts.poppins(fontSize: 12, color: Colors.black54),
+                    ),
+                  ]),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: const Color(0xFFECFDF5), borderRadius: BorderRadius.circular(10)),
+                  child: Text('$done/${sessions.length}',
+                      style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w700, color: const Color(0xFF059669))),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: Colors.black26),
+              ]),
+            ),
+          );
+        }),
       ],
     );
   }

@@ -11571,6 +11571,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About: {service}'**
   String enqAbout(String service);
+
+  /// No description provided for @swapTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My swaps'**
+  String get swapTabMine;
+
+  /// No description provided for @swapNoMine.
+  ///
+  /// In en, this message translates to:
+  /// **'No swaps yet'**
+  String get swapNoMine;
+
+  /// No description provided for @swapMineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers you send or get, and agreed swaps, all show up here.'**
+  String get swapMineHint;
+
+  /// No description provided for @swapStatusPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly done'**
+  String get swapStatusPartial;
+
+  /// No description provided for @swapStatusPartialLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one session happened'**
+  String get swapStatusPartialLong;
+
+  /// No description provided for @swapPartialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One session took place and the other was cancelled, so this swap is closed. If something went wrong, report the session.'**
+  String get swapPartialHint;
+
+  /// No description provided for @swapExpiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} didn\'t answer in time (or the proposed time passed), so this offer closed. You can propose a new one any time.'**
+  String swapExpiredHint(String name);
+
+  /// No description provided for @swapCancelLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'A session has already taken place, so this swap can\'t be cancelled. If the other session doesn\'t happen, report it on that session.'**
+  String get swapCancelLocked;
+
+  /// No description provided for @swapReportNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} didn\'t come'**
+  String swapReportNoShow(String name);
+
+  /// No description provided for @swapReportNotHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get swapReportNotHappened;
+
+  /// No description provided for @swapPriceGapTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing is usually {mine}, theirs {theirs}. Adjust the session lengths so the swap feels fair to both.'**
+  String swapPriceGapTip(String mine, String theirs);
+
+  /// No description provided for @swapOpenToSwapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to a skill swap'**
+  String get swapOpenToSwapTitle;
+
+  /// No description provided for @swapOpenToSwapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade one of your services for this one, no money needed.'**
+  String get swapOpenToSwapBody;
+
+  /// No description provided for @swapCompletedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 swap completed} other{{count} swaps completed}} · no money needed'**
+  String swapCompletedCount(int count);
+
+  /// No description provided for @swapProposeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Propose'**
+  String get swapProposeCta;
+
+  /// No description provided for @swapStatYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get swapStatYourTurn;
+
+  /// No description provided for @swapStatWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get swapStatWaiting;
+
+  /// No description provided for @swapStatActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get swapStatActive;
+
+  /// No description provided for @swapActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active swaps'**
+  String get swapActiveTitle;
+
+  /// No description provided for @swapNextSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Next session: {time}'**
+  String swapNextSession(String time);
+
+  /// No description provided for @swapSessionsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sessions done'**
+  String swapSessionsDone(int done, int total);
+
+  /// No description provided for @disputeReasonNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer didn\'t come'**
+  String get disputeReasonNoShow;
+
+  /// No description provided for @trackReportNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer didn\'t show up'**
+  String get trackReportNoShow;
+
+  /// No description provided for @disputeNoShowIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened. Our team checks both sides before deciding, and the customer can add theirs.'**
+  String get disputeNoShowIntro;
+
+  /// No description provided for @disputeNoShowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. I waited 30 minutes at the address and called twice…'**
+  String get disputeNoShowHint;
+
+  /// No description provided for @disputeProviderReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider\'s report'**
+  String get disputeProviderReport;
+
+  /// No description provided for @disputeCustomerSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer\'s side'**
+  String get disputeCustomerSide;
 }
 
 class _AppLocalizationsDelegate

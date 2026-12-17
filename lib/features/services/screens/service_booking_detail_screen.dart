@@ -1,6 +1,7 @@
 import 'dart:convert';
 import '../../../core/utils/service_option_text.dart';
 import '../../home/screens/enquiry_chat_screen.dart';
+import 'skill_swap_screens.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/lifekit_loader.dart';
@@ -61,6 +62,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
   bool isLoading = true;
   bool _isSharingToFeed = false;
   String? currentUserId;
+  int? _swapsCompleted; // provider's finished swaps, for the swap card
 
   // Data Containers
   Map<String, dynamic>? providerProfile;
@@ -107,6 +109,10 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
 
       // 4. Fetch Reviews
       final reviewsData = await _apiService.getReviews(widget.serviceId);
+      // Not needed to show the page: load the swap count on the side.
+      _apiService.getSwapsCompleted(widget.providerId).then((n) {
+        if (mounted) setState(() => _swapsCompleted = n);
+      }).catchError((_) {});
 
       if (mounted) {
         setState(() {
@@ -676,6 +682,12 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                                 color: Colors.grey[800],
                               ),
                             ),
+                            if (currentService['is_skill_swap_available'] == true &&
+                                currentUserId != null &&
+                                currentUserId != widget.providerId) ...[
+                              const SizedBox(height: 18),
+                              _swapCard(l10n, currentService),
+                            ],
                             const SizedBox(height: 20),
                             const Divider(),
                             const SizedBox(height: 20),
@@ -893,6 +905,80 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
               ),
             )
           : null,
+    );
+  }
+
+  /// "Open to a skill swap": propose trading one of my services for this one.
+  Widget _swapCard(AppLocalizations l10n, dynamic service) {
+    const gold = Color(0xFFE8A020);
+    final images = service['image_urls'];
+    final img = images is List && images.isNotEmpty ? images.first?.toString() : null;
+    final done = _swapsCompleted ?? 0;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFFF7E6), Color(0xFFFFFBF2)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: gold.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: const BoxDecoration(color: gold, shape: BoxShape.circle),
+            child: const Icon(Icons.swap_horiz_rounded, color: Colors.white, size: 24),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.swapOpenToSwapTitle,
+                    style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 14)),
+                const SizedBox(height: 2),
+                Text(
+                  done > 0 ? l10n.swapCompletedCount(done) : l10n.swapOpenToSwapBody,
+                  style: GoogleFonts.poppins(fontSize: 12, color: Colors.black54, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          ElevatedButton(
+            onPressed: () => showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (_) => SkillSwapBottomSheet(
+                initialTargetCategoryId:
+                    service['category']?['id']?.toString() ?? service['category_id']?.toString(),
+                initialTargetCategoryName:
+                    (service['category']?['name'] ?? service['title'] ?? l10n.swapServiceFallback).toString(),
+                initialTargetCoverImageUrl: img,
+                initialTargetServiceId: service['id']?.toString(),
+                initialTargetProviderId: widget.providerId,
+                initialTargetProviderName: providerProfile?['full_name']?.toString() ?? widget.providerName,
+                initialTargetServiceTitle: (service['title'] ?? l10n.swapServiceFallback).toString(),
+                initialTargetProviderPic:
+                    providerProfile?['profile_picture_url']?.toString() ?? widget.providerPic,
+              ),
+            ),
+            style: chunky(ElevatedButton.styleFrom(
+              backgroundColor: gold,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            )),
+            child: Text(l10n.swapProposeCta, style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 13)),
+          ),
+        ],
+      ),
     );
   }
 

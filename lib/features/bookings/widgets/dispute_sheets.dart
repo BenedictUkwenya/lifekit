@@ -17,13 +17,15 @@ import '../../../l10n/app_localizations.dart';
 
 const _maxPhotos = 6;
 
-/// Customer reports a problem. Returns true when the dispute was opened.
-Future<bool> showReportProblemSheet(BuildContext context, String bookingId) async {
+/// Either side reports a problem. The customer picks what went wrong; the
+/// provider ([asProvider]) reports that the customer didn't come.
+/// Returns true when the report was opened.
+Future<bool> showReportProblemSheet(BuildContext context, String bookingId, {bool asProvider = false}) async {
   final ok = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
-    builder: (_) => _DisputeForm(bookingId: bookingId, isReply: false),
+    builder: (_) => _DisputeForm(bookingId: bookingId, isReply: false, asProvider: asProvider),
   );
   return ok == true;
 }
@@ -42,7 +44,8 @@ Future<bool> showDisputeReplySheet(BuildContext context, String bookingId) async
 class _DisputeForm extends StatefulWidget {
   final String bookingId;
   final bool isReply;
-  const _DisputeForm({required this.bookingId, required this.isReply});
+  final bool asProvider;
+  const _DisputeForm({required this.bookingId, required this.isReply, this.asProvider = false});
 
   @override
   State<_DisputeForm> createState() => _DisputeFormState();
@@ -52,7 +55,7 @@ class _DisputeFormState extends State<_DisputeForm> {
   final _api = ApiService();
   final _text = TextEditingController();
   final List<File> _photos = [];
-  String? _reason;
+  late String? _reason = widget.asProvider ? 'client_no_show' : null;
   bool _sending = false;
 
   @override
@@ -100,11 +103,13 @@ class _DisputeFormState extends State<_DisputeForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final reasons = {
-      'not_provided': (l10n.disputeReasonNotProvided, Icons.event_busy_rounded),
-      'not_as_described': (l10n.disputeReasonNotAsDescribed, Icons.rule_rounded),
-      'other': (l10n.disputeReasonOther, Icons.more_horiz_rounded),
-    };
+    final reasons = widget.asProvider
+        ? {'client_no_show': (l10n.disputeReasonNoShow, Icons.person_off_rounded)}
+        : {
+            'not_provided': (l10n.disputeReasonNotProvided, Icons.event_busy_rounded),
+            'not_as_described': (l10n.disputeReasonNotAsDescribed, Icons.rule_rounded),
+            'other': (l10n.disputeReasonOther, Icons.more_horiz_rounded),
+          };
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 12, 20, MediaQuery.of(context).viewInsets.bottom + 20),
       child: SingleChildScrollView(
@@ -120,8 +125,13 @@ class _DisputeFormState extends State<_DisputeForm> {
               ),
             ),
             const SizedBox(height: 14),
-            Text(widget.isReply ? l10n.disputeAddYourSide : l10n.trackReportIssue,
+            Text(widget.isReply ? l10n.disputeAddYourSide : (widget.asProvider ? l10n.trackReportNoShow : l10n.trackReportIssue),
                 style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 19)),
+            if (widget.asProvider && !widget.isReply) ...[
+              const SizedBox(height: 6),
+              Text(l10n.disputeNoShowIntro,
+                  style: GoogleFonts.poppins(fontSize: 13, color: Colors.black54, height: 1.4)),
+            ],
             if (!widget.isReply) ...[
               const SizedBox(height: 14),
               Text(l10n.disputeWhatWrong,
@@ -155,7 +165,9 @@ class _DisputeFormState extends State<_DisputeForm> {
               maxLength: 2000,
               enabled: !_sending,
               decoration: InputDecoration(
-                hintText: widget.isReply ? l10n.disputeReplyHint : l10n.disputeDescribeHint,
+                hintText: widget.isReply
+                    ? l10n.disputeReplyHint
+                    : (widget.asProvider ? l10n.disputeNoShowHint : l10n.disputeDescribeHint),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
               ),
             ),
@@ -292,7 +304,17 @@ class _DisputeStatusCardState extends State<DisputeStatusCard> {
       'not_provided': l10n.disputeReasonNotProvided,
       'not_as_described': l10n.disputeReasonNotAsDescribed,
       'other': l10n.disputeReasonOther,
+      'client_no_show': l10n.disputeReasonNoShow,
     }[dispute['reason_code']];
+    // Who opened it decides whose account comes first and who replies.
+    final openedBy = dispute['opened_by'] ?? 'client';
+    final openedByMe = (openedBy == 'client') == widget.isClient;
+    final reportTitle = openedByMe
+        ? l10n.disputeYourReport
+        : (openedBy == 'provider' ? l10n.disputeProviderReport : l10n.disputeCustomerReport);
+    final replyTitle = openedByMe
+        ? (widget.isClient ? l10n.disputeProviderSide : l10n.disputeCustomerSide)
+        : l10n.disputeYourSide;
     final color = open ? const Color(0xFFE08A00) : const Color(0xFF16A34A);
 
     return Container(
@@ -318,13 +340,13 @@ class _DisputeStatusCardState extends State<DisputeStatusCard> {
         ],
         const SizedBox(height: 12),
         _side(
-          widget.isClient ? l10n.disputeYourReport : l10n.disputeCustomerReport,
+          reportTitle,
           [if (reasonLabel != null) reasonLabel, '${dispute['description'] ?? dispute['reason'] ?? ''}'].join(' · '),
           dispute['photos'],
         ),
         const SizedBox(height: 10),
         if (dispute['provider_response'] != null)
-          _side(widget.isClient ? l10n.disputeProviderSide : l10n.disputeYourSide, '${dispute['provider_response']}',
+          _side(replyTitle, '${dispute['provider_response']}',
               dispute['provider_photos'])
         else if (_data?['can_respond'] == true)
           SizedBox(

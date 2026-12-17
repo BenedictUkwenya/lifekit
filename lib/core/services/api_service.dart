@@ -1464,6 +1464,12 @@ class ApiService {
     return (await _authenticatedGet('/swap-requests/board'))['board'] ?? [];
   }
 
+  /// How many skill swaps this person has completed (a trust signal).
+  Future<int> getSwapsCompleted(String userId) async {
+    final r = await _authenticatedGet('/swap-requests/stats/$userId');
+    return (r['swaps_completed'] as num?)?.toInt() ?? 0;
+  }
+
   Future<List<dynamic>> getSwapAvailableServices() async {
     return (await _authenticatedGet(
           '/swap-requests/available-services',
@@ -1542,9 +1548,11 @@ class ApiService {
     return (r is Map ? r['swap'] : null) as Map<String, dynamic>? ?? {};
   }
 
-  Future<void> sendSwapNote(String swapId, String note) async {
-    await _authenticatedPost('/swap-requests/$swapId/note', {'note': note});
+  /// Returns true when contact details were hidden (offer not agreed yet).
+  Future<bool> sendSwapNote(String swapId, String note) async {
+    final r = await _authenticatedPost('/swap-requests/$swapId/note', {'note': note});
     _swapsChanged();
+    return r is Map && r['masked'] == true;
   }
 
   /// My wants list (skills I'm looking for).

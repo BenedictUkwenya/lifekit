@@ -18,6 +18,7 @@ import '../../../core/widgets/chunky.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bookings/screens/booking_tracking_screen.dart';
+import '../../bookings/widgets/dispute_sheets.dart';
 import '../../home/screens/chat_detail_screen.dart';
 import '../../profile/screens/provider_profile_screen.dart';
 import '../widgets/swap_terms_sheet.dart';
@@ -203,13 +204,50 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
     });
   }
 
+  /// Report a problem on one session: on my half (I give) the other person
+  /// didn't come; on theirs, the session didn't happen as agreed.
+  Future<void> _reportSession(String side) async {
+    final id = _bookingIdFor(side);
+    if (id == null) return;
+    final ok = await showReportProblemSheet(context, id, asProvider: side == _mine);
+    if (!ok || !mounted) return;
+    AppToast.success(context, AppLocalizations.of(context).disputeSubmitted);
+    await _load();
+  }
+
+  /// A session can be reported from its start until the report window closes.
+  bool _canReport(Map? booking) {
+    if (booking == null) return false;
+    final st = '${booking['status']}';
+    if (st != 'booked' && st != 'awaiting_confirmation') return false;
+    final at = booking['scheduled_time'] != null ? parseApiDate(booking['scheduled_time']) : null;
+    if (at == null) return false;
+    final now = DateTime.now();
+    return !now.isBefore(at) && now.isBefore(at.add(const Duration(hours: 48)));
+  }
+
+  /// When one side's listing usually costs much more (2x+), say so, so
+  /// people can balance the swap with the session length.
+  String? get _priceGap {
+    num? price(String side) => num.tryParse('${_svc(side)?['price'] ?? ''}');
+    final mine = price(_mine);
+    final theirs = price(_theirs);
+    if (mine == null || theirs == null || mine <= 0 || theirs <= 0) return null;
+    if (math.max(mine, theirs) < 2 * math.min(mine, theirs)) return null;
+    String gel(num v) => v == v.roundToDouble() ? '${v.toInt()} ₾' : '${v.toStringAsFixed(2)} ₾';
+    return AppLocalizations.of(context).swapPriceGapTip(gel(mine), gel(theirs));
+  }
+
+  bool get _canCancel => _s['can_cancel'] != false && (_status == 'pending' || _status == 'accepted');
+
   Future<void> _sendMessage() async {
     final text = _msg.text.trim();
     if (text.isEmpty || _sendingMsg) return;
     setState(() => _sendingMsg = true);
     try {
-      await _api.sendSwapNote(widget.swapId, text);
+      final masked = await _api.sendSwapNote(widget.swapId, text);
       _msg.clear();
+      if (masked && mounted) AppToast.info(context, AppLocalizations.of(context).enqContactHidden);
       if (mounted) FocusScope.of(context).unfocus();
       await _load();
     } catch (e) {
@@ -397,6 +435,10 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
         _tip(Icons.balance_rounded, const Color(0xFFB45309), const Color(0xFFFFF7E6),
             l10n.swapFairnessTip(swapMinutesLabel(l10n, myMins), swapMinutesLabel(l10n, theirMins))),
       ],
+      if (open && _priceGap != null) ...[
+        const SizedBox(height: 12),
+        _tip(Icons.payments_outlined, const Color(0xFF6D28D9), const Color(0xFFF5F3FF), _priceGap!),
+      ],
       if (atHome && open && ((_meCard['swaps_completed'] ?? 0) == 0 || (_themCard['swaps_completed'] ?? 0) == 0)) ...[
         const SizedBox(height: 12),
         _tip(Icons.shield_outlined, const Color(0xFF0F766E), const Color(0xFFE6FFFA), l10n.swapSafetyTip),
@@ -412,6 +454,10 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
       const SizedBox(height: 16),
       if (_status == 'pending' && !_myTurn) _waitingActions(l10n),
       if (_status == 'accepted') _acceptedActions(l10n),
+      if (_status == 'partial')
+        _tip(Icons.incomplete_circle_rounded, const Color(0xFFB45309), const Color(0xFFFFF7E6), l10n.swapPartialHint),
+      if (_status == 'expired')
+        _tip(Icons.timer_off_rounded, Colors.grey.shade700, const Color(0xFFF3F4F6), l10n.swapExpiredHint(_theirFirst)),
       const SizedBox(height: 24),
     ];
 
@@ -432,6 +478,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
               },
               itemBuilder: (_) => [
                 PopupMenuItem(value: 'wants', child: Text(l10n.swapEditMyWants)),
+                if (_canCancel)
                 PopupMenuItem(
                   value: 'cancel',
                   child: Text(_status == 'accepted' ? l10n.swapCancelSwap : l10n.swapCancelOffer, style: const TextStyle(color: Colors.red)),
@@ -460,6 +507,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
       'pending' => (l10n.swapStatusWaiting(_theirFirst), const Color(0xFF93C5FD), Icons.hourglass_top_rounded),
       'accepted' => (l10n.swapStatusOn, const Color(0xFF34D399), Icons.handshake_rounded),
       'completed' => (l10n.swapStatusDone, const Color(0xFF34D399), Icons.verified_rounded),
+      'partial' => (l10n.swapStatusPartialLong, const Color(0xFFFBBF24), Icons.incomplete_circle_rounded),
       'declined' => (l10n.swapStatusDeclined, const Color(0xFFFCA5A5), Icons.do_not_disturb_alt_rounded),
       'expired' => (l10n.swapStatusExpired, Colors.white54, Icons.timer_off_rounded),
       _ => (l10n.swapStatusCancelled, const Color(0xFFFCA5A5), Icons.cancel_rounded),
@@ -735,6 +783,19 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
                 ],
               ),
             ),
+          if (_canReport(booking))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              child: TextButton.icon(
+                onPressed: _busy ? null : () => _reportSession(side),
+                style: TextButton.styleFrom(foregroundColor: Colors.red[700]),
+                icon: Icon(side == _mine ? Icons.person_off_rounded : Icons.flag_outlined, size: 17),
+                label: Text(
+                  side == _mine ? l10n.swapReportNoShow(_theirFirst) : l10n.swapReportNotHappened,
+                  style: GoogleFonts.poppins(fontSize: 12.5, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -957,6 +1018,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
       'cancelled' => (Icons.cancel_rounded, Colors.red, l10n.swapEvCancelled(who)),
       'expired' => (Icons.timer_off_rounded, Colors.grey, l10n.swapStatusExpired),
       'completed' => (Icons.verified_rounded, const Color(0xFF059669), l10n.swapStatusDone),
+      'partial' => (Icons.incomplete_circle_rounded, const Color(0xFFB45309), l10n.swapStatusPartialLong),
       _ => (Icons.chat_bubble_rounded, Colors.grey[600]!, who),
     };
     final changes = (e['changes'] as Map?) ?? const {};
@@ -1155,6 +1217,11 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
         children: [
           _tip(Icons.tips_and_updates_outlined, const Color(0xFF047857), const Color(0xFFECFDF5), l10n.swapOnHint),
           const SizedBox(height: 10),
+          // After a session has taken place the swap can't be cancelled:
+          // say why, and point to reporting the session instead.
+          if (!_canCancel)
+            _tip(Icons.lock_clock_rounded, Colors.grey.shade700, const Color(0xFFF3F4F6), l10n.swapCancelLocked)
+          else
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(

@@ -6422,4 +6422,111 @@ class AppLocalizationsRu extends AppLocalizations {
   String enqAbout(String service) {
     return 'Тема: $service';
   }
+
+  @override
+  String get swapTabMine => 'Мои обмены';
+
+  @override
+  String get swapNoMine => 'Обменов пока нет';
+
+  @override
+  String get swapMineHint =>
+      'Здесь будут отправленные и полученные предложения и согласованные обмены.';
+
+  @override
+  String get swapStatusPartial => 'Частично';
+
+  @override
+  String get swapStatusPartialLong => 'Состоялась только одна сессия';
+
+  @override
+  String get swapPartialHint =>
+      'Одна сессия прошла, другая отменена, поэтому обмен закрыт. Если что-то пошло не так, сообщите о проблеме в сессии.';
+
+  @override
+  String swapExpiredHint(String name) {
+    return '$name не ответил(а) вовремя (или предложенное время прошло), поэтому предложение закрыто. Вы можете предложить новое в любой момент.';
+  }
+
+  @override
+  String get swapCancelLocked =>
+      'Одна сессия уже состоялась, поэтому обмен нельзя отменить. Если вторая сессия не состоится, сообщите об этом в ней.';
+
+  @override
+  String swapReportNoShow(String name) {
+    return '$name не пришёл(ла)';
+  }
+
+  @override
+  String get swapReportNotHappened => 'Сообщить о проблеме';
+
+  @override
+  String swapPriceGapTip(String mine, String theirs) {
+    return 'Ваша услуга обычно стоит $mine, их — $theirs. Измените длительность сессий, чтобы обмен был честным для обоих.';
+  }
+
+  @override
+  String get swapOpenToSwapTitle => 'Открыт к обмену навыками';
+
+  @override
+  String get swapOpenToSwapBody =>
+      'Обменяйте одну из своих услуг на эту, без денег.';
+
+  @override
+  String swapCompletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count завершённых обмена',
+      many: '$count завершённых обменов',
+      few: '$count завершённых обмена',
+      one: '1 завершённый обмен',
+    );
+    return '$_temp0 · без денег';
+  }
+
+  @override
+  String get swapProposeCta => 'Предложить';
+
+  @override
+  String get swapStatYourTurn => 'Ваш ход';
+
+  @override
+  String get swapStatWaiting => 'Ожидают';
+
+  @override
+  String get swapStatActive => 'Активные';
+
+  @override
+  String get swapActiveTitle => 'Активные обмены';
+
+  @override
+  String swapNextSession(String time) {
+    return 'Следующая сессия: $time';
+  }
+
+  @override
+  String swapSessionsDone(int done, int total) {
+    return 'Прошло $done из $total сессий';
+  }
+
+  @override
+  String get disputeReasonNoShow => 'Клиент не пришёл';
+
+  @override
+  String get trackReportNoShow => 'Клиент не явился';
+
+  @override
+  String get disputeNoShowIntro =>
+      'Расскажите, что произошло. Команда проверит обе стороны перед решением, клиент тоже может добавить свою версию.';
+
+  @override
+  String get disputeNoShowHint =>
+      'Напр.: я ждал(а) 30 минут по адресу и дважды звонил(а)…';
+
+  @override
+  String get disputeProviderReport => 'Сообщение исполнителя';
+
+  @override
+  String get disputeCustomerSide => 'Версия клиента';
 }

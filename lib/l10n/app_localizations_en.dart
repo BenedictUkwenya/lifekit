@@ -6384,4 +6384,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String enqAbout(String service) {
     return 'About: $service';
   }
+
+  @override
+  String get swapTabMine => 'My swaps';
+
+  @override
+  String get swapNoMine => 'No swaps yet';
+
+  @override
+  String get swapMineHint =>
+      'Offers you send or get, and agreed swaps, all show up here.';
+
+  @override
+  String get swapStatusPartial => 'Partly done';
+
+  @override
+  String get swapStatusPartialLong => 'Only one session happened';
+
+  @override
+  String get swapPartialHint =>
+      'One session took place and the other was cancelled, so this swap is closed. If something went wrong, report the session.';
+
+  @override
+  String swapExpiredHint(String name) {
+    return '$name didn\'t answer in time (or the proposed time passed), so this offer closed. You can propose a new one any time.';
+  }
+
+  @override
+  String get swapCancelLocked =>
+      'A session has already taken place, so this swap can\'t be cancelled. If the other session doesn\'t happen, report it on that session.';
+
+  @override
+  String swapReportNoShow(String name) {
+    return '$name didn\'t come';
+  }
+
+  @override
+  String get swapReportNotHappened => 'Report a problem';
+
+  @override
+  String swapPriceGapTip(String mine, String theirs) {
+    return 'Your listing is usually $mine, theirs $theirs. Adjust the session lengths so the swap feels fair to both.';
+  }
+
+  @override
+  String get swapOpenToSwapTitle => 'Open to a skill swap';
+
+  @override
+  String get swapOpenToSwapBody =>
+      'Trade one of your services for this one, no money needed.';
+
+  @override
+  String swapCompletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count swaps completed',
+      one: '1 swap completed',
+    );
+    return '$_temp0 · no money needed';
+  }
+
+  @override
+  String get swapProposeCta => 'Propose';
+
+  @override
+  String get swapStatYourTurn => 'Your turn';
+
+  @override
+  String get swapStatWaiting => 'Waiting';
+
+  @override
+  String get swapStatActive => 'Active';
+
+  @override
+  String get swapActiveTitle => 'Active swaps';
+
+  @override
+  String swapNextSession(String time) {
+    return 'Next session: $time';
+  }
+
+  @override
+  String swapSessionsDone(int done, int total) {
+    return '$done of $total sessions done';
+  }
+
+  @override
+  String get disputeReasonNoShow => 'Customer didn\'t come';
+
+  @override
+  String get trackReportNoShow => 'Customer didn\'t show up';
+
+  @override
+  String get disputeNoShowIntro =>
+      'Tell us what happened. Our team checks both sides before deciding, and the customer can add theirs.';
+
+  @override
+  String get disputeNoShowHint =>
+      'e.g. I waited 30 minutes at the address and called twice…';
+
+  @override
+  String get disputeProviderReport => 'Provider\'s report';
+
+  @override
+  String get disputeCustomerSide => 'Customer\'s side';
 }
