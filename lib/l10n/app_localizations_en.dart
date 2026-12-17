@@ -6742,4 +6742,117 @@ class AppLocalizationsEn extends AppLocalizations {
   String bkNext3(String name) {
     return 'Meet $name and pay them directly';
   }
+
+  @override
+  String get ppShare => 'Share profile';
+
+  @override
+  String get ppStatReviews => 'Reviews';
+
+  @override
+  String get ppAll => 'All';
+
+  @override
+  String ppNoServicesBody(String name) {
+    return '$name hasn\'t listed any services yet. Check back soon.';
+  }
+
+  @override
+  String get ppNoReviewsTitle => 'No reviews yet';
+
+  @override
+  String ppNoReviewsBody(String name) {
+    return 'Book $name and be the first to share how it went.';
+  }
+
+  @override
+  String get stTitle => 'Store';
+
+  @override
+  String stSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services to book or swap',
+      one: '1 service to book or swap',
+      zero: 'Services to book or swap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stSearchHint => 'Search services, people, places';
+
+  @override
+  String get stModeBook => 'Book';
+
+  @override
+  String get stModeSwap => 'Swap';
+
+  @override
+  String get stSort => 'Sort';
+
+  @override
+  String get stSortBy => 'Sort by';
+
+  @override
+  String get stSortRecommended => 'Recommended';
+
+  @override
+  String get stSortTopRated => 'Top rated';
+
+  @override
+  String get stSortPriceLow => 'Price: low to high';
+
+  @override
+  String get stSortPriceHigh => 'Price: high to low';
+
+  @override
+  String get stSortNewest => 'Newest';
+
+  @override
+  String get stFeatured => 'Featured';
+
+  @override
+  String get stCategories => 'Categories';
+
+  @override
+  String get stShelfTopRated => 'Top rated';
+
+  @override
+  String get stShelfSwap => 'Open to swap';
+
+  @override
+  String get stShelfSwapSub => 'Trade a skill instead of paying';
+
+  @override
+  String get stShelfNew => 'New on LifeKit';
+
+  @override
+  String stResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stClear => 'Clear filters';
+
+  @override
+  String get stEmptyTitle => 'Nothing matches yet';
+
+  @override
+  String get stEmptyBody => 'Try another word, category or sort.';
+
+  @override
+  String get stBannerTitle => 'Browse the Store';
+
+  @override
+  String get stBannerBody =>
+      'Every service in one place: book it or swap for it.';
 }

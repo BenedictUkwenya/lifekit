@@ -10,7 +10,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/providers/cart_provider.dart';
 import 'payment_screen.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
-import '../../services/screens/all_categories_screen.dart';
+import '../../services/screens/store_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
 class CartScreen extends StatelessWidget {
@@ -60,7 +60,7 @@ class CartScreen extends StatelessWidget {
                     key: const Key('cart_browse'),
                     onTap: () => Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                      MaterialPageRoute(builder: (_) => const StoreScreen()),
                     ),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),

@@ -10,7 +10,7 @@ import '../../../core/services/app_cache.dart';
 import 'chat_detail_screen.dart';
 import 'enquiry_chat_screen.dart';
 import '../../../core/widgets/empty_state.dart';
-import '../../services/screens/all_categories_screen.dart';
+import '../../services/screens/store_screen.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ChatsListScreen extends StatefulWidget {
@@ -401,7 +401,7 @@ class _ChatsListScreenState extends State<ChatsListScreen>
         onAction: isActiveTab
             ? () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                  MaterialPageRoute(builder: (_) => const StoreScreen()),
                 )
             : null,
       ),

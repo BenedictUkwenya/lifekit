@@ -6788,4 +6788,122 @@ class AppLocalizationsRu extends AppLocalizations {
   String bkNext3(String name) {
     return 'Встретьтесь с $name и оплатите напрямую';
   }
+
+  @override
+  String get ppShare => 'Поделиться профилем';
+
+  @override
+  String get ppStatReviews => 'Отзывы';
+
+  @override
+  String get ppAll => 'Все';
+
+  @override
+  String ppNoServicesBody(String name) {
+    return 'У $name пока нет услуг. Загляните позже.';
+  }
+
+  @override
+  String get ppNoReviewsTitle => 'Отзывов пока нет';
+
+  @override
+  String ppNoReviewsBody(String name) {
+    return 'Забронируйте $name и оставьте первый отзыв.';
+  }
+
+  @override
+  String get stTitle => 'Магазин';
+
+  @override
+  String stSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count услуги для брони или обмена',
+      many: '$count услуг для брони или обмена',
+      few: '$count услуги для брони или обмена',
+      one: '1 услуга для брони или обмена',
+      zero: 'Услуги для брони или обмена',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stSearchHint => 'Услуги, люди, места';
+
+  @override
+  String get stModeBook => 'Бронь';
+
+  @override
+  String get stModeSwap => 'Обмен';
+
+  @override
+  String get stSort => 'Сортировка';
+
+  @override
+  String get stSortBy => 'Сортировать';
+
+  @override
+  String get stSortRecommended => 'Рекомендуемые';
+
+  @override
+  String get stSortTopRated => 'Лучший рейтинг';
+
+  @override
+  String get stSortPriceLow => 'Цена: по возрастанию';
+
+  @override
+  String get stSortPriceHigh => 'Цена: по убыванию';
+
+  @override
+  String get stSortNewest => 'Новые';
+
+  @override
+  String get stFeatured => 'Выбор';
+
+  @override
+  String get stCategories => 'Категории';
+
+  @override
+  String get stShelfTopRated => 'Лучшие по отзывам';
+
+  @override
+  String get stShelfSwap => 'Готовы к обмену';
+
+  @override
+  String get stShelfSwapSub => 'Обменяйте навык вместо оплаты';
+
+  @override
+  String get stShelfNew => 'Новое на LifeKit';
+
+  @override
+  String stResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count результата',
+      many: '$count результатов',
+      few: '$count результата',
+      one: '1 результат',
+      zero: 'Ничего не найдено',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stClear => 'Сбросить фильтры';
+
+  @override
+  String get stEmptyTitle => 'Пока ничего не подходит';
+
+  @override
+  String get stEmptyBody =>
+      'Попробуйте другое слово, категорию или сортировку.';
+
+  @override
+  String get stBannerTitle => 'Откройте Магазин';
+
+  @override
+  String get stBannerBody =>
+      'Все услуги в одном месте: бронируйте или меняйтесь.';
 }

@@ -28,8 +28,7 @@ import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/providers/cart_provider.dart';
 
 import '../../services/screens/services_list_screen.dart';
-import '../../services/screens/all_categories_screen.dart';
-import '../../services/screens/category_items_screen.dart';
+import '../../services/screens/store_screen.dart';
 import '../../provider/screens/provider_onboarding_intro_screen.dart';
 import '../../provider/screens/my_services_list_screen.dart';
 import '../../provider/screens/provider_dashboard_screen.dart';
@@ -1170,13 +1169,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(height: 28),
                         ],
 
+                        // The Store: everything bookable or swappable.
+                        const StoreBanner().fadeSlideIn(index: 6),
+                        const SizedBox(height: 28),
+
                         // Services
                         _buildSectionHeader(
                           AppLocalizations.of(context)!.servicesTitle,
                           () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const AllCategoriesScreen(),
+                              builder: (_) => const StoreScreen(),
                             ),
                           ),
                         ),
@@ -1770,9 +1773,8 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => CategoryItemsScreen(
-                    categoryId: cat['id'],
-                    categoryName: cat['name'],
+                  builder: (_) => StoreScreen(
+                    initialCategoryId: '${cat['id']}',
                   ),
                 ),
               ),
@@ -1784,7 +1786,7 @@ class _HomeScreenState extends State<HomeScreen> {
         label: l10n.homeMoreServices,
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const ServicesListScreen()),
+          MaterialPageRoute(builder: (_) => const StoreScreen()),
         ),
       ),
     ];
@@ -2171,7 +2173,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _buildSectionHeader(AppLocalizations.of(context)!.popularServices, () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => const ServicesListScreen()),
+            MaterialPageRoute(builder: (_) => const StoreScreen()),
           );
         }),
         const SizedBox(height: 12),

@@ -5,6 +5,10 @@ import 'package:lifekit_frontend/core/providers/cart_provider.dart';
 import 'package:lifekit_frontend/core/theme/app_theme.dart';
 import 'package:lifekit_frontend/features/bookings/screens/book_service_screen.dart';
 import 'package:lifekit_frontend/features/services/screens/service_booking_detail_screen.dart';
+import 'package:lifekit_frontend/features/services/screens/store_screen.dart';
+import 'package:lifekit_frontend/features/profile/screens/provider_profile_screen.dart';
+import 'package:lifekit_frontend/core/services/api_service.dart';
+import 'package:lifekit_frontend/core/services/app_cache.dart';
 import 'package:lifekit_frontend/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -45,7 +49,83 @@ void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  // The Store reads from AppCache first, so tests can hand it listings.
+  Map<String, dynamic> storeData() => {
+        'categories': [
+          {'id': 'c1', 'name': 'Cleaning Services', 'count': 2},
+          {'id': 'c2', 'name': 'Language Lessons', 'count': 1},
+        ],
+        'services': [
+          {..._service, 'id': 'a', 'root_category_id': 'c1', 'total_reviews': 4, 'average_rating': 4.5,
+            'created_at': '2026-12-01T10:00:00Z', 'profiles': {'id': 'p', 'full_name': 'Nino Beridze'}},
+          {..._service, 'id': 'b', 'title': 'Window cleaning', 'root_category_id': 'c1', 'price': 20,
+            'service_options': [], 'is_skill_swap_available': false, 'created_at': '2026-12-10T10:00:00Z',
+            'profiles': {'id': 'q', 'full_name': 'Giorgi K'}},
+          {..._service, 'id': 'c', 'title': 'Georgian for beginners', 'root_category_id': 'c2',
+            'pricing_type': 'hourly', 'service_options': [], 'service_categories': {'name': 'Language Lessons'},
+            'profiles': {'id': 'r', 'full_name': 'Ana'}},
+        ],
+      };
+
   for (final locale in const [Locale('en'), Locale('ka'), Locale('ru')]) {
+    testWidgets('store front, filters and sort draw cleanly (${locale.languageCode})', (t) async {
+      t.view.physicalSize = const Size(390 * 3, 667 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      AppCache.instance.clear();
+      AppCache.instance.set('store_${ApiService.currentLang}', storeData());
+
+      await t.pumpWidget(_app(locale, const StoreScreen()));
+      for (var k = 0; k < 10; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      final l10n = await AppLocalizations.delegate.load(locale);
+      // No photos in the sample, so no Featured carousel (it needs photos).
+      expect(find.text(l10n.stFeatured), findsNothing);
+      expect(find.text(l10n.stCategories), findsOneWidget);
+      await t.drag(find.byType(CustomScrollView), const Offset(0, -2500));
+      for (var k = 0; k < 6; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      expect(t.takeException(), isNull);
+
+      // Swap mode turns the front into a grid of swappable listings only.
+      await t.drag(find.byType(CustomScrollView), const Offset(0, 4000));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.text(l10n.stModeSwap));
+      for (var k = 0; k < 6; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      expect(find.text(l10n.stResults(2)), findsOneWidget);
+      expect(find.text('Window cleaning'), findsNothing);
+      expect(t.takeException(), isNull);
+      AppCache.instance.clear();
+    });
+
+    testWidgets('provider page draws both tabs (${locale.languageCode})', (t) async {
+      t.view.physicalSize = const Size(390 * 3, 667 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+
+      await t.pumpWidget(_app(
+        locale,
+        const ProviderProfileScreen(providerId: 'p', providerName: 'Nino Beridze'),
+      ));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
+      for (var k = 0; k < 10; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      final l10n = await AppLocalizations.delegate.load(locale);
+      // Offline: no reviews, so the rating reads "New", never a number.
+      expect(find.text(l10n.sdNew), findsWidgets);
+      await t.tap(find.text('${l10n.providerTabReviews} · 0'));
+      for (var k = 0; k < 6; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      expect(find.text(l10n.ppNoReviewsTitle), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('service page draws without overflow (${locale.languageCode})', (t) async {
       t.view.physicalSize = const Size(390 * 3, 667 * 3);
       t.view.devicePixelRatio = 3;

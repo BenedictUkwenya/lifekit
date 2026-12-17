@@ -6729,4 +6729,115 @@ class AppLocalizationsKa extends AppLocalizations {
   String bkNext3(String name) {
     return 'შეხვდით $name-ს და გადაუხადეთ პირდაპირ';
   }
+
+  @override
+  String get ppShare => 'პროფილის გაზიარება';
+
+  @override
+  String get ppStatReviews => 'შეფასებები';
+
+  @override
+  String get ppAll => 'ყველა';
+
+  @override
+  String ppNoServicesBody(String name) {
+    return '$name-ს ჯერ არ აქვს სერვისები. მალე შემოიარეთ.';
+  }
+
+  @override
+  String get ppNoReviewsTitle => 'შეფასებები ჯერ არ არის';
+
+  @override
+  String ppNoReviewsBody(String name) {
+    return 'დაჯავშნეთ $name და იყავით პირველი, ვინც შეაფასებს.';
+  }
+
+  @override
+  String get stTitle => 'მაღაზია';
+
+  @override
+  String stSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count სერვისი დასაჯავშნად ან გასაცვლელად',
+      zero: 'სერვისები დასაჯავშნად ან გასაცვლელად',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stSearchHint => 'მოძებნეთ სერვისი, ადამიანი, ადგილი';
+
+  @override
+  String get stModeBook => 'ჯავშანი';
+
+  @override
+  String get stModeSwap => 'გაცვლა';
+
+  @override
+  String get stSort => 'დალაგება';
+
+  @override
+  String get stSortBy => 'დალაგება';
+
+  @override
+  String get stSortRecommended => 'რეკომენდებული';
+
+  @override
+  String get stSortTopRated => 'საუკეთესო შეფასება';
+
+  @override
+  String get stSortPriceLow => 'ფასი: ზრდადობით';
+
+  @override
+  String get stSortPriceHigh => 'ფასი: კლებადობით';
+
+  @override
+  String get stSortNewest => 'უახლესი';
+
+  @override
+  String get stFeatured => 'გამორჩეული';
+
+  @override
+  String get stCategories => 'კატეგორიები';
+
+  @override
+  String get stShelfTopRated => 'საუკეთესო შეფასებით';
+
+  @override
+  String get stShelfSwap => 'გაცვლისთვის ღიაა';
+
+  @override
+  String get stShelfSwapSub => 'გადაიხადეთ უნარით, არა ფულით';
+
+  @override
+  String get stShelfNew => 'ახალი LifeKit-ზე';
+
+  @override
+  String stResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count შედეგი',
+      zero: 'შედეგი არ არის',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stClear => 'ფილტრების გასუფთავება';
+
+  @override
+  String get stEmptyTitle => 'ჯერ არაფერი მოიძებნა';
+
+  @override
+  String get stEmptyBody => 'სცადეთ სხვა სიტყვა, კატეგორია ან დალაგება.';
+
+  @override
+  String get stBannerTitle => 'დაათვალიერეთ მაღაზია';
+
+  @override
+  String get stBannerBody =>
+      'ყველა სერვისი ერთ ადგილას: დაჯავშნეთ ან გაცვალეთ.';
 }

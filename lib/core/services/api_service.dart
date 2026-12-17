@@ -701,6 +701,48 @@ class ApiService {
     return data['recent_searches'] ?? [];
   }
 
+  /// The Store: every live listing plus the top-level categories, in one call.
+  /// Falls back to one request per category while an older backend is live.
+  Future<Map<String, dynamic>> getStore() async {
+    final key = 'store_${_lang}';
+    final cached = AppCache.instance.get<Map<String, dynamic>>(key);
+    if (cached != null) return cached;
+    Map<String, dynamic> result;
+    try {
+      final response = await _net.get(Uri.parse('$baseUrl/services/store'), headers: _langHeader());
+      result = Map<String, dynamic>.from(await _processResponse(response) as Map);
+    } catch (_) {
+      final cats = await getCategories(withServicesOnly: true);
+      final lists = await Future.wait(cats.map((c) =>
+          getServicesByCategory('${c['id']}').catchError((_) => <dynamic>[])));
+      final seen = <String>{};
+      final services = <dynamic>[];
+      final categories = <Map<String, dynamic>>[];
+      for (var i = 0; i < cats.length; i++) {
+        var n = 0;
+        for (final s in lists[i]) {
+          if (s is Map && seen.add('${s['id']}')) {
+            services.add({...s, 'root_category_id': cats[i]['id']});
+            n++;
+          }
+        }
+        if (n > 0) categories.add({'id': cats[i]['id'], 'name': cats[i]['name'], 'count': n});
+      }
+      result = {'categories': categories, 'services': services};
+    }
+    AppCache.instance.set(key, result, ttl: AppCache.ttlMedium);
+    return result;
+  }
+
+  /// All client reviews of a provider, with the real average (null = none yet).
+  Future<Map<String, dynamic>> getProviderReviews(String providerId) async {
+    final response = await _net.get(
+      Uri.parse('$baseUrl/reviews/provider/$providerId'),
+      headers: _langHeader(),
+    );
+    return Map<String, dynamic>.from(await _processResponse(response) as Map);
+  }
+
   Future<List<dynamic>> getServicesByCategory(String categoryId) async {
     final response = await _net.get(
       Uri.parse('$baseUrl/services/category/$categoryId'),

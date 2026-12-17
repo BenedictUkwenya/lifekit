@@ -12129,6 +12129,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meet {name} and pay them directly'**
   String bkNext3(String name);
+
+  /// No description provided for @ppShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share profile'**
+  String get ppShare;
+
+  /// No description provided for @ppStatReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get ppStatReviews;
+
+  /// No description provided for @ppAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ppAll;
+
+  /// No description provided for @ppNoServicesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn\'t listed any services yet. Check back soon.'**
+  String ppNoServicesBody(String name);
+
+  /// No description provided for @ppNoReviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get ppNoReviewsTitle;
+
+  /// No description provided for @ppNoReviewsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {name} and be the first to share how it went.'**
+  String ppNoReviewsBody(String name);
+
+  /// No description provided for @stTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get stTitle;
+
+  /// No description provided for @stSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Services to book or swap} =1{1 service to book or swap} other{{count} services to book or swap}}'**
+  String stSubtitle(int count);
+
+  /// No description provided for @stSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search services, people, places'**
+  String get stSearchHint;
+
+  /// No description provided for @stModeBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get stModeBook;
+
+  /// No description provided for @stModeSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get stModeSwap;
+
+  /// No description provided for @stSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get stSort;
+
+  /// No description provided for @stSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get stSortBy;
+
+  /// No description provided for @stSortRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get stSortRecommended;
+
+  /// No description provided for @stSortTopRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get stSortTopRated;
+
+  /// No description provided for @stSortPriceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: low to high'**
+  String get stSortPriceLow;
+
+  /// No description provided for @stSortPriceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: high to low'**
+  String get stSortPriceHigh;
+
+  /// No description provided for @stSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get stSortNewest;
+
+  /// No description provided for @stFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get stFeatured;
+
+  /// No description provided for @stCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get stCategories;
+
+  /// No description provided for @stShelfTopRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get stShelfTopRated;
+
+  /// No description provided for @stShelfSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to swap'**
+  String get stShelfSwap;
+
+  /// No description provided for @stShelfSwapSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade a skill instead of paying'**
+  String get stShelfSwapSub;
+
+  /// No description provided for @stShelfNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New on LifeKit'**
+  String get stShelfNew;
+
+  /// No description provided for @stResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String stResults(int count);
+
+  /// No description provided for @stClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get stClear;
+
+  /// No description provided for @stEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches yet'**
+  String get stEmptyTitle;
+
+  /// No description provided for @stEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word, category or sort.'**
+  String get stEmptyBody;
+
+  /// No description provided for @stBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the Store'**
+  String get stBannerTitle;
+
+  /// No description provided for @stBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every service in one place: book it or swap for it.'**
+  String get stBannerBody;
 }
 
 class _AppLocalizationsDelegate

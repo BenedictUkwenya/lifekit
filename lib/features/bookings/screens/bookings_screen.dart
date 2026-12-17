@@ -24,7 +24,7 @@ import '../../home/screens/chat_detail_screen.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/booking_status.dart';
-import '../../services/screens/all_categories_screen.dart';
+import '../../services/screens/store_screen.dart';
 
 class BookingsScreen extends StatefulWidget {
   /// 0 = my bookings, 1 = client requests, 2 = swaps.
@@ -292,7 +292,7 @@ class _BookingsScreenState extends State<BookingsScreen>
               actionLabel: l10n.cartBrowseServices,
               onAction: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                MaterialPageRoute(builder: (_) => const StoreScreen()),
               ),
             )
           : SingleChildScrollView(

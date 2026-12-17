@@ -16,13 +16,12 @@ import '../../../core/services/app_cache.dart';
 import '../../../core/services/country_service.dart';
 import '../../../core/providers/cart_provider.dart';
 
-import 'category_items_screen.dart';
 import 'skill_swap_dashboard_screen.dart';
 import '../../home/screens/search_results_screen.dart';
 import '../../home/screens/notifications_screen.dart';
 import 'service_booking_detail_screen.dart';
 import '../../profile/screens/provider_profile_screen.dart';
-import 'all_categories_screen.dart';
+import 'store_screen.dart';
 import '../../../core/widgets/service_action_sheet.dart';
 import 'skill_swap_screens.dart' show SkillSwapBottomSheet;
 import '../../bookings/screens/cart_screen.dart';
@@ -331,12 +330,18 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                         glyph: Lk.gGrid,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                          MaterialPageRoute(builder: (_) => const StoreScreen()),
                         ),
                       ),
                     ],
                   ),
                 ).fadeSlideIn(index: 2),
+              ),
+              SliverToBoxAdapter(
+                child: const Padding(
+                  padding: EdgeInsets.fromLTRB(20, 18, 20, 0),
+                  child: StoreBanner(),
+                ).fadeSlideIn(index: 3),
               ),
               if (isLoading)
                 const SliverFillRemaining(
@@ -381,7 +386,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                             actionLabel: l10n.seeAll,
                             onAction: () => Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => const AllCategoriesScreen()),
+                              MaterialPageRoute(builder: (_) => const StoreScreen()),
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -481,10 +486,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => CategoryItemsScreen(
-          categoryId: category['id'],
-          categoryName: category['name'],
-        ),
+        builder: (_) => StoreScreen(initialCategoryId: '${category['id']}'),
       ),
     );
   }

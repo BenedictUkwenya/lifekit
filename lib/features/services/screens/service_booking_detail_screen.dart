@@ -181,9 +181,10 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
         final sum = _reviews.fold<num>(0, (a, r) => a + ((r['rating'] as num?) ?? 0));
         _rating = sum / _reviews.length;
         _reviewCount = _reviews.length;
-      } else if (_service != null) {
-        _rating = ((_service!['average_rating'] as num?) ?? 0).toDouble();
-        _reviewCount = ((_service!['total_reviews'] as num?) ?? 0).toInt();
+      } else {
+        // No reviews means no rating ("New"), whatever the listing row says.
+        _rating = 0;
+        _reviewCount = 0;
       }
       _failed = _service == null;
       _loading = false;
