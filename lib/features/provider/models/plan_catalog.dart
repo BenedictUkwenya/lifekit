@@ -45,9 +45,8 @@ class PlanCatalog {
   final double serviceFeePercent;
   /// Bank card commission the customer pays when paying in the app.
   final double bankFeePercent;
-  /// Helper commission for their first [commissionLaunchDays] days.
+  /// Helper commission on each successful booking.
   final double commissionPercent;
-  final int commissionLaunchDays;
   final List<PlanOption> newcomer;
   final List<PlanOption> helper;
   final List<String> alwaysFree;
@@ -65,7 +64,6 @@ class PlanCatalog {
     required this.serviceFeePercent,
     this.bankFeePercent = 3,
     this.commissionPercent = 3,
-    this.commissionLaunchDays = 90,
     required this.newcomer,
     required this.helper,
     required this.alwaysFree,
@@ -87,7 +85,6 @@ class PlanCatalog {
       serviceFeePercent: _num(j['service_fee_percent'], 5),
       bankFeePercent: _num(j['bank_fee_percent'], 3),
       commissionPercent: _num(j['commission_percent'], 3),
-      commissionLaunchDays: _intOrNull(j['commission_launch_days']) ?? 90,
       newcomer: list(j['newcomer']),
       helper: list(j['helper']),
       alwaysFree: ((j['always_free'] as List?) ?? const []).map((e) => '$e').toList(),
@@ -103,7 +100,6 @@ class PlanCatalog {
         'service_fee_percent': 5,
         'bank_fee_percent': 3,
         'commission_percent': 3,
-        'commission_launch_days': 90,
         'newcomer': [
           {
             'id': 'free', 'monthly': 0, 'yearly': 0, 'groups_created': 2,

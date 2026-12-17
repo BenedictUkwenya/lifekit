@@ -138,7 +138,7 @@ class NotificationCenter extends ChangeNotifier with WidgetsBindingObserver {
       _api.markNotificationRead(id).catchError((_) {});
     } else {
       unreadNotifications++;
-      if (type == 'chat_message') unreadChats++;
+      if (type == 'chat_message' || type == 'enquiry_message') unreadChats++;
       if (!inboxOpen) onIncoming?.call(n);
     }
     notifyListeners();

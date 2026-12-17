@@ -1689,7 +1689,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get providerUserFallback => 'Пользователь';
 
   @override
-  String get providerVerifiedService => 'Проверенная услуга';
+  String get providerVerifiedService => 'Подтверждённое бронирование';
 
   @override
   String get providerNoReviews => 'Отзывов пока нет';
@@ -5065,8 +5065,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get proSwitchBenefit2Title => 'Небольшая честная комиссия';
 
   @override
-  String proSwitchBenefit2Body(String percent, int days) {
-    return 'Всего $percent% в первые $days дней. Клиенты платят вам напрямую.';
+  String proSwitchBenefit2Body(String percent) {
+    return 'Всего $percent% с каждого успешного бронирования. Без вводного периода и автоматического повышения.';
   }
 
   @override
@@ -5151,8 +5151,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String plansCommissionNote(String percent, int days) {
-    return 'Исполнители платят комиссию $percent% с бронирований в первые $days дней — на любом тарифе.';
+  String plansCommissionNote(String percent) {
+    return 'Исполнители платят стандартную комиссию $percent% с каждого успешного бронирования — на любом тарифе.';
   }
 
   @override
@@ -6331,4 +6331,95 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get swapOpenSwap => 'Открыть обмен';
+
+  @override
+  String get lsServicesTitle => 'Услуги и цены';
+
+  @override
+  String get lsServicesHint =>
+      'Добавьте каждую услугу со своей ценой. Клиенты выбирают из этого списка.';
+
+  @override
+  String get lsSuggestedTitle => 'Подсказки для этой категории';
+
+  @override
+  String get lsAddCustomService => 'Добавить свою услугу';
+
+  @override
+  String get lsServiceNameHint => 'Название, напр. косы, размер 5';
+
+  @override
+  String get lsPriceHint => 'Цена';
+
+  @override
+  String get lsNoteHint =>
+      'Заметка (необязательно): что входит, размер, условия';
+
+  @override
+  String get lsUnitService => 'за услугу';
+
+  @override
+  String get lsUnitHour => 'в час';
+
+  @override
+  String get lsUnitSession => 'за сеанс';
+
+  @override
+  String get lsEmptyServices =>
+      'Пока нет услуг. Выберите подсказку или добавьте свою.';
+
+  @override
+  String get lsNeedOneService =>
+      'Перед публикацией добавьте хотя бы одну услугу с ценой.';
+
+  @override
+  String get lsServiceNeedsName => 'У каждой услуги должно быть название.';
+
+  @override
+  String lsServiceNeedsPrice(String name) {
+    return 'Укажите цену для «$name».';
+  }
+
+  @override
+  String lsTooManyServices(int count) {
+    return 'В объявлении может быть не более $count услуг.';
+  }
+
+  @override
+  String get lsRemoveService => 'Удалить услугу';
+
+  @override
+  String get bookAgain => 'Забронировать снова';
+
+  @override
+  String get enqAskQuestion => 'Задать вопрос';
+
+  @override
+  String get enqBanner =>
+      'Спросите что угодно до бронирования. Телефоны, почта и ссылки скрыты до подтверждения брони.';
+
+  @override
+  String get enqContactHidden =>
+      'Контакты скрыты до подтверждения брони. Общайтесь в LifeKit, чтобы быть защищёнными.';
+
+  @override
+  String get enqLabel => 'Вопрос до бронирования';
+
+  @override
+  String get enqEmpty =>
+      'Спросите о свободном времени, цене или о том, что входит.';
+
+  @override
+  String get enqTypeHint => 'Напишите вопрос…';
+
+  @override
+  String get enqBook => 'Забронировать';
+
+  @override
+  String get enqSectionTitle => 'Вопросы';
+
+  @override
+  String enqAbout(String service) {
+    return 'Тема: $service';
+  }
 }

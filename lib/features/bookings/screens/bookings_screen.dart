@@ -21,6 +21,7 @@ import '../../../l10n/app_localizations.dart';
 // IMPORT THE TRACKING & CHAT SCREENS
 import 'booking_tracking_screen.dart';
 import '../../home/screens/chat_detail_screen.dart';
+import '../../services/screens/service_booking_detail_screen.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/booking_status.dart';
 import '../../services/screens/all_categories_screen.dart';
@@ -1228,9 +1229,11 @@ class _BookingsScreenState extends State<BookingsScreen>
     final name = '${booking['profiles']?['full_name'] ?? (isClient ? l10n.bookingsProviderFallback : l10n.bookingsClientFallback)}';
     final title = '${booking['services']?['title'] ?? l10n.bookingsServiceFallback}';
     final date = DateFormat('d MMM').format(parseApiDate(booking['scheduled_time']));
-    final done =
-        BookingStatus.normalize(booking['status']) == BookingStatus.completed;
+    final status = BookingStatus.normalize(booking['status']);
+    final done = status == BookingStatus.completed || status == BookingStatus.paidOut;
     final color = done ? const Color(0xFF16A34A) : Colors.red.shade400;
+    // Customers rebook the same Helper in one tap.
+    final canRebook = isClient && done && booking['service_id'] != null && booking['provider_id'] != null;
     return Pressable(
       pressedScale: 0.98,
       onTap: () => _goToTracking(booking, isClient),
@@ -1258,10 +1261,40 @@ class _BookingsScreenState extends State<BookingsScreen>
             ]),
           ),
           const SizedBox(width: 8),
-          Icon(done ? Icons.check_circle_rounded : Icons.cancel_rounded, size: 15, color: color),
-          const SizedBox(width: 4),
-          Text(done ? l10n.bookingStatusCompleted : l10n.bookingStatusCancelled,
-              style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: color)),
+          if (canRebook)
+            Pressable(
+              pressedScale: 0.95,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ServiceBookingDetailScreen(
+                    providerId: booking['provider_id'].toString(),
+                    serviceId: booking['service_id'].toString(),
+                    serviceTitle: title,
+                    providerName: name,
+                  ),
+                ),
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.replay_rounded, size: 14, color: Colors.white),
+                  const SizedBox(width: 4),
+                  Text(l10n.bookAgain,
+                      style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w600, color: Colors.white)),
+                ]),
+              ),
+            )
+          else ...[
+            Icon(done ? Icons.check_circle_rounded : Icons.cancel_rounded, size: 15, color: color),
+            const SizedBox(width: 4),
+            Text(done ? l10n.bookingStatusCompleted : l10n.bookingStatusCancelled,
+                style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: color)),
+          ],
         ]),
       ),
     );

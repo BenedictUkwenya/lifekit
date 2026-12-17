@@ -1,4 +1,6 @@
 import 'dart:convert';
+import '../../../core/utils/service_option_text.dart';
+import '../../home/screens/enquiry_chat_screen.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:flutter/material.dart';
 import '../../../core/widgets/lifekit_loader.dart';
@@ -844,23 +846,50 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                 color: Colors.white,
                 boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
               ),
-              child: ElevatedButton(
-                onPressed: () => _attemptBooking(currentService),
-                style: chunky(ElevatedButton.styleFrom(
-                  backgroundColor: brandColor,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+              child: SafeArea(
+                top: false,
+                child: Row(children: [
+                  // Questions before booking stay on LifeKit (contact details hidden).
+                  if (currentUserId != null && currentUserId != widget.providerId) ...[
+                    OutlinedButton.icon(
+                      onPressed: () => EnquiryChatScreen.open(context, currentService['id'].toString()),
+                      icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                      label: Text(
+                        l10n.enqAskQuestion,
+                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: brandColor,
+                        side: BorderSide(color: brandColor.withValues(alpha: 0.35), width: 1.5),
+                        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 14),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () => _attemptBooking(currentService),
+                      style: chunky(ElevatedButton.styleFrom(
+                        backgroundColor: brandColor,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      )),
+                      child: Text(
+                        l10n.providerBookThisService,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
                   ),
-                )),
-                child: Text(
-                  l10n.providerBookThisService,
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
+                ]),
               ),
             )
           : null,
@@ -944,12 +973,15 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                       ),
                     ),
                     const SizedBox(height: 6),
+                    // The open listing shows every service with its price
+                    // and note; other cards show the first three.
                     ...subOptions
-                        .take(3)
+                        .take(isCurrentService ? subOptions.length : 3)
                         .map(
                           (opt) => Padding(
-                            padding: const EdgeInsets.only(bottom: 4),
+                            padding: const EdgeInsets.only(bottom: 6),
                             child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Icon(
                                   Icons.check_circle_outline,
@@ -958,16 +990,31 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                                 ),
                                 const SizedBox(width: 6),
                                 Expanded(
-                                  child: Text(
-                                    opt['name'],
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      color: Colors.grey[800],
-                                    ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        opt['name'],
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 12,
+                                          color: Colors.grey[800],
+                                        ),
+                                      ),
+                                      if (isCurrentService && optionNote(opt) != null)
+                                        Text(
+                                          optionNote(opt)!,
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 11,
+                                            height: 1.3,
+                                            color: Colors.grey[500],
+                                          ),
+                                        ),
+                                    ],
                                   ),
                                 ),
+                                const SizedBox(width: 8),
                                 Text(
-                                  "${opt['price']} $currency",
+                                  optionPriceText(l10n, opt),
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
@@ -978,7 +1025,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                             ),
                           ),
                         ),
-                    if (subOptions.length > 3)
+                    if (!isCurrentService && subOptions.length > 3)
                       Text(
                         "+ ${subOptions.length - 3} more",
                         style: GoogleFonts.poppins(

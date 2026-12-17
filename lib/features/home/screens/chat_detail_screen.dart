@@ -228,8 +228,11 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     setState(() => isSending = true);
 
     try {
-      await _apiService.sendMessage(currentBooking['id'], content);
+      final masked = await _apiService.sendMessage(currentBooking['id'], content);
+      if (!mounted) return;
       setState(() => isSending = false);
+      // Before the provider confirms, contact details are hidden.
+      if (masked) AppToast.info(context, AppLocalizations.of(context).enqContactHidden);
       _fetchMessages(isPolling: true);
       _scrollToBottom();
     } catch (e) {

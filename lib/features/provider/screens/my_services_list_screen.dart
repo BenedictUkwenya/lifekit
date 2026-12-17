@@ -10,7 +10,7 @@ import '../../../core/services/api_service.dart';
 import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/motion.dart';
 import 'select_main_category_screen.dart';
-import 'select_sub_category_screen.dart';
+import '../start_listing.dart';
 import 'edit_service_screen.dart';
 import 'subscription_plans_screen.dart';
 import '../../wallet/screens/add_money_screen.dart';
@@ -156,15 +156,10 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
 
     dynamic result;
     if (matched != null) {
-      result = await Navigator.push(
+      result = await startListing(
         context,
-        MaterialPageRoute(
-          builder: (_) => SelectSubCategoryScreen(
-            parentId: matched['id'].toString(),
-            parentName: matched['name'].toString(),
-            prefillData: prefill,
-          ),
-        ),
+        categoryId: (matched['parent_category_id'] ?? matched['id']).toString(),
+        prefill: prefill,
       );
     } else {
       // Fallback: open main category screen pre-searched

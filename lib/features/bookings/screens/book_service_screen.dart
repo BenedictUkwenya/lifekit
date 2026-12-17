@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../../core/utils/service_option_text.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -1545,13 +1546,27 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                                     color: Colors.black87,
                                   ),
                                 ),
-                                subtitle: Text(
-                                  "${opt['price']} ₾",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 12,
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      optionPriceText(l10n, opt as Map),
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 12,
+                                        color: AppColors.primary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    if (optionNote(opt) != null)
+                                      Text(
+                                        optionNote(opt)!,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 11.5,
+                                          height: 1.35,
+                                          color: Colors.black54,
+                                        ),
+                                      ),
+                                  ],
                                 ),
                                 activeColor: AppColors.primary,
                                 shape: RoundedRectangleBorder(

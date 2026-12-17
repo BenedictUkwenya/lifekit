@@ -1365,13 +1365,42 @@ class ApiService {
     AppCache.instance.invalidate('unread_counts');
   }
 
-  Future<void> sendMessage(String bookingId, String content, {String? imageUrl}) async {
-    await _authenticatedPost('/chats/message', {
+  /// Returns true when contact details in the message were hidden (the
+  /// booking isn't confirmed yet).
+  Future<bool> sendMessage(String bookingId, String content, {String? imageUrl}) async {
+    final r = await _authenticatedPost('/chats/message', {
       "booking_id": bookingId,
       "content": content,
       if (imageUrl != null) "image_url": imageUrl,
     });
     AppCache.instance.invalidate('conversations');
+    return r is Map && r['masked'] == true;
+  }
+
+  // ---------------------------------------------------------------------------
+  // "Ask a question" before booking (contact details are hidden by the server)
+  // ---------------------------------------------------------------------------
+
+  /// Opens (or reopens) the question thread with a listing's provider.
+  Future<Map<String, dynamic>> startEnquiry(String serviceId) async {
+    final r = await _authenticatedPost('/enquiries', {'service_id': serviceId});
+    return Map<String, dynamic>.from((r as Map)['enquiry'] as Map);
+  }
+
+  Future<List<dynamic>> getEnquiries() async {
+    final r = await _authenticatedGet('/enquiries');
+    return (r is Map ? r['enquiries'] as List? : null) ?? [];
+  }
+
+  Future<List<dynamic>> getEnquiryMessages(String enquiryId) async {
+    final r = await _authenticatedGet('/enquiries/$enquiryId/messages');
+    return (r is Map ? r['messages'] as List? : null) ?? [];
+  }
+
+  /// Returns { message, masked }.
+  Future<Map<String, dynamic>> sendEnquiryMessage(String enquiryId, String content) async {
+    final r = await _authenticatedPost('/enquiries/$enquiryId/messages', {'content': content});
+    return r is Map ? Map<String, dynamic>.from(r) : <String, dynamic>{};
   }
 
   Future<String> uploadChatImage(File imageFile) => _uploadFile('chats', imageFile);

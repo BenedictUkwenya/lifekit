@@ -3283,7 +3283,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerVerifiedService.
   ///
   /// In en, this message translates to:
-  /// **'Verified Service'**
+  /// **'Verified booking'**
   String get providerVerifiedService;
 
   /// No description provided for @providerNoReviews.
@@ -9325,8 +9325,8 @@ abstract class AppLocalizations {
   /// No description provided for @proSwitchBenefit2Body.
   ///
   /// In en, this message translates to:
-  /// **'Only {percent}% for your first {days} days. Clients pay you directly.'**
-  String proSwitchBenefit2Body(String percent, int days);
+  /// **'Only {percent}% on each successful booking. No intro period, no automatic increase.'**
+  String proSwitchBenefit2Body(String percent);
 
   /// No description provided for @proSwitchBenefit3Title.
   ///
@@ -9457,8 +9457,8 @@ abstract class AppLocalizations {
   /// No description provided for @plansCommissionNote.
   ///
   /// In en, this message translates to:
-  /// **'Helpers pay {percent}% commission on bookings for their first {days} days, on every plan.'**
-  String plansCommissionNote(String percent, int days);
+  /// **'Helpers pay a standard {percent}% commission on each successful booking, on every plan.'**
+  String plansCommissionNote(String percent);
 
   /// No description provided for @listingPlanPaused.
   ///
@@ -11415,6 +11415,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the swap'**
   String get swapOpenSwap;
+
+  /// No description provided for @lsServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services & prices'**
+  String get lsServicesTitle;
+
+  /// No description provided for @lsServicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add each service you offer with its own price. Customers choose from this list.'**
+  String get lsServicesHint;
+
+  /// No description provided for @lsSuggestedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions for this category'**
+  String get lsSuggestedTitle;
+
+  /// No description provided for @lsAddCustomService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom service'**
+  String get lsAddCustomService;
+
+  /// No description provided for @lsServiceNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Service name, e.g. Box braids, size 5'**
+  String get lsServiceNameHint;
+
+  /// No description provided for @lsPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get lsPriceHint;
+
+  /// No description provided for @lsNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional note: what\'s included, size, conditions'**
+  String get lsNoteHint;
+
+  /// No description provided for @lsUnitService.
+  ///
+  /// In en, this message translates to:
+  /// **'per service'**
+  String get lsUnitService;
+
+  /// No description provided for @lsUnitHour.
+  ///
+  /// In en, this message translates to:
+  /// **'per hour'**
+  String get lsUnitHour;
+
+  /// No description provided for @lsUnitSession.
+  ///
+  /// In en, this message translates to:
+  /// **'per session'**
+  String get lsUnitSession;
+
+  /// No description provided for @lsEmptyServices.
+  ///
+  /// In en, this message translates to:
+  /// **'No services yet. Tap a suggestion or add your own.'**
+  String get lsEmptyServices;
+
+  /// No description provided for @lsNeedOneService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one service with a price before publishing.'**
+  String get lsNeedOneService;
+
+  /// No description provided for @lsServiceNeedsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Every service needs a name.'**
+  String get lsServiceNeedsName;
+
+  /// No description provided for @lsServiceNeedsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price for \"{name}\".'**
+  String lsServiceNeedsPrice(String name);
+
+  /// No description provided for @lsTooManyServices.
+  ///
+  /// In en, this message translates to:
+  /// **'A listing can have up to {count} services.'**
+  String lsTooManyServices(int count);
+
+  /// No description provided for @lsRemoveService.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove service'**
+  String get lsRemoveService;
+
+  /// No description provided for @bookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Book again'**
+  String get bookAgain;
+
+  /// No description provided for @enqAskQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get enqAskQuestion;
+
+  /// No description provided for @enqBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything before you book. Phone numbers, emails and links stay hidden until a booking is confirmed.'**
+  String get enqBanner;
+
+  /// No description provided for @enqContactHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details are hidden until a booking is confirmed. Keep the conversation on LifeKit so you\'re protected.'**
+  String get enqContactHidden;
+
+  /// No description provided for @enqLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Question before booking'**
+  String get enqLabel;
+
+  /// No description provided for @enqEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about availability, prices or what\'s included.'**
+  String get enqEmpty;
+
+  /// No description provided for @enqTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your question…'**
+  String get enqTypeHint;
+
+  /// No description provided for @enqBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get enqBook;
+
+  /// No description provided for @enqSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get enqSectionTitle;
+
+  /// No description provided for @enqAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About: {service}'**
+  String enqAbout(String service);
 }
 
 class _AppLocalizationsDelegate

@@ -363,10 +363,7 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
                   if (StoreRules.inAppPayments && _catalog.bankFeePercent > 0)
                     l10n.plansBankNote(percentLabel(_catalog.bankFeePercent)),
                   if (_side == PlanSide.helper && _catalog.commissionPercent > 0)
-                    l10n.plansCommissionNote(
-                      percentLabel(_catalog.commissionPercent),
-                      _catalog.commissionLaunchDays,
-                    ),
+                    l10n.plansCommissionNote(percentLabel(_catalog.commissionPercent)),
                 ].join(' '),
                 bg: Colors.white,
                 fg: Colors.grey.shade700,

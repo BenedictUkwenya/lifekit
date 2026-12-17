@@ -148,10 +148,7 @@ class _ProviderOnboardingIntroScreenState extends State<ProviderOnboardingIntroS
                   const SizedBox(height: 22),
                   _benefit(Icons.near_me_rounded, l10n.proSwitchBenefit1Title, l10n.proSwitchBenefit1Body)
                       .fadeSlideIn(index: i++),
-                  _benefit(Icons.payments_rounded, l10n.proSwitchBenefit2Title, l10n.proSwitchBenefit2Body(
-                    percentLabel(_catalog.commissionPercent),
-                    _catalog.commissionLaunchDays,
-                  ))
+                  _benefit(Icons.payments_rounded, l10n.proSwitchBenefit2Title, l10n.proSwitchBenefit2Body(percentLabel(_catalog.commissionPercent)))
                       .fadeSlideIn(index: i++),
                   _benefit(Icons.tune_rounded, l10n.proSwitchBenefit3Title, l10n.proSwitchBenefit3Body)
                       .fadeSlideIn(index: i++),

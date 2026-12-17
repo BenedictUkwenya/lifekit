@@ -29,7 +29,7 @@ class NotificationRouter {
     if (_adminTarget(type) != null) {
       return (icon: Icons.admin_panel_settings_rounded, color: AppColors.primary);
     }
-    if (type == 'chat_message') {
+    if (type == 'chat_message' || type == 'enquiry_message') {
       return (icon: Icons.chat_bubble_rounded, color: const Color(0xFF2F80ED));
     }
     if (type == 'dispute_resolved' || type == 'booking_dispute') {
@@ -84,7 +84,7 @@ class NotificationRouter {
 
     if (target != null) {
       // Admin queue alerts: handled above.
-    } else if (type == 'chat_message') {
+    } else if (type == 'chat_message' || type == 'enquiry_message') {
       target = const ChatsListScreen();
     } else if (type.startsWith('booking') ||
         type == 'event_ticket' ||

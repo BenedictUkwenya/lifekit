@@ -1675,7 +1675,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerUserFallback => 'User';
 
   @override
-  String get providerVerifiedService => 'Verified Service';
+  String get providerVerifiedService => 'Verified booking';
 
   @override
   String get providerNoReviews => 'No reviews yet';
@@ -5037,8 +5037,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proSwitchBenefit2Title => 'A small, fair commission';
 
   @override
-  String proSwitchBenefit2Body(String percent, int days) {
-    return 'Only $percent% for your first $days days. Clients pay you directly.';
+  String proSwitchBenefit2Body(String percent) {
+    return 'Only $percent% on each successful booking. No intro period, no automatic increase.';
   }
 
   @override
@@ -5121,8 +5121,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String plansCommissionNote(String percent, int days) {
-    return 'Helpers pay $percent% commission on bookings for their first $days days, on every plan.';
+  String plansCommissionNote(String percent) {
+    return 'Helpers pay a standard $percent% commission on each successful booking, on every plan.';
   }
 
   @override
@@ -6295,4 +6295,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapOpenSwap => 'Open the swap';
+
+  @override
+  String get lsServicesTitle => 'Services & prices';
+
+  @override
+  String get lsServicesHint =>
+      'Add each service you offer with its own price. Customers choose from this list.';
+
+  @override
+  String get lsSuggestedTitle => 'Suggestions for this category';
+
+  @override
+  String get lsAddCustomService => 'Add custom service';
+
+  @override
+  String get lsServiceNameHint => 'Service name, e.g. Box braids, size 5';
+
+  @override
+  String get lsPriceHint => 'Price';
+
+  @override
+  String get lsNoteHint => 'Optional note: what\'s included, size, conditions';
+
+  @override
+  String get lsUnitService => 'per service';
+
+  @override
+  String get lsUnitHour => 'per hour';
+
+  @override
+  String get lsUnitSession => 'per session';
+
+  @override
+  String get lsEmptyServices =>
+      'No services yet. Tap a suggestion or add your own.';
+
+  @override
+  String get lsNeedOneService =>
+      'Add at least one service with a price before publishing.';
+
+  @override
+  String get lsServiceNeedsName => 'Every service needs a name.';
+
+  @override
+  String lsServiceNeedsPrice(String name) {
+    return 'Add a price for \"$name\".';
+  }
+
+  @override
+  String lsTooManyServices(int count) {
+    return 'A listing can have up to $count services.';
+  }
+
+  @override
+  String get lsRemoveService => 'Remove service';
+
+  @override
+  String get bookAgain => 'Book again';
+
+  @override
+  String get enqAskQuestion => 'Ask a question';
+
+  @override
+  String get enqBanner =>
+      'Ask anything before you book. Phone numbers, emails and links stay hidden until a booking is confirmed.';
+
+  @override
+  String get enqContactHidden =>
+      'Contact details are hidden until a booking is confirmed. Keep the conversation on LifeKit so you\'re protected.';
+
+  @override
+  String get enqLabel => 'Question before booking';
+
+  @override
+  String get enqEmpty => 'Ask about availability, prices or what\'s included.';
+
+  @override
+  String get enqTypeHint => 'Write your question…';
+
+  @override
+  String get enqBook => 'Book';
+
+  @override
+  String get enqSectionTitle => 'Questions';
+
+  @override
+  String enqAbout(String service) {
+    return 'About: $service';
+  }
 }

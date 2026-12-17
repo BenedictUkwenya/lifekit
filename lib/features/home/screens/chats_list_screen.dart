@@ -8,6 +8,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/app_cache.dart';
 import 'chat_detail_screen.dart';
+import 'enquiry_chat_screen.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../services/screens/all_categories_screen.dart';
 import '../../../l10n/app_localizations.dart';
@@ -27,6 +28,8 @@ class _ChatsListScreenState extends State<ChatsListScreen>
 
   List<dynamic> allConversations = [];
   List<dynamic> filteredConversations = [];
+  /// "Ask a question" threads (before any booking).
+  List<dynamic> enquiries = [];
   bool isLoading = true;
 
   @override
@@ -44,6 +47,7 @@ class _ChatsListScreenState extends State<ChatsListScreen>
       isLoading = false;
     }
     _fetchChats();
+    _fetchEnquiries();
     _searchController.addListener(_onSearchChanged);
   }
 
@@ -120,6 +124,25 @@ class _ChatsListScreenState extends State<ChatsListScreen>
     }
   }
 
+  Future<void> _fetchEnquiries() async {
+    try {
+      final data = await _apiService.getEnquiries();
+      if (mounted) setState(() => enquiries = data);
+    } catch (_) {
+      // Questions are optional here; bookings chats still load.
+    }
+  }
+
+  Future<void> _openEnquiry(dynamic enquiry) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EnquiryChatScreen(enquiry: Map<String, dynamic>.from(enquiry)),
+      ),
+    );
+    if (mounted) _fetchEnquiries();
+  }
+
   Future<void> _navigateToDetail(dynamic otherUser, List bookings) async {
     await Navigator.push(
       context,
@@ -173,6 +196,7 @@ class _ChatsListScreenState extends State<ChatsListScreen>
       body: RefreshIndicator(
         onRefresh: () {
         AppCache.instance.clear(); // a pull means fresh data
+        _fetchEnquiries();
         return _fetchChats();
       },
         color: AppColors.primary,
@@ -229,6 +253,19 @@ class _ChatsListScreenState extends State<ChatsListScreen>
               ),
               const SizedBox(height: 18),
             ],
+            if (enquiries.isNotEmpty) ...[
+              Text(
+                l10n.enqSectionTitle,
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey[700],
+                ),
+              ),
+              const SizedBox(height: 10),
+              ...enquiries.map(_buildEnquiryTile),
+              const SizedBox(height: 18),
+            ],
             Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -256,6 +293,96 @@ class _ChatsListScreenState extends State<ChatsListScreen>
               ...currentList.map((chat) => _buildModernChatTile(chat)),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildEnquiryTile(dynamic e) {
+    final l10n = AppLocalizations.of(context);
+    final other = (e['other_user'] as Map?) ?? const {};
+    final name = (other['full_name'] ?? '').toString();
+    final pic = (other['profile_picture_url'] ?? '').toString();
+    final service = (e['service'] as Map?)?['title']?.toString();
+    final last = (e['last_message'] as Map?)?['content']?.toString() ?? '';
+    final unread = (e['unread_count'] as num?)?.toInt() ?? 0;
+    return Pressable(
+      pressedScale: 0.98,
+      onTap: () => _openEnquiry(e),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: unread > 0 ? AppColors.primary.withValues(alpha: 0.25) : Colors.black.withValues(alpha: 0.04),
+          ),
+        ),
+        child: Row(children: [
+          CircleAvatar(
+            radius: 22,
+            backgroundColor: AppColors.primary.withValues(alpha: 0.08),
+            backgroundImage: pic.isNotEmpty ? CachedNetworkImageProvider(pic) : null,
+            child: pic.isEmpty
+                ? Text(name.isNotEmpty ? name[0].toUpperCase() : '?',
+                    style: GoogleFonts.poppins(fontWeight: FontWeight.w700, color: AppColors.primary))
+                : null,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(
+                  child: Text(name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600)),
+                ),
+                Text(_formatRelativeTime(e['last_message_at']),
+                    style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[500])),
+              ]),
+              const SizedBox(height: 2),
+              Row(children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(l10n.enqLabel,
+                      style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.primary)),
+                ),
+                if (service != null && service.isNotEmpty) ...[
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(service,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600])),
+                  ),
+                ],
+              ]),
+              const SizedBox(height: 4),
+              Text(last,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12.5,
+                    color: unread > 0 ? Colors.black87 : Colors.grey[600],
+                    fontWeight: unread > 0 ? FontWeight.w600 : FontWeight.w400,
+                  )),
+            ]),
+          ),
+          if (unread > 0) ...[
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+              decoration: const BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.all(Radius.circular(20))),
+              child: Text('$unread',
+                  style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w700, color: Colors.white)),
+            ),
+          ],
+        ]),
       ),
     );
   }

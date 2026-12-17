@@ -132,13 +132,24 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
             }
           });
         }
-        if (category['is_standalone'] ?? false) {
-          final subs = await _apiService.getSubCategories(catId);
-          setState(() {
-            _isStandalone = true;
-            _availableSubTasks = subs;
-          });
-        }
+        // Every main category is one listing with priced services
+        // (brief, Dec 2026); its sub-categories are the suggestions.
+        final subs = await _apiService.getSubCategories(catId);
+        if (!mounted) return;
+        setState(() {
+          _isStandalone = true;
+          _availableSubTasks = subs;
+          _prepareOptions();
+          // An older single-price listing becomes its first service.
+          final oldPrice = double.tryParse('${widget.service['price'] ?? ''}') ?? 0;
+          if (_serviceOptions.isEmpty && oldPrice > 0) {
+            _serviceOptions.add(_newOption(
+              name: _titleController.text.trim(),
+              price: oldPrice,
+              unit: _pricingType == 'hourly' ? 'hour' : 'service',
+            ));
+          }
+        });
       }
     } catch (_) {}
   }
@@ -351,6 +362,13 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
       _showSnackBar('Please enter a service title', isError: true);
       return;
     }
+    if (_isStandalone) {
+      final problem = _servicesError(publishing: _isVisible);
+      if (problem != null) {
+        _showSnackBar(problem, isError: true);
+        return;
+      }
+    }
     if (!_isSkillSwapAvailable) {
       final keepOff = await _confirmSkillSwapOff();
       if (keepOff == null) return;
@@ -366,24 +384,28 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
         finalImageUrls.add(await _apiService.uploadServiceImage(file));
       }
       double finalPrice = 0.0;
-      if (_isStandalone && _serviceOptions.isNotEmpty) {
-        finalPrice = _serviceOptions
-            .map((e) => double.tryParse(e['price'].toString()) ?? 0.0)
-            .reduce((a, b) => a < b ? a : b);
+      final options = _isStandalone ? _optionsForSave : <Map<String, dynamic>>[];
+      if (options.isNotEmpty) {
+        // The card shows "from" the cheapest service (the server agrees).
+        final priced = options.map((e) => e['price'] as double).where((p) => p > 0);
+        finalPrice = priced.isEmpty ? 0.0 : priced.reduce((a, b) => a < b ? a : b);
       } else {
         finalPrice = double.tryParse(_basePriceController.text) ?? 0.0;
       }
+      final pricingType = options.isNotEmpty
+          ? (options.every((o) => o['unit'] == 'hour') ? 'hourly' : 'fixed')
+          : _pricingType;
       final result = await _apiService.updateService(widget.service['id'], {
         'title': _titleController.text,
         'description': _descController.text,
         'price': finalPrice,
         'service_type': _serviceLocation,
         'location_text': _locationController.text,
-        'pricing_type': _pricingType,
+        'pricing_type': pricingType,
         'image_urls': finalImageUrls,
         'status': _isVisible ? 'active' : 'draft',
         'availability': _weeklySchedule,
-        'service_options': _isStandalone ? _serviceOptions : [],
+        'service_options': options,
         'is_skill_swap_available': _isSkillSwapAvailable,
       });
       if (!mounted) return;
@@ -452,6 +474,10 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                     .toString();
                 _basePriceController.text = (response['price'] ?? '')
                     .toString();
+                final aiPrice = double.tryParse('${response['price'] ?? ''}') ?? 0;
+                if (_isStandalone && _serviceOptions.isEmpty && aiPrice > 0) {
+                  _serviceOptions.add(_newOption(name: _titleController.text.trim(), price: aiPrice));
+                }
               });
               _showSnackBar(
                 AppLocalizations.of(context).aiAutofillDone,
@@ -843,19 +869,16 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
 
                 _buildCard(
                   children: [
-                    _buildSectionHeader('Pricing', Icons.payments_outlined),
-                    const SizedBox(height: 12),
-                    // Pricing type toggle — applies to both standard and standalone
-                    _buildPricingTypeToggle(),
+                    _buildSectionHeader(
+                      _isStandalone ? AppLocalizations.of(context).lsServicesTitle : 'Pricing',
+                      Icons.payments_outlined,
+                    ),
                     const SizedBox(height: 12),
                     if (_isStandalone) ...[
-                      if (_serviceOptions.isEmpty) _buildEmptyOptions(),
-                      ..._serviceOptions.asMap().entries.map(
-                        (e) => _buildOptionTile(e.key, e.value),
-                      ),
-                      const SizedBox(height: 8),
-                      _buildAddOptionBtn(),
+                      _buildServicesEditor(),
                     ] else ...[
+                      _buildPricingTypeToggle(),
+                      const SizedBox(height: 12),
                       _buildTextField(
                         controller: _basePriceController,
                         hint: _pricingType == 'fixed'
@@ -865,7 +888,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                         prefixWidget: Padding(
                           padding: const EdgeInsets.only(left: 14, right: 6),
                           child: Text(
-                            '\$',
+                            '₾',
                             style: GoogleFonts.poppins(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -1436,280 +1459,316 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
   }
 
   // ─────────────────────────────────────────
-  // SERVICE OPTIONS
+  // SERVICES & PRICES (categories brief, Dec 2026)
+  // One listing per category; each service has its own price, a pricing
+  // unit and an optional note ("Size 5 · removal included").
   // ─────────────────────────────────────────
-  Widget _buildEmptyOptions() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Center(
-        child: Column(
-          children: [
-            Icon(Icons.list_alt_outlined, size: 36, color: Colors.grey[300]),
-            const SizedBox(height: 8),
-            Text(
-              AppLocalizations.of(context).txNoOptionsAddedYet,
-              style: GoogleFonts.poppins(color: Colors.grey[500], fontSize: 13),
-            ),
-          ],
+  static const int _maxServices = 20;
+  static const List<String> _units = ['service', 'hour', 'session'];
+  int _optionSeq = 0;
+
+  Map<String, dynamic> _newOption({String name = '', double price = 0, String unit = 'service', String? id}) => {
+        '_k': _optionSeq++,
+        'name': name,
+        'price': price,
+        'unit': unit,
+        'note': '',
+        if (id != null) 'id': id,
+      };
+
+  /// Gives every loaded option a stable widget key and the new fields.
+  void _prepareOptions() {
+    for (final o in _serviceOptions) {
+      o['_k'] ??= _optionSeq++;
+      o['unit'] = _units.contains(o['unit']) ? o['unit'] : (_pricingType == 'hourly' ? 'hour' : 'service');
+      o['note'] ??= '';
+    }
+  }
+
+  /// What is sent to the server (without the local widget key).
+  List<Map<String, dynamic>> get _optionsForSave => _serviceOptions
+      .map((o) => {
+            if (o['id'] != null) 'id': o['id'],
+            'name': o['name'].toString().trim(),
+            'price': double.tryParse(o['price'].toString()) ?? 0.0,
+            'unit': o['unit'] ?? 'service',
+            if ((o['note'] ?? '').toString().trim().isNotEmpty) 'note': o['note'].toString().trim(),
+          })
+      .toList();
+
+  /// A message when the list can't be saved (or published) as it is.
+  String? _servicesError({required bool publishing}) {
+    final l10n = AppLocalizations.of(context);
+    for (final o in _serviceOptions) {
+      final name = o['name'].toString().trim();
+      if (name.isEmpty) return l10n.lsServiceNeedsName;
+      final price = double.tryParse(o['price'].toString()) ?? 0;
+      if (publishing && price <= 0) return l10n.lsServiceNeedsPrice(name);
+    }
+    if (publishing && _serviceOptions.isEmpty) return l10n.lsNeedOneService;
+    if (_serviceOptions.length > _maxServices) return l10n.lsTooManyServices(_maxServices);
+    return null;
+  }
+
+  List<dynamic> get _unusedSuggestions => _availableSubTasks.where((t) {
+        final n = t['name'].toString().toLowerCase();
+        return !_serviceOptions.any((o) =>
+            (o['id'] != null && o['id'] == t['id']) || o['name'].toString().trim().toLowerCase() == n);
+      }).toList();
+
+  String _unitLabel(String unit) {
+    final l10n = AppLocalizations.of(context);
+    return switch (unit) {
+      'hour' => l10n.lsUnitHour,
+      'session' => l10n.lsUnitSession,
+      _ => l10n.lsUnitService,
+    };
+  }
+
+  Widget _buildServicesEditor() {
+    final l10n = AppLocalizations.of(context);
+    final suggestions = _unusedSuggestions;
+    final room = _serviceOptions.length < _maxServices;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.lsServicesHint,
+          style: GoogleFonts.poppins(fontSize: 12.5, height: 1.4, color: Colors.grey[600]),
         ),
-      ),
+        const SizedBox(height: 14),
+        if (_serviceOptions.isEmpty) _buildEmptyOptions(),
+        ..._serviceOptions.asMap().entries.map((e) => _buildServiceRow(e.key, e.value)),
+        if (room && suggestions.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.lsSuggestedTitle.toUpperCase(),
+            style: GoogleFonts.poppins(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
+              color: Colors.grey[500],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: suggestions.map(_buildSuggestionChip).toList(),
+          ),
+          const SizedBox(height: 14),
+        ],
+        if (room) _buildAddCustomBtn(),
+      ],
     );
   }
 
-  Widget _buildOptionTile(int index, Map<String, dynamic> option) {
+  Widget _buildEmptyOptions() {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
       decoration: BoxDecoration(
         color: const Color(0xFFF7F7F9),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade200),
+        borderRadius: BorderRadius.circular(14),
       ),
-      child: Row(
+      child: Column(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Icon(
-              Icons.check_circle_outline,
-              color: AppColors.primary,
-              size: 18,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  option['name'],
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                SizedBox(
-                  width: 110,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.grey.shade300),
-                    ),
-                    child: TextFormField(
-                      initialValue: option['price'].toString(),
-                      keyboardType: TextInputType.number,
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      decoration: InputDecoration(
-                        // Lari, and per hour for hourly pricing (was "$").
-                        suffixText: _pricingType == 'hourly'
-                            ? ' ₾ ${AppLocalizations.of(context).serviceHourlyRate}'
-                            : ' ₾',
-                        suffixStyle: GoogleFonts.poppins(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
-                        ),
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        border: InputBorder.none,
-                      ),
-                      onChanged: (v) => _serviceOptions[index]['price'] =
-                          double.tryParse(v) ?? 0.0,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            icon: Icon(
-              Icons.remove_circle_outline,
-              color: Colors.red.shade400,
-              size: 20,
-            ),
-            onPressed: () => setState(() => _serviceOptions.removeAt(index)),
+          Icon(Icons.sell_outlined, size: 30, color: AppColors.primary.withValues(alpha: 0.35)),
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context).lsEmptyServices,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(color: Colors.grey[600], fontSize: 12.5),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildAddOptionBtn() {
+  InputDecoration _fieldDecoration(String hint, {String? suffix}) => InputDecoration(
+        hintText: hint,
+        hintStyle: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[400]),
+        suffixText: suffix,
+        suffixStyle: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primary),
+        counterText: '',
+        isDense: true,
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: Colors.grey.shade200),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.4),
+        ),
+      );
+
+  Widget _buildServiceRow(int index, Map<String, dynamic> option) {
+    final l10n = AppLocalizations.of(context);
+    final k = option['_k'];
+    final price = double.tryParse(option['price'].toString()) ?? 0;
+    return Container(
+      key: ValueKey('svc-$k'),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(12, 12, 6, 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F7F9),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: TextFormField(
+                  initialValue: option['name'].toString(),
+                  enabled: !_isLocked,
+                  maxLength: 80,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600),
+                  decoration: _fieldDecoration(l10n.lsServiceNameHint),
+                  onChanged: (v) {
+                    option['name'] = v;
+                    option.remove('id'); // renamed: no longer the catalogue suggestion
+                  },
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.lsRemoveService,
+                icon: Icon(Icons.close_rounded, color: Colors.grey[500], size: 20),
+                onPressed: _isLocked ? null : () => setState(() => _serviceOptions.removeAt(index)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 112,
+                  child: TextFormField(
+                    initialValue: price > 0 ? _trimPrice(price) : '',
+                    enabled: !_isLocked,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700),
+                    decoration: _fieldDecoration(l10n.lsPriceHint, suffix: '₾'),
+                    onChanged: (v) => option['price'] = double.tryParse(v.replaceAll(',', '.')) ?? 0.0,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: _units.map((u) {
+                        final on = (option['unit'] ?? 'service') == u;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: GestureDetector(
+                            onTap: _isLocked ? null : () => setState(() => option['unit'] = u),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 160),
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: on ? AppColors.primary : Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: on ? AppColors.primary : Colors.grey.shade300),
+                              ),
+                              child: Text(
+                                _unitLabel(u),
+                                style: GoogleFonts.poppins(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: on ? Colors.white : Colors.grey[700],
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: TextFormField(
+              initialValue: (option['note'] ?? '').toString(),
+              enabled: !_isLocked,
+              maxLength: 160,
+              textCapitalization: TextCapitalization.sentences,
+              style: GoogleFonts.poppins(fontSize: 12.5),
+              decoration: _fieldDecoration(l10n.lsNoteHint).copyWith(
+                prefixIcon: Icon(Icons.notes_rounded, size: 18, color: Colors.grey[400]),
+                prefixIconConstraints: const BoxConstraints(minWidth: 36),
+              ),
+              onChanged: (v) => option['note'] = v,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _trimPrice(double p) => p == p.roundToDouble() ? p.toInt().toString() : p.toStringAsFixed(2);
+
+  Widget _buildSuggestionChip(dynamic t) {
     return GestureDetector(
-      onTap: _showAddOptionModal,
+      onTap: _isLocked
+          ? null
+          : () => setState(() => _serviceOptions.add(
+                _newOption(name: t['name'].toString(), id: t['id']?.toString()),
+              )),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.primary.withValues(alpha: 0.06),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.add_rounded, size: 16, color: AppColors.primary),
+            const SizedBox(width: 4),
+            Text(
+              t['name'].toString(),
+              style: GoogleFonts.poppins(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.primary),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAddCustomBtn() {
+    return GestureDetector(
+      onTap: _isLocked ? null : () => setState(() => _serviceOptions.add(_newOption())),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: AppColors.primary.withOpacity(0.06),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AppColors.primary.withOpacity(0.25),
-            width: 1.5,
-          ),
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.3), width: 1.5),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.add_circle_outline,
-              size: 18,
-              color: AppColors.primary,
-            ),
+            const Icon(Icons.edit_note_rounded, size: 20, color: AppColors.primary),
             const SizedBox(width: 8),
             Text(
-              AppLocalizations.of(context).txAddServiceOption,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppColors.primary,
-              ),
+              AppLocalizations.of(context).lsAddCustomService,
+              style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primary),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showAddOptionModal() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (_) => Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-          left: 24,
-          right: 24,
-          top: 12,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey[300],
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  AppLocalizations.of(context).txAddOption,
-                  style: GoogleFonts.poppins(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close, color: Colors.black54),
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-            ),
-            if (_availableSubTasks.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                AppLocalizations.of(context).txSuggested,
-                style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.grey[500],
-                  letterSpacing: 1,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ..._availableSubTasks.map(
-                (task) =>
-                    _buildOptionListItem(task['name'], Icons.star_outline, () {
-                      setState(() {
-                        if (!_serviceOptions.any(
-                          (e) => e['name'] == task['name'],
-                        )) {
-                          _serviceOptions.add({
-                            'name': task['name'],
-                            'price': 0.0,
-                          });
-                        }
-                      });
-                      Navigator.pop(context);
-                    }),
-              ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 12),
-                child: Divider(height: 1),
-              ),
-            ],
-            _buildOptionListItem('Custom Option', Icons.edit_outlined, () {
-              setState(
-                () => _serviceOptions.add({
-                  'name': 'New Service Option',
-                  'price': 0.0,
-                }),
-              );
-              Navigator.pop(context);
-            }),
-            const SizedBox(height: 8),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOptionListItem(String title, IconData icon, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF7F7F9),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(icon, size: 16, color: AppColors.primary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                title,
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-            const Icon(Icons.add, size: 18, color: AppColors.primary),
           ],
         ),
       ),

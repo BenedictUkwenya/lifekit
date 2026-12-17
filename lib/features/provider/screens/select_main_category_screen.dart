@@ -8,7 +8,7 @@ import '../../../core/utils/error_handler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/constants/app_colors.dart';
-import 'select_sub_category_screen.dart';
+import '../start_listing.dart';
 import '../../../core/utils/category_icons.dart';
 
 class SelectMainCategoryScreen extends StatefulWidget {
@@ -80,31 +80,20 @@ class _SelectMainCategoryScreenState extends State<SelectMainCategoryScreen> {
   }
 
   // --- NAVIGATION LOGIC ---
+  // One listing per main category: picking a category (or a suggested
+  // service found by search) opens that category's listing editor, where the
+  // provider adds services and prices.
   Future<void> _handleCategorySelection(dynamic cat) async {
-    String parentId;
-    String parentName;
-
-    // Check if the selected item is a Sub-Category (has a parent)
-    if (cat['parent_category_id'] != null && cat['parent'] != null) {
-      // It's a sub-category (e.g. Socket Repair)
-      // We navigate to the Parent (Electrical) so the provider can see all options
-      parentId = cat['parent_category_id'];
-      parentName = cat['parent']['name'];
-
-      AppToast.info(context, AppLocalizations.of(context).msgFoundInParent(parentName));
-    } else {
-      // It's a Main Category
-      parentId = cat['id'];
-      parentName = cat['name'];
+    String categoryId = cat['id'].toString();
+    if (cat['parent_category_id'] != null) {
+      categoryId = cat['parent_category_id'].toString();
+      final parentName = cat['parent']?['name'];
+      if (parentName != null) {
+        AppToast.info(context, AppLocalizations.of(context).msgFoundInParent(parentName));
+      }
     }
 
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) =>
-            SelectSubCategoryScreen(parentId: parentId, parentName: parentName),
-      ),
-    );
+    final result = await startListing(context, categoryId: categoryId);
 
     if (!mounted) return;
     if (result is Map && result['plan_limit'] == true) {

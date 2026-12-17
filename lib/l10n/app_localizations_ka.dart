@@ -1682,7 +1682,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get providerUserFallback => 'მომხმარებელი';
 
   @override
-  String get providerVerifiedService => 'დადასტურებული სერვისი';
+  String get providerVerifiedService => 'დადასტურებული ჯავშანი';
 
   @override
   String get providerNoReviews => 'შეფასებები ჯერ არ არის';
@@ -5027,8 +5027,8 @@ class AppLocalizationsKa extends AppLocalizations {
   String get proSwitchBenefit2Title => 'მცირე, სამართლიანი საკომისიო';
 
   @override
-  String proSwitchBenefit2Body(String percent, int days) {
-    return 'პირველი $days დღის განმავლობაში მხოლოდ $percent%. კლიენტები პირდაპირ თქვენ გიხდიან.';
+  String proSwitchBenefit2Body(String percent) {
+    return 'მხოლოდ $percent% თითოეულ წარმატებულ ჯავშანზე. შესავალი პერიოდისა და ავტომატური ზრდის გარეშე.';
   }
 
   @override
@@ -5110,8 +5110,8 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String plansCommissionNote(String percent, int days) {
-    return 'ჰელპერები პირველი $days დღის განმავლობაში ჯავშნებზე $percent% საკომისიოს იხდიან, ყველა გეგმაზე.';
+  String plansCommissionNote(String percent) {
+    return 'ჰელპერები ყველა გეგმაზე იხდიან სტანდარტულ $percent% საკომისიოს თითოეულ წარმატებულ ჯავშანზე.';
   }
 
   @override
@@ -6280,4 +6280,95 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get swapOpenSwap => 'გაცვლის გახსნა';
+
+  @override
+  String get lsServicesTitle => 'სერვისები და ფასები';
+
+  @override
+  String get lsServicesHint =>
+      'დაამატე თითოეული სერვისი საკუთარი ფასით. მომხმარებლები ამ სიიდან აირჩევენ.';
+
+  @override
+  String get lsSuggestedTitle => 'შემოთავაზებები ამ კატეგორიისთვის';
+
+  @override
+  String get lsAddCustomService => 'საკუთარი სერვისის დამატება';
+
+  @override
+  String get lsServiceNameHint => 'სერვისის სახელი, მაგ. ნაწნავები, ზომა 5';
+
+  @override
+  String get lsPriceHint => 'ფასი';
+
+  @override
+  String get lsNoteHint =>
+      'შენიშვნა (არასავალდებულო): რა შედის, ზომა, პირობები';
+
+  @override
+  String get lsUnitService => 'სერვისზე';
+
+  @override
+  String get lsUnitHour => 'საათში';
+
+  @override
+  String get lsUnitSession => 'სეანსზე';
+
+  @override
+  String get lsEmptyServices =>
+      'სერვისები ჯერ არ არის. აირჩიე შემოთავაზება ან დაამატე საკუთარი.';
+
+  @override
+  String get lsNeedOneService =>
+      'გამოქვეყნებამდე დაამატე მინიმუმ ერთი სერვისი ფასით.';
+
+  @override
+  String get lsServiceNeedsName => 'ყველა სერვისს სჭირდება სახელი.';
+
+  @override
+  String lsServiceNeedsPrice(String name) {
+    return 'დაამატე ფასი: „$name“.';
+  }
+
+  @override
+  String lsTooManyServices(int count) {
+    return 'განცხადებაში შეიძლება იყოს მაქსიმუმ $count სერვისი.';
+  }
+
+  @override
+  String get lsRemoveService => 'სერვისის წაშლა';
+
+  @override
+  String get bookAgain => 'ხელახლა დაჯავშნა';
+
+  @override
+  String get enqAskQuestion => 'კითხვის დასმა';
+
+  @override
+  String get enqBanner =>
+      'დაჯავშნამდე იკითხე ნებისმიერი რამ. ტელეფონის ნომრები, ელფოსტა და ბმულები დამალულია ჯავშნის დადასტურებამდე.';
+
+  @override
+  String get enqContactHidden =>
+      'საკონტაქტო მონაცემები დამალულია ჯავშნის დადასტურებამდე. ისაუბრე LifeKit-ში, რომ დაცული იყო.';
+
+  @override
+  String get enqLabel => 'კითხვა დაჯავშნამდე';
+
+  @override
+  String get enqEmpty =>
+      'იკითხე თავისუფალი დროის, ფასის ან იმის შესახებ, რა შედის.';
+
+  @override
+  String get enqTypeHint => 'დაწერე შენი კითხვა…';
+
+  @override
+  String get enqBook => 'დაჯავშნა';
+
+  @override
+  String get enqSectionTitle => 'კითხვები';
+
+  @override
+  String enqAbout(String service) {
+    return 'თემა: $service';
+  }
 }
