@@ -318,9 +318,12 @@ class _StoreScreenState extends State<StoreScreen> {
 
   Widget _appBar(AppLocalizations l10n) {
     final top = MediaQuery.of(context).padding.top;
+    // Toolbar + subtitle + search field, sized for the phone's text scale so
+    // there is no empty band between the title and the search.
+    final subtitleH = MediaQuery.textScalerOf(context).scale(13) * 1.5;
     return SliverAppBar(
       pinned: true,
-      expandedHeight: 196,
+      expandedHeight: 64 + 4 + subtitleH + 10 + 48 + 16,
       collapsedHeight: 64,
       backgroundColor: AppColors.primary,
       surfaceTintColor: AppColors.primary,
@@ -346,21 +349,22 @@ class _StoreScreenState extends State<StoreScreen> {
           ),
           child: Stack(children: [
             // Soft floating circles for depth.
+            // Animation centred in its soft circle, beside the title.
             Positioned(
-              right: -30,
-              top: top - 10,
-              child: Container(
+              right: -24,
+              top: top - 34,
+              child: SizedBox(
                 width: 150,
                 height: 150,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.08)),
+                child: Stack(alignment: Alignment.center, children: [
+                  Container(
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.10)),
+                  ),
+                  AppLottie(AppAnim.search, size: 128),
+                ]),
               )
                   .animate(onPlay: (c) => c.repeat(reverse: true))
-                  .moveY(begin: 0, end: 14, duration: 3.seconds, curve: Curves.easeInOut),
-            ),
-            Positioned(
-              right: 18,
-              top: top + 34,
-              child: Opacity(opacity: 0.9, child: AppLottie(AppAnim.search, size: 92)),
+                  .moveY(begin: 0, end: 8, duration: 3.seconds, curve: Curves.easeInOut),
             ),
             Positioned(
               left: 20,
@@ -454,7 +458,8 @@ class _StoreScreenState extends State<StoreScreen> {
                         ),
                       ),
                     ),
-                    Row(children: [
+                    Positioned.fill(
+                      child: Row(children: [
                       for (final m in modes)
                         Expanded(
                           child: GestureDetector(
@@ -479,7 +484,8 @@ class _StoreScreenState extends State<StoreScreen> {
                             ]),
                           ),
                         ),
-                    ]),
+                      ]),
+                    ),
                   ]);
                 }),
               ),

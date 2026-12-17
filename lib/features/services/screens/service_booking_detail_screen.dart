@@ -440,14 +440,10 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
           slivers: [
             _appBar(l10n),
             SliverToBoxAdapter(
-              child: Transform.translate(
-                offset: const Offset(0, -26),
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: _bg,
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
+              child: ColoredBox(
+                color: _bg,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -557,6 +553,8 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.white,
       automaticallyImplyLeading: false,
+      // Light status bar over the photo, dark once the bar turns white.
+      systemOverlayStyle: _collapsed ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
       leadingWidth: 60,
       leading: Padding(
         padding: const EdgeInsets.only(left: 12),
@@ -633,9 +631,9 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    stops: const [0, 0.25, 0.7, 1],
+                    stops: const [0, 0.3, 0.7, 1],
                     colors: [
-                      Colors.black.withValues(alpha: 0.28),
+                      Colors.black.withValues(alpha: 0.42),
                       Colors.transparent,
                       Colors.transparent,
                       Colors.black.withValues(alpha: 0.25),
@@ -686,6 +684,22 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                 ),
               ),
             ],
+            // The page's rounded top edge, drawn over the photo so it sits
+            // above the gallery rather than underneath it.
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: -1,
+              height: 25,
+              child: IgnorePointer(
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: _bg,
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+                  ),
+                ),
+              ),
+            ),
             SizedBox(height: top),
           ],
         ),
