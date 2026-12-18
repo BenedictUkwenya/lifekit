@@ -1464,7 +1464,8 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
   // unit and an optional note ("Size 5 · removal included").
   // ─────────────────────────────────────────
   static const int _maxServices = 20;
-  static const List<String> _units = ['service', 'hour', 'session'];
+  // Fixed price or per hour (an older "per session" becomes fixed on edit).
+  static const List<String> _units = ['service', 'hour'];
   int _optionSeq = 0;
 
   Map<String, dynamic> _newOption({String name = '', double price = 0, String unit = 'service', String? id}) => {
@@ -1520,8 +1521,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
     final l10n = AppLocalizations.of(context);
     return switch (unit) {
       'hour' => l10n.lsUnitHour,
-      'session' => l10n.lsUnitSession,
-      _ => l10n.lsUnitService,
+      _ => l10n.lsUnitFixed,
     };
   }
 

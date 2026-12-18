@@ -6766,7 +6766,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stTitle => 'Store';
+  String get stTitle => 'Marketplace';
 
   @override
   String stSubtitle(int count) {
@@ -6850,9 +6850,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stEmptyBody => 'Try another word, category or sort.';
 
   @override
-  String get stBannerTitle => 'Browse the Store';
+  String get stBannerTitle => 'LifeKit Marketplace';
 
   @override
   String get stBannerBody =>
       'Every service in one place: book it or swap for it.';
+
+  @override
+  String get lsUnitFixed => 'fixed price';
+
+  @override
+  String get catTitle => 'All categories';
+
+  @override
+  String get catSearchHint => 'Search e.g. cleaning, nails, tutor…';
+
+  @override
+  String catInParent(String parent) {
+    return 'in $parent';
+  }
+
+  @override
+  String get stBannerCta => 'Start shopping';
+
+  @override
+  String get grpAskToJoin => 'Ask to join';
+
+  @override
+  String get grpRequestSent => 'Request sent. An admin will review it.';
+
+  @override
+  String get grpRequestPending => 'Requested · tap to cancel';
+
+  @override
+  String get grpRequestCancelled => 'Request cancelled.';
+
+  @override
+  String get grpPrivateTitle => 'This group is private';
+
+  @override
+  String get grpPrivateBody =>
+      'Only members can see posts and send messages. Ask to join and an admin will let you in.';
+
+  @override
+  String get grpPendingTitle => 'Request sent';
+
+  @override
+  String get grpPendingBody =>
+      'An admin will review your request. We\'ll notify you when you\'re in.';
+
+  @override
+  String grpRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people want to join',
+      one: '1 person wants to join',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grpReview => 'Review';
+
+  @override
+  String get grpRequestsTitle => 'Join requests';
+
+  @override
+  String get grpNoRequests => 'No requests right now.';
+
+  @override
+  String get grpApprove => 'Approve';
+
+  @override
+  String get grpDecline => 'Decline';
+
+  @override
+  String get grpPrivate => 'Private';
+
+  @override
+  String get grpPublic => 'Public';
 }

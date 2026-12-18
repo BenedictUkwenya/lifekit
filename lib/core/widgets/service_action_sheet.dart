@@ -20,6 +20,11 @@ void showServiceActionSheet({
   required VoidCallback onBook,
   required VoidCallback onSwap,
 }) {
+  // Inside a swap page the choice is already made: go straight to the swap.
+  if (preferSwap && isSwappable) {
+    onSwap();
+    return;
+  }
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.transparent,

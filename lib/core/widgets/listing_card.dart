@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../features/services/screens/service_booking_detail_screen.dart';
+import '../../features/services/screens/skill_swap_screens.dart';
+import '../services/api_service.dart';
+import 'app_toast.dart';
 import '../../l10n/app_localizations.dart';
 import '../constants/app_colors.dart';
 import 'motion.dart';
@@ -82,6 +85,41 @@ class Listing {
   }
 }
 
+/// Opens the swap proposal for a listing: what a tap does on swap pages.
+/// A listing that isn't open to swaps, or is the viewer's own, opens its
+/// page instead.
+Future<void> openSwap(BuildContext context, Map s, {String? heroTag}) async {
+  if (s['is_skill_swap_available'] != true) {
+    Listing.open(context, s, heroTag: heroTag);
+    return;
+  }
+  final p = Listing.provider(s);
+  final providerId = '${s['provider_id'] ?? p?['id'] ?? ''}';
+  final token = await ApiService().storage.read(key: 'jwt_token');
+  if (!context.mounted) return;
+  if (ApiService.userIdFromToken(token) == providerId) {
+    AppToast.info(context, AppLocalizations.of(context).homeMyServiceBadge);
+    return;
+  }
+  final cat = s['service_categories'] is Map ? s['service_categories'] as Map : null;
+  final name = '${p?['full_name'] ?? ''}';
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => SkillSwapBottomSheet(
+      initialTargetCategoryId: '${s['category_id'] ?? cat?['id'] ?? ''}',
+      initialTargetCategoryName: '${cat?['name'] ?? s['title'] ?? ''}',
+      initialTargetCoverImageUrl: Listing.image(s),
+      initialTargetServiceId: '${s['id']}',
+      initialTargetProviderId: providerId,
+      initialTargetProviderName: name.isEmpty ? null : name,
+      initialTargetServiceTitle: '${s['title'] ?? ''}',
+      initialTargetProviderPic: p?['profile_picture_url']?.toString(),
+    ),
+  );
+}
+
 /// Five stars that can show halves.
 class StarRow extends StatelessWidget {
   final double value;
@@ -115,6 +153,9 @@ class ListingCard extends StatelessWidget {
   final bool showProvider;
   final String heroPrefix;
 
+  /// On swap pages a tap opens the swap proposal, not the booking page.
+  final bool swapTap;
+
   const ListingCard({
     super.key,
     required this.service,
@@ -122,6 +163,7 @@ class ListingCard extends StatelessWidget {
     this.imageHeight = 140,
     this.showProvider = true,
     this.heroPrefix = 'listing',
+    this.swapTap = false,
   });
 
   @override
@@ -136,7 +178,9 @@ class ListingCard extends StatelessWidget {
     final swap = s['is_skill_swap_available'] == true;
 
     return Pressable(
-      onTap: () => Listing.open(context, s, heroTag: img == null ? null : tag),
+      onTap: () => swapTap
+          ? openSwap(context, s, heroTag: img == null ? null : tag)
+          : Listing.open(context, s, heroTag: img == null ? null : tag),
       child: Container(
         width: width,
         decoration: BoxDecoration(

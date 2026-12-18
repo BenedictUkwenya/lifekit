@@ -36,8 +36,13 @@ import '../../../core/widgets/lk_ui.dart';
 // ─────────────────────────────────────────────
 // FEEDS SCREEN
 // ─────────────────────────────────────────────
+/// Which tabs a FeedsScreen shows: the bottom bar has separate Feed and
+/// Communities (events + groups) tabs; pushed screens show all three.
+enum FeedsSection { all, feed, community }
+
 class FeedsScreen extends StatefulWidget {
-  const FeedsScreen({super.key});
+  final FeedsSection section;
+  const FeedsScreen({super.key, this.section = FeedsSection.all});
 
   @override
   State<FeedsScreen> createState() => _FeedsScreenState();
@@ -47,6 +52,13 @@ class _FeedsScreenState extends State<FeedsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final ApiService _apiService = ApiService();
+
+  // 0 = posts, 1 = events, 2 = groups.
+  late final List<int> _tabs = switch (widget.section) {
+    FeedsSection.feed => const [0],
+    FeedsSection.community => const [1, 2],
+    FeedsSection.all => const [0, 1, 2],
+  };
 
   List<dynamic> posts = [];
   List<dynamic> events = [];
@@ -75,7 +87,7 @@ class _FeedsScreenState extends State<FeedsScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: _tabs.length, vsync: this);
     _tabController.addListener(() {
       if (mounted) setState(() {});
     });
@@ -209,7 +221,8 @@ class _FeedsScreenState extends State<FeedsScreen>
                 titleSpacing: 20,
                 // Back arrow only when pushed (e.g. from a notification), not as a tab.
                 automaticallyImplyLeading: Navigator.canPop(context),
-                title: Text(l10n.navFeeds, style: Lk.title()),
+                title: Text(widget.section == FeedsSection.community ? l10n.communities : l10n.navFeeds,
+                    style: Lk.title()),
                 actions: [
                   LkRoundButton(
                     glyph: 'M6 3h12v18l-6-4-6 4z',
@@ -230,7 +243,7 @@ class _FeedsScreenState extends State<FeedsScreen>
                   ),
                   const SizedBox(width: 20),
                 ],
-                bottom: PreferredSize(
+                bottom: _tabs.length < 2 ? null : PreferredSize(
                   preferredSize: const Size.fromHeight(64),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
@@ -243,18 +256,19 @@ class _FeedsScreenState extends State<FeedsScreen>
                         boxShadow: Lk.shadow(),
                       ),
                       child: Row(
-                        children: List.generate(3, (i) {
+                        children: List.generate(_tabs.length, (pos) {
+                          final i = _tabs[pos];
                           final labels = [l10n.feedsTabFeeds, l10n.feedsTabEvents, l10n.homeTabGroups];
                           final glyphs = [
                             Lk.gGrid,
                             'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',
                             'M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6 M16 4.3a3.5 3.5 0 0 1 0 6.4 M18 14.5c2.4.8 4 2.8 4 5.5',
                           ];
-                          final isSelected = _tabController.index == i;
+                          final isSelected = _tabController.index == pos;
                           return Expanded(
                             child: Pressable(
                               onTap: () {
-                                _tabController.animateTo(i);
+                                _tabController.animateTo(pos);
                                 setState(() {});
                               },
                               child: AnimatedContainer(
@@ -298,7 +312,10 @@ class _FeedsScreenState extends State<FeedsScreen>
                 ? const _FeedSkeleton()
                 : TabBarView(
                     controller: _tabController,
-                    children: [_buildFeedsList(), _buildEventsTab(), _buildGroupsTab()],
+                    children: [
+                      for (final i in _tabs)
+                        [_buildFeedsList, _buildEventsTab, _buildGroupsTab][i](),
+                    ],
                   ),
           ),
         ),

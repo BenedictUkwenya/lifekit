@@ -82,6 +82,10 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
   List<dynamic> posts = [];
   bool isMember = false;
   bool isAdmin = false;
+  // Private groups: strangers see a locked page and ask to join.
+  bool _requestPending = false;
+  int _pendingRequests = 0;
+  bool get _locked => groupData?['is_private'] == true && !isMember;
   String? myId;
 
   File? _selectedImage;
@@ -187,19 +191,18 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
 
   Future<void> _loadData() async {
     try {
-      // Group details and messages in parallel (was one after the other).
-      final results = await Future.wait([
-        _apiService.getGroupDetail(widget.groupId),
-        _apiService.getGroupPosts(widget.groupId),
-      ]);
-      final detail = results[0] as Map;
-      final postList = results[1] as List<dynamic>;
+      final detail = await _apiService.getGroupDetail(widget.groupId);
+      final locked = detail['group']?['is_private'] == true && detail['isMember'] != true;
+      // A private group's messages stay hidden until an admin lets you in.
+      final List<dynamic> postList = locked ? [] : await _apiService.getGroupPosts(widget.groupId);
       _seenPostIds.addAll(postList.map((p) => '${p['id']}'));
       if (mounted) {
         setState(() {
           groupData = detail['group'];
           isMember = detail['isMember'] ?? false;
           isAdmin = detail['isAdmin'] ?? false;
+          _requestPending = detail['requestPending'] == true;
+          _pendingRequests = (detail['pendingRequests'] as num?)?.toInt() ?? 0;
           posts = postList;
           _rebuildMemberActivity(postList);
           isLoading = false;
@@ -212,6 +215,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
   }
 
   Future<void> _refreshPosts({bool force = false}) async {
+    if (_locked) return;
     try {
       final postList = await _apiService.getGroupPosts(widget.groupId);
       if (mounted) {
@@ -298,8 +302,14 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
 
   Future<void> _handleJoinGroup() async {
     try {
-      await _apiService.joinGroup(widget.groupId);
+      final requested = await _apiService.joinGroup(widget.groupId);
       if (!mounted) return;
+      if (requested) {
+        HapticFeedback.mediumImpact();
+        setState(() => _requestPending = true);
+        AppToast.success(context, AppLocalizations.of(context).grpRequestSent);
+        return;
+      }
       _loadData();
       Celebrate.show(context,
           title: AppLocalizations.of(context).groupWelcomeTitle('${groupData?['name'] ?? ''}'),
@@ -722,8 +732,13 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
           : null,
       body: Column(
         children: [
-          _buildFilterPills(),
-          Expanded(child: _buildFeed()),
+          if (_locked) ...[
+            Expanded(child: _buildLockedState()),
+          ] else ...[
+            if (isAdmin && _pendingRequests > 0) _buildRequestsBanner(),
+            _buildFilterPills(),
+            Expanded(child: _buildFeed()),
+          ],
           if (isMember) _buildInputArea() else _buildJoinBanner(),
         ],
       ),
@@ -1789,16 +1804,29 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: _handleJoinGroup,
+            onTap: _requestPending ? _cancelRequest : _handleJoinGroup,
             borderRadius: BorderRadius.circular(28),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text("🌸 ", style: TextStyle(fontSize: 16)),
+                  Icon(
+                    _requestPending
+                        ? Icons.hourglass_top_rounded
+                        : groupData?['is_private'] == true
+                            ? Icons.lock_open_rounded
+                            : Icons.group_add_rounded,
+                    color: Colors.white,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 8),
                   Text(
-                    AppLocalizations.of(context).txJoinThisCommunity,
+                    _requestPending
+                        ? AppLocalizations.of(context).grpRequestPending
+                        : groupData?['is_private'] == true
+                            ? AppLocalizations.of(context).grpAskToJoin
+                            : AppLocalizations.of(context).txJoinThisCommunity,
                     style: GoogleFonts.poppins(
                       color: Colors.white,
                       fontWeight: FontWeight.w800,
@@ -1812,6 +1840,90 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
         ),
       ),
     );
+  }
+
+  Future<void> _cancelRequest() async {
+    try {
+      await _apiService.cancelGroupJoinRequest(widget.groupId);
+      if (!mounted) return;
+      setState(() => _requestPending = false);
+      AppToast.info(context, AppLocalizations.of(context).grpRequestCancelled);
+    } catch (_) {
+      if (mounted) _showSnack(AppLocalizations.of(context).grpJoinFailed, isError: true);
+    }
+  }
+
+  /// What a stranger sees in a private group: who it is, not what's inside.
+  Widget _buildLockedState() {
+    final l10n = AppLocalizations.of(context);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 96,
+            height: 96,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: const LinearGradient(colors: [_T.gradStart, _T.gradEnd]),
+              boxShadow: [BoxShadow(color: _T.rose.withOpacity(0.3), blurRadius: 24, offset: const Offset(0, 10))],
+            ),
+            child: Icon(_requestPending ? Icons.hourglass_top_rounded : Icons.lock_rounded,
+                color: Colors.white, size: 42),
+          ).animate().scale(begin: const Offset(0.6, 0.6), duration: 600.ms, curve: Curves.elasticOut),
+          const SizedBox(height: 20),
+          Text(
+            _requestPending ? l10n.grpPendingTitle : l10n.grpPrivateTitle,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(color: _T.textPri, fontSize: 19, fontWeight: FontWeight.w800),
+          ).animate().fadeIn(delay: 150.ms),
+          const SizedBox(height: 8),
+          Text(
+            _requestPending ? l10n.grpPendingBody : l10n.grpPrivateBody,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(color: _T.textSec, fontSize: 13.5, height: 1.45),
+          ).animate().fadeIn(delay: 250.ms),
+        ]),
+      ),
+    );
+  }
+
+  /// Admins of a private group: people waiting to be let in.
+  Widget _buildRequestsBanner() {
+    final l10n = AppLocalizations.of(context);
+    return Pressable(
+      onTap: _openRequests,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        decoration: BoxDecoration(
+          color: _T.elevated,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _T.border),
+        ),
+        child: Row(children: [
+          const Icon(Icons.person_add_alt_1_rounded, color: _T.rose, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(l10n.grpRequestsWaiting(_pendingRequests),
+                style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 13, color: _T.textPri)),
+          ),
+          Text(l10n.grpReview,
+              style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 13, color: _T.rose)),
+          const Icon(Icons.chevron_right_rounded, color: _T.rose),
+        ]),
+      ),
+    ).animate().fadeIn().slideY(begin: -0.3, end: 0, curve: Curves.easeOut);
+  }
+
+  Future<void> _openRequests() async {
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _JoinRequestsSheet(groupId: widget.groupId),
+    );
+    if (mounted) _loadData();
   }
 
   Widget _buildEmptyState() {
@@ -2088,6 +2200,135 @@ class _TierCell extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Pending requests to join a private group, with Approve / Decline.
+class _JoinRequestsSheet extends StatefulWidget {
+  final String groupId;
+  const _JoinRequestsSheet({required this.groupId});
+
+  @override
+  State<_JoinRequestsSheet> createState() => _JoinRequestsSheetState();
+}
+
+class _JoinRequestsSheetState extends State<_JoinRequestsSheet> {
+  final _api = ApiService();
+  List<dynamic>? _requests;
+  final Set<String> _busy = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final r = await _api.getGroupJoinRequests(widget.groupId);
+      if (mounted) setState(() => _requests = r);
+    } catch (_) {
+      if (mounted) setState(() => _requests = []);
+    }
+  }
+
+  Future<void> _answer(String userId, bool approve) async {
+    setState(() => _busy.add(userId));
+    try {
+      await _api.answerGroupJoinRequest(widget.groupId, userId, approve: approve);
+      HapticFeedback.selectionClick();
+      if (mounted) setState(() => _requests!.removeWhere((r) => '${r['user_id']}' == userId));
+    } catch (_) {
+      if (mounted) AppToast.error(context, AppLocalizations.of(context).grpJoinFailed);
+    } finally {
+      if (mounted) setState(() => _busy.remove(userId));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final list = _requests;
+    return Container(
+      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.75),
+      decoration: const BoxDecoration(
+        color: _T.surface,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
+      padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.of(context).padding.bottom),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Center(
+          child: Container(width: 40, height: 4, decoration: BoxDecoration(color: _T.border, borderRadius: BorderRadius.circular(2))),
+        ),
+        const SizedBox(height: 16),
+        Text(l10n.grpRequestsTitle, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w800, color: _T.textPri)),
+        const SizedBox(height: 12),
+        if (list == null)
+          const Padding(padding: EdgeInsets.all(30), child: Center(child: CircularProgressIndicator(color: _T.rose)))
+        else if (list.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            child: Center(
+              child: Text(l10n.grpNoRequests, style: GoogleFonts.poppins(color: _T.textSec, fontSize: 13.5)),
+            ),
+          )
+        else
+          Flexible(
+            child: ListView.separated(
+              shrinkWrap: true,
+              itemCount: list.length,
+              separatorBuilder: (_, _) => const Divider(height: 1, color: _T.divider),
+              itemBuilder: (_, i) {
+                final r = list[i];
+                final p = r['profiles'] is Map ? r['profiles'] as Map : const {};
+                final uid = '${r['user_id']}';
+                final pic = '${p['profile_picture_url'] ?? ''}';
+                final busy = _busy.contains(uid);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(children: [
+                    CircleAvatar(
+                      radius: 22,
+                      backgroundColor: _T.elevated,
+                      backgroundImage: pic.startsWith('http') ? CachedNetworkImageProvider(pic) : null,
+                      child: pic.startsWith('http')
+                          ? null
+                          : Text('${p['full_name'] ?? '?'}'.trim().isEmpty ? '?' : '${p['full_name']}'.trim()[0].toUpperCase(),
+                              style: GoogleFonts.poppins(fontWeight: FontWeight.w700, color: _T.rose)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text('${p['full_name'] ?? ''}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14, color: _T.textPri)),
+                    ),
+                    if (busy)
+                      const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: _T.rose))
+                    else ...[
+                      IconButton(
+                        tooltip: l10n.grpDecline,
+                        onPressed: () => _answer(uid, false),
+                        icon: const Icon(Icons.close_rounded, color: _T.textSec),
+                      ),
+                      ElevatedButton(
+                        onPressed: () => _answer(uid, true),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _T.rose,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        child: Text(l10n.grpApprove, style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 13)),
+                      ),
+                    ],
+                  ]),
+                ).animate().fadeIn(delay: (i * 60).ms);
+              },
+            ),
+          ),
+      ]),
     );
   }
 }

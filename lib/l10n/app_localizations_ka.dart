@@ -6753,7 +6753,7 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get stTitle => 'მაღაზია';
+  String get stTitle => 'მარკეტპლეისი';
 
   @override
   String stSubtitle(int count) {
@@ -6835,9 +6835,78 @@ class AppLocalizationsKa extends AppLocalizations {
   String get stEmptyBody => 'სცადეთ სხვა სიტყვა, კატეგორია ან დალაგება.';
 
   @override
-  String get stBannerTitle => 'დაათვალიერეთ მაღაზია';
+  String get stBannerTitle => 'LifeKit მარკეტპლეისი';
 
   @override
   String get stBannerBody =>
       'ყველა სერვისი ერთ ადგილას: დაჯავშნეთ ან გაცვალეთ.';
+
+  @override
+  String get lsUnitFixed => 'ფიქსირებული ფასი';
+
+  @override
+  String get catTitle => 'ყველა კატეგორია';
+
+  @override
+  String get catSearchHint => 'ძებნა, მაგ. დალაგება, მანიკიური, რეპეტიტორი…';
+
+  @override
+  String catInParent(String parent) {
+    return '$parent-ში';
+  }
+
+  @override
+  String get stBannerCta => 'დაიწყეთ';
+
+  @override
+  String get grpAskToJoin => 'მოთხოვნის გაგზავნა';
+
+  @override
+  String get grpRequestSent => 'მოთხოვნა გაიგზავნა. ადმინი განიხილავს.';
+
+  @override
+  String get grpRequestPending => 'მოთხოვნილია · გაუქმება';
+
+  @override
+  String get grpRequestCancelled => 'მოთხოვნა გაუქმდა.';
+
+  @override
+  String get grpPrivateTitle => 'ეს ჯგუფი დახურულია';
+
+  @override
+  String get grpPrivateBody =>
+      'პოსტებს და შეტყობინებებს მხოლოდ წევრები ხედავენ. გაგზავნეთ მოთხოვნა და ადმინი დაგამატებთ.';
+
+  @override
+  String get grpPendingTitle => 'მოთხოვნა გაგზავნილია';
+
+  @override
+  String get grpPendingBody =>
+      'ადმინი განიხილავს თქვენს მოთხოვნას. შეგატყობინებთ, როცა დაგამატებენ.';
+
+  @override
+  String grpRequestsWaiting(int count) {
+    return '$count ადამიანს სურს გაწევრიანება';
+  }
+
+  @override
+  String get grpReview => 'ნახვა';
+
+  @override
+  String get grpRequestsTitle => 'გაწევრიანების მოთხოვნები';
+
+  @override
+  String get grpNoRequests => 'ახლა მოთხოვნები არ არის.';
+
+  @override
+  String get grpApprove => 'დადასტურება';
+
+  @override
+  String get grpDecline => 'უარყოფა';
+
+  @override
+  String get grpPrivate => 'დახურული';
+
+  @override
+  String get grpPublic => 'ღია';
 }

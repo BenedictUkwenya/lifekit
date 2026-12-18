@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
 import 'package:flutter/material.dart';
-import '../../../core/widgets/app_toast.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/skeleton.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,17 +21,14 @@ import '../../../core/providers/cart_provider.dart';
 import 'skill_swap_dashboard_screen.dart';
 import '../../home/screens/search_results_screen.dart';
 import '../../home/screens/notifications_screen.dart';
-import 'service_booking_detail_screen.dart';
 import '../../profile/screens/provider_profile_screen.dart';
 import 'store_screen.dart';
-import '../../../core/widgets/service_action_sheet.dart';
-import 'skill_swap_screens.dart' show SkillSwapBottomSheet;
+import 'categories_screen.dart';
 import '../../bookings/screens/cart_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:lifekit_frontend/core/widgets/nationality.dart';
 import '../../../core/utils/category_icons.dart';
 import '../../../core/widgets/lk_ui.dart';
-import '../../../core/widgets/service_cover.dart';
 import '../../places/screens/places_list_screen.dart';
 import '../../places/screens/place_detail_screen.dart';
 import '../../places/widgets/place_widgets.dart';
@@ -47,6 +46,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   final ApiService _apiService = ApiService();
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  bool _swapExpanded = true;
 
   List<dynamic> categories = [];
   List<dynamic> featuredProviders = [];
@@ -64,6 +64,14 @@ class _ServicesListScreenState extends State<ServicesListScreen>
   @override
   void initState() {
     super.initState();
+    // The Skill Swap button folds to a round icon while scrolling down.
+    _scrollController.addListener(() {
+      final pos = _scrollController.position;
+      final expand = pos.pixels < 40 || pos.userScrollDirection == ScrollDirection.forward;
+      if (expand != _swapExpanded && pos.userScrollDirection != ScrollDirection.idle) {
+        setState(() => _swapExpanded = expand);
+      }
+    });
     _loadFlag();
     // SWR: paint from cache immediately, then revalidate in background
     _loadExploreCache().then((_) => _fetchExploreData());
@@ -183,7 +191,8 @@ class _ServicesListScreenState extends State<ServicesListScreen>
     final cityLabel = _countryCode == 'GE' ? l10n.exploreCityTbilisi : _countryCode;
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: LkBackground(
+      body: Stack(children: [
+        LkBackground(
         child: RefreshIndicator(
           color: AppColors.primary,
           edgeOffset: MediaQuery.of(context).padding.top,
@@ -314,23 +323,12 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                     clipBehavior: Clip.none,
                     children: [
                       LkPill(
-                        label: l10n.skillSwap,
-                        glyph: Lk.gSwap,
+                        label: l10n.txAllCategories,
+                        glyph: Lk.gGrid,
                         selected: true,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => const SkillSwapDashboardScreen(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      LkPill(
-                        label: l10n.txAllCategories,
-                        glyph: Lk.gGrid,
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const StoreScreen()),
+                          MaterialPageRoute(builder: (_) => const CategoriesScreen()),
                         ),
                       ),
                     ],
@@ -444,40 +442,75 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                       ),
                     ),
                   ),
-                // ── All services ──────────────────────────────────
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
-                    child: LkSectionHeader(
-                      title: l10n.exploreAllServices,
-                    ),
-                  ),
-                ),
-                if (allServices.isEmpty)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: _buildEmptyState(
-                        icon: Icons.storefront_outlined,
-                        title: l10n.noServicesFound,
-                        subtitle: l10n.noServicesFoundSubtitle,
-                      ),
-                    ),
-                  )
-                else
-                  SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) => _buildServiceCard(allServices[index]),
-                      childCount: allServices.length,
-                    ),
-                  ),
-                const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                // Every service lives in the Marketplace (banner above),
+                // so Explore no longer ends in an endless list.
+                const SliverToBoxAdapter(child: SizedBox(height: 170)),
               ],
             ],
           ),
         ),
       ),
+        // Skill Swap: floating bottom right, clear of the bottom bar.
+        Positioned(
+          right: 16,
+          bottom: MediaQuery.of(context).padding.bottom + 70 + 16 + 14,
+          child: _swapButton(l10n),
+        ),
+      ]),
     );
+  }
+
+  Widget _swapButton(AppLocalizations l10n) {
+    const gold = Color(0xFFE8A020);
+    const amber = Color(0xFFF5B942);
+    return Pressable(
+      pressedScale: 0.92,
+      onTap: () {
+        HapticFeedback.mediumImpact();
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const SkillSwapDashboardScreen()));
+      },
+      child: AnimatedContainer(
+        duration: Motion.medium,
+        curve: Curves.easeOutBack,
+        height: 56,
+        padding: EdgeInsets.only(left: 4, right: _swapExpanded ? 18 : 4),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [gold, amber], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: Colors.white, width: 2),
+          boxShadow: [BoxShadow(color: gold.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 8))],
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.25), shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: AppLottie(AppAnim.handshake, size: 42),
+          ),
+          AnimatedSize(
+            duration: Motion.medium,
+            curve: Motion.curve,
+            child: _swapExpanded
+                ? Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: Text(l10n.skillSwap,
+                        style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+                  )
+                : const SizedBox.shrink(),
+          ),
+        ]),
+      )
+          // A soft glow pulse so the button invites a tap.
+          .animate(onPlay: (c) => c.repeat(reverse: true))
+          .boxShadow(
+            begin: BoxShadow(color: gold.withValues(alpha: 0.0), blurRadius: 0, spreadRadius: 0),
+            end: BoxShadow(color: gold.withValues(alpha: 0.35), blurRadius: 24, spreadRadius: 4),
+            borderRadius: BorderRadius.circular(28),
+            duration: 1600.ms,
+            curve: Curves.easeInOut,
+          ),
+    ).animate().scale(begin: const Offset(0.4, 0.4), duration: 600.ms, curve: Curves.elasticOut, delay: 400.ms).fadeIn();
   }
 
   // ── AI City Pulse Banner ──────────────────────────────────────────────────
@@ -489,24 +522,6 @@ class _ServicesListScreenState extends State<ServicesListScreen>
         builder: (_) => StoreScreen(initialCategoryId: '${category['id']}'),
       ),
     );
-  }
-
-  Map<String, dynamic>? _getProvider(dynamic service) {
-    final raw = service['profiles'];
-    if (raw is Map<String, dynamic>) return raw;
-    if (raw is List && raw.isNotEmpty && raw.first is Map<String, dynamic>) {
-      return raw.first as Map<String, dynamic>;
-    }
-    return null;
-  }
-
-  String? _getServiceImage(dynamic service) {
-    final rawImages = service['image_urls'];
-    if (rawImages is List && rawImages.isNotEmpty) {
-      final first = rawImages.first;
-      if (first is String && first.isNotEmpty) return first;
-    }
-    return null;
   }
 
   Widget _buildFeaturedProviderCard(dynamic provider) {
@@ -667,269 +682,6 @@ class _ServicesListScreenState extends State<ServicesListScreen>
     );
   }
 
-  Widget _buildServiceCard(dynamic service) {
-    final provider = _getProvider(service);
-    final providerName = (provider?['full_name'] ?? 'Service Provider')
-        .toString();
-    final serviceTitle = (service['title'] ?? 'Service').toString();
-    final price = service['price'] ?? 0;
-    final rating =
-        double.tryParse((service['average_rating'] ?? '0').toString()) ?? 0.0;
-    final coverImage = _getServiceImage(service);
-    final providerId = (service['provider_id'] ?? '').toString();
-    final isOwn = _currentUserId != null && providerId == _currentUserId;
 
-    return Pressable(
-      onTap: () {
-        if (isOwn) {
-          AppToast.info(context, AppLocalizations.of(context).homeMyServiceBadge);
-          return;
-        }
-        final serviceId = (service['id'] ?? '').toString();
-        if (serviceId.isEmpty || providerId.isEmpty) return;
-        showServiceActionSheet(
-          context: context,
-          serviceTitle: serviceTitle,
-          providerName: providerName,
-          coverImageUrl: coverImage,
-          isSwappable: service['is_skill_swap_available'] == true,
-          onBook: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => ServiceBookingDetailScreen(
-                serviceId: serviceId,
-                providerId: providerId,
-                providerName: providerName,
-                providerPic: provider?['profile_picture_url']?.toString(),
-                serviceTitle: serviceTitle,
-              ),
-            ),
-          ),
-          onSwap: () => showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (_) => SkillSwapBottomSheet(
-              initialTargetCategoryId: service['category_id']?.toString(),
-              initialTargetCategoryName:
-                  (service['service_categories']?['name'] ?? serviceTitle)
-                      .toString(),
-              initialTargetCoverImageUrl: coverImage,
-              initialTargetServiceId:
-                  (service['id'] ?? '').toString().isNotEmpty
-                  ? (service['id']).toString()
-                  : null,
-              initialTargetProviderId: providerId.isNotEmpty
-                  ? providerId
-                  : null,
-              initialTargetProviderName: providerName,
-              initialTargetServiceTitle: serviceTitle,
-              initialTargetProviderPic: provider?['profile_picture_url']
-                  ?.toString(),
-            ),
-          ),
-        );
-      },
-      child: Opacity(
-        opacity: isOwn ? 0.75 : 1.0,
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-          decoration: Lk.card(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(24),
-                    ),
-                    child: SizedBox(
-                      height: 170,
-                      width: double.infinity,
-                      child: ServiceCover(
-                        imageUrl: coverImage,
-                        categoryName: ServiceCover.categoryOf(service),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 10,
-                    left: 12,
-                    child: isOwn
-                        ? _buildYourServiceBadge()
-                        : service['is_skill_swap_available'] == true
-                        ? _buildSwappableBadge()
-                        : const SizedBox(),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      serviceTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                          providerName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            color: Colors.grey.shade700,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        ),
-                        const SizedBox(width: 4),
-                        NationalityFlag(provider?['nationality'] as String?, size: 13),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        const LineGlyph(Lk.gStar, size: 15, color: Color(0xFFE8A93B), stroke: 2),
-                        const SizedBox(width: 4),
-                        Text(
-                          rating == 0 ? "New" : rating.toStringAsFixed(1),
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          "$price ₾",
-                          style: GoogleFonts.poppins(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
-  Widget _buildYourServiceBadge() {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 130),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF6366F1), Color(0xFF4F46E5)],
-          ),
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF6366F1).withOpacity(0.45),
-              blurRadius: 8,
-              spreadRadius: 1,
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.person_rounded, color: Colors.white, size: 10),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                AppLocalizations.of(context).homeYourServiceBadge,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
-                  color: Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSwappableBadge() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.94),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const LineGlyph(Lk.gSwap, size: 12, color: AppColors.primary, stroke: 2.4),
-          const SizedBox(width: 4),
-          Text(
-            AppLocalizations.of(context).badgeSwappable,
-            style: GoogleFonts.poppins(
-              color: AppColors.primary,
-              fontSize: 10.5,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyState({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-  }) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 28),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AppLottie(icon == Icons.search_off_rounded ? AppAnim.search : AppAnim.emptyBox, size: 140),
-            const SizedBox(height: 14),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

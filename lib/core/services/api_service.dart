@@ -1854,9 +1854,26 @@ class ApiService {
     return list;
   }
 
-  Future<void> joinGroup(String groupId) async {
-    await _authenticatedPost('/feeds/groups/$groupId/join', {});
+  /// Joins a public group. For a private group this sends a join request
+  /// instead and returns true (an admin approves it).
+  Future<bool> joinGroup(String groupId) async {
+    final res = await _authenticatedPost('/feeds/groups/$groupId/join', {});
     AppCache.instance.invalidate('groups');
+    return res is Map && res['requested'] == true;
+  }
+
+  /// Pending join requests for a private group (group admins).
+  Future<List<dynamic>> getGroupJoinRequests(String groupId) async {
+    final res = await _authenticatedGet('/feeds/groups/$groupId/requests');
+    return res is List ? res : const [];
+  }
+
+  Future<void> answerGroupJoinRequest(String groupId, String userId, {required bool approve}) async {
+    await _authenticatedPost('/feeds/groups/$groupId/requests/$userId/${approve ? 'approve' : 'decline'}', {});
+  }
+
+  Future<void> cancelGroupJoinRequest(String groupId) async {
+    await _authenticatedDelete('/feeds/groups/$groupId/request');
   }
 
   Future<void> createGroup({

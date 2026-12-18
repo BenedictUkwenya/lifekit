@@ -579,6 +579,7 @@ class _StoreScreenState extends State<StoreScreen> {
         SliverToBoxAdapter(
           child: _shelf(l10n.stShelfSwap, swaps, icon: Icons.swap_horiz_rounded, color: _gold,
               subtitle: l10n.stShelfSwapSub,
+              swapTap: true,
               onAll: () => setState(() => _mode = StoreMode.swap)).fadeSlideIn(index: i++),
         ),
       if (fresh.isNotEmpty)
@@ -775,6 +776,7 @@ class _StoreScreenState extends State<StoreScreen> {
     String? glyphName,
     String? subtitle,
     VoidCallback? onAll,
+    bool swapTap = false,
   }) {
     if (items.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
@@ -828,6 +830,7 @@ class _StoreScreenState extends State<StoreScreen> {
               width: 190,
               imageHeight: 128,
               heroPrefix: 'store-${title.hashCode}',
+              swapTap: swapTap,
             ).cascadeIn(k),
           ),
         ),
@@ -940,6 +943,7 @@ class _StoreScreenState extends State<StoreScreen> {
                       width: w,
                       imageHeight: 120,
                       heroPrefix: 'store-grid',
+                      swapTap: _mode == StoreMode.swap,
                     ).cascadeIn(k),
                 ],
               );
@@ -1018,71 +1022,80 @@ class _FiltersHeader extends SliverPersistentHeaderDelegate {
 class StoreBanner extends StatelessWidget {
   const StoreBanner({super.key});
 
+  // A light card with floating category icons, so it reads as a shop and
+  // never looks like the maroon Communities card below it.
+  static const _ink = Color(0xFF2B1B22);
+  static const _cream = Color(0xFFFFF6EC);
+  static const _peach = Color(0xFFFFE2CC);
+  static const _icons = ['Cleaning Services', 'Nail Techs', 'Tour guide', 'Pet Sitters'];
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    Widget floating(String name, double size, int i) => CategoryIcons.bubble(name, size: size)
+        .animate(onPlay: (c) => c.repeat(reverse: true))
+        .moveY(begin: 0, end: i.isEven ? -5 : 5, duration: (1800 + i * 350).ms, curve: Curves.easeInOut);
+
     return Pressable(
       pressedScale: 0.97,
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StoreScreen())),
       child: Container(
-        height: 112,
+        height: 124,
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [AppColors.primary, AppColors.primaryBright],
+            colors: [_cream, _peach],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: Colors.white, width: 1.5),
           boxShadow: [
-            BoxShadow(color: AppColors.primary.withValues(alpha: 0.3), blurRadius: 20, offset: const Offset(0, 10)),
+            BoxShadow(color: const Color(0xFFE8A020).withValues(alpha: 0.18), blurRadius: 22, offset: const Offset(0, 10)),
           ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(children: [
-          Positioned(
-            right: -24,
-            bottom: -30,
-            child: Container(
-              width: 130,
-              height: 130,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.1)),
-            )
-                .animate(onPlay: (c) => c.repeat(reverse: true))
-                .scaleXY(begin: 0.9, end: 1.08, duration: 2400.ms, curve: Curves.easeInOut),
-          ),
-          Positioned(right: 4, top: 4, bottom: 4, child: AppLottie(AppAnim.search, size: 104)),
+          // Category icons drifting on the right, like a shop window.
+          Positioned(right: 70, top: 14, child: floating(_icons[0], 38, 0)),
+          Positioned(right: 18, top: 10, child: floating(_icons[1], 46, 1)),
+          Positioned(right: 84, bottom: 12, child: floating(_icons[2], 44, 2)),
+          Positioned(right: 26, bottom: 16, child: floating(_icons[3], 36, 3)),
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 110, 16),
+            padding: const EdgeInsets.fromLTRB(18, 14, 132, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Row(children: [
-                  const Icon(Icons.storefront_rounded, color: Colors.white, size: 20),
-                  const SizedBox(width: 8),
+                  const Icon(Icons.local_mall_rounded, color: AppColors.primary, size: 19),
+                  const SizedBox(width: 7),
                   Flexible(
                     child: Text(l10n.stBannerTitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w800, color: Colors.white)),
+                        style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w800, color: _ink)),
                   ),
                 ]),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(l10n.stBannerBody,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(fontSize: 12.5, height: 1.35, color: Colors.white.withValues(alpha: 0.88))),
+                    style: GoogleFonts.poppins(fontSize: 12, height: 1.35, color: _ink.withValues(alpha: 0.7))),
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                  decoration: BoxDecoration(color: _ink, borderRadius: BorderRadius.circular(20)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(l10n.stBannerCta,
+                        style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w700, color: Colors.white)),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.arrow_forward_rounded, size: 13, color: Colors.white)
+                        .animate(onPlay: (c) => c.repeat(reverse: true))
+                        .moveX(begin: 0, end: 3, duration: 900.ms),
+                  ]),
+                ),
               ],
             ),
-          ),
-          Positioned(
-            right: 14,
-            bottom: 12,
-            child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-              child: const Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.primary),
-            ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: 4, duration: 900.ms),
           ),
         ]),
       ),

@@ -12169,7 +12169,7 @@ abstract class AppLocalizations {
   /// No description provided for @stTitle.
   ///
   /// In en, this message translates to:
-  /// **'Store'**
+  /// **'Marketplace'**
   String get stTitle;
 
   /// No description provided for @stSubtitle.
@@ -12301,7 +12301,7 @@ abstract class AppLocalizations {
   /// No description provided for @stBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Browse the Store'**
+  /// **'LifeKit Marketplace'**
   String get stBannerTitle;
 
   /// No description provided for @stBannerBody.
@@ -12309,6 +12309,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every service in one place: book it or swap for it.'**
   String get stBannerBody;
+
+  /// No description provided for @lsUnitFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'fixed price'**
+  String get lsUnitFixed;
+
+  /// No description provided for @catTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get catTitle;
+
+  /// No description provided for @catSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search e.g. cleaning, nails, tutor…'**
+  String get catSearchHint;
+
+  /// No description provided for @catInParent.
+  ///
+  /// In en, this message translates to:
+  /// **'in {parent}'**
+  String catInParent(String parent);
+
+  /// No description provided for @stBannerCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Start shopping'**
+  String get stBannerCta;
+
+  /// No description provided for @grpAskToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get grpAskToJoin;
+
+  /// No description provided for @grpRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. An admin will review it.'**
+  String get grpRequestSent;
+
+  /// No description provided for @grpRequestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested · tap to cancel'**
+  String get grpRequestPending;
+
+  /// No description provided for @grpRequestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled.'**
+  String get grpRequestCancelled;
+
+  /// No description provided for @grpPrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is private'**
+  String get grpPrivateTitle;
+
+  /// No description provided for @grpPrivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only members can see posts and send messages. Ask to join and an admin will let you in.'**
+  String get grpPrivateBody;
+
+  /// No description provided for @grpPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get grpPendingTitle;
+
+  /// No description provided for @grpPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An admin will review your request. We\'ll notify you when you\'re in.'**
+  String get grpPendingBody;
+
+  /// No description provided for @grpRequestsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person wants to join} other{{count} people want to join}}'**
+  String grpRequestsWaiting(int count);
+
+  /// No description provided for @grpReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get grpReview;
+
+  /// No description provided for @grpRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get grpRequestsTitle;
+
+  /// No description provided for @grpNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests right now.'**
+  String get grpNoRequests;
+
+  /// No description provided for @grpApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get grpApprove;
+
+  /// No description provided for @grpDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get grpDecline;
+
+  /// No description provided for @grpPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get grpPrivate;
+
+  /// No description provided for @grpPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get grpPublic;
 }
 
 class _AppLocalizationsDelegate

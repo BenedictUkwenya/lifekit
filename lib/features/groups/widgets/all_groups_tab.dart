@@ -63,6 +63,8 @@ class AllGroupsTab extends StatefulWidget {
 class _AllGroupsTabState extends State<AllGroupsTab> {
   final ApiService _apiService = ApiService();
   final Set<String> _joiningGroups = {};
+  // Private groups I asked to join (waiting for an admin).
+  final Set<String> _requestedGroups = {};
   final Map<String, List<dynamic>> _groupMembers = {};
   final Map<String, bool> _membershipStatus = {};
 
@@ -108,7 +110,14 @@ class _AllGroupsTabState extends State<AllGroupsTab> {
     final id = group['id'] as String;
     setState(() => _joiningGroups.add(id));
     try {
-      await _apiService.joinGroup(id);
+      final requested = await _apiService.joinGroup(id);
+      if (requested) {
+        if (mounted) {
+          setState(() => _requestedGroups.add(id));
+          AppToast.success(context, AppLocalizations.of(context).grpRequestSent);
+        }
+        return;
+      }
       if (mounted) setState(() => _membershipStatus[id] = true);
       await widget.onRefresh();
       await _fetchGroupMembers(id);
@@ -345,6 +354,7 @@ class _AllGroupsTabState extends State<AllGroupsTab> {
                   child: _VipGroupCard(
                     group: g,
                     isJoining: _joiningGroups.contains(id),
+                    requested: _requestedGroups.contains(id),
                     members: _groupMembers[id] ?? [],
                     onJoin: () => _handleJoin(g),
                     onTap: () => _openGroup(id),
@@ -682,6 +692,7 @@ class _TrendingSpotlightCard extends StatelessWidget {
 class _VipGroupCard extends StatelessWidget {
   final dynamic group;
   final bool isJoining;
+  final bool requested;
   final List<dynamic> members;
   final VoidCallback onJoin;
   final VoidCallback onTap;
@@ -689,6 +700,7 @@ class _VipGroupCard extends StatelessWidget {
   const _VipGroupCard({
     required this.group,
     required this.isJoining,
+    this.requested = false,
     required this.members,
     required this.onJoin,
     required this.onTap,
@@ -700,7 +712,8 @@ class _VipGroupCard extends StatelessWidget {
     final String desc = group['description'] ?? '';
     final String? imageUrl = group['image_url'];
     final int memberCount = group['members_count'] ?? 0;
-    final bool anyoneCanPost = group['anyone_can_post'] ?? true;
+    final bool isPrivate = group['is_private'] == true;
+    final l10n = AppLocalizations.of(context);
     final String tier = group['creator_tier'] ?? 'free';
     final bool isPremium = _isPremiumCreator(tier);
     final Color tierColor = _tierBadgeColor(tier);
@@ -865,11 +878,11 @@ class _VipGroupCard extends StatelessWidget {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(Icons.public,
+                                      Icon(isPrivate ? Icons.lock_rounded : Icons.public,
                                           color: AppColors.primary, size: 11),
                                       const SizedBox(width: 3),
                                       Text(
-                                        anyoneCanPost ? 'Public' : 'Restricted',
+                                        isPrivate ? l10n.grpPrivate : l10n.grpPublic,
                                         style: GoogleFonts.poppins(
                                           color: AppColors.primary,
                                           fontWeight: FontWeight.w600,
@@ -910,7 +923,7 @@ class _VipGroupCard extends StatelessWidget {
                         _StackedMemberAvatars(members: members),
                       const Spacer(),
                       GestureDetector(
-                        onTap: isJoining ? null : onJoin,
+                        onTap: isJoining || requested ? null : onJoin,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 11),
@@ -937,11 +950,21 @@ class _VipGroupCard extends StatelessWidget {
                               : Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.add_rounded,
-                                        color: Colors.white, size: 16),
+                                    Icon(
+                                        requested
+                                            ? Icons.hourglass_top_rounded
+                                            : isPrivate
+                                                ? Icons.lock_open_rounded
+                                                : Icons.add_rounded,
+                                        color: Colors.white,
+                                        size: 16),
                                     const SizedBox(width: 5),
                                     Text(
-                                      AppLocalizations.of(context).txJoinHub,
+                                      requested
+                                          ? l10n.grpRequestPending
+                                          : isPrivate
+                                              ? l10n.grpAskToJoin
+                                              : l10n.txJoinHub,
                                       style: GoogleFonts.poppins(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w700,

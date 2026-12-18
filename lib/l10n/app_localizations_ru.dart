@@ -6812,7 +6812,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get stTitle => 'Магазин';
+  String get stTitle => 'Маркетплейс';
 
   @override
   String stSubtitle(int count) {
@@ -6901,9 +6901,86 @@ class AppLocalizationsRu extends AppLocalizations {
       'Попробуйте другое слово, категорию или сортировку.';
 
   @override
-  String get stBannerTitle => 'Откройте Магазин';
+  String get stBannerTitle => 'Маркетплейс LifeKit';
 
   @override
   String get stBannerBody =>
       'Все услуги в одном месте: бронируйте или меняйтесь.';
+
+  @override
+  String get lsUnitFixed => 'фиксированная цена';
+
+  @override
+  String get catTitle => 'Все категории';
+
+  @override
+  String get catSearchHint => 'Поиск, напр. уборка, маникюр, репетитор…';
+
+  @override
+  String catInParent(String parent) {
+    return 'в «$parent»';
+  }
+
+  @override
+  String get stBannerCta => 'Перейти';
+
+  @override
+  String get grpAskToJoin => 'Попросить вступить';
+
+  @override
+  String get grpRequestSent =>
+      'Запрос отправлен. Администратор его рассмотрит.';
+
+  @override
+  String get grpRequestPending => 'Запрошено · отменить';
+
+  @override
+  String get grpRequestCancelled => 'Запрос отменён.';
+
+  @override
+  String get grpPrivateTitle => 'Это закрытая группа';
+
+  @override
+  String get grpPrivateBody =>
+      'Публикации и сообщения видят только участники. Отправьте запрос, и администратор вас примет.';
+
+  @override
+  String get grpPendingTitle => 'Запрос отправлен';
+
+  @override
+  String get grpPendingBody =>
+      'Администратор рассмотрит ваш запрос. Мы сообщим, когда вас примут.';
+
+  @override
+  String grpRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count человек хотят вступить',
+      few: '$count человека хотят вступить',
+      one: '$count человек хочет вступить',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grpReview => 'Смотреть';
+
+  @override
+  String get grpRequestsTitle => 'Запросы на вступление';
+
+  @override
+  String get grpNoRequests => 'Сейчас запросов нет.';
+
+  @override
+  String get grpApprove => 'Принять';
+
+  @override
+  String get grpDecline => 'Отклонить';
+
+  @override
+  String get grpPrivate => 'Закрытая';
+
+  @override
+  String get grpPublic => 'Открытая';
 }

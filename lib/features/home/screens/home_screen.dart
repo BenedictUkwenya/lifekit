@@ -29,6 +29,7 @@ import '../../../core/providers/cart_provider.dart';
 
 import '../../services/screens/services_list_screen.dart';
 import '../../services/screens/store_screen.dart';
+import '../../services/screens/categories_screen.dart';
 import '../../provider/screens/provider_onboarding_intro_screen.dart';
 import '../../provider/screens/my_services_list_screen.dart';
 import '../../provider/screens/provider_dashboard_screen.dart';
@@ -761,7 +762,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final List<Widget> screens = [
       _buildHomeContent(),
       const ServicesListScreen(),
-      const FeedsScreen(),
+      const FeedsScreen(section: FeedsSection.feed),
+      const FeedsScreen(section: FeedsSection.community),
       const ChatsListScreen(),
       ProfileScreen(key: const ValueKey('profile')),
     ];
@@ -929,6 +931,11 @@ class _HomeScreenState extends State<HomeScreen> {
         showDot: hasNewFeeds,
       ), // <-- Feeds Dot
       _NavItem(
+        icon: Icons.groups_outlined,
+        activeIcon: Icons.groups_rounded,
+        label: l10n.communities,
+      ),
+      _NavItem(
         icon: Icons.chat_bubble_outline,
         activeIcon: Icons.chat_bubble_rounded,
         label: l10n.navChats,
@@ -943,7 +950,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return SafeArea(
       child: Container(
-        margin: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
+        margin: const EdgeInsets.only(left: 14, right: 14, bottom: 16),
         decoration: BoxDecoration(
           color: Colors.white.withOpacity(0.9), // Slightly transparent
           borderRadius: BorderRadius.circular(35),
@@ -996,7 +1003,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeOutBack,
-                        margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
+                        margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 7),
                         decoration: BoxDecoration(
                           color: active
                               ? AppColors.primary.withValues(alpha: 0.09)
@@ -1179,7 +1186,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const StoreScreen(),
+                              builder: (_) => const CategoriesScreen(),
                             ),
                           ),
                         ),
@@ -1255,7 +1262,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(
       children: [
         Pressable(
-          onTap: () => setState(() => _currentNavIndex = 4),
+          onTap: () => setState(() => _currentNavIndex = 5),
           child: CircleAvatar(
             radius: 22,
             backgroundColor: Colors.grey[300],
@@ -1786,7 +1793,7 @@ class _HomeScreenState extends State<HomeScreen> {
         label: l10n.homeMoreServices,
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const StoreScreen()),
+          MaterialPageRoute(builder: (_) => const CategoriesScreen()),
         ),
       ),
     ];
