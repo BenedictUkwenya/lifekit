@@ -966,6 +966,10 @@ class ApiService {
     required double totalPrice,
     String? serviceType,
     String? comments,
+    /// How the customer pays the provider directly: 'cash' or 'transfer'.
+    String? providerPaymentMethod,
+    /// Ticked "I agree to the Terms and Privacy Policy" at checkout.
+    bool termsAccepted = false,
   }) async {
     final result = await _authenticatedPost('/bookings', {
       "service_id": serviceId,
@@ -976,6 +980,10 @@ class ApiService {
       "comments": comments,
       // This build can pay by card on Flitt's page (CardCheckoutScreen).
       "card_checkout": true,
+      // ...and has the fee-only checkout: card = booking fee, provider paid directly.
+      "fee_checkout": true,
+      if (providerPaymentMethod != null) "provider_payment_method": providerPaymentMethod,
+      if (termsAccepted) "terms_accepted": true,
     });
     // The new booking must show up straight away, and the wallet was charged.
     AppCache.instance.invalidate('client_bookings');

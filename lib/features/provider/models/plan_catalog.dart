@@ -63,7 +63,7 @@ class PlanCatalog {
     required this.yearlyMonths,
     required this.serviceFeePercent,
     this.bankFeePercent = 3,
-    this.commissionPercent = 3,
+    this.commissionPercent = 0,
     required this.newcomer,
     required this.helper,
     required this.alwaysFree,
@@ -84,7 +84,7 @@ class PlanCatalog {
       yearlyMonths: _intOrNull(j['yearly_months']) ?? 10,
       serviceFeePercent: _num(j['service_fee_percent'], 5),
       bankFeePercent: _num(j['bank_fee_percent'], 3),
-      commissionPercent: _num(j['commission_percent'], 3),
+      commissionPercent: _num(j['commission_percent'], 0),
       newcomer: list(j['newcomer']),
       helper: list(j['helper']),
       alwaysFree: ((j['always_free'] as List?) ?? const []).map((e) => '$e').toList(),
@@ -99,7 +99,7 @@ class PlanCatalog {
         'yearly_months': 10,
         'service_fee_percent': 5,
         'bank_fee_percent': 3,
-        'commission_percent': 3,
+        'commission_percent': 0,
         'newcomer': [
           {
             'id': 'free', 'monthly': 0, 'yearly': 0, 'groups_created': 2,

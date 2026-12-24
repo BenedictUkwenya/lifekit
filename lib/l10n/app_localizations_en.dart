@@ -2158,7 +2158,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trialPerkServices => '✔ 3 Services';
 
   @override
-  String get trialPerkCommission => '✔ 3% Commission';
+  String get trialPerkCommission => '✔ 0% commission at launch';
 
   @override
   String get trialPerkAI => '✔ Pro AI';
@@ -5034,11 +5034,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Locals and newcomers in Tbilisi find you by what you do.';
 
   @override
-  String get proSwitchBenefit2Title => 'A small, fair commission';
+  String get proSwitchBenefit2Title => 'A clear, fair commission';
 
   @override
   String proSwitchBenefit2Body(String percent) {
-    return 'Only $percent% on each successful booking. No intro period, no automatic increase.';
+    return '$percent% on each successful booking. We\'ll tell you well before it changes.';
   }
 
   @override
@@ -5122,7 +5122,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String plansCommissionNote(String percent) {
-    return 'Helpers pay a standard $percent% commission on each successful booking, on every plan.';
+    return 'Helpers pay $percent% commission on each successful booking, on every plan.';
   }
 
   @override
@@ -5408,7 +5408,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardPayBody =>
-      'We hold the amount on your card and only take it when the service is done. Cancel 24 hours or more before and you pay nothing.';
+      'The booking fee is held on your card now and only taken when the service is done. It\'s released if you cancel 24 hours or more before, or if the provider cancels.';
 
   @override
   String get cardPayButton => 'Continue to payment';
@@ -6930,4 +6930,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get grpPublic => 'Public';
+
+  @override
+  String get checkoutCardNowLabel => 'Charged to your card now';
+
+  @override
+  String checkoutProviderLater(String amount) {
+    return '+ $amount ₾ to your provider, after the service';
+  }
+
+  @override
+  String get checkoutPayProviderTitle => 'Pay your provider directly';
+
+  @override
+  String get checkoutPayProviderBody =>
+      'Pay your provider directly after the service is done. This amount is not charged to your card.';
+
+  @override
+  String get checkoutProviderPrice => 'Provider\'s price';
+
+  @override
+  String get checkoutHowPayProvider => 'How will you pay the provider?';
+
+  @override
+  String get checkoutTransferNote =>
+      'You\'ll see the provider\'s bank details once they confirm your booking.';
+
+  @override
+  String get checkoutFeeTitle => 'LifeKit booking fee';
+
+  @override
+  String get checkoutAgreeText =>
+      'I agree to the LifeKit Terms of Service and Privacy Policy, including the cancellation and refund policy.';
+
+  @override
+  String get checkoutTermsLink => 'Terms of Service';
+
+  @override
+  String get checkoutPrivacyLink => 'Privacy Policy';
+
+  @override
+  String get checkoutSupportNote =>
+      'Support and dispute help cover bookings made in LifeKit only.';
+
+  @override
+  String get checkoutAgreeFirst =>
+      'Please tick the box to agree to the Terms and Privacy Policy.';
+
+  @override
+  String checkoutPayFeeButton(String amount) {
+    return 'Pay $amount ₾ booking fee';
+  }
 }

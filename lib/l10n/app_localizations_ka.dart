@@ -2166,7 +2166,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get trialPerkServices => '✔ 3 სერვისი';
 
   @override
-  String get trialPerkCommission => '✔ 3% საკომისიო';
+  String get trialPerkCommission => '✔ 0% საკომისიო სტარტზე';
 
   @override
   String get trialPerkAI => '✔ Pro AI';
@@ -5024,11 +5024,11 @@ class AppLocalizationsKa extends AppLocalizations {
       'თბილისელები და ახალჩამოსულები გიპოვიან იმის მიხედვით, რასაც აკეთებთ.';
 
   @override
-  String get proSwitchBenefit2Title => 'მცირე, სამართლიანი საკომისიო';
+  String get proSwitchBenefit2Title => 'მკაფიო, სამართლიანი საკომისიო';
 
   @override
   String proSwitchBenefit2Body(String percent) {
-    return 'მხოლოდ $percent% თითოეულ წარმატებულ ჯავშანზე. შესავალი პერიოდისა და ავტომატური ზრდის გარეშე.';
+    return '$percent% თითოეულ წარმატებულ ჯავშანზე. ცვლილებამდე დიდი ხნით ადრე გეტყვით.';
   }
 
   @override
@@ -5111,7 +5111,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String plansCommissionNote(String percent) {
-    return 'ჰელპერები ყველა გეგმაზე იხდიან სტანდარტულ $percent% საკომისიოს თითოეულ წარმატებულ ჯავშანზე.';
+    return 'ჰელპერები ყველა გეგმაზე იხდიან $percent% საკომისიოს თითოეულ წარმატებულ ჯავშანზე.';
   }
 
   @override
@@ -5393,7 +5393,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get cardPayBody =>
-      'თანხას ბარათზე დავბლოკავთ და ჩამოგეჭრებათ მხოლოდ მომსახურების დასრულების შემდეგ. თუ 24 საათით ან მეტით ადრე გააუქმებთ, არაფერს გადაიხდით.';
+      'ჯავშნის საფასური ახლა დაიბლოკება ბარათზე და ჩამოიჭრება მხოლოდ მომსახურების დასრულების შემდეგ. თუ 24 საათით ან მეტით ადრე გააუქმებ, ან პროვაიდერი გააუქმებს, თანხა განიბლოკება.';
 
   @override
   String get cardPayButton => 'გადახდაზე გადასვლა';
@@ -6909,4 +6909,55 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get grpPublic => 'ღია';
+
+  @override
+  String get checkoutCardNowLabel => 'ბარათიდან ახლა';
+
+  @override
+  String checkoutProviderLater(String amount) {
+    return '+ $amount ₾ პროვაიდერს, მომსახურების შემდეგ';
+  }
+
+  @override
+  String get checkoutPayProviderTitle => 'გადაუხადე პროვაიდერს პირდაპირ';
+
+  @override
+  String get checkoutPayProviderBody =>
+      'პროვაიდერს პირდაპირ გადაუხდი მომსახურების დასრულების შემდეგ. ეს თანხა ბარათიდან არ ჩამოიჭრება.';
+
+  @override
+  String get checkoutProviderPrice => 'პროვაიდერის ფასი';
+
+  @override
+  String get checkoutHowPayProvider => 'როგორ გადაუხდი პროვაიდერს?';
+
+  @override
+  String get checkoutTransferNote =>
+      'პროვაიდერის საბანკო რეკვიზიტებს დაინახავ, როცა ის ჯავშანს დაადასტურებს.';
+
+  @override
+  String get checkoutFeeTitle => 'LifeKit-ის ჯავშნის საფასური';
+
+  @override
+  String get checkoutAgreeText =>
+      'ვეთანხმები LifeKit-ის მომსახურების პირობებს და კონფიდენციალურობის პოლიტიკას, მათ შორის გაუქმებისა და თანხის დაბრუნების წესებს.';
+
+  @override
+  String get checkoutTermsLink => 'მომსახურების პირობები';
+
+  @override
+  String get checkoutPrivacyLink => 'კონფიდენციალურობის პოლიტიკა';
+
+  @override
+  String get checkoutSupportNote =>
+      'მხარდაჭერა და დავების განხილვა მოქმედებს მხოლოდ LifeKit-ში გაკეთებულ ჯავშნებზე.';
+
+  @override
+  String get checkoutAgreeFirst =>
+      'გთხოვ, მონიშნე ველი და დაეთანხმე პირობებს და კონფიდენციალურობის პოლიტიკას.';
+
+  @override
+  String checkoutPayFeeButton(String amount) {
+    return 'გადაიხადე $amount ₾ ჯავშნის საფასური';
+  }
 }

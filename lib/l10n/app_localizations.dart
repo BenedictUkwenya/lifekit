@@ -4189,7 +4189,7 @@ abstract class AppLocalizations {
   /// No description provided for @trialPerkCommission.
   ///
   /// In en, this message translates to:
-  /// **'✔ 3% Commission'**
+  /// **'✔ 0% commission at launch'**
   String get trialPerkCommission;
 
   /// No description provided for @trialPerkAI.
@@ -9319,13 +9319,13 @@ abstract class AppLocalizations {
   /// No description provided for @proSwitchBenefit2Title.
   ///
   /// In en, this message translates to:
-  /// **'A small, fair commission'**
+  /// **'A clear, fair commission'**
   String get proSwitchBenefit2Title;
 
   /// No description provided for @proSwitchBenefit2Body.
   ///
   /// In en, this message translates to:
-  /// **'Only {percent}% on each successful booking. No intro period, no automatic increase.'**
+  /// **'{percent}% on each successful booking. We\'ll tell you well before it changes.'**
   String proSwitchBenefit2Body(String percent);
 
   /// No description provided for @proSwitchBenefit3Title.
@@ -9457,7 +9457,7 @@ abstract class AppLocalizations {
   /// No description provided for @plansCommissionNote.
   ///
   /// In en, this message translates to:
-  /// **'Helpers pay a standard {percent}% commission on each successful booking, on every plan.'**
+  /// **'Helpers pay {percent}% commission on each successful booking, on every plan.'**
   String plansCommissionNote(String percent);
 
   /// No description provided for @listingPlanPaused.
@@ -9937,7 +9937,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardPayBody.
   ///
   /// In en, this message translates to:
-  /// **'We hold the amount on your card and only take it when the service is done. Cancel 24 hours or more before and you pay nothing.'**
+  /// **'The booking fee is held on your card now and only taken when the service is done. It\'s released if you cancel 24 hours or more before, or if the provider cancels.'**
   String get cardPayBody;
 
   /// No description provided for @cardPayButton.
@@ -12435,6 +12435,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public'**
   String get grpPublic;
+
+  /// No description provided for @checkoutCardNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged to your card now'**
+  String get checkoutCardNowLabel;
+
+  /// No description provided for @checkoutProviderLater.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} ₾ to your provider, after the service'**
+  String checkoutProviderLater(String amount);
+
+  /// No description provided for @checkoutPayProviderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your provider directly'**
+  String get checkoutPayProviderTitle;
+
+  /// No description provided for @checkoutPayProviderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your provider directly after the service is done. This amount is not charged to your card.'**
+  String get checkoutPayProviderBody;
+
+  /// No description provided for @checkoutProviderPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider\'s price'**
+  String get checkoutProviderPrice;
+
+  /// No description provided for @checkoutHowPayProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you pay the provider?'**
+  String get checkoutHowPayProvider;
+
+  /// No description provided for @checkoutTransferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see the provider\'s bank details once they confirm your booking.'**
+  String get checkoutTransferNote;
+
+  /// No description provided for @checkoutFeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LifeKit booking fee'**
+  String get checkoutFeeTitle;
+
+  /// No description provided for @checkoutAgreeText.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the LifeKit Terms of Service and Privacy Policy, including the cancellation and refund policy.'**
+  String get checkoutAgreeText;
+
+  /// No description provided for @checkoutTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get checkoutTermsLink;
+
+  /// No description provided for @checkoutPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get checkoutPrivacyLink;
+
+  /// No description provided for @checkoutSupportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Support and dispute help cover bookings made in LifeKit only.'**
+  String get checkoutSupportNote;
+
+  /// No description provided for @checkoutAgreeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tick the box to agree to the Terms and Privacy Policy.'**
+  String get checkoutAgreeFirst;
+
+  /// No description provided for @checkoutPayFeeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} ₾ booking fee'**
+  String checkoutPayFeeButton(String amount);
 }
 
 class _AppLocalizationsDelegate

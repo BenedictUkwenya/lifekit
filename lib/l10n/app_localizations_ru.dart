@@ -2173,7 +2173,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trialPerkServices => '✔ 3 услуги';
 
   @override
-  String get trialPerkCommission => '✔ 3% комиссии';
+  String get trialPerkCommission => '✔ 0% комиссии на старте';
 
   @override
   String get trialPerkAI => '✔ Pro AI';
@@ -5062,11 +5062,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Местные жители и новички в Тбилиси найдут вас по тому, что вы делаете.';
 
   @override
-  String get proSwitchBenefit2Title => 'Небольшая честная комиссия';
+  String get proSwitchBenefit2Title => 'Понятная, честная комиссия';
 
   @override
   String proSwitchBenefit2Body(String percent) {
-    return 'Всего $percent% с каждого успешного бронирования. Без вводного периода и автоматического повышения.';
+    return '$percent% с каждого успешного бронирования. Предупредим задолго до любых изменений.';
   }
 
   @override
@@ -5152,7 +5152,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String plansCommissionNote(String percent) {
-    return 'Исполнители платят стандартную комиссию $percent% с каждого успешного бронирования — на любом тарифе.';
+    return 'Исполнители платят $percent% комиссии с каждого успешного бронирования — на любом тарифе.';
   }
 
   @override
@@ -5442,7 +5442,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cardPayBody =>
-      'Мы заблокируем сумму на карте и спишем её только после оказания услуги. При отмене за 24 часа и более вы ничего не платите.';
+      'Сбор за бронирование блокируется на карте сейчас и списывается только после оказания услуги. Если вы отмените бронь за 24 часа или раньше либо её отменит исполнитель, сумма разблокируется.';
 
   @override
   String get cardPayButton => 'Перейти к оплате';
@@ -6983,4 +6983,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get grpPublic => 'Открытая';
+
+  @override
+  String get checkoutCardNowLabel => 'Спишется с карты сейчас';
+
+  @override
+  String checkoutProviderLater(String amount) {
+    return '+ $amount ₾ исполнителю, после услуги';
+  }
+
+  @override
+  String get checkoutPayProviderTitle => 'Оплата исполнителю напрямую';
+
+  @override
+  String get checkoutPayProviderBody =>
+      'Оплатите исполнителю напрямую после оказания услуги. Эта сумма не списывается с карты.';
+
+  @override
+  String get checkoutProviderPrice => 'Цена исполнителя';
+
+  @override
+  String get checkoutHowPayProvider => 'Как вы заплатите исполнителю?';
+
+  @override
+  String get checkoutTransferNote =>
+      'Банковские реквизиты исполнителя появятся после подтверждения брони.';
+
+  @override
+  String get checkoutFeeTitle => 'Сбор LifeKit за бронирование';
+
+  @override
+  String get checkoutAgreeText =>
+      'Я принимаю Условия использования и Политику конфиденциальности LifeKit, включая правила отмены и возврата.';
+
+  @override
+  String get checkoutTermsLink => 'Условия использования';
+
+  @override
+  String get checkoutPrivacyLink => 'Политика конфиденциальности';
+
+  @override
+  String get checkoutSupportNote =>
+      'Поддержка и помощь в спорах распространяются только на бронирования через LifeKit.';
+
+  @override
+  String get checkoutAgreeFirst =>
+      'Отметьте галочку, чтобы принять Условия и Политику конфиденциальности.';
+
+  @override
+  String checkoutPayFeeButton(String amount) {
+    return 'Оплатить сбор $amount ₾';
+  }
 }

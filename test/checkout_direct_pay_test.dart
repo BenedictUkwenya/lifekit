@@ -53,4 +53,56 @@ void main() {
       expect(t.takeException(), isNull);
     });
   }
+
+  for (final locale in const [Locale('en'), Locale('ka'), Locale('ru')]) {
+    testWidgets('card checkout charges only the booking fee (${locale.languageCode})', (t) async {
+      t.view.physicalSize = const Size(390 * 3, 667 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+
+      final item = CartItem(
+        id: '1',
+        serviceId: 'svc',
+        title: 'Professional Home & Office Cleaning Services',
+        price: 60,
+        imageUrl: '',
+        providerId: 'p',
+        date: DateTime.now().add(const Duration(days: 2)),
+        time: const TimeOfDay(hour: 10, minute: 0),
+        serviceType: 'Default',
+      );
+
+      await t.pumpWidget(ChangeNotifierProvider(
+        create: (_) => CartProvider(),
+        child: MaterialApp(
+          locale: locale,
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PaymentScreen(itemsToBook: [item], cardPaymentsForTest: true),
+        ),
+      ));
+      await t.pump(const Duration(milliseconds: 300));
+
+      final l10n = await AppLocalizations.delegate.load(locale);
+      // 60 GEL to the provider directly; the card is charged the 3 GEL fee.
+      expect(find.text('3.00 ₾'), findsWidgets);
+      expect(find.text(l10n.checkoutProviderLater('60.00')), findsOneWidget);
+      expect(find.text(l10n.checkoutPayProviderTitle), findsOneWidget);
+      expect(find.text(l10n.checkoutFeeTitle), findsOneWidget);
+      expect(find.text(l10n.checkoutPayFeeButton('3.00')), findsOneWidget);
+      expect(find.text(l10n.payMethodCash), findsOneWidget);
+      expect(find.text(l10n.checkoutAgreeText), findsOneWidget);
+      // The full total is never shown as a card charge.
+      expect(find.text('63.00 ₾'), findsNothing);
+      expect(t.takeException(), isNull);
+
+      // Ticking the box agrees to the Terms.
+      final box = find.byType(Checkbox);
+      await t.ensureVisible(box);
+      await t.tap(box);
+      await t.pump();
+      expect(t.widget<Checkbox>(box).value, isTrue);
+    });
+  }
 }
