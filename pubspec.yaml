@@ -106,6 +106,7 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
+    - shorebird.yaml
     - .env
     - assets/images/logo_white.png
     - assets/images/logo_white2.png
