@@ -27,12 +27,27 @@ workflows:
       - name: Use signing profiles
         script: xcode-project use-profiles
 
+      # Both iOS workflows upload to the same app, so the build number comes
+      # from App Store Connect (latest TestFlight build + 1), not from each
+      # workflow's own Codemagic counter (that gave the Shorebird build "1").
+      - &next_build_number
+        name: Next TestFlight build number
+        script: |
+          set -e
+          APP_ID=$(app-store-connect apps list \
+            --bundle-id-identifier com.rosclan.lifekit --strict-match-identifier --json \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["id"])')
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_ID")
+          NEXT=$(( ${LATEST:-0} + 1 ))
+          echo "Latest TestFlight build: ${LATEST:-none}, building $NEXT"
+          echo "NEXT_BUILD_NUMBER=$NEXT" >> $CM_ENV
+
       - name: Flutter analyze
         script: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Build signed IPA
-        # Every upload needs a higher build number; Codemagic's counter does that.
-        script: flutter build ipa --release --build-number=$BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist
+        # Every upload needs a higher build number (see the step above).
+        script: flutter build ipa --release --build-number=$NEXT_BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist
 
     artifacts:
       - build/ios/ipa/*.ipa
@@ -85,11 +100,12 @@ workflows:
         script: cd ios && pod install --repo-update
       - name: Use signing profiles
         script: xcode-project use-profiles
+      - *next_build_number
       - name: Shorebird release
         script: |
           shorebird release ios \
             --flutter-version="$FLUTTER_VERSION" \
-            --build-number=$BUILD_NUMBER \
+            --build-number=$NEXT_BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
