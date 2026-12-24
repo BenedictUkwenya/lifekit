@@ -1953,7 +1953,7 @@
   "trackCancelConfirmBodyDirect": "The provider hasn't accepted yet, so you can cancel now.",
   "trackCancelledDirect": "Booking cancelled.",
   "payDetailsTitle": "Payment details",
-  "payDetailsIntro": "Tell clients how they can pay you. LifeKit doesn't take payments — clients pay you directly.",
+  "payDetailsIntro": "Choose how clients pay you after the service: cash, bank transfer or both. The service price goes straight to you; LifeKit only charges clients a small booking fee by card.",
   "payMethodsHeading": "Ways you accept payment",
   "payMethodCash": "Cash",
   "payMethodCard": "Card",

@@ -6955,7 +6955,7 @@ abstract class AppLocalizations {
   /// No description provided for @payDetailsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Tell clients how they can pay you. LifeKit doesn\'t take payments — clients pay you directly.'**
+  /// **'Choose how clients pay you after the service: cash, bank transfer or both. The service price goes straight to you; LifeKit only charges clients a small booking fee by card.'**
   String get payDetailsIntro;
 
   /// No description provided for @payMethodsHeading.

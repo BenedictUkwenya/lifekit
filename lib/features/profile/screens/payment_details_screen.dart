@@ -55,7 +55,9 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
   final _bank = TextEditingController();
   final _holder = TextEditingController();
   final _iban = TextEditingController();
-  bool _cash = false, _card = false, _transfer = false;
+  // Clients pay providers directly by cash or bank transfer (Dec 2026);
+  // cards go to LifeKit's booking fee only, so there is no card option.
+  bool _cash = true, _transfer = false;
   bool _loading = true, _saving = false, _showErrors = false;
 
   @override
@@ -71,9 +73,10 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
       final b = (d['bank'] as Map?) ?? const {};
       if (!mounted) return;
       setState(() {
-        _cash = m['cash'] == true;
-        _card = m['card'] == true;
         _transfer = m['transfer'] == true;
+        // Nothing chosen yet (or only the old "card" option): start with cash,
+        // which is also what checkout assumes for such providers.
+        _cash = m['cash'] == true || !_transfer;
         _bank.text = '${b['bank_name'] ?? ''}';
         _holder.text = '${b['account_holder'] ?? ''}';
         _iban.text = b['iban'] == null ? '' : formatIban('${b['iban']}');
@@ -107,7 +110,7 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
     setState(() => _showErrors = true);
-    if (!_cash && !_card && !_transfer) {
+    if (!_cash && !_transfer) {
       AppToast.info(context, l10n.payPickOne);
       return;
     }
@@ -116,7 +119,7 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
     try {
       await _api.savePaymentDetails(
         cash: _cash,
-        card: _card,
+        card: false,
         transfer: _transfer,
         bankName: _transfer ? _bank.text.trim() : null,
         accountHolder: _transfer ? _holder.text.trim() : null,
@@ -150,8 +153,6 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
                   _heading(l10n.payMethodsHeading),
                   _box(Column(children: [
                     _method(Icons.payments_outlined, l10n.payMethodCash, _cash, (v) => setState(() => _cash = v)),
-                    const Divider(height: 1),
-                    _method(Icons.credit_card_rounded, l10n.payMethodCard, _card, (v) => setState(() => _card = v)),
                     const Divider(height: 1),
                     _method(Icons.account_balance_outlined, l10n.payMethodTransfer, _transfer,
                         (v) => setState(() => _transfer = v)),

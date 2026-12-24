@@ -50,3 +50,95 @@ workflows:
         notify:
           success: true
           failure: true
+
+  # ── Shorebird code push ──────────────────────────────────────────────────
+  # Over-the-air Dart updates without store review (docs.shorebird.dev).
+  # Needs, once: `shorebird init` (commits shorebird.yaml) and a Shorebird API
+  # key saved in Codemagic as SHOREBIRD_TOKEN in an environment group named
+  # `shorebird` (Secure). Only builds made by shorebird-ios-release can be
+  # patched; release and patches must use the same Flutter and Xcode.
+  shorebird-ios-release:
+    name: iOS release (Shorebird, patchable)
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic-asc
+    environment:
+      groups:
+        - shorebird
+      vars:
+        FLUTTER_VERSION: 3.38.10
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.rosclan.lifekit
+      flutter: 3.38.9
+      xcode: 26.6
+      cocoapods: default
+    scripts:
+      - &shorebird_install
+        name: Install Shorebird
+        script: |
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo PATH="$HOME/.shorebird/bin:$PATH" >> $CM_ENV
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods
+        script: cd ios && pod install --repo-update
+      - name: Use signing profiles
+        script: xcode-project use-profiles
+      - name: Shorebird release
+        script: |
+          shorebird release ios \
+            --flutter-version="$FLUTTER_VERSION" \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+      email:
+        recipients:
+          - ukwenzyb@gmail.com
+        notify:
+          success: true
+          failure: true
+
+  shorebird-ios-patch:
+    name: iOS patch (Shorebird, over the air)
+    max_build_duration: 45
+    integrations:
+      app_store_connect: codemagic-asc
+    environment:
+      groups:
+        - shorebird
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.rosclan.lifekit
+      flutter: 3.38.9
+      xcode: 26.6
+      cocoapods: default
+    inputs:
+      release_version:
+        description: Release to patch, as version+build (e.g. 1.0.1+25)
+    scripts:
+      - *shorebird_install
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods
+        script: cd ios && pod install --repo-update
+      - name: Use signing profiles
+        script: xcode-project use-profiles
+      - name: Shorebird patch
+        script: |
+          shorebird patch ios \
+            --release-version=${{ inputs.release_version }} \
+            --track=stable \
+            --export-options-plist=/Users/builder/export_options.plist
+    publishing:
+      email:
+        recipients:
+          - ukwenzyb@gmail.com
+        notify:
+          success: true
+          failure: true

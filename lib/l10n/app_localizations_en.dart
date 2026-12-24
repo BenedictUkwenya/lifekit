@@ -3665,7 +3665,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payDetailsIntro =>
-      'Tell clients how they can pay you. LifeKit doesn\'t take payments — clients pay you directly.';
+      'Choose how clients pay you after the service: cash, bank transfer or both. The service price goes straight to you; LifeKit only charges clients a small booking fee by card.';
 
   @override
   String get payMethodsHeading => 'Ways you accept payment';
