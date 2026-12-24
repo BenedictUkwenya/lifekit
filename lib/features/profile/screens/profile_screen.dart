@@ -1089,7 +1089,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Icons.privacy_tip_outlined,
                         l10n.profilePrivacyPolicy,
                         () => launchUrl(
-                          Uri.parse(LegalLinks.privacyPolicy),
+                          Uri.parse(LegalLinks.inAppLanguage(context, LegalLinks.privacyPolicy)),
                           mode: LaunchMode.inAppBrowserView,
                         ),
                       ),
@@ -1098,7 +1098,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Icons.description_outlined,
                         l10n.profileTermsOfService,
                         () => launchUrl(
-                          Uri.parse(LegalLinks.termsOfService),
+                          Uri.parse(LegalLinks.inAppLanguage(context, LegalLinks.termsOfService)),
                           mode: LaunchMode.inAppBrowserView,
                         ),
                       ),

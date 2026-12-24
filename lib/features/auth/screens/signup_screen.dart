@@ -1245,7 +1245,10 @@ class _TermsNotice extends StatelessWidget {
       decorationColor: AppColors.primary.withValues(alpha: 0.4),
     );
     Widget linkText(String label, String url) => GestureDetector(
-      onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView),
+      onTap: () => launchUrl(
+        Uri.parse(LegalLinks.inAppLanguage(context, url)),
+        mode: LaunchMode.inAppBrowserView,
+      ),
       child: Text(label, style: link),
     );
 

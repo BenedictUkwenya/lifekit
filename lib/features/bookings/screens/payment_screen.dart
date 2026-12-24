@@ -1139,7 +1139,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Future<void> _openLegal(String url) async {
-    final uri = Uri.parse(url);
+    final uri = Uri.parse(LegalLinks.inAppLanguage(context, url));
     final opened = await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
     if (!opened) await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
