@@ -103,10 +103,14 @@ workflows:
       - *next_build_number
       - name: Shorebird release
         script: |
+          # Full Material icon font (no tree-shaking): a patch can't change
+          # assets, so a release must already contain every icon a later
+          # patch might use. The patch below passes the same flag.
           shorebird release ios \
             --flutter-version="$FLUTTER_VERSION" \
             --build-number=$NEXT_BUILD_NUMBER \
-            --export-options-plist=/Users/builder/export_options.plist
+            --export-options-plist=/Users/builder/export_options.plist \
+            -- --no-tree-shake-icons
     artifacts:
       - build/ios/ipa/*.ipa
     publishing:
@@ -150,7 +154,8 @@ workflows:
           shorebird patch ios \
             --release-version=${{ inputs.release_version }} \
             --track=stable \
-            --export-options-plist=/Users/builder/export_options.plist
+            --export-options-plist=/Users/builder/export_options.plist \
+            -- --no-tree-shake-icons
     publishing:
       email:
         recipients:
