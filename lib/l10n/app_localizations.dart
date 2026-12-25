@@ -12519,6 +12519,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay {amount} ₾ booking fee'**
   String checkoutPayFeeButton(String amount);
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About LifeKit'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted local help, services and people in Georgia.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutCompanyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get aboutCompanyTitle;
+
+  /// No description provided for @aboutOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator of LifeKit'**
+  String get aboutOperator;
+
+  /// No description provided for @aboutIdCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Identification code'**
+  String get aboutIdCode;
+
+  /// No description provided for @aboutAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal address'**
+  String get aboutAddressLabel;
+
+  /// No description provided for @aboutAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'16 Niko Ketskhoveli Street, Tbilisi, Georgia'**
+  String get aboutAddress;
+
+  /// No description provided for @aboutPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get aboutPhone;
+
+  /// No description provided for @aboutEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get aboutEmail;
+
+  /// No description provided for @aboutWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get aboutWebsite;
+
+  /// No description provided for @aboutPaymentsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking fees are processed by Flitt (Tpay LLC, TBC Bank group). LifeKit never sees or stores your card details.'**
+  String get aboutPaymentsNote;
+
+  /// No description provided for @aboutLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get aboutLegal;
+
+  /// No description provided for @favTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite providers'**
+  String get favTitle;
+
+  /// No description provided for @favEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet. Tap the heart on a provider\'s profile to save them here.'**
+  String get favEmpty;
+
+  /// No description provided for @favAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to favourites'**
+  String get favAdd;
+
+  /// No description provided for @favRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get favRemove;
+
+  /// No description provided for @favAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to favourites'**
+  String get favAdded;
+
+  /// No description provided for @favRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favourites'**
+  String get favRemoved;
+
+  /// No description provided for @favError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update favourites. Please try again.'**
+  String get favError;
+
+  /// No description provided for @ppInAppSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Book through LifeKit to stay covered: support, reviews and dispute help only apply to bookings made in the app.'**
+  String get ppInAppSupport;
 }
 
 class _AppLocalizationsDelegate

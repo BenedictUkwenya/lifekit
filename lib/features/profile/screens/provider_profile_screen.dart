@@ -11,6 +11,7 @@ import '../../../core/services/app_cache.dart';
 import '../../../core/utils/category_icons.dart';
 import '../../../core/utils/share_profile.dart';
 import '../../../core/widgets/app_lottie.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/listing_card.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/nationality.dart';
@@ -57,6 +58,8 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
   double? _avg;
   List<String> _wants = [];
   int? _swaps;
+  bool? _fav; // null: unknown, signed out, or your own profile (heart hidden)
+  bool _favBusy = false;
 
   @override
   void initState() {
@@ -95,6 +98,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
     _safe(_api.getSwapsCompleted(widget.providerId)).then((n) {
       if (mounted && n != null) setState(() => _swaps = n);
     });
+    _loadFavourite();
 
     final sData = res[0] as Map<String, dynamic>?;
     var rData = res[1] as Map<String, dynamic>?;
@@ -134,6 +138,32 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
       _avg = reviews.isEmpty ? null : sum / reviews.length;
       _loading = false;
     });
+  }
+
+  Future<void> _loadFavourite() async {
+    final me = await _safe(_api.getCurrentUserId());
+    if (me == null || me == widget.providerId) return;
+    final favs = await _safe(_api.getFavouriteProviders());
+    if (!mounted || favs == null) return;
+    setState(() => _fav = favs.any((f) => f['provider_id'] == widget.providerId));
+  }
+
+  Future<void> _toggleFavourite() async {
+    final l10n = AppLocalizations.of(context);
+    final was = _fav;
+    if (was == null || _favBusy) return;
+    HapticFeedback.lightImpact();
+    setState(() { _fav = !was; _favBusy = true; });
+    try {
+      await _api.setFavouriteProvider(widget.providerId, !was);
+      if (mounted) AppToast.success(context, was ? l10n.favRemoved : l10n.favAdded);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _fav = was);
+      AppToast.error(context, l10n.favError);
+    } finally {
+      if (mounted) setState(() => _favBusy = false);
+    }
   }
 
   String get _name => '${_profile?['full_name'] ?? widget.providerName}';
@@ -258,6 +288,9 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                   fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textDark)),
         ),
         actions: [
+          if (_fav != null)
+            _circleBtn(_fav! ? Icons.favorite_rounded : Icons.favorite_border_rounded, _toggleFavourite,
+                tooltip: _fav! ? l10n.favRemove : l10n.favAdd),
           _circleBtn(Icons.ios_share_rounded, () => shareProviderProfile(context, _name),
               tooltip: l10n.ppShare),
           const SizedBox(width: 8),
@@ -346,6 +379,15 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                 ],
                 const SizedBox(height: 16),
                 _stats(l10n),
+                const SizedBox(height: 12),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Icon(Icons.verified_user_outlined, size: 15, color: AppColors.primary.withValues(alpha: 0.8)),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(l10n.ppInAppSupport,
+                        style: GoogleFonts.poppins(fontSize: 11.5, height: 1.45, color: Colors.grey[600])),
+                  ),
+                ]),
                 if (_wants.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Container(

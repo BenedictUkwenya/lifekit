@@ -6981,4 +6981,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String checkoutPayFeeButton(String amount) {
     return 'Pay $amount ₾ booking fee';
   }
+
+  @override
+  String get aboutTitle => 'About LifeKit';
+
+  @override
+  String get aboutTagline =>
+      'Trusted local help, services and people in Georgia.';
+
+  @override
+  String get aboutCompanyTitle => 'Company';
+
+  @override
+  String get aboutOperator => 'Operator of LifeKit';
+
+  @override
+  String get aboutIdCode => 'Identification code';
+
+  @override
+  String get aboutAddressLabel => 'Legal address';
+
+  @override
+  String get aboutAddress => '16 Niko Ketskhoveli Street, Tbilisi, Georgia';
+
+  @override
+  String get aboutPhone => 'Phone';
+
+  @override
+  String get aboutEmail => 'Email';
+
+  @override
+  String get aboutWebsite => 'Website';
+
+  @override
+  String get aboutPaymentsNote =>
+      'Booking fees are processed by Flitt (Tpay LLC, TBC Bank group). LifeKit never sees or stores your card details.';
+
+  @override
+  String get aboutLegal => 'Legal';
+
+  @override
+  String get favTitle => 'Favourite providers';
+
+  @override
+  String get favEmpty =>
+      'No favourites yet. Tap the heart on a provider\'s profile to save them here.';
+
+  @override
+  String get favAdd => 'Save to favourites';
+
+  @override
+  String get favRemove => 'Remove from favourites';
+
+  @override
+  String get favAdded => 'Saved to favourites';
+
+  @override
+  String get favRemoved => 'Removed from favourites';
+
+  @override
+  String get favError => 'Couldn\'t update favourites. Please try again.';
+
+  @override
+  String get ppInAppSupport =>
+      'Book through LifeKit to stay covered: support, reviews and dispute help only apply to bookings made in the app.';
 }

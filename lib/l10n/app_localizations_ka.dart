@@ -6960,4 +6960,68 @@ class AppLocalizationsKa extends AppLocalizations {
   String checkoutPayFeeButton(String amount) {
     return 'გადაიხადე $amount ₾ ჯავშნის საფასური';
   }
+
+  @override
+  String get aboutTitle => 'LifeKit-ის შესახებ';
+
+  @override
+  String get aboutTagline =>
+      'სანდო ადგილობრივი დახმარება, სერვისები და ადამიანები საქართველოში.';
+
+  @override
+  String get aboutCompanyTitle => 'კომპანია';
+
+  @override
+  String get aboutOperator => 'LifeKit-ის ოპერატორი';
+
+  @override
+  String get aboutIdCode => 'საიდენტიფიკაციო კოდი';
+
+  @override
+  String get aboutAddressLabel => 'იურიდიული მისამართი';
+
+  @override
+  String get aboutAddress => 'საქართველო, თბილისი, ნიკო კეცხოველის ქ. N16';
+
+  @override
+  String get aboutPhone => 'ტელეფონი';
+
+  @override
+  String get aboutEmail => 'ელფოსტა';
+
+  @override
+  String get aboutWebsite => 'ვებსაიტი';
+
+  @override
+  String get aboutPaymentsNote =>
+      'ჯავშნის საფასურს ამუშავებს Flitt (შპს „თიფეი“, TBC ბანკის ჯგუფი). LifeKit შენი ბარათის მონაცემებს ვერასდროს ხედავს და არ ინახავს.';
+
+  @override
+  String get aboutLegal => 'სამართლებრივი';
+
+  @override
+  String get favTitle => 'რჩეული მიმწოდებლები';
+
+  @override
+  String get favEmpty =>
+      'რჩეულები ჯერ არ გაქვს. მიმწოდებლის პროფილზე გულს დააჭირე და აქ შეინახება.';
+
+  @override
+  String get favAdd => 'რჩეულებში დამატება';
+
+  @override
+  String get favRemove => 'რჩეულებიდან წაშლა';
+
+  @override
+  String get favAdded => 'რჩეულებში შეინახა';
+
+  @override
+  String get favRemoved => 'რჩეულებიდან წაიშალა';
+
+  @override
+  String get favError => 'რჩეულების განახლება ვერ მოხერხდა. სცადე ხელახლა.';
+
+  @override
+  String get ppInAppSupport =>
+      'დაჯავშნე LifeKit-ით, რომ დაცული იყო: მხარდაჭერა, შეფასებები და დავებში დახმარება მხოლოდ აპლიკაციაში გაკეთებულ ჯავშნებზე მოქმედებს.';
 }

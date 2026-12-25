@@ -27,6 +27,8 @@ import 'verification_center_screen.dart';
 import '../../provider/screens/provider_onboarding_intro_screen.dart';
 import '../../../core/widgets/nationality.dart';
 import 'share_profile_screen.dart';
+import 'about_screen.dart';
+import 'favourite_providers_screen.dart';
 import 'settings_sub_screens.dart';
 import '../../onboarding/screens/ai_onboarding_screen.dart';
 import '../../admin/admin_strings.dart';
@@ -1003,6 +1005,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       _buildDivider(),
                       _buildSettingTile(
+                        Icons.favorite_border_rounded,
+                        l10n.favTitle,
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const FavouriteProvidersScreen()),
+                        ),
+                      ),
+                      _buildDivider(),
+                      _buildSettingTile(
                         Icons.auto_awesome,
                         l10n.profileAISetupGuide,
                         () => Navigator.push(
@@ -1100,6 +1111,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         () => launchUrl(
                           Uri.parse(LegalLinks.inAppLanguage(context, LegalLinks.termsOfService)),
                           mode: LaunchMode.inAppBrowserView,
+                        ),
+                      ),
+                      _buildDivider(),
+                      _buildSettingTile(
+                        Icons.info_outline_rounded,
+                        l10n.aboutTitle,
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const AboutScreen()),
                         ),
                       ),
                       _buildDivider(),

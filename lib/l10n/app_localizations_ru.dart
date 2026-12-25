@@ -7034,4 +7034,67 @@ class AppLocalizationsRu extends AppLocalizations {
   String checkoutPayFeeButton(String amount) {
     return 'Оплатить сбор $amount ₾';
   }
+
+  @override
+  String get aboutTitle => 'О LifeKit';
+
+  @override
+  String get aboutTagline => 'Надёжная местная помощь, услуги и люди в Грузии.';
+
+  @override
+  String get aboutCompanyTitle => 'Компания';
+
+  @override
+  String get aboutOperator => 'Оператор LifeKit';
+
+  @override
+  String get aboutIdCode => 'Идентификационный код';
+
+  @override
+  String get aboutAddressLabel => 'Юридический адрес';
+
+  @override
+  String get aboutAddress => 'Грузия, Тбилиси, ул. Нико Кецховели, 16';
+
+  @override
+  String get aboutPhone => 'Телефон';
+
+  @override
+  String get aboutEmail => 'Эл. почта';
+
+  @override
+  String get aboutWebsite => 'Сайт';
+
+  @override
+  String get aboutPaymentsNote =>
+      'Сервисные сборы обрабатывает Flitt (ООО «Тпэй», группа TBC Bank). LifeKit никогда не видит и не хранит данные вашей карты.';
+
+  @override
+  String get aboutLegal => 'Правовая информация';
+
+  @override
+  String get favTitle => 'Избранные исполнители';
+
+  @override
+  String get favEmpty =>
+      'В избранном пока пусто. Нажмите на сердечко в профиле исполнителя, чтобы сохранить его здесь.';
+
+  @override
+  String get favAdd => 'Добавить в избранное';
+
+  @override
+  String get favRemove => 'Убрать из избранного';
+
+  @override
+  String get favAdded => 'Добавлено в избранное';
+
+  @override
+  String get favRemoved => 'Убрано из избранного';
+
+  @override
+  String get favError => 'Не удалось обновить избранное. Попробуйте ещё раз.';
+
+  @override
+  String get ppInAppSupport =>
+      'Бронируйте через LifeKit, чтобы оставаться под защитой: поддержка, отзывы и помощь в спорах действуют только для бронирований в приложении.';
 }

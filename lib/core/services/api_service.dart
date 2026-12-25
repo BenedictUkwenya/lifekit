@@ -1127,6 +1127,23 @@ class ApiService {
     return methods;
   }
 
+  // ── Favourite providers (brief step 7) ──
+  /// [{provider_id, full_name, profile_picture_url, saved_at}], newest first.
+  Future<List<Map<String, dynamic>>> getFavouriteProviders() async {
+    final data = await _authenticatedGet('/favourites');
+    return ((data['favourites'] as List?) ?? const [])
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
+  }
+
+  Future<void> setFavouriteProvider(String providerId, bool favourite) async {
+    if (favourite) {
+      await _authenticatedPut('/favourites/$providerId', {});
+    } else {
+      await _authenticatedDelete('/favourites/$providerId');
+    }
+  }
+
   /// How to pay for a booking: {methods, bank?, bank_hidden_reason,
   /// client_marked_paid_at, provider_confirmed_paid_at}.
   Future<Map<String, dynamic>> getBookingPaymentDetails(String bookingId) async =>
