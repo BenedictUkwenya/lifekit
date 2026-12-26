@@ -90,7 +90,7 @@ class _GroupPostCardState extends State<GroupPostCard> {
             if (isOwner)
               _OptionTile(
                 icon: Icons.delete_outline,
-                label: 'Delete Post',
+                label: AppLocalizations.of(context).hcDeletePost,
                 color: Colors.red,
                 onTap: () async {
                   Navigator.pop(context);
@@ -99,7 +99,7 @@ class _GroupPostCardState extends State<GroupPostCard> {
               ),
             _OptionTile(
               icon: Icons.flag_outlined,
-              label: 'Report Post',
+              label: AppLocalizations.of(context).hcReportPost,
               color: Colors.grey[700]!,
               onTap: () {
                 Navigator.pop(context);

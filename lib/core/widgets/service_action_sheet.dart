@@ -146,7 +146,7 @@ class _ServiceActionSheet extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      '🔄 Swappable',
+                      AppLocalizations.of(context).hcSwappable,
                       style: GoogleFonts.poppins(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,

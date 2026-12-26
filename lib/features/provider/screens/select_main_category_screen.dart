@@ -142,14 +142,14 @@ class _SelectMainCategoryScreenState extends State<SelectMainCategoryScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "Can't find your exact service? Let us know and our team will add it.",
+                  AppLocalizations.of(context).hcCantFindLong,
                   style: GoogleFonts.poppins(color: Colors.grey, fontSize: 12),
                 ),
                 const SizedBox(height: 20),
                 TextField(
                   controller: nameCtrl,
                   decoration: InputDecoration(
-                    hintText: "Category Name (e.g. Dog Walking)",
+                    hintText: AppLocalizations.of(context).hcCategoryName,
                     filled: true,
                     fillColor: Colors.grey[100],
                     border: OutlineInputBorder(
@@ -163,7 +163,7 @@ class _SelectMainCategoryScreenState extends State<SelectMainCategoryScreen> {
                   controller: descCtrl,
                   maxLines: 3,
                   decoration: InputDecoration(
-                    hintText: "Brief description of the service...",
+                    hintText: AppLocalizations.of(context).hcCategoryDesc,
                     filled: true,
                     fillColor: Colors.grey[100],
                     border: OutlineInputBorder(
@@ -267,7 +267,7 @@ class _SelectMainCategoryScreenState extends State<SelectMainCategoryScreen> {
                 controller: _searchController,
                 onChanged: _onSearchChanged,
                 decoration: InputDecoration(
-                  hintText: "Search e.g. Socket, Cleaning...",
+                  hintText: AppLocalizations.of(context).hcSearchService,
                   hintStyle: GoogleFonts.poppins(color: Colors.grey),
                   prefixIcon: const Icon(Icons.search, color: Colors.grey),
                   border: InputBorder.none,
@@ -322,7 +322,7 @@ class _SelectMainCategoryScreenState extends State<SelectMainCategoryScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "Can't find your service? Request it.",
+                      AppLocalizations.of(context).hcCantFind,
                       style: GoogleFonts.poppins(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,

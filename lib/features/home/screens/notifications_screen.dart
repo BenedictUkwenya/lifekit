@@ -350,7 +350,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       if (isActionable) ...[
                         const SizedBox(width: 6),
                         Text(
-                          '· Tap to view',
+                          AppLocalizations.of(context).hcTapToView,
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             color: AppColors.primary.withOpacity(0.6),

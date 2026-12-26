@@ -776,7 +776,7 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Based on your skills and location, here\'s what\'s in demand right now:',
+                AppLocalizations.of(context).hcInDemand,
                 style: GoogleFonts.poppins(
                   fontSize: 13,
                   color: Colors.white60,

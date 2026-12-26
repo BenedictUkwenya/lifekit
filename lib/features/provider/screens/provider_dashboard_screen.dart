@@ -216,7 +216,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
         IconButton(
           icon: Icon(Icons.refresh_rounded, color: primaryColor, size: 22),
           onPressed: _fetchStats,
-          tooltip: 'Refresh',
+          tooltip: AppLocalizations.of(context).hcRefresh,
         ),
       ],
     );

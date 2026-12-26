@@ -4159,6 +4159,163 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get hcTagGeneral => 'Общее';
+
+  @override
+  String get hcConnecting => 'Подключаемся к защищённому серверу…';
+
+  @override
+  String get hcFirstLoad => 'Первая загрузка может занять несколько секунд.';
+
+  @override
+  String get hcSwappable => '🔄 Можно обменять';
+
+  @override
+  String get hcReply => 'Ответить';
+
+  @override
+  String get hcViewReplies => 'Все ответы';
+
+  @override
+  String get hcDelete => 'Удалить';
+
+  @override
+  String get hcNoPostsYet => 'Здесь пока нет публикаций';
+
+  @override
+  String get hcShareSomething => 'Поделитесь чем-нибудь ✨';
+
+  @override
+  String hcMembers(String count) {
+    return 'Участников: $count';
+  }
+
+  @override
+  String get hcVerifiedHub => '✓ Проверенная группа';
+
+  @override
+  String get hcDeletePost => 'Удалить публикацию';
+
+  @override
+  String get hcReportPost => 'Пожаловаться на публикацию';
+
+  @override
+  String hcTyping(String name) {
+    return '$name печатает';
+  }
+
+  @override
+  String get hcEventDate => 'Дата события';
+
+  @override
+  String get hcEventTime => 'Время события';
+
+  @override
+  String get hcAskEvent => 'Задайте вопрос об этом событии...';
+
+  @override
+  String get hcBook => '📅 Забронировать';
+
+  @override
+  String get hcSwap => '🤝 Обмен';
+
+  @override
+  String get hcTapToView => '· Нажмите, чтобы открыть';
+
+  @override
+  String get hcReportContext => 'Расскажите подробнее о жалобе';
+
+  @override
+  String get hcActionPlan => 'План действий на 7 дней';
+
+  @override
+  String get hcCommunities => '👥 Сообщества';
+
+  @override
+  String hcCreateNamed(String name) {
+    return 'Создать: $name';
+  }
+
+  @override
+  String hcJoinNamed(String name) {
+    return 'Вступить: $name';
+  }
+
+  @override
+  String get hcServicesToOffer => '🔧 Какие услуги предложить';
+
+  @override
+  String get hcTagline => '...Открывайте новое, заводите знакомства';
+
+  @override
+  String get hcDescribeHint => 'напр. Хочу преподавать английский онлайн';
+
+  @override
+  String get hcNoSwapSure => 'Вы уверены, что не хотите включить Skill Swap?';
+
+  @override
+  String get hcNotInCatalog =>
+      'Эта услуга не появится в вашем публичном каталоге';
+
+  @override
+  String get hcInDemand =>
+      'С учётом ваших навыков и местоположения сейчас востребовано:';
+
+  @override
+  String get hcRefresh => 'Обновить';
+
+  @override
+  String get hcCantFindLong =>
+      'Не нашли свою услугу? Напишите нам, и мы её добавим.';
+
+  @override
+  String get hcCategoryName => 'Название категории (напр. Выгул собак)';
+
+  @override
+  String get hcCategoryDesc => 'Краткое описание услуги...';
+
+  @override
+  String get hcSearchService => 'Поиск: розетка, уборка...';
+
+  @override
+  String get hcCantFind => 'Не нашли услугу? Запросите её.';
+
+  @override
+  String hcBasedOnReviews(String count) {
+    return 'Отзывов: $count';
+  }
+
+  @override
+  String get hcSwappableServices => '🔄 Услуги для обмена';
+
+  @override
+  String get hcSwapSkillHint => 'напр. дизайн логотипа, уроки гитары…';
+
+  @override
+  String get hcCopied => '📋 Скопировано!';
+
+  @override
+  String hcSpecificSkill(String name) {
+    return 'Конкретный навык: $name';
+  }
+
+  @override
+  String hcFound(String count) {
+    return 'Найдено: $count';
+  }
+
+  @override
+  String get hcOpenSwap => '🔄 Открыто';
+
+  @override
+  String get hcOffDay => 'В этот день исполнитель не работает.';
+
+  @override
+  String hcHours(String start, String end) {
+    return 'Доступные часы: $start - $end';
+  }
+
+  @override
   String cancelLateBodyDirect(String hours) {
     return 'До бронирования меньше $hours ч. Исполнитель сразу получит уведомление.';
   }

@@ -4143,6 +4143,166 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
+  String get hcTagGeneral => 'ზოგადი';
+
+  @override
+  String get hcConnecting => 'ვუკავშირდებით დაცულ სერვერს…';
+
+  @override
+  String get hcFirstLoad =>
+      'პირველ ჩატვირთვას შეიძლება რამდენიმე წამი დასჭირდეს.';
+
+  @override
+  String get hcSwappable => '🔄 გაცვლადი';
+
+  @override
+  String get hcReply => 'პასუხი';
+
+  @override
+  String get hcViewReplies => 'ყველა პასუხის ნახვა';
+
+  @override
+  String get hcDelete => 'წაშლა';
+
+  @override
+  String get hcNoPostsYet => 'აქ პოსტები ჯერ არ არის';
+
+  @override
+  String get hcShareSomething => 'გააზიარეთ რამე ✨';
+
+  @override
+  String hcMembers(String count) {
+    return '$count წევრი';
+  }
+
+  @override
+  String get hcVerifiedHub => '✓ დადასტურებული ჯგუფი';
+
+  @override
+  String get hcDeletePost => 'პოსტის წაშლა';
+
+  @override
+  String get hcReportPost => 'პოსტის გასაჩივრება';
+
+  @override
+  String hcTyping(String name) {
+    return '$name წერს';
+  }
+
+  @override
+  String get hcEventDate => 'თარიღი';
+
+  @override
+  String get hcEventTime => 'დრო';
+
+  @override
+  String get hcAskEvent => 'დასვით კითხვა ამ ღონისძიების შესახებ...';
+
+  @override
+  String get hcBook => '📅 დაჯავშნა';
+
+  @override
+  String get hcSwap => '🤝 გაცვლა';
+
+  @override
+  String get hcTapToView => '· შეეხეთ სანახავად';
+
+  @override
+  String get hcReportContext => 'მოგვიყევით მეტი ამ საჩივრის შესახებ';
+
+  @override
+  String get hcActionPlan => '7-დღიანი სამოქმედო გეგმა';
+
+  @override
+  String get hcCommunities => '👥 საზოგადოებები';
+
+  @override
+  String hcCreateNamed(String name) {
+    return 'შექმენით: $name';
+  }
+
+  @override
+  String hcJoinNamed(String name) {
+    return 'შეუერთდით: $name';
+  }
+
+  @override
+  String get hcServicesToOffer => '🔧 რა მომსახურება შესთავაზოთ';
+
+  @override
+  String get hcTagline =>
+      '...აღმოაჩინეთ მრავალფეროვნება, შექმენით ახალი კავშირები';
+
+  @override
+  String get hcDescribeHint => 'მაგ. მსურს ინგლისურის ონლაინ სწავლება';
+
+  @override
+  String get hcNoSwapSure =>
+      'დარწმუნებული ხართ, რომ არ გსურთ Skill Swap-ის ჩართვა?';
+
+  @override
+  String get hcNotInCatalog =>
+      'ეს მომსახურება არ გამოჩნდება თქვენს საჯარო კატალოგში';
+
+  @override
+  String get hcInDemand =>
+      'თქვენი უნარებისა და მდებარეობის მიხედვით, ახლა მოთხოვნადია:';
+
+  @override
+  String get hcRefresh => 'განახლება';
+
+  @override
+  String get hcCantFindLong =>
+      'ვერ იპოვეთ თქვენი მომსახურება? მოგვწერეთ და ჩვენი გუნდი დაამატებს.';
+
+  @override
+  String get hcCategoryName => 'კატეგორიის სახელი (მაგ. ძაღლის გასეირნება)';
+
+  @override
+  String get hcCategoryDesc => 'მომსახურების მოკლე აღწერა...';
+
+  @override
+  String get hcSearchService => 'ძიება, მაგ. როზეტი, დასუფთავება...';
+
+  @override
+  String get hcCantFind => 'ვერ იპოვეთ მომსახურება? მოითხოვეთ.';
+
+  @override
+  String hcBasedOnReviews(String count) {
+    return 'შეფასებები: $count';
+  }
+
+  @override
+  String get hcSwappableServices => '🔄 გაცვლადი მომსახურებები';
+
+  @override
+  String get hcSwapSkillHint => 'მაგ. ლოგოს დიზაინი, გიტარის გაკვეთილები…';
+
+  @override
+  String get hcCopied => '📋 დაკოპირდა!';
+
+  @override
+  String hcSpecificSkill(String name) {
+    return 'კონკრეტული უნარი: $name';
+  }
+
+  @override
+  String hcFound(String count) {
+    return 'ნაპოვნია: $count';
+  }
+
+  @override
+  String get hcOpenSwap => '🔄 ღიაა';
+
+  @override
+  String get hcOffDay => 'პროვაიდერი ამ დღეს არ მუშაობს.';
+
+  @override
+  String hcHours(String start, String end) {
+    return 'ხელმისაწვდომი საათები: $start - $end';
+  }
+
+  @override
   String cancelLateBodyDirect(String hours) {
     return 'ჯავშნამდე $hours საათზე ნაკლებია დარჩენილი. პროვაიდერი მაშინვე მიიღებს შეტყობინებას.';
   }

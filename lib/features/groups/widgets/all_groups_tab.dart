@@ -460,7 +460,7 @@ class _MyHubChip extends StatelessWidget {
               ),
             ),
             Text(
-              '$memberCount members',
+              AppLocalizations.of(context).hcMembers('$memberCount'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
@@ -615,7 +615,7 @@ class _TrendingSpotlightCard extends StatelessWidget {
                                   color: Colors.white70, size: 14),
                               const SizedBox(width: 4),
                               Text(
-                                '$memberCount members',
+                                AppLocalizations.of(context).hcMembers('$memberCount'),
                                 style: GoogleFonts.poppins(
                                   color: Colors.white70,
                                   fontSize: 11,
@@ -788,7 +788,7 @@ class _VipGroupCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        '✓ Verified Hub',
+                        AppLocalizations.of(context).hcVerifiedHub,
                         style: GoogleFonts.poppins(
                           color: tierColor,
                           fontSize: 10,
@@ -861,7 +861,7 @@ class _VipGroupCard extends StatelessWidget {
                                     size: 13, color: Colors.grey[500]),
                                 const SizedBox(width: 4),
                                 Text(
-                                  '$memberLabel members',
+                                  AppLocalizations.of(context).hcMembers('$memberLabel'),
                                   style: GoogleFonts.poppins(
                                     fontSize: 11.5,
                                     color: Colors.grey[500],
@@ -1196,7 +1196,7 @@ class _PlanLimitSheet extends StatelessWidget {
                                     style: GoogleFonts.poppins(
                                         fontWeight: FontWeight.w700,
                                         fontSize: 14)),
-                                Text('$memberCount members · Active now',
+                                Text(AppLocalizations.of(context).hcMembers('$memberCount'),
                                     style: GoogleFonts.poppins(
                                         fontSize: 11, color: Colors.grey[500])),
                               ],

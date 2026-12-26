@@ -23,6 +23,19 @@ import 'cart_screen.dart';
 // PREMIUM POLISHED VERSION
 // Features: Enhanced styling, better spacing, professional touches
 
+/// A provider who hasn't set working hours can still be asked for a time (the
+/// listing says "send a request and they will confirm"), so every day is open
+/// 09:00-18:00. Hours the provider did set are used as they are.
+List<dynamic> weekOrDefault(List<dynamic> schedule) {
+  if (schedule.isNotEmpty) return schedule;
+  return [
+    for (final day in const [
+      'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+    ])
+      {'day_of_week': day, 'start_time': '09:00', 'end_time': '18:00', 'is_active': true},
+  ];
+}
+
 class BookServiceScreen extends StatefulWidget {
   final dynamic service;
   final String providerName;
@@ -159,7 +172,9 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
 
       if (mounted) {
         setState(() {
-          _weeklySchedule = jsonDecode(results[0].body)['schedule'] ?? [];
+          final hours = jsonDecode(results[0].body)['schedule'] as List? ?? [];
+          _weeklySchedule =
+              results[0].statusCode == 200 ? weekOrDefault(hours) : hours;
           List rawBookings = jsonDecode(results[1].body)['schedule'] ?? [];
           _existingBookings = List<Map<String, dynamic>>.from(rawBookings);
 
@@ -270,7 +285,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
 
     if (scheduleDay != null) {
       if (scheduleDay['is_active'] == false) {
-        return "Provider does not work on $dayName";
+        return AppLocalizations.of(context).hcOffDay;
       }
 
       String startStr = scheduleDay['start_time'] ?? "09:00";
@@ -282,7 +297,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
       debugPrint("Validating scheduleDay: $scheduleDay");
 
       if (_selectedTime.hour < startH || _selectedTime.hour >= endH) {
-        return "Available hours: $startStr - $endStr";
+        return AppLocalizations.of(context).hcHours(startStr, endStr);
       }
     }
 
@@ -694,7 +709,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                           if (tempHour < startH || tempHour >= endH) {
                             Navigator.pop(context);
                             _showModernAlert(
-                              "Available hours: ${scheduleDay['start_time']} - ${scheduleDay['end_time']}",
+                              AppLocalizations.of(context).hcHours('${scheduleDay['start_time']}', '${scheduleDay['end_time']}'),
                               true,
                             );
                             return;

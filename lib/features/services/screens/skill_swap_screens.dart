@@ -1138,7 +1138,7 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
             ),
             const SizedBox(height: 16),
             Text(
-              'Specific skill in $parentName',
+              AppLocalizations.of(context).hcSpecificSkill('$parentName'),
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -2281,7 +2281,7 @@ class _SkillSwapResultsScreenState extends State<SkillSwapResultsScreen> {
                             ),
                           ),
                           Text(
-                            '${similarList.length} found',
+                            AppLocalizations.of(context).hcFound('${similarList.length}'),
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               color: AppColors.primary,
@@ -3684,7 +3684,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              '🔄 Open',
+                              AppLocalizations.of(context).hcOpenSwap,
                               style: GoogleFonts.poppins(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,

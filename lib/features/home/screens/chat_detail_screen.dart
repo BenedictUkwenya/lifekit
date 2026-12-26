@@ -1230,7 +1230,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '$typingName is typing',
+                    AppLocalizations.of(context).hcTyping('$typingName'),
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       color: Colors.grey.shade700,

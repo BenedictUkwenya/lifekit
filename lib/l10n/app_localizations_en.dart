@@ -4140,6 +4140,164 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hcTagGeneral => 'General';
+
+  @override
+  String get hcConnecting => 'Connecting to secure server…';
+
+  @override
+  String get hcFirstLoad => 'This may take a few seconds on first load.';
+
+  @override
+  String get hcSwappable => '🔄 Swappable';
+
+  @override
+  String get hcReply => 'Reply';
+
+  @override
+  String get hcViewReplies => 'View all replies';
+
+  @override
+  String get hcDelete => 'Delete';
+
+  @override
+  String get hcNoPostsYet => 'No posts here yet';
+
+  @override
+  String get hcShareSomething => 'Share something ✨';
+
+  @override
+  String hcMembers(String count) {
+    return '$count members';
+  }
+
+  @override
+  String get hcVerifiedHub => '✓ Verified Hub';
+
+  @override
+  String get hcDeletePost => 'Delete post';
+
+  @override
+  String get hcReportPost => 'Report post';
+
+  @override
+  String hcTyping(String name) {
+    return '$name is typing';
+  }
+
+  @override
+  String get hcEventDate => 'Event date';
+
+  @override
+  String get hcEventTime => 'Event time';
+
+  @override
+  String get hcAskEvent => 'Ask a question about this event...';
+
+  @override
+  String get hcBook => '📅 Book';
+
+  @override
+  String get hcSwap => '🤝 Swap';
+
+  @override
+  String get hcTapToView => '· Tap to view';
+
+  @override
+  String get hcReportContext => 'Provide more context about this report';
+
+  @override
+  String get hcActionPlan => '7-day action plan';
+
+  @override
+  String get hcCommunities => '👥 Communities';
+
+  @override
+  String hcCreateNamed(String name) {
+    return 'Create: $name';
+  }
+
+  @override
+  String hcJoinNamed(String name) {
+    return 'Join: $name';
+  }
+
+  @override
+  String get hcServicesToOffer => '🔧 Services to offer';
+
+  @override
+  String get hcTagline => '...Explore Diversity, Create New Bonds';
+
+  @override
+  String get hcDescribeHint => 'e.g. I want to teach English online';
+
+  @override
+  String get hcNoSwapSure =>
+      'Are you sure you don\'t want to enable Skill Swap?';
+
+  @override
+  String get hcNotInCatalog =>
+      'This service won\'t appear in your public catalog';
+
+  @override
+  String get hcInDemand =>
+      'Based on your skills and location, here\'s what\'s in demand right now:';
+
+  @override
+  String get hcRefresh => 'Refresh';
+
+  @override
+  String get hcCantFindLong =>
+      'Can\'t find your exact service? Let us know and our team will add it.';
+
+  @override
+  String get hcCategoryName => 'Category name (e.g. Dog walking)';
+
+  @override
+  String get hcCategoryDesc => 'Brief description of the service...';
+
+  @override
+  String get hcSearchService => 'Search e.g. Socket, Cleaning...';
+
+  @override
+  String get hcCantFind => 'Can\'t find your service? Request it.';
+
+  @override
+  String hcBasedOnReviews(String count) {
+    return 'Reviews: $count';
+  }
+
+  @override
+  String get hcSwappableServices => '🔄 Swappable services';
+
+  @override
+  String get hcSwapSkillHint => 'e.g. Logo design, guitar lessons…';
+
+  @override
+  String get hcCopied => '📋 Copied to clipboard!';
+
+  @override
+  String hcSpecificSkill(String name) {
+    return 'Specific skill in $name';
+  }
+
+  @override
+  String hcFound(String count) {
+    return 'Found: $count';
+  }
+
+  @override
+  String get hcOpenSwap => '🔄 Open';
+
+  @override
+  String get hcOffDay => 'The provider is off that day.';
+
+  @override
+  String hcHours(String start, String end) {
+    return 'Available hours: $start - $end';
+  }
+
+  @override
   String cancelLateBodyDirect(String hours) {
     return 'Your booking starts in less than $hours hours. The provider will be told right away.';
   }

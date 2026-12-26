@@ -132,7 +132,7 @@ class _ReportUserScreenState extends State<ReportUserScreen> {
               controller: _detailsController,
               maxLines: 4,
               decoration: InputDecoration(
-                hintText: "Provide more context about this report",
+                hintText: AppLocalizations.of(context).hcReportContext,
                 hintStyle: GoogleFonts.poppins(fontSize: 12),
                 filled: true,
                 fillColor: Colors.white,

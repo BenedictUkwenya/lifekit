@@ -952,7 +952,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '🔄 Swappable Services',
+                  AppLocalizations.of(context).hcSwappableServices,
                   style: GoogleFonts.poppins(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1102,7 +1102,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                                         ],
                                       ),
                                       child: Text(
-                                        '🔄 Swap',
+                                        AppLocalizations.of(context).hcSwap,
                                         style: GoogleFonts.poppins(
                                           color: Colors.white,
                                           fontSize: 9,
@@ -1310,7 +1310,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                     controller: myServiceCtrl,
                     textCapitalization: TextCapitalization.words,
                     decoration: InputDecoration(
-                      hintText: 'e.g. Logo Design, Guitar Lessons\u2026',
+                      hintText: AppLocalizations.of(context).hcSwapSkillHint,
                       hintStyle: GoogleFonts.poppins(
                         fontSize: 12,
                         color: Colors.grey,
@@ -1363,7 +1363,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: generatedProposal!));
                     Navigator.pop(ctx);
-                    AppToast.info(context, '\ud83d\udccb Copied to clipboard!');
+                    AppToast.info(context, AppLocalizations.of(context).hcCopied);
                   },
                 ),
               ElevatedButton(

@@ -7792,6 +7792,282 @@ abstract class AppLocalizations {
   /// **'Your booking is more than {hours} hours away, so cancelling is free.'**
   String cancelFreeBody(String hours);
 
+  /// No description provided for @hcTagGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get hcTagGeneral;
+
+  /// No description provided for @hcConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to secure server…'**
+  String get hcConnecting;
+
+  /// No description provided for @hcFirstLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'This may take a few seconds on first load.'**
+  String get hcFirstLoad;
+
+  /// No description provided for @hcSwappable.
+  ///
+  /// In en, this message translates to:
+  /// **'🔄 Swappable'**
+  String get hcSwappable;
+
+  /// No description provided for @hcReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get hcReply;
+
+  /// No description provided for @hcViewReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'View all replies'**
+  String get hcViewReplies;
+
+  /// No description provided for @hcDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get hcDelete;
+
+  /// No description provided for @hcNoPostsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts here yet'**
+  String get hcNoPostsYet;
+
+  /// No description provided for @hcShareSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Share something ✨'**
+  String get hcShareSomething;
+
+  /// No description provided for @hcMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String hcMembers(String count);
+
+  /// No description provided for @hcVerifiedHub.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Verified Hub'**
+  String get hcVerifiedHub;
+
+  /// No description provided for @hcDeletePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete post'**
+  String get hcDeletePost;
+
+  /// No description provided for @hcReportPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Report post'**
+  String get hcReportPost;
+
+  /// No description provided for @hcTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is typing'**
+  String hcTyping(String name);
+
+  /// No description provided for @hcEventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date'**
+  String get hcEventDate;
+
+  /// No description provided for @hcEventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Event time'**
+  String get hcEventTime;
+
+  /// No description provided for @hcAskEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question about this event...'**
+  String get hcAskEvent;
+
+  /// No description provided for @hcBook.
+  ///
+  /// In en, this message translates to:
+  /// **'📅 Book'**
+  String get hcBook;
+
+  /// No description provided for @hcSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'🤝 Swap'**
+  String get hcSwap;
+
+  /// No description provided for @hcTapToView.
+  ///
+  /// In en, this message translates to:
+  /// **'· Tap to view'**
+  String get hcTapToView;
+
+  /// No description provided for @hcReportContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide more context about this report'**
+  String get hcReportContext;
+
+  /// No description provided for @hcActionPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day action plan'**
+  String get hcActionPlan;
+
+  /// No description provided for @hcCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'👥 Communities'**
+  String get hcCommunities;
+
+  /// No description provided for @hcCreateNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Create: {name}'**
+  String hcCreateNamed(String name);
+
+  /// No description provided for @hcJoinNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Join: {name}'**
+  String hcJoinNamed(String name);
+
+  /// No description provided for @hcServicesToOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'🔧 Services to offer'**
+  String get hcServicesToOffer;
+
+  /// No description provided for @hcTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'...Explore Diversity, Create New Bonds'**
+  String get hcTagline;
+
+  /// No description provided for @hcDescribeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. I want to teach English online'**
+  String get hcDescribeHint;
+
+  /// No description provided for @hcNoSwapSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you don\'t want to enable Skill Swap?'**
+  String get hcNoSwapSure;
+
+  /// No description provided for @hcNotInCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'This service won\'t appear in your public catalog'**
+  String get hcNotInCatalog;
+
+  /// No description provided for @hcInDemand.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your skills and location, here\'s what\'s in demand right now:'**
+  String get hcInDemand;
+
+  /// No description provided for @hcRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get hcRefresh;
+
+  /// No description provided for @hcCantFindLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find your exact service? Let us know and our team will add it.'**
+  String get hcCantFindLong;
+
+  /// No description provided for @hcCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name (e.g. Dog walking)'**
+  String get hcCategoryName;
+
+  /// No description provided for @hcCategoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Brief description of the service...'**
+  String get hcCategoryDesc;
+
+  /// No description provided for @hcSearchService.
+  ///
+  /// In en, this message translates to:
+  /// **'Search e.g. Socket, Cleaning...'**
+  String get hcSearchService;
+
+  /// No description provided for @hcCantFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find your service? Request it.'**
+  String get hcCantFind;
+
+  /// No description provided for @hcBasedOnReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews: {count}'**
+  String hcBasedOnReviews(String count);
+
+  /// No description provided for @hcSwappableServices.
+  ///
+  /// In en, this message translates to:
+  /// **'🔄 Swappable services'**
+  String get hcSwappableServices;
+
+  /// No description provided for @hcSwapSkillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Logo design, guitar lessons…'**
+  String get hcSwapSkillHint;
+
+  /// No description provided for @hcCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'📋 Copied to clipboard!'**
+  String get hcCopied;
+
+  /// No description provided for @hcSpecificSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Specific skill in {name}'**
+  String hcSpecificSkill(String name);
+
+  /// No description provided for @hcFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found: {count}'**
+  String hcFound(String count);
+
+  /// No description provided for @hcOpenSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'🔄 Open'**
+  String get hcOpenSwap;
+
+  /// No description provided for @hcOffDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider is off that day.'**
+  String get hcOffDay;
+
+  /// No description provided for @hcHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Available hours: {start} - {end}'**
+  String hcHours(String start, String end);
+
   /// No description provided for @cancelLateBodyDirect.
   ///
   /// In en, this message translates to:

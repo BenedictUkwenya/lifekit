@@ -131,7 +131,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                             ),
                           ),
                           Text(
-                            "Based on ${reviews.length} reviews",
+                            AppLocalizations.of(context).hcBasedOnReviews('${reviews.length}'),
                             style: GoogleFonts.poppins(
                               color: Colors.grey,
                               fontSize: 12,

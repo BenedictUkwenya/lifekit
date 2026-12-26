@@ -1538,7 +1538,7 @@ class _ServiceCTABlock extends StatelessWidget {
                 borderRadius: BorderRadius.circular(22),
               ),
               child: Text(
-                '📅 Book',
+                AppLocalizations.of(context).hcBook,
                 style: GoogleFonts.poppins(
                   color: Colors.white,
                   fontSize: 12.5,
@@ -1564,7 +1564,7 @@ class _ServiceCTABlock extends StatelessWidget {
                 border: Border.all(color: const Color(0xFF3B82F6), width: 1.2),
               ),
               child: Text(
-                '🤝 Swap',
+                AppLocalizations.of(context).hcSwap,
                 style: GoogleFonts.poppins(
                   color: Color(0xFF3B82F6),
                   fontSize: 12.5,
@@ -2213,14 +2213,17 @@ class _ComposePostSheetState extends State<_ComposePostSheet> {
   final List<XFile> _pickedImages = [];
   final ImagePicker _picker = ImagePicker();
 
-  static const _tags = [
-    ('general', '✦ General', Color(0xFF9E9E9E)),
-    ('skill_offer', '🔧 Skill Offer', Color(0xFF3B82F6)),
-    ('service', '💼 Service', Color(0xFF22C55E)),
-    ('looking_for', '🔍 Looking For', Color(0xFFF97316)),
-    ('tip', '💡 Tip', Color(0xFFA855F7)),
-    ('swap', '🤝 Swap', AppColors.primary),
-  ];
+  List<(String, String, Color)> get _tags {
+    final l = AppLocalizations.of(context);
+    return [
+      ('general', '✦ ${l.hcTagGeneral}', const Color(0xFF9E9E9E)),
+      ('skill_offer', '🔧 ${l.feedsTrendingSkillOffer}', const Color(0xFF3B82F6)),
+      ('service', '💼 ${l.feedsTrendingServices}', const Color(0xFF22C55E)),
+      ('looking_for', '🔍 ${l.feedsTrendingLookingFor}', const Color(0xFFF97316)),
+      ('tip', '💡 ${l.feedsTrendingTips}', const Color(0xFFA855F7)),
+      ('swap', l.hcSwap, AppColors.primary),
+    ];
+  }
 
   Future<void> _pickImages() async {
     final remaining = 3 - _pickedImages.length;

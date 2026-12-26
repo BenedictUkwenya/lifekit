@@ -326,7 +326,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       Expanded(
                         child: _InfoCard(
                           icon: Icons.calendar_today_outlined,
-                          label: 'Event Date',
+                          label: AppLocalizations.of(context).hcEventDate,
                           value: _formattedDate,
                         ),
                       ),
@@ -334,7 +334,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       Expanded(
                         child: _InfoCard(
                           icon: Icons.access_time_outlined,
-                          label: 'Event Time',
+                          label: AppLocalizations.of(context).hcEventTime,
                           value: _formattedTime.isEmpty
                               ? 'TBA'
                               : _formattedTime,
@@ -669,7 +669,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           child: TextField(
                             controller: _commentController,
                             decoration: InputDecoration(
-                              hintText: 'Ask a question about this event...',
+                              hintText: AppLocalizations.of(context).hcAskEvent,
                               hintStyle: GoogleFonts.poppins(
                                 fontSize: 12,
                                 color: Colors.grey,

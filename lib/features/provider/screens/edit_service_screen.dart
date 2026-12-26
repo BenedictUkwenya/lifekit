@@ -563,7 +563,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                     maxLines: 3,
                     maxLength: 500,
                     decoration: InputDecoration(
-                      hintText: 'e.g. I want to teach English online',
+                      hintText: AppLocalizations.of(context).hcDescribeHint,
                       hintStyle: GoogleFonts.poppins(
                         color: Colors.black38,
                         fontSize: 14,
@@ -2229,7 +2229,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Are you sure you don\'t want to enable Skill Swap?',
+                    AppLocalizations.of(context).hcNoSwapSure,
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
@@ -2386,7 +2386,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'This service won\'t appear in your public catalog',
+                      AppLocalizations.of(context).hcNotInCatalog,
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: Colors.orange[700],

@@ -589,7 +589,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
               ),
               _optionTile(
                 emoji: "↩️",
-                label: "Reply",
+                label: AppLocalizations.of(context).hcReply,
                 color: _T.lavender,
                 onTap: () {
                   _vibrate();
@@ -599,7 +599,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
               ),
               _optionTile(
                 emoji: "💬",
-                label: "View All Replies",
+                label: AppLocalizations.of(context).hcViewReplies,
                 color: _T.mint,
                 onTap: () {
                   Navigator.pop(context);
@@ -609,7 +609,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
               if (isMine || isAdmin)
                 _optionTile(
                   emoji: "🗑️",
-                  label: "Delete",
+                  label: AppLocalizations.of(context).hcDelete,
                   color: Colors.redAccent,
                   onTap: () async {
                     Navigator.pop(context);
@@ -933,7 +933,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
             const Text('🔍', style: TextStyle(fontSize: 44)),
             const SizedBox(height: 12),
             Text(
-              'No ${_activeFilter} posts yet',
+              AppLocalizations.of(context).hcNoPostsYet,
               style: GoogleFonts.poppins(
                 color: _T.textSec,
                 fontWeight: FontWeight.w700,
@@ -1671,7 +1671,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                             fontSize: 14,
                           ),
                           decoration: InputDecoration(
-                            hintText: "Share something ✨",
+                            hintText: AppLocalizations.of(context).hcShareSomething,
                             hintStyle: GoogleFonts.poppins(
                               color: _T.textMuted,
                               fontSize: 13.5,

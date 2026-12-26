@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -190,7 +191,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 40.0),
                 child: Text(
-                  '...Explore Diversity, Create New Bonds',
+                  AppLocalizations.of(context).hcTagline,
                   style: GoogleFonts.poppins(
                     color: Colors.white70,
                     fontSize: 14,

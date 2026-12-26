@@ -479,7 +479,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
 
           // 7-Day Timeline
           Text(
-            '7-Day Action Plan',
+            AppLocalizations.of(context).hcActionPlan,
             style: GoogleFonts.poppins(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -675,7 +675,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '👥 Communities',
+          AppLocalizations.of(context).hcCommunities,
           style: GoogleFonts.poppins(
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -738,7 +738,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${isNew ? 'Create: ' : 'Join: '}$name',
+                          isNew ? AppLocalizations.of(context).hcCreateNamed('$name') : AppLocalizations.of(context).hcJoinNamed('$name'),
                           style: GoogleFonts.poppins(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -778,7 +778,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '🔧 Services to Offer',
+          AppLocalizations.of(context).hcServicesToOffer,
           style: GoogleFonts.poppins(
             fontSize: 15,
             fontWeight: FontWeight.w700,

@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -100,7 +101,7 @@ class _LifeKitLoaderState extends State<LifeKitLoader>
               child: Column(
                 children: [
                   Text(
-                    'Connecting to secure server…',
+                    AppLocalizations.of(context).hcConnecting,
                     style: GoogleFonts.poppins(
                       fontSize: 12.5,
                       color: Colors.grey[500],
@@ -109,7 +110,7 @@ class _LifeKitLoaderState extends State<LifeKitLoader>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'This may take a few seconds on first load.',
+                    AppLocalizations.of(context).hcFirstLoad,
                     style: GoogleFonts.poppins(
                       fontSize: 11,
                       color: Colors.grey[400],
