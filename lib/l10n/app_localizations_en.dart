@@ -1337,14 +1337,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpFaqCancelAnswer =>
-      'Open Bookings, tap the booking and choose Cancel. Cancelling inside the free cancellation window costs nothing; later cancellations follow the provider\'s rules shown on the booking.';
+      'Open Bookings, tap the booking and choose Cancel. Cancelling inside the free cancellation window costs nothing; after that, the booking fee isn\'t returned.';
 
   @override
   String get helpFaqRefundQuestion => 'How do refunds work?';
 
   @override
   String get helpFaqRefundAnswer =>
-      'LifeKit doesn\'t take payments in the app yet — you pay the provider directly, so agree any refund with them. If something goes wrong, report it from the booking and our team will help.';
+      'Your card is only used for LifeKit\'s booking fee. It\'s released if you cancel in time or the provider cancels. You pay the provider directly, so agree any refund of the service price with them. If something goes wrong, report it from the booking and our team will help.';
 
   @override
   String get walletWeeklyIncome => 'Weekly Income';
@@ -4062,14 +4062,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelLateTitle => 'Late cancellation';
 
   @override
-  String get cancelLateConfirm => 'Cancel and pay in full';
+  String get cancelLateConfirm => 'Cancel anyway';
 
   @override
   String get cancelNotAllowedTitle => 'Can\'t cancel now';
 
   @override
   String get trackCancelledLate =>
-      'Booking cancelled. It was a late cancellation, so it\'s charged in full.';
+      'Booking cancelled. It was a late cancellation, so the booking fee isn\'t returned.';
 
   @override
   String get disputeWhatWrong => 'What went wrong?';
@@ -4092,7 +4092,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disputeHoldNote =>
-      'Our team looks at both sides and decides, usually within 5 working days. Nothing is paid out while it\'s open.';
+      'Our team looks at both sides and decides, usually within 5 working days. Your booking fee isn\'t taken while it\'s open.';
 
   @override
   String get disputeChooseReason => 'Choose what went wrong.';
@@ -4140,8 +4140,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String cancelLateBodyDirect(String hours) {
+    return 'Your booking starts in less than $hours hours. The provider will be told right away.';
+  }
+
+  @override
   String cancelLateBody(String hours, String amount) {
-    return 'Your booking starts in less than $hours hours. Under the cancellation policy, a late cancellation is charged in full ($amount) and the provider is paid as normal.';
+    return 'Your booking starts in less than $hours hours, so your booking fee ($amount) won\'t be returned.';
   }
 
   @override

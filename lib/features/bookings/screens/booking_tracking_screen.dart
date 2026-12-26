@@ -175,7 +175,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         builder: (ctx) => AlertDialog(
           title: Text(l10n.cancelNotAllowedTitle),
           content: Text('${preview['reason'] ?? ''}'),
-          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK'))],
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(MaterialLocalizations.of(ctx).okButtonLabel))],
         ),
       );
       return;
@@ -186,7 +186,9 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     final amount = '${(num.tryParse('${preview['charged_amount'] ?? 0}') ?? 0).toStringAsFixed(2)} ₾';
     final isRequest = BookingStatus.normalize(_currentBooking['status']) == BookingStatus.requested;
     final body = late
-        ? l10n.cancelLateBody(hours, amount)
+        ? (_currentBooking['payment_method'] == 'direct'
+            ? l10n.cancelLateBodyDirect(hours)
+            : l10n.cancelLateBody(hours, amount))
         : isRequest
             ? (_paidInApp ? l10n.trackCancelConfirmBody : l10n.trackCancelConfirmBodyDirect)
             : l10n.cancelFreeBody(hours);
@@ -216,7 +218,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
             'status': r['status'] ?? (late ? BookingStatus.lateCancelled : BookingStatus.cancelled),
           });
       AppToast.success(
-          context, late ? l10n.trackCancelledLate : (_paidInApp ? l10n.trackCancelledRefunded : l10n.trackCancelledDirect));
+          context, late && _currentBooking['payment_method'] != 'direct' ? l10n.trackCancelledLate : (_paidInApp ? l10n.trackCancelledRefunded : l10n.trackCancelledDirect));
     } catch (e) {
       if (mounted) AppToast.error(context, appErrorMessage(context, e));
     } finally {

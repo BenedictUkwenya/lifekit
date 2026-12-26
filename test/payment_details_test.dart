@@ -34,7 +34,8 @@ void main() {
   });
 
   final pending = {'id': 'b1', 'status': 'pending', 'total_price': 25};
-  final confirmed = {'id': 'b1', 'status': 'confirmed', 'total_price': 25};
+  final confirmed = {'id': 'b1', 'status': 'booked', 'total_price': 25};
+  final awaiting = {'id': 'b1', 'status': 'awaiting_confirmation', 'total_price': 25};
   const methods = {'cash': true, 'card': false, 'transfer': true};
   const bank = {'bank_name': 'TBC Bank', 'account_holder': 'Nino Beridze', 'iban': _iban};
 
@@ -68,6 +69,13 @@ void main() {
       expect(find.byKey(const Key('pay_copy_iban')), findsOneWidget);
       expect(find.text(l.paySafetyTip), findsOneWidget);
       expect(find.byKey(const Key('pay_mark_paid')), findsOneWidget);
+    });
+
+    testWidgets('both sides can record payment after the service time ($lc)', (t) async {
+      await pump(t, awaiting, true, {'methods': methods, 'bank': bank});
+      expect(find.byKey(const Key('pay_mark_paid')), findsOneWidget);
+      await pump(t, awaiting, false, {'methods': methods});
+      expect(find.byKey(const Key('pay_mark_received')), findsOneWidget);
     });
 
     testWidgets('client marked paid, then provider confirmed ($lc)', (t) async {

@@ -49,7 +49,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get next => 'Далее';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Пропустить';
 
   @override
   String get search => 'Поиск';
@@ -154,7 +154,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorPasswordRequired => 'Введите пароль.';
 
   @override
-  String get errorPasswordShort => 'Password must be at least 6 characters.';
+  String get errorPasswordShort =>
+      'Пароль должен содержать не менее 6 символов.';
 
   @override
   String get errorPasswordMatch => 'Пароли не совпадают, попробуйте еще раз.';
@@ -355,7 +356,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeTabProfile => 'Профиль';
 
   @override
-  String get homeAIRecommended => 'Recommended for You';
+  String get homeAIRecommended => 'Рекомендуем вам';
 
   @override
   String get homeTrending => 'Популярное';
@@ -1349,14 +1350,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helpFaqCancelAnswer =>
-      'Откройте «Бронирования», выберите бронирование и нажмите «Отменить». Отмена в период бесплатной отмены ничего не стоит; при более поздней отмене действуют правила исполнителя, указанные в бронировании.';
+      'Откройте «Бронирования», выберите бронирование и нажмите «Отменить». Отмена в период бесплатной отмены ничего не стоит; после этого сбор за бронирование не возвращается.';
 
   @override
   String get helpFaqRefundQuestion => 'Как работает возврат средств?';
 
   @override
   String get helpFaqRefundAnswer =>
-      'LifeKit пока не принимает оплату в приложении — вы платите исполнителю напрямую, поэтому возврат обсуждайте с ним. Если что-то пошло не так, сообщите о проблеме из бронирования, и наша команда поможет.';
+      'С карты оплачивается только сбор LifeKit за бронирование. Он разблокируется, если вы отмените вовремя или отменит исполнитель. Стоимость услуги вы платите исполнителю напрямую, поэтому её возврат обсуждайте с ним. Если что-то пошло не так, сообщите о проблеме из бронирования, и наша команда поможет.';
 
   @override
   String get walletWeeklyIncome => 'Доход за неделю';
@@ -4080,14 +4081,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cancelLateTitle => 'Поздняя отмена';
 
   @override
-  String get cancelLateConfirm => 'Отменить с полной оплатой';
+  String get cancelLateConfirm => 'Всё равно отменить';
 
   @override
   String get cancelNotAllowedTitle => 'Сейчас отменить нельзя';
 
   @override
   String get trackCancelledLate =>
-      'Бронирование отменено. Это поздняя отмена, поэтому оплачивается полностью.';
+      'Бронирование отменено. Это поздняя отмена, поэтому сбор за бронирование не возвращается.';
 
   @override
   String get disputeWhatWrong => 'Что пошло не так?';
@@ -4110,7 +4111,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get disputeHoldNote =>
-      'Наша команда рассмотрит обе стороны и примет решение, обычно в течение 5 рабочих дней. Пока спор открыт, выплаты не производятся.';
+      'Наша команда рассмотрит обе стороны и примет решение, обычно в течение 5 рабочих дней. Пока спор открыт, сбор за бронирование не списывается.';
 
   @override
   String get disputeChooseReason => 'Выберите, что пошло не так.';
@@ -4158,8 +4159,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String cancelLateBodyDirect(String hours) {
+    return 'До бронирования меньше $hours ч. Исполнитель сразу получит уведомление.';
+  }
+
+  @override
   String cancelLateBody(String hours, String amount) {
-    return 'До бронирования меньше $hours ч. По правилам отмены поздняя отмена оплачивается полностью ($amount), а исполнитель получает оплату как обычно.';
+    return 'До бронирования меньше $hours ч, поэтому сбор за бронирование ($amount) не возвращается.';
   }
 
   @override

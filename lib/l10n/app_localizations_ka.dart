@@ -45,7 +45,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get back => 'უკან';
 
   @override
-  String get next => 'Next';
+  String get next => 'შემდეგი';
 
   @override
   String get skip => 'გამოტოვება';
@@ -1342,14 +1342,14 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get helpFaqCancelAnswer =>
-      'გახსენით ჯავშნები, აირჩიეთ ჯავშანი და დააჭირეთ გაუქმებას. უფასო გაუქმების ვადაში გაუქმება არაფერი ღირს; შემდგომ გაუქმებაზე ვრცელდება პროვაიდერის წესები, რომლებიც ჯავშანზეა მითითებული.';
+      'გახსენით ჯავშნები, აირჩიეთ ჯავშანი და დააჭირეთ გაუქმებას. უფასო გაუქმების ვადაში გაუქმება არაფერი ღირს; ამის შემდეგ ჯავშნის საფასური არ დაბრუნდება.';
 
   @override
   String get helpFaqRefundQuestion => 'როგორ მუშაობს თანხის დაბრუნება?';
 
   @override
   String get helpFaqRefundAnswer =>
-      'LifeKit ჯერ არ იღებს გადახდებს აპში — პროვაიდერს უხდით პირდაპირ, ამიტომ თანხის დაბრუნებაზე მასთან შეთანხმდით. თუ რამე არასწორად წავა, შეატყობინეთ ჯავშნიდან და ჩვენი გუნდი დაგეხმარებათ.';
+      'ბარათიდან იხდით მხოლოდ LifeKit-ის ჯავშნის საფასურს. ის განიბლოკება, თუ დროულად გააუქმებთ ან პროვაიდერი გააუქმებს. მომსახურების ფასს პროვაიდერს პირდაპირ უხდით, ამიტომ მის დაბრუნებაზე მასთან შეთანხმდით. თუ რამე არასწორად წავა, შეგვატყობინეთ ჯავშნიდან და ჩვენი გუნდი დაგეხმარებათ.';
 
   @override
   String get walletWeeklyIncome => 'კვირის შემოსავალი';
@@ -4066,14 +4066,14 @@ class AppLocalizationsKa extends AppLocalizations {
   String get cancelLateTitle => 'გვიანი გაუქმება';
 
   @override
-  String get cancelLateConfirm => 'გაუქმება სრული გადახდით';
+  String get cancelLateConfirm => 'მაინც გაუქმება';
 
   @override
   String get cancelNotAllowedTitle => 'ახლა ვერ გააუქმებთ';
 
   @override
   String get trackCancelledLate =>
-      'ჯავშანი გაუქმდა. ეს გვიანი გაუქმებაა, ამიტომ თანხა სრულად ირიცხება.';
+      'ჯავშანი გაუქმდა. ეს გვიანი გაუქმებაა, ამიტომ ჯავშნის საფასური არ დაბრუნდება.';
 
   @override
   String get disputeWhatWrong => 'რა მოხდა?';
@@ -4095,7 +4095,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get disputeHoldNote =>
-      'ჩვენი გუნდი განიხილავს ორივე მხარეს და მიიღებს გადაწყვეტილებას, ჩვეულებრივ 5 სამუშაო დღეში. სანამ დავა ღიაა, თანხა არ გაიცემა.';
+      'ჩვენი გუნდი განიხილავს ორივე მხარეს და მიიღებს გადაწყვეტილებას, ჩვეულებრივ 5 სამუშაო დღეში. სანამ დავა ღიაა, ჯავშნის საფასური არ ჩამოიჭრება.';
 
   @override
   String get disputeChooseReason => 'აირჩიეთ, რა მოხდა.';
@@ -4143,8 +4143,13 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
+  String cancelLateBodyDirect(String hours) {
+    return 'ჯავშნამდე $hours საათზე ნაკლებია დარჩენილი. პროვაიდერი მაშინვე მიიღებს შეტყობინებას.';
+  }
+
+  @override
   String cancelLateBody(String hours, String amount) {
-    return 'ჯავშნამდე $hours საათზე ნაკლებია დარჩენილი. გაუქმების პოლიტიკის მიხედვით, გვიანი გაუქმება სრულად ირიცხება ($amount) და პროვაიდერი ჩვეულებრივ იღებს ანაზღაურებას.';
+    return 'ჯავშნამდე $hours საათზე ნაკლებია დარჩენილი, ამიტომ ჯავშნის საფასური ($amount) არ დაბრუნდება.';
   }
 
   @override

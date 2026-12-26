@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/services/api_service.dart';
+import '../../../core/utils/booking_status.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../l10n/app_localizations.dart';
@@ -41,7 +42,7 @@ class _BookingPaymentCardState extends State<BookingPaymentCard> {
   bool _busy = false;
 
   String get _id => '${widget.booking['id']}';
-  String get _status => '${widget.booking['status'] ?? ''}';
+  String get _status => BookingStatus.normalize(widget.booking['status']);
 
   @override
   void initState() {
@@ -52,7 +53,7 @@ class _BookingPaymentCardState extends State<BookingPaymentCard> {
   @override
   void didUpdateWidget(covariant BookingPaymentCard old) {
     super.didUpdateWidget(old);
-    if ('${old.booking['status']}' != _status || old.debugData != widget.debugData) _load();
+    if (BookingStatus.normalize(old.booking['status']) != _status || old.debugData != widget.debugData) _load();
   }
 
   Future<void> _load() async {
@@ -107,7 +108,13 @@ class _BookingPaymentCardState extends State<BookingPaymentCard> {
     final hasAnyMethod = methods.values.any((v) => v == true);
     final clientPaid = d['client_marked_paid_at'] != null;
     final providerConfirmed = d['provider_confirmed_paid_at'] != null;
-    final canRecord = const {'confirmed', 'completed', 'disputed'}.contains(_status);
+    // From acceptance on; awaiting_confirmation is when most people pay.
+    final canRecord = const {
+      BookingStatus.booked,
+      BookingStatus.awaitingConfirmation,
+      BookingStatus.completed,
+      BookingStatus.disputed,
+    }.contains(_status);
 
     final methodLabels = [
       if (methods['cash'] == true) l10n.payMethodCash,

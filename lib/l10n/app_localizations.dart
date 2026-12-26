@@ -2653,7 +2653,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpFaqCancelAnswer.
   ///
   /// In en, this message translates to:
-  /// **'Open Bookings, tap the booking and choose Cancel. Cancelling inside the free cancellation window costs nothing; later cancellations follow the provider\'s rules shown on the booking.'**
+  /// **'Open Bookings, tap the booking and choose Cancel. Cancelling inside the free cancellation window costs nothing; after that, the booking fee isn\'t returned.'**
   String get helpFaqCancelAnswer;
 
   /// No description provided for @helpFaqRefundQuestion.
@@ -2665,7 +2665,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpFaqRefundAnswer.
   ///
   /// In en, this message translates to:
-  /// **'LifeKit doesn\'t take payments in the app yet — you pay the provider directly, so agree any refund with them. If something goes wrong, report it from the booking and our team will help.'**
+  /// **'Your card is only used for LifeKit\'s booking fee. It\'s released if you cancel in time or the provider cancels. You pay the provider directly, so agree any refund of the service price with them. If something goes wrong, report it from the booking and our team will help.'**
   String get helpFaqRefundAnswer;
 
   /// No description provided for @walletWeeklyIncome.
@@ -7651,7 +7651,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancelLateConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Cancel and pay in full'**
+  /// **'Cancel anyway'**
   String get cancelLateConfirm;
 
   /// No description provided for @cancelNotAllowedTitle.
@@ -7663,7 +7663,7 @@ abstract class AppLocalizations {
   /// No description provided for @trackCancelledLate.
   ///
   /// In en, this message translates to:
-  /// **'Booking cancelled. It was a late cancellation, so it\'s charged in full.'**
+  /// **'Booking cancelled. It was a late cancellation, so the booking fee isn\'t returned.'**
   String get trackCancelledLate;
 
   /// No description provided for @disputeWhatWrong.
@@ -7705,7 +7705,7 @@ abstract class AppLocalizations {
   /// No description provided for @disputeHoldNote.
   ///
   /// In en, this message translates to:
-  /// **'Our team looks at both sides and decides, usually within 5 working days. Nothing is paid out while it\'s open.'**
+  /// **'Our team looks at both sides and decides, usually within 5 working days. Your booking fee isn\'t taken while it\'s open.'**
   String get disputeHoldNote;
 
   /// No description provided for @disputeChooseReason.
@@ -7792,10 +7792,16 @@ abstract class AppLocalizations {
   /// **'Your booking is more than {hours} hours away, so cancelling is free.'**
   String cancelFreeBody(String hours);
 
+  /// No description provided for @cancelLateBodyDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking starts in less than {hours} hours. The provider will be told right away.'**
+  String cancelLateBodyDirect(String hours);
+
   /// No description provided for @cancelLateBody.
   ///
   /// In en, this message translates to:
-  /// **'Your booking starts in less than {hours} hours. Under the cancellation policy, a late cancellation is charged in full ({amount}) and the provider is paid as normal.'**
+  /// **'Your booking starts in less than {hours} hours, so your booking fee ({amount}) won\'t be returned.'**
   String cancelLateBody(String hours, String amount);
 
   /// No description provided for @disputeReportedOn.

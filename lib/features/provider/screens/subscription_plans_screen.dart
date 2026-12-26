@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/legal_links.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/store_billing.dart';
 import '../../../core/widgets/celebrate.dart';
@@ -383,12 +385,36 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
                         style: GoogleFonts.poppins(fontWeight: FontWeight.w600, color: AppColors.primary)),
                   ),
                 ),
+              // Apple 3.1.2: Terms and Privacy must be reachable where
+              // subscriptions are sold.
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  _legalLink(l10n.checkoutTermsLink, LegalLinks.termsOfService),
+                  _legalLink(l10n.checkoutPrivacyLink, LegalLinks.privacyPolicy),
+                ],
+              ),
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _legalLink(String label, String url) => TextButton(
+        onPressed: () => launchUrl(
+          Uri.parse(LegalLinks.inAppLanguage(context, url)),
+          mode: LaunchMode.inAppBrowserView,
+        ),
+        child: Text(
+          label,
+          style: GoogleFonts.poppins(
+            fontSize: 12,
+            color: Colors.grey.shade700,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+      );
 
   /// Outcome first: what this side of LifeKit gets you.
   Widget _hero(AppLocalizations l10n) {
