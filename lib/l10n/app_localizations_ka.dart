@@ -84,10 +84,10 @@ class AppLocalizationsKa extends AppLocalizations {
   String get signUp => 'რეგისტრაცია';
 
   @override
-  String get createAccount => 'შექმენი ანგარიში';
+  String get createAccount => 'შექმენით ანგარიში';
 
   @override
-  String get forgotPassword => 'პაროლი დაგავიწყდა?';
+  String get forgotPassword => 'პაროლი დაგავიწყდათ?';
 
   @override
   String get emailLabel => 'ელფოსტა';
@@ -819,7 +819,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get feedShare => 'გაზიარება ';
 
   @override
-  String get feedNoPost => 'პოსტები ჯერ არ არის. პირველმა გააზიარე!';
+  String get feedNoPost => 'პოსტები ჯერ არ არის. პირველმა გააზიარეთ!';
 
   @override
   String get placesTitle => 'ადგილები';
@@ -898,7 +898,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get chatSend => 'გაგზავნა';
 
   @override
-  String get chatNoMessages => 'შეტყობინებები ჯერ არ არის. დაიწყე საუბარი!';
+  String get chatNoMessages => 'შეტყობინებები ჯერ არ არის. დაიწყეთ საუბარი!';
 
   @override
   String get providerDashboard => 'სამართავი პანელი';
@@ -1013,10 +1013,10 @@ class AppLocalizationsKa extends AppLocalizations {
   String get refresh => 'განახლება';
 
   @override
-  String get loginSlideProgressTitle => 'შენი პროგრესი გელოდება';
+  String get loginSlideProgressTitle => 'თქვენი პროგრესი გელოდებათ';
 
   @override
-  String get loginSlideProgressSubtitle => 'განაგრძე მუდმივად';
+  String get loginSlideProgressSubtitle => 'განაგრძეთ მუდმივად';
 
   @override
   String get loginSlideAITitle => 'AI შეხედულებები მზადაა';
@@ -1025,35 +1025,35 @@ class AppLocalizationsKa extends AppLocalizations {
   String get loginSlideAISubtitle => 'ახალი პერსონალური რეკომენდაციები';
 
   @override
-  String get loginSlideCommunityTitle => 'შენი თემი';
+  String get loginSlideCommunityTitle => 'თქვენი თემი';
 
   @override
-  String get loginSlideCommunitySubtitle => 'ნახე რა ხდება შენს წრეში';
+  String get loginSlideCommunitySubtitle => 'ნახეთ რა ხდება თქვენს წრეში';
 
   @override
   String get signupSlideWelcomeSubtitle =>
       'ადგილობრივი სერვისები და აქტივობები თბილისში — ერთ აპში';
 
   @override
-  String get signupSlideHabitsTitle => 'დაჯავშნე სანდო სპეციალისტები';
+  String get signupSlideHabitsTitle => 'დაჯავშნეთ სანდო სპეციალისტები';
 
   @override
   String get signupSlideHabitsSubtitle =>
-      'ტურები, კურსები, ველნესი და სახლის მომსახურება შენს ახლოს';
+      'ტურები, კურსები, ველნესი და სახლის მომსახურება თქვენს ახლოს';
 
   @override
-  String get signupSlideAITitle => 'გაიცანი Gracy, შენი AI ასისტენტი';
+  String get signupSlideAITitle => 'გაიცანით Gracy, თქვენი AI ასისტენტი';
 
   @override
   String get signupSlideAISubtitle =>
-      'უთხარი Gracy-ს, რა გჭირდება, და წამებში იპოვე შესაფერისი';
+      'უთხარით Gracy-ს, რა გჭირდებათ, და წამებში იპოვეთ შესაფერისი';
 
   @override
-  String get signupSlideCommunityTitle => 'გაცვალე უნარები, გაიცანი ხალხი';
+  String get signupSlideCommunityTitle => 'გაცვალეთ უნარები, გაიცანით ხალხი';
 
   @override
   String get signupSlideCommunitySubtitle =>
-      'შეუერთდი თემებს და გაუზიარე შენი ცოდნა';
+      'შეუერთდით თემებს და გაუზიარეთ თქვენი ცოდნა';
 
   @override
   String homeHelloGreeting(String name) {
@@ -1062,15 +1062,15 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get homeWelcomeTagline =>
-      'აღმოაჩინე სერვისები და ადამიანები შენს ახლოს';
+      'აღმოაჩინეთ სერვისები და ადამიანები თქვენს ახლოს';
 
   @override
   String homeSpecialOfferAwaits(String name) {
-    return '$name, განსაკუთრებული შეთავაზება გელოდება!';
+    return '$name, განსაკუთრებული შეთავაზება გელოდებათ!';
   }
 
   @override
-  String get homeOfferTitle => 'მიიღე 20% ფასდაკლება\nშენს პირველ ჯავშანზე!';
+  String get homeOfferTitle => 'მიიღეთ 20% ფასდაკლება\nთქვენს პირველ ჯავშანზე!';
 
   @override
   String get homeOfferValidUntil => 'ძალაშია 30 ოქტომბრამდე';
@@ -1084,14 +1084,14 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get homeBrowseAll => 'ნახე ყველა →';
+  String get homeBrowseAll => 'ნახეთ ყველა →';
 
   @override
   String get homeMoreServices => 'მეტი\nსერვისი';
 
   @override
   String get homeMyServiceBadge =>
-      'ეს არის შენი სერვისი. მართე იგი \'ჩემი სერვისებიდან\'.';
+      'ეს არის თქვენი სერვისი. მართეთ იგი \'ჩემი სერვისებიდან\'.';
 
   @override
   String get homeDailyTaskTitle => 'Gracy-ს დღიური დავალება';
@@ -1102,7 +1102,7 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get homeDailyTaskMarkDone => 'მონიშნე შესრულებულად';
+  String get homeDailyTaskMarkDone => 'მონიშნეთ შესრულებულად';
 
   @override
   String homeWelcomeBackOpportunities(int days) {
@@ -1122,10 +1122,10 @@ class AppLocalizationsKa extends AppLocalizations {
   String get homeCategoryCentral => 'ცენტრალური';
 
   @override
-  String get exploreDiscoverBadge => '✦ აღმოაჩინე';
+  String get exploreDiscoverBadge => '✦ აღმოაჩინეთ';
 
   @override
-  String get exploreFindBest => 'იპოვე საუკეთესო\nსერვისები შენთან ახლოს';
+  String get exploreFindBest => 'იპოვეთ საუკეთესო\nსერვისები თქვენთან ახლოს';
 
   @override
   String exploreServicesAvailable(int count) {
@@ -1149,14 +1149,14 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String exploreTapToExplore(String category) {
-    return 'შეეხე გასახსნელად: $category →';
+    return 'შეეხეთ გასახსნელად: $category →';
   }
 
   @override
-  String get categoryYourListing => 'შენი განცხადება';
+  String get categoryYourListing => 'თქვენი განცხადება';
 
   @override
-  String get homeYourServiceBadge => 'შენი სერვისი';
+  String get homeYourServiceBadge => 'თქვენი სერვისი';
 
   @override
   String get categoryMoreProviders => 'მეტი მომწოდებელი';
@@ -1421,7 +1421,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get feedsCreatePost => 'ახალი პოსტი';
 
   @override
-  String get feedsAddTitleOptional => 'დაამატე სათაური (არასავალდებულო)';
+  String get feedsAddTitleOptional => 'დაამატეთ სათაური (არასავალდებულო)';
 
   @override
   String get feedsTrending => 'პოპულარული';
@@ -1571,7 +1571,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get chatsNoActive => 'აქტიური საუბრები არ არის';
 
   @override
-  String get chatsPastWillAppear => 'შენი ძველი ჩათები აქ გამოჩნდება';
+  String get chatsPastWillAppear => 'თქვენი ძველი ჩათები აქ გამოჩნდება';
 
   @override
   String get chatsStartingNewComingSoon =>
@@ -1590,7 +1590,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get chatsYesterday => 'გუშინ';
 
   @override
-  String get actionSheetWhatToDo => 'რისი გაკეთება გსურს?';
+  String get actionSheetWhatToDo => 'რისი გაკეთება გსურთ?';
 
   @override
   String get actionBookService => 'სერვისის ჯავშანი';
@@ -1602,7 +1602,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get actionSkillSwap => 'უნარების გაცვლა';
 
   @override
-  String get actionSkillSwapSubtitle => 'გაცვალე უნარები, ფული არ საჭიროა';
+  String get actionSkillSwapSubtitle => 'გაცვალეთ უნარები, ფული არ საჭიროა';
 
   @override
   String get actionNoCash => '✨ ფული არ საჭიროა';
@@ -1652,7 +1652,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get providerRestrictedBody =>
-      'შენი საკუთარი სერვისის დაჯავშნა შეუძლებელია.';
+      'თქვენი საკუთარი სერვისის დაჯავშნა შეუძლებელია.';
 
   @override
   String get providerOk => 'კარგი';
@@ -1673,7 +1673,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get providerPriceVaries => 'ფასი იცვლება';
 
   @override
-  String get providerBookNow => 'დაჯავშნე ახლა';
+  String get providerBookNow => 'დაჯავშნეთ ახლა';
 
   @override
   String get providerRatingsSummary => 'შეფასებების შეჯამება';
@@ -1711,17 +1711,17 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookTotal => 'სულ';
 
   @override
-  String get bookNow => 'დაჯავშნე ახლა';
+  String get bookNow => 'დაჯავშნეთ ახლა';
 
   @override
   String get bookLoadingAvailability => 'ხელმისაწვდომობის ჩატვირთვა...';
 
   @override
-  String get bookSelectDate => 'გთხოვ აირჩიო თარიღი';
+  String get bookSelectDate => 'გთხოვთ აირჩიოთ თარიღი';
 
   @override
   String get bookSelectAtLeastOneOption =>
-      'გთხოვ აირჩიო მინიმუმ ერთი სერვისის ვარიანტი.';
+      'გთხოვთ აირჩიოთ მინიმუმ ერთი სერვისის ვარიანტი.';
 
   @override
   String get bookNoUpcomingAvailability =>
@@ -1733,13 +1733,13 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get bookUseNext => 'გამოიყენე შემდეგი';
+  String get bookUseNext => 'გამოიყენეთ შემდეგი';
 
   @override
   String get bookTimeConflict => 'ეს დროის სლოტი უკვე დაჯავშნილია.';
 
   @override
-  String get bookSelectTime => 'აირჩიე დრო';
+  String get bookSelectTime => 'აირჩიეთ დრო';
 
   @override
   String get bookCancel => 'გაუქმება';
@@ -1754,7 +1754,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookNoTimeSlots => 'ხელმისაწვდომი დროის სლოტი არ არის';
 
   @override
-  String get bookHoldOn => 'მოიცადე';
+  String get bookHoldOn => 'მოიცადეთ';
 
   @override
   String get bookSuccess => 'წარმატება';
@@ -1778,7 +1778,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookFixed => 'ფიქსირებული';
 
   @override
-  String get bookSelectServiceOptions => 'აირჩიე სერვისის ვარიანტები';
+  String get bookSelectServiceOptions => 'აირჩიეთ სერვისის ვარიანტები';
 
   @override
   String get bookMoreServices => 'მეტი სერვისი';
@@ -1787,7 +1787,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookServiceTime => 'სერვისის დრო';
 
   @override
-  String get bookAddInstructions => 'დაამატე სპეციალური ინსტრუქციები...';
+  String get bookAddInstructions => 'დაამატეთ სპეციალური ინსტრუქციები...';
 
   @override
   String get swapTitle => 'უნარების გაცვლა';
@@ -1796,20 +1796,20 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapPoweredBy => 'Gracy-ს მიერ';
 
   @override
-  String get swapSelectServiceType => 'აირჩიე სერვისის ტიპი';
+  String get swapSelectServiceType => 'აირჩიეთ სერვისის ტიპი';
 
   @override
   String get swapBiDirectional => 'ორმხრივი AI შესაბამისობა ';
 
   @override
   String get swapBiDirectionalDesc =>
-      'პოულობს მომწოდებლებს, რომლებიც სურთ შენ ის, რასაც სთავაზობ, და გთავაზობენ იმას, რასაც შენ ეძებ.';
+      'პოულობს მომწოდებლებს, რომლებსაც სურთ ის, რასაც თქვენ სთავაზობთ, და გთავაზობენ იმას, რასაც თქვენ ეძებთ.';
 
   @override
-  String get swapSelectYours => 'აირჩიე შენი';
+  String get swapSelectYours => 'აირჩიეთ თქვენი';
 
   @override
-  String get swapSelectTarget => 'აირჩიე სამიზნე';
+  String get swapSelectTarget => 'აირჩიეთ სამიზნე';
 
   @override
   String get swapLookingForSkill => 'უნარის ძებნა';
@@ -1829,14 +1829,14 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapBrowseBoard => 'გაცვლის დაფის ნახვა';
 
   @override
-  String get swapSelectSkillToOffer => 'აირჩიე უნარი შესათავაზებლად';
+  String get swapSelectSkillToOffer => 'აირჩიეთ უნარი შესათავაზებლად';
 
   @override
   String get swapNoServicesCreateFirst =>
-      'სერვისები ვერ მოიძებნა. ჯერ შექმენი სერვისი.';
+      'სერვისები ვერ მოიძებნა. ჯერ შექმენით სერვისი.';
 
   @override
-  String get swapSelectSkillCategory => 'აირჩიე უნარის კატეგორია';
+  String get swapSelectSkillCategory => 'აირჩიეთ უნარის კატეგორია';
 
   @override
   String get swapMatchFound => 'შესაბამისობა მოიძებნა!';
@@ -1851,7 +1851,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapNoProvidersFound => 'მომწოდებლები ვერ მოიძებნა';
 
   @override
-  String get swapTryDifferentCategory => 'სცადე სხვა უნარის კატეგორია';
+  String get swapTryDifferentCategory => 'სცადეთ სხვა უნარის კატეგორია';
 
   @override
   String get swapAiMatched => 'AI-ით შერჩეული';
@@ -1872,17 +1872,17 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapSendProposal => 'გაცვლის შეთავაზების გაგზავნა';
 
   @override
-  String get swapYouOffer => 'შენ სთავაზობ';
+  String get swapYouOffer => 'თქვენ სთავაზობთ';
 
   @override
-  String get swapYouReceive => 'შენ იღებ';
+  String get swapYouReceive => 'თქვენ იღებთ';
 
   @override
   String get swapPreferredDate => 'სასურველი თარიღი';
 
   @override
   String get swapMessagePlaceholder =>
-      'მაგ. „მზად ვარ მოქნილი ვიყო დროზე, შემატყობინე!“';
+      'მაგ. „მზად ვარ მოქნილი ვიყო დროზე, შემატყობინეთ!“';
 
   @override
   String get swapSendProposalBtn => 'შეთავაზების გაგზავნა';
@@ -1891,7 +1891,8 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapProposalSent => 'გაცვლის შეთავაზება გაიგზავნა!';
 
   @override
-  String get swapAcceptedToast => 'გაცვლა დადასტურდა! შეამოწმე შენი ჯავშნები.';
+  String get swapAcceptedToast =>
+      'გაცვლა დადასტურდა! შეამოწმეთ თქვენი ჯავშნები.';
 
   @override
   String get swapDeclinedToast => 'გაცვლა უარყოფილია.';
@@ -1904,10 +1905,11 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get swapSelectServiceToOffer =>
-      'გთხოვ აირჩიო სერვისი, რომელიც გინდა შესთავაზო.';
+      'გთხოვთ აირჩიოთ სერვისი, რომელიც გინდათ შესთავაზოთ.';
 
   @override
-  String get swapSelectSkillLookingFor => 'გთხოვ აირჩიო უნარი, რომელსაც ეძებ.';
+  String get swapSelectSkillLookingFor =>
+      'გთხოვთ აირჩიოთ უნარი, რომელსაც ეძებთ.';
 
   @override
   String get swapServiceFallback => 'სერვისი';
@@ -1934,7 +1936,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapBoardSubtitle => 'AI-ით დარანჟირებული შესაბამისობები';
 
   @override
-  String get swapTabDiscover => 'აღმოაჩინე';
+  String get swapTabDiscover => 'აღმოაჩინეთ';
 
   @override
   String get swapTabIncoming => 'შემომავალი';
@@ -1947,7 +1949,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get swapEnableHint =>
-      'ჩართე უნარების გაცვლა შენს სერვისებზე და სხვები აქ გამოჩნდებიან!';
+      'ჩართეთ უნარების გაცვლა თქვენს სერვისებზე და სხვები აქ გამოჩნდებიან!';
 
   @override
   String get swapPeopleLookingToTrade =>
@@ -1967,14 +1969,14 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapNoOutgoing => 'გამავალი წინადადებები არ არის';
 
   @override
-  String get swapOutgoingHint => 'დაიწყე შესაბამისობის პოვნით!';
+  String get swapOutgoingHint => 'დაიწყეთ შესაბამისობის პოვნით!';
 
   @override
   String get swapPriceOnRequest => 'ფასი მოთხოვნით';
 
   @override
   String get swapMyServiceMessage =>
-      'ეს შენი სერვისია. მართე „ჩემი სერვისები“-დან.';
+      'ეს თქვენი სერვისია. მართეთ „ჩემი სერვისები“-დან.';
 
   @override
   String get swapUntitled => 'უსათაურო';
@@ -1983,10 +1985,10 @@ class AppLocalizationsKa extends AppLocalizations {
   String get swapDecline => 'უარყოფა';
 
   @override
-  String get swapYoursLabel => 'შენი';
+  String get swapYoursLabel => 'თქვენი';
 
   @override
-  String get swapYourServiceBadge => 'შენი სერვისი';
+  String get swapYourServiceBadge => 'თქვენი სერვისი';
 
   @override
   String get bookingsMyBookings => 'ჩემი ჯავშნები';
@@ -2010,7 +2012,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookingsFilterUpcoming => 'მომავალი';
 
   @override
-  String get bookingsNoRequestsYet => 'მოთხოვნები ჯერ არ მიგიღია.';
+  String get bookingsNoRequestsYet => 'მოთხოვნები ჯერ არ მიგიღიათ.';
 
   @override
   String get bookingsProviderFallback => 'მომწოდებელი';
@@ -2028,7 +2030,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookingsSkillSwap => 'უნარების გაცვლა';
 
   @override
-  String get bookingsMessageForDetails => 'მიწერე მომწოდებელს დეტალებისთვის';
+  String get bookingsMessageForDetails => 'მიწერეთ მომწოდებელს დეტალებისთვის';
 
   @override
   String get bookingsTrackStatus => 'სტატუსის თვალყური';
@@ -2062,11 +2064,11 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get bookingsTapToView => 'დააწკაპუნე სანახავად და საპასუხოდ';
+  String get bookingsTapToView => 'დააწკაპუნეთ სანახავად და საპასუხოდ';
 
   @override
   String get bookingsTapToViewSent =>
-      'დააწკაპუნე გაგზავნილი წინადადებების სანახავად';
+      'დააწკაპუნეთ გაგზავნილი წინადადებების სანახავად';
 
   @override
   String get bookingsServiceFallback => 'სერვისი';
@@ -2087,7 +2089,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get bookingsMessage => 'შეტყობინება';
 
   @override
-  String get bookingsMarkDone => 'მონიშნე დასრულებულად';
+  String get bookingsMarkDone => 'მონიშნეთ დასრულებულად';
 
   @override
   String get bookingsNoSwapsYet => 'გაცვლები ჯერ არ არის';
@@ -2097,16 +2099,16 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get aiGracyGreeting =>
-      'გამარჯობა! მე ვარ Gracy, შენი LifeKit-ის ასისტენტი — დაგეხმარები სერვისების აღმოჩენაში, შენი თემის პოვნაში და დღის სრულად გამოყენებაში. რით შემიძლია დაგეხმარო?';
+      'გამარჯობა! მე ვარ Gracy, თქვენი LifeKit-ის ასისტენტი — დაგეხმარებით სერვისების აღმოჩენაში, თქვენი თემის პოვნაში და დღის სრულად გამოყენებაში. რით შემიძლია დაგეხმაროთ?';
 
   @override
-  String get aiAlwaysHereForYou => 'ყოველთვის შენთვის';
+  String get aiAlwaysHereForYou => 'ყოველთვის თქვენთვის';
 
   @override
-  String get aiMessageHint => 'მიწერე Gracy-ს…';
+  String get aiMessageHint => 'მიწერეთ Gracy-ს…';
 
   @override
-  String get aiGenericError => 'რაღაც შეცდომა მოხდა. გთხოვ, კიდევ სცადე.';
+  String get aiGenericError => 'რაღაც შეცდომა მოხდა. გთხოვთ, კიდევ სცადეთ.';
 
   @override
   String get aiFallbackReply => 'ვწუხვარ, ვერ მივიღე პასუხი.';
@@ -2122,7 +2124,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get aiMaybeLater => 'შესაძლოა მოგვიანებით';
 
   @override
-  String get aiUpgradeNow => 'გააუმჯობესე ახლა ⚡';
+  String get aiUpgradeNow => 'გააუმჯობესეთ ახლა ⚡';
 
   @override
   String get aiActionViewFallback => 'ნახვა';
@@ -2138,7 +2140,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String walletSlotsUsedUnlimited(int count) {
-    return '$count განცხადება · შენს გეგმაზე ლიმიტი არ არის';
+    return '$count განცხადება · თქვენს გეგმაზე ლიმიტი არ არის';
   }
 
   @override
@@ -2175,11 +2177,11 @@ class AppLocalizationsKa extends AppLocalizations {
   String get subscriptionPlansTitle => 'გამოწერის გეგმები';
 
   @override
-  String get subscriptionGoPremium => 'გადადი Premium-ზე';
+  String get subscriptionGoPremium => 'გადადით Premium-ზე';
 
   @override
   String get subscriptionGoPremiumSubtitle =>
-      'გახსენი მეტი სერვისი, მეტი თემი და სწრაფი ზრდა.';
+      'გახსენით მეტი სერვისი, მეტი თემი და სწრაფი ზრდა.';
 
   @override
   String get subscriptionPopular => 'პოპულარული';
@@ -2205,7 +2207,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get subscriptionInsufficientFundsBody =>
-      'შენი საფულის ბალანსი ძალიან დაბალია ამ შესყიდვისთვის. დაამატე თანხა გასაგრძელებლად.';
+      'თქვენი საფულის ბალანსი ძალიან დაბალია ამ შესყიდვისთვის. დაამატეთ თანხა გასაგრძელებლად.';
 
   @override
   String get subscriptionCancel => 'გაუქმება';
@@ -3095,7 +3097,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get txFeatured => 'რჩეული';
 
   @override
-  String get txFindMyAiMatch => 'იპოვე ჩემი AI წყვილი';
+  String get txFindMyAiMatch => 'იპოვეთ ჩემი AI წყვილი';
 
   @override
   String get txFindingTheBestOpportunitiesForYou =>
@@ -3686,7 +3688,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get payDetailsIntro =>
-      'აირჩიე, როგორ გადაგიხდიან კლიენტები მომსახურების შემდეგ: ნაღდით, საბანკო გადარიცხვით ან ორივეთი. მომსახურების ფასი პირდაპირ შენ მოგდის; LifeKit კლიენტებს ბარათით მხოლოდ მცირე ჯავშნის საფასურს ახდევინებს.';
+      'აირჩიეთ, როგორ გადაგიხდიან კლიენტები მომსახურების შემდეგ: ნაღდით, საბანკო გადარიცხვით ან ორივეთი. მომსახურების ფასი პირდაპირ თქვენ მოგდით; LifeKit კლიენტებს ბარათით მხოლოდ მცირე ჯავშნის საფასურს ახდევინებს.';
 
   @override
   String get payMethodsHeading => 'გადახდის მიღების გზები';
@@ -4748,7 +4750,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get otpInvalidOrExpired =>
-      'კოდი არასწორია ან ვადა გაუვიდა. შეამოწმე ან დააჭირე „ხელახლა გაგზავნას“.';
+      'კოდი არასწორია ან ვადა გაუვიდა. შეამოწმეთ ან დააჭირეთ „ხელახლა გაგზავნას“.';
 
   @override
   String providerReviewsCount(int count) {
@@ -4883,7 +4885,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get helpFaqProviderAnswer =>
-      'გადადით პროფილზე და დააჭირეთ „გახდი პროვაიდერი“. დაამატეთ პირველი სერვისი ფოტოებით, მკაფიო აღწერით და ფასით ლარში, შემდეგ მიუთითეთ კვირის განრიგი, რომ კლიენტებმა შეძლონ დაჯავშნა.';
+      'გადადით პროფილზე და დააჭირეთ „გახდით პროვაიდერი“. დაამატეთ პირველი სერვისი ფოტოებით, მკაფიო აღწერით და ფასით ლარში, შემდეგ მიუთითეთ კვირის განრიგი, რომ კლიენტებმა შეძლონ დაჯავშნა.';
 
   @override
   String get helpFaqVerifyQuestion => 'რას ნიშნავს ვერიფიკაციის ნიშანი?';
@@ -5367,7 +5369,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String searchYouSuffix(String name) {
-    return '$name (შენ)';
+    return '$name (თქვენ)';
   }
 
   @override
@@ -5375,7 +5377,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get eventsNoneUpcomingBody =>
-      'თბილისში ახალი აქტივობები მალე დაემატება. შემოგვიარე მოგვიანებით!';
+      'თბილისში ახალი აქტივობები მალე დაემატება. შემოგვიარეთ მოგვიანებით!';
 
   @override
   String get gsNameEmpty => 'ჯგუფის სახელი ცარიელი ვერ იქნება';
@@ -5384,7 +5386,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get gsSaved => 'ცვლილებები შენახულია';
 
   @override
-  String get gsLeft => 'დატოვე ჯგუფი';
+  String get gsLeft => 'დატოვეთ ჯგუფი';
 
   @override
   String get gsDeleted => 'ჯგუფი წაიშალა';
@@ -5405,21 +5407,21 @@ class AppLocalizationsKa extends AppLocalizations {
   String get gsRemoveFailed => 'წევრის წაშლა ვერ მოხერხდა';
 
   @override
-  String get gsShareInvite => 'მოიწვიე ხალხი';
+  String get gsShareInvite => 'მოიწვიეთ ხალხი';
 
   @override
-  String get gsShareInviteSub => 'გაუზიარე ეს ჯგუფი მეგობრებს';
+  String get gsShareInviteSub => 'გაუზიარეთ ეს ჯგუფი მეგობრებს';
 
   @override
   String gsInviteText(String name, String link) {
-    return 'შემოუერთდი ჩემს ჯგუფს „$name“ LifeKit-ზე: $link';
+    return 'შემოუერთდით ჩემს ჯგუფს „$name“ LifeKit-ზე: $link';
   }
 
   @override
-  String get gsLeaveTitle => 'დატოვებ ჯგუფს?';
+  String get gsLeaveTitle => 'დატოვებთ ჯგუფს?';
 
   @override
-  String get gsLeaveBody => 'დაკარგავ წვდომას ამ ჯგუფსა და მის პოსტებზე.';
+  String get gsLeaveBody => 'დაკარგავთ წვდომას ამ ჯგუფსა და მის პოსტებზე.';
 
   @override
   String get gsLeaveCta => 'დატოვება';
@@ -5497,7 +5499,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get pcPayoutHolderRequired =>
-      'შეიყვანე ანგარიშის მფლობელის სრული სახელი';
+      'შეიყვანეთ ანგარიშის მფლობელის სრული სახელი';
 
   @override
   String get recTypeService => 'სერვისი';
@@ -5514,10 +5516,10 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get trackDoneAfterStart =>
-      'დადასტურებას აქ შეძლებ, როცა ჯავშნის დრო დადგება.';
+      'დადასტურებას აქ შეძლებთ, როცა ჯავშნის დრო დადგება.';
 
   @override
-  String get reviewAlreadyDone => 'ეს ჯავშანი უკვე შეაფასე — მადლობა!';
+  String get reviewAlreadyDone => 'ეს ჯავშანი უკვე შეაფასეთ — მადლობა!';
 
   @override
   String get eventGetTickets => 'ბილეთები';
@@ -5541,7 +5543,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get plansWelcomeBody =>
-      'ახალი გეგმა აქტიურია. ისიამოვნე ყველაფრით, რასაც ის გიხსნის.';
+      'ახალი გეგმა აქტიურია. ისიამოვნეთ ყველაფრით, რასაც ის გიხსნით.';
 
   @override
   String get plansRestore => 'შენაძენების აღდგენა';
@@ -5551,21 +5553,22 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String plansStoreNote(String store) {
-    return 'გადახდა ხდება $store-ით. ავტომატურად განახლდება; გაუქმება ნებისმიერ დროს შეგიძლია $store-ის გამოწერებში.';
+    return 'გადახდა ხდება $store-ით. ავტომატურად განახლდება; გაუქმება ნებისმიერ დროს შეგიძლიათ $store-ის გამოწერებში.';
   }
 
   @override
   String get pcPdfFile => 'PDF ფაილი';
 
   @override
-  String get pcFileTooBig => 'ფაილი 10 მბ-ზე დიდია. სცადე უფრო პატარა ან ფოტო.';
+  String get pcFileTooBig =>
+      'ფაილი 10 მბ-ზე დიდია. სცადეთ უფრო პატარა ან ფოტო.';
 
   @override
   String get cardPayTitle => 'ბარათით გადახდა';
 
   @override
   String get cardPayBody =>
-      'ჯავშნის საფასური ახლა დაიბლოკება ბარათზე და ჩამოიჭრება მხოლოდ მომსახურების დასრულების შემდეგ. თუ 24 საათით ან მეტით ადრე გააუქმებ, ან პროვაიდერი გააუქმებს, თანხა განიბლოკება.';
+      'ჯავშნის საფასური ახლა დაიბლოკება ბარათზე და ჩამოიჭრება მხოლოდ მომსახურების დასრულების შემდეგ. თუ 24 საათით ან მეტით ადრე გააუქმებთ, ან პროვაიდერი გააუქმებს, თანხა განიბლოკება.';
 
   @override
   String get cardPayButton => 'გადახდაზე გადასვლა';
@@ -5875,7 +5878,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get placesColNightlife => 'საღამოს გასართობი';
 
   @override
-  String get placesColWellness => 'დაისვენე და აღიდგინე ძალები';
+  String get placesColWellness => 'დაისვენეთ და აღიდგინეთ ძალები';
 
   @override
   String get placesAllNearby => 'ყველა ადგილი ახლოს';
@@ -5895,7 +5898,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get placesReviews => 'რას ამბობენ';
 
   @override
-  String get placesAmenities => 'კარგია იცოდე';
+  String get placesAmenities => 'კარგია იცოდეთ';
 
   @override
   String get placesOpenInMaps => 'Google Maps-ში გახსნა';
@@ -5910,17 +5913,17 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get placesDiscoverTitle => 'აღმოაჩინე თბილისი';
+  String get placesDiscoverTitle => 'აღმოაჩინეთ თბილისი';
 
   @override
   String get placesDiscoverSub =>
       'საუკეთესო ადგილები ახლოს, ნამდვილი შეფასებებით';
 
   @override
-  String get placesSearchHint => 'მოძებნე კაფე, რესტორანი, ღირსშესანიშნაობა…';
+  String get placesSearchHint => 'მოძებნეთ კაფე, რესტორანი, ღირსშესანიშნაობა…';
 
   @override
-  String get placesNearYou => 'შენთან ახლოს';
+  String get placesNearYou => 'თქვენთან ახლოს';
 
   @override
   String get placesToday => 'დღეს';
@@ -5978,7 +5981,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String placesDiscoverCity(Object city) {
-    return 'აღმოაჩინე: $city';
+    return 'აღმოაჩინეთ: $city';
   }
 
   @override
@@ -6458,7 +6461,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get lsServicesHint =>
-      'დაამატე თითოეული სერვისი საკუთარი ფასით. მომხმარებლები ამ სიიდან აირჩევენ.';
+      'დაამატეთ თითოეული სერვისი საკუთარი ფასით. მომხმარებლები ამ სიიდან აირჩევენ.';
 
   @override
   String get lsSuggestedTitle => 'შემოთავაზებები ამ კატეგორიისთვის';
@@ -6487,18 +6490,18 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get lsEmptyServices =>
-      'სერვისები ჯერ არ არის. აირჩიე შემოთავაზება ან დაამატე საკუთარი.';
+      'სერვისები ჯერ არ არის. აირჩიეთ შემოთავაზება ან დაამატეთ საკუთარი.';
 
   @override
   String get lsNeedOneService =>
-      'გამოქვეყნებამდე დაამატე მინიმუმ ერთი სერვისი ფასით.';
+      'გამოქვეყნებამდე დაამატეთ მინიმუმ ერთი სერვისი ფასით.';
 
   @override
   String get lsServiceNeedsName => 'ყველა სერვისს სჭირდება სახელი.';
 
   @override
   String lsServiceNeedsPrice(String name) {
-    return 'დაამატე ფასი: „$name“.';
+    return 'დაამატეთ ფასი: „$name“.';
   }
 
   @override
@@ -6517,21 +6520,21 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get enqBanner =>
-      'დაჯავშნამდე იკითხე ნებისმიერი რამ. ტელეფონის ნომრები, ელფოსტა და ბმულები დამალულია ჯავშნის დადასტურებამდე.';
+      'დაჯავშნამდე იკითხეთ ნებისმიერი რამ. ტელეფონის ნომრები, ელფოსტა და ბმულები დამალულია ჯავშნის დადასტურებამდე.';
 
   @override
   String get enqContactHidden =>
-      'საკონტაქტო მონაცემები დამალულია ჯავშნის დადასტურებამდე. ისაუბრე LifeKit-ში, რომ დაცული იყო.';
+      'საკონტაქტო მონაცემები დამალულია ჯავშნის დადასტურებამდე. ისაუბრეთ LifeKit-ში, რომ დაცული იყოთ.';
 
   @override
   String get enqLabel => 'კითხვა დაჯავშნამდე';
 
   @override
   String get enqEmpty =>
-      'იკითხე თავისუფალი დროის, ფასის ან იმის შესახებ, რა შედის.';
+      'იკითხეთ თავისუფალი დროის, ფასის ან იმის შესახებ, რა შედის.';
 
   @override
-  String get enqTypeHint => 'დაწერე შენი კითხვა…';
+  String get enqTypeHint => 'დაწერეთ თქვენი კითხვა…';
 
   @override
   String get enqBook => 'დაჯავშნა';
@@ -7091,21 +7094,21 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get checkoutPayProviderTitle => 'გადაუხადე პროვაიდერს პირდაპირ';
+  String get checkoutPayProviderTitle => 'გადაუხადეთ პროვაიდერს პირდაპირ';
 
   @override
   String get checkoutPayProviderBody =>
-      'პროვაიდერს პირდაპირ გადაუხდი მომსახურების დასრულების შემდეგ. ეს თანხა ბარათიდან არ ჩამოიჭრება.';
+      'პროვაიდერს პირდაპირ გადაუხდით მომსახურების დასრულების შემდეგ. ეს თანხა ბარათიდან არ ჩამოიჭრება.';
 
   @override
   String get checkoutProviderPrice => 'პროვაიდერის ფასი';
 
   @override
-  String get checkoutHowPayProvider => 'როგორ გადაუხდი პროვაიდერს?';
+  String get checkoutHowPayProvider => 'როგორ გადაუხდით პროვაიდერს?';
 
   @override
   String get checkoutTransferNote =>
-      'პროვაიდერის საბანკო რეკვიზიტებს დაინახავ, როცა ის ჯავშანს დაადასტურებს.';
+      'პროვაიდერის საბანკო რეკვიზიტებს დაინახავთ, როცა ის ჯავშანს დაადასტურებს.';
 
   @override
   String get checkoutFeeTitle => 'LifeKit-ის ჯავშნის საფასური';
@@ -7126,11 +7129,11 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get checkoutAgreeFirst =>
-      'გთხოვ, მონიშნე ველი და დაეთანხმე პირობებს და კონფიდენციალურობის პოლიტიკას.';
+      'გთხოვთ, მონიშნეთ ველი და დაეთანხმეთ პირობებს და კონფიდენციალურობის პოლიტიკას.';
 
   @override
   String checkoutPayFeeButton(String amount) {
-    return 'გადაიხადე $amount ₾ ჯავშნის საფასური';
+    return 'გადაიხადეთ $amount ₾ ჯავშნის საფასური';
   }
 
   @override
@@ -7166,7 +7169,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get aboutPaymentsNote =>
-      'ჯავშნის საფასურს ამუშავებს Flitt (შპს „თიფეი“, TBC ბანკის ჯგუფი). LifeKit შენი ბარათის მონაცემებს ვერასდროს ხედავს და არ ინახავს.';
+      'ჯავშნის საფასურს ამუშავებს Flitt (შპს „თიფეი“, TBC ბანკის ჯგუფი). LifeKit თქვენი ბარათის მონაცემებს ვერასდროს ხედავს და არ ინახავს.';
 
   @override
   String get aboutLegal => 'სამართლებრივი';
@@ -7176,7 +7179,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get favEmpty =>
-      'რჩეულები ჯერ არ გაქვს. მიმწოდებლის პროფილზე გულს დააჭირე და აქ შეინახება.';
+      'რჩეულები ჯერ არ გაქვთ. მიმწოდებლის პროფილზე გულს დააჭირეთ და აქ შეინახება.';
 
   @override
   String get favAdd => 'რჩეულებში დამატება';
@@ -7191,11 +7194,11 @@ class AppLocalizationsKa extends AppLocalizations {
   String get favRemoved => 'რჩეულებიდან წაიშალა';
 
   @override
-  String get favError => 'რჩეულების განახლება ვერ მოხერხდა. სცადე ხელახლა.';
+  String get favError => 'რჩეულების განახლება ვერ მოხერხდა. სცადეთ ხელახლა.';
 
   @override
   String get ppInAppSupport =>
-      'დაჯავშნე LifeKit-ით, რომ დაცული იყო: მხარდაჭერა, შეფასებები და დავებში დახმარება მხოლოდ აპლიკაციაში გაკეთებულ ჯავშნებზე მოქმედებს.';
+      'დაჯავშნეთ LifeKit-ით, რომ დაცული იყოთ: მხარდაჭერა, შეფასებები და დავებში დახმარება მხოლოდ აპლიკაციაში გაკეთებულ ჯავშნებზე მოქმედებს.';
 
   @override
   String get homeTipSwap =>
@@ -7214,7 +7217,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String feeNoteHeld(String amount) {
-    return '$amount ბარათზე დაბლოკილია და ჯერ არ ჩამოჭრილა. თანხა ჩამოიჭრება ჯავშნის დასრულებისას და დაბრუნდება, თუ შემსრულებელი უარს იტყვის ან დროულად გააუქმებ.';
+    return '$amount ბარათზე დაბლოკილია და ჯერ არ ჩამოჭრილა. თანხა ჩამოიჭრება ჯავშნის დასრულებისას და დაბრუნდება, თუ შემსრულებელი უარს იტყვის ან დროულად გააუქმებთ.';
   }
 
   @override
@@ -7243,7 +7246,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get payCashNote =>
-      'გადაიხადე ნაღდი ფულით, პირდაპირ შემსრულებელთან, მომსახურების დღეს.';
+      'გადაიხადეთ ნაღდი ფულით, პირდაპირ შემსრულებელთან, მომსახურების დღეს.';
 
   @override
   String get swapNoMoney => 'გაცვლა ფულის გარეშე';

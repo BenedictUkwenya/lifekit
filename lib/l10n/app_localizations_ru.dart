@@ -806,7 +806,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get feedTitle => 'Новости';
 
   @override
-  String get feedNewPost => 'Поделись чем-нибудь!';
+  String get feedNewPost => 'Поделитесь чем-нибудь!';
 
   @override
   String get feedLike => 'Нравится';
@@ -2104,7 +2104,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aiGracyGreeting =>
-      'Привет! Я Gracy, твой ассистент в LifeKit — помогу найти услуги, твоё сообщество и максимально использовать день. Чем могу помочь?';
+      'Привет! Я Gracy, ваш ассистент в LifeKit — помогу найти услуги, ваше сообщество и максимально использовать день. Чем могу помочь?';
 
   @override
   String get aiAlwaysHereForYou => 'Всегда на связи';
@@ -2113,7 +2113,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aiMessageHint => 'Сообщение для Gracy…';
 
   @override
-  String get aiGenericError => 'Что-то пошло не так. Попробуй ещё раз.';
+  String get aiGenericError => 'Что-то пошло не так. Попробуйте ещё раз.';
 
   @override
   String get aiFallbackReply => 'Извини, не удалось получить ответ.';
@@ -2186,7 +2186,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subscriptionGoPremiumSubtitle =>
-      'Открой больше услуг, больше сообществ и быстрый рост.';
+      'Откройте больше услуг, больше сообществ и быстрый рост.';
 
   @override
   String get subscriptionPopular => 'Популярный';
