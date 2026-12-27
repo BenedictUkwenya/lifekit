@@ -585,19 +585,22 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
     // Compute real trend: first half vs second half
     final first = weeklyData.take(3).fold(0.0, (a, b) => a + b);
     final second = weeklyData.skip(4).fold(0.0, (a, b) => a + b);
+    final week = weeklyData.fold(0.0, (a, b) => a + b);
     final bool trending = second >= first;
-    final String trendLabel = first == 0
+    final String trendLabel = week == 0
         ? AppLocalizations.of(context).noDataYet
+        : first == 0 // nothing to compare with yet: show what came in
+        ? "+${week.toStringAsFixed(0)} ₾"
         : trending
         ? "+${((second - first) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% ↑"
         : "-${((first - second) / (first == 0 ? 1 : first) * 100).abs().toStringAsFixed(0)}% ↓";
     // Neutral grey when there's nothing yet (green read as "good news").
-    final Color trendColor = first == 0
+    final Color trendColor = week == 0
         ? Colors.grey.shade600
         : trending
         ? Colors.green.shade600
         : Colors.red.shade400;
-    final Color trendBg = first == 0
+    final Color trendBg = week == 0
         ? Colors.grey.shade100
         : trending
         ? Colors.green.shade50
@@ -715,6 +718,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                     spots: _generateSpots(),
                     isCurved: true,
                     curveSmoothness: 0.35,
+                    preventCurveOverShooting: true, // never dips below 0
                     color: primaryColor,
                     barWidth: 3,
                     isStrokeCapRound: true,
