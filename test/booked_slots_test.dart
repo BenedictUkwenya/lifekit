@@ -28,4 +28,14 @@ void main() {
     expect(taken('2026-12-31', 23, 30), isTrue);
     expect(taken('2027-01-01', 9, 0), isFalse);
   });
+
+  test('a visit must finish by closing time', () {
+    bool past(int h, int m, int hours, String end) =>
+        runsPastClosing(startMinutes: h * 60 + m, hours: hours, endTime: end);
+    expect(past(16, 0, 1, '17:00'), isFalse);
+    expect(past(16, 30, 1, '17:00'), isTrue);
+    expect(past(15, 30, 2, '17:00'), isTrue);
+    expect(past(22, 0, 2, '23:59'), isFalse); // open until midnight
+    expect(past(16, 30, 1, ''), isFalse); // unknown closing time
+  });
 }

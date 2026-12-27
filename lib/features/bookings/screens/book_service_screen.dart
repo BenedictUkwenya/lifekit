@@ -1107,11 +1107,20 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
     final at = DateTime(_selectedDay!.year, _selectedDay!.month, _selectedDay!.day, t.hour, t.minute);
     if (at.isBefore(now.add(const Duration(minutes: 30)))) return true;
     final day = DateFormat('yyyy-MM-dd').format(_selectedDay!);
+    final hourly = widget.service['pricing_type'] == 'hourly' && !_hasOptions;
+    final start = t.hour * 60 + t.minute;
+    // A 2-hour lesson can't start 30 minutes before closing. Only when the
+    // provider set hours for this day; otherwise any time may be asked for.
+    final closing = _workingHours()?.split('–').last;
+    if (hourly && closing != null &&
+        runsPastClosing(startMinutes: start, hours: _durationHours, endTime: closing)) {
+      return true;
+    }
     return overlapsBooked(
       _existingBookings,
       day: day,
-      startMinutes: t.hour * 60 + t.minute,
-      hours: widget.service['pricing_type'] == 'hourly' && !_hasOptions ? _durationHours : 1,
+      startMinutes: start,
+      hours: hourly ? _durationHours : 1,
     );
   }
 

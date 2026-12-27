@@ -21,3 +21,13 @@ bool overlapsBooked(
     return startMinutes < minutes(b['end_time'], -1) && minutes(b['start_time'], 1 << 20) < end;
   });
 }
+
+/// Whether a visit of [hours] from [startMinutes] would run past the provider's
+/// closing time ([endTime], `HH:mm`). A day ending 23:59 counts as midnight.
+bool runsPastClosing({required int startMinutes, required int hours, required String endTime}) {
+  final p = endTime.split(':');
+  final h = int.tryParse(p.first);
+  if (h == null) return false;
+  final end = h * 60 + (p.length > 1 ? int.tryParse(p[1]) ?? 0 : 0);
+  return startMinutes + hours * 60 > end + 1;
+}

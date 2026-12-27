@@ -214,6 +214,28 @@ class _BookingsScreenState extends State<BookingsScreen>
     }
   }
 
+  /// Declining can't be undone, so ask first.
+  Future<void> _confirmReject(String id) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text(l10n.trackDeclineTitle, style: GoogleFonts.poppins(fontWeight: FontWeight.w700)),
+        content: Text(l10n.trackDeclineBody, style: GoogleFonts.poppins(height: 1.45)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.bookingsReject,
+                style: TextStyle(color: Colors.red[700], fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && mounted) await _handleProviderAction(id, BookingStatus.cancelled);
+  }
+
   Future<void> _handleProviderAction(String id, String status) async {
     try {
       setState(() => isLoading = true);
@@ -229,8 +251,8 @@ class _BookingsScreenState extends State<BookingsScreen>
         }
       }
     } catch (e) {
-      setState(() => isLoading = false);
       if (!mounted) return;
+      setState(() => isLoading = false);
       AppToast.error(context, appErrorMessage(context, e));
     }
   }
@@ -643,7 +665,7 @@ class _BookingsScreenState extends State<BookingsScreen>
   Widget _buildHeroBookingCard(dynamic booking, {required bool isClient}) {
     final l10n = AppLocalizations.of(context)!;
     final dateObj = parseApiDate(booking['scheduled_time']);
-    final dateStr = DateFormat('d MMM', l10n.localeName).format(toTbilisi(dateObj));
+    final dateStr = DateFormat('d MMM, HH:mm', l10n.localeName).format(toTbilisi(dateObj));
     final num price = booking['total_price'] ?? 0;
     final serviceName = booking['services']['title'];
     final status = BookingStatus.normalize(booking['status']);
@@ -1197,7 +1219,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () =>
-                          _handleProviderAction(booking['id'], BookingStatus.cancelled),
+                          _confirmReject('${booking['id']}'),
                       style: chunky(OutlinedButton.styleFrom(
                         side: const BorderSide(color: Colors.red),
                         shape: RoundedRectangleBorder(
