@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
+import '../../../core/utils/tile_label.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -564,7 +566,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: Lk.ink, height: 1.25),
+                        style: GoogleFonts.poppins(fontSize: tileLabelSize(a.label), fontWeight: FontWeight.w600, color: Lk.ink, height: 1.25),
                       ),
                     ),
                   ],
@@ -602,9 +604,11 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
         : Colors.red.shade50;
 
     final locale = Localizations.localeOf(context).toLanguageTag();
+    // The API sends the last 7 Tbilisi days, oldest first, today last.
+    final today = tbilisiNow();
     final days = List.generate(
       7,
-      (i) => DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)),
+      (i) => DateFormat.E(locale).format(DateTime(today.year, today.month, today.day - 6 + i)),
     );
     final maxY = weeklyData.reduce((a, b) => a > b ? a : b);
 
@@ -1080,8 +1084,8 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                       ),
                       child: Text(
                         isHigh
-                            ? '\uD83D\uDD25 High Demand'
-                            : '\uD83D\uDCC8 Medium',
+                            ? AppLocalizations.of(context).demandHigh
+                            : AppLocalizations.of(context).demandMedium,
                         style: GoogleFonts.poppins(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,

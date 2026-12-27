@@ -746,11 +746,12 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
   }
 
   Widget _buildFilterPills() {
-    const filters = [
-      {'id': 'All', 'emoji': '🌐', 'label': 'All'},
-      {'id': 'Gigs', 'emoji': '💼', 'label': 'Gigs/Leads'},
-      {'id': 'Tips', 'emoji': '💡', 'label': 'Tips'},
-      {'id': 'Showcase', 'emoji': '📸', 'label': 'Showcase'},
+    final l10n = AppLocalizations.of(context);
+    final filters = [
+      {'id': 'All', 'emoji': '🌐', 'label': l10n.categoryAll},
+      {'id': 'Gigs', 'emoji': '💼', 'label': l10n.groupTagGigs},
+      {'id': 'Tips', 'emoji': '💡', 'label': l10n.feedsTrendingTips},
+      {'id': 'Showcase', 'emoji': '📸', 'label': l10n.groupTagShowcase},
     ];
 
     return Container(
@@ -1096,12 +1097,12 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
   Widget _buildBubbleBody(dynamic post) {
     final bool isMine = myId != null && post['user_id'] == myId;
     final profile = post['profiles'] ?? {};
-    final String name = profile['full_name'] ?? 'Someone';
+    final String name = profile['full_name'] ?? 'LifeKit';
     final String? pic = profile['profile_picture_url'];
     final String content = post['content'] ?? '';
     final String? image = post['image_url'];
     final DateTime time = parseApiDate(post['created_at']);
-    final String timeStr = DateFormat('h:mm a').format(time);
+    final String timeStr = DateFormat('HH:mm').format(time);
     final service = post['services'];
     final parent = post['parent'];
     final int likes = post['likes_count'] ?? 0;
@@ -1307,7 +1308,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
           Text(
             parent['content']?.toString().isNotEmpty == true
                 ? parent['content']
-                : (parent['image_url'] != null ? "📷 Image" : "💼 Service"),
+                : (parent['image_url'] != null ? '📷 ${AppLocalizations.of(context).feedsPhoto}' : '💼 ${AppLocalizations.of(context).aiCardService}'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: GoogleFonts.poppins(fontSize: 11.5, color: _T.textSec),
@@ -1622,8 +1623,8 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                           _replyingTo['content']?.toString().isNotEmpty == true
                               ? _replyingTo['content']
                               : (_replyingTo['image_url'] != null
-                                    ? "📷 Image"
-                                    : "💼 Service"),
+                                    ? '📷 ${AppLocalizations.of(context).feedsPhoto}'
+                                    : '💼 ${AppLocalizations.of(context).aiCardService}'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.poppins(
@@ -2049,7 +2050,7 @@ class _PlanLimitDetailSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Text(
-              'Upgrade your plan to join "$groupName" and unlock access to more exclusive communities.',
+              AppLocalizations.of(context).groupUpgradeToJoin(groupName),
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 13,

@@ -9,6 +9,7 @@ import 'package:lifekit_frontend/features/provider/screens/subscription_plans_sc
 
 // --- CORE ---
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/tile_label.dart';
 import '../../../core/widgets/lk_ui.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/legal_links.dart';
@@ -1361,7 +1362,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             overflow: TextOverflow.ellipsis,
             style: GoogleFonts.poppins(
               color: AppColors.textDark,
-              fontSize: 10.5,
+              fontSize: tileLabelSize(label, base: 10.5),
               height: 1.2,
               fontWeight: FontWeight.w500,
             ),

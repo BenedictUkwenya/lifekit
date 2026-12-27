@@ -1,4 +1,6 @@
 import 'dart:convert';
+import '../../../core/utils/tbilisi_time.dart';
+import '../../../core/utils/booked_slots.dart';
 import '../../../core/utils/service_option_text.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:flutter/cupertino.dart';
@@ -56,7 +58,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   final ApiService _apiService = ApiService();
 
   // --- UI STATE ---
-  DateTime _focusedDay = DateTime.now();
+  DateTime _focusedDay = tbilisiNow();
   DateTime? _selectedDay;
   TimeOfDay _selectedTime = const TimeOfDay(hour: 9, minute: 0);
   String _serviceType = "Default";
@@ -93,7 +95,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   @override
   void initState() {
     super.initState();
-    _selectedDay = DateTime.now();
+    _selectedDay = tbilisiNow();
     _fetchRelatedServices();
     _fetchAvailability();
     _fetchBookingRules();
@@ -118,7 +120,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   /// Last selectable day in the calendar. Until settings arrive the calendar
   /// stays open — the server is the source of truth either way.
   DateTime get _lastBookableDay {
-    final now = DateTime.now();
+    final now = tbilisiNow();
     final today = DateTime(now.year, now.month, now.day);
     final days = _bookingHorizonDays;
     return today.add(Duration(days: days ?? 365));
@@ -213,7 +215,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
     if (_weeklySchedule.isEmpty) return null;
     // Always search forward from today so we never suggest a past date
     final DateTime searchStart = (() {
-      final now = DateTime.now();
+      final now = tbilisiNow();
       final today = DateTime(now.year, now.month, now.day);
       final from = DateTime(fromDate.year, fromDate.month, fromDate.day);
       return from.isAfter(today) ? from : today;
@@ -239,7 +241,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
     final message = nextAvailable == null
         ? l10n.bookNoUpcomingAvailability
         : l10n.bookProviderOffDay(
-            DateFormat('EEE, MMM d').format(nextAvailable),
+            _localeFmt('EEE, d MMM', nextAvailable),
           );
 
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -276,6 +278,8 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   String? _validateSelection() {
     final l10n = AppLocalizations.of(context)!;
     if (_selectedDay == null) return l10n.bookSelectDate;
+    // Never book the suggested 09:00 slot without the customer choosing it.
+    if (!_timePicked) return l10n.bookSelectTime;
 
     String dayName = DateFormat('EEEE').format(_selectedDay!);
     var scheduleDay = _weeklySchedule.firstWhere(
@@ -403,10 +407,19 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   }
 
   // --- ACTIONS ---
-  void _incrementDuration() => setState(() => _durationHours++);
+  void _incrementDuration() => setState(() {
+        _durationHours++;
+        // More hours may run into another booking: pick a time that still fits.
+        _settleTime();
+      });
 
   void _decrementDuration() {
-    if (_durationHours > 1) setState(() => _durationHours--);
+    if (_durationHours > 1) {
+      setState(() {
+        _durationHours--;
+        _settleTime();
+      });
+    }
   }
 
   // ADD TO CART
@@ -1008,7 +1021,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   }
 
   DateTime _getThisWeekendDate() {
-    final now = DateTime.now();
+    final now = tbilisiNow();
     final weekday = now.weekday;
     if (weekday == DateTime.saturday || weekday == DateTime.sunday) {
       return DateTime(now.year, now.month, now.day);
@@ -1020,7 +1033,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
 
   Widget _buildQuickSelectRow() {
     final l10n = AppLocalizations.of(context)!;
-    final today = DateTime.now();
+    final today = tbilisiNow();
     final tomorrow = today.add(const Duration(days: 1));
     final weekend = _getThisWeekendDate();
 
@@ -1090,17 +1103,16 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   /// blocked, or in the past (for today).
   bool _slotTaken(TimeOfDay t) {
     if (_selectedDay == null) return true;
-    final now = DateTime.now();
+    final now = tbilisiNow();
     final at = DateTime(_selectedDay!.year, _selectedDay!.month, _selectedDay!.day, t.hour, t.minute);
     if (at.isBefore(now.add(const Duration(minutes: 30)))) return true;
     final day = DateFormat('yyyy-MM-dd').format(_selectedDay!);
-    return _existingBookings.any((b) {
-      if (b['day'] != day) return false;
-      if (b['blocked'] == true) return true;
-      final s = int.tryParse('${b['start_time']}'.split(':').first) ?? -1;
-      final e = int.tryParse('${b['end_time']}'.split(':').first) ?? -1;
-      return t.hour >= s && t.hour < e;
-    });
+    return overlapsBooked(
+      _existingBookings,
+      day: day,
+      startMinutes: t.hour * 60 + t.minute,
+      hours: widget.service['pricing_type'] == 'hourly' && !_hasOptions ? _durationHours : 1,
+    );
   }
 
   /// After the day changes, keep the chosen time if it still works there,
@@ -1377,8 +1389,8 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                       child: Text(
                         _selectedDay == null
                             ? l10n.bookTotal
-                            : '${_localeFmt('EEE d MMM', _selectedDay!)} · ${_timeText(_selectedTime)}',
-                        key: ValueKey('$_selectedDay$_selectedTime'),
+                            : '${_localeFmt('EEE d MMM', _selectedDay!)} · ${_timePicked ? _timeText(_selectedTime) : l10n.bookSelectTime}',
+                        key: ValueKey('$_selectedDay$_selectedTime$_timePicked'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
@@ -1617,11 +1629,11 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
 
   Widget _calendar() {
     return TableCalendar(
-      firstDay: DateTime.now(),
+      firstDay: tbilisiNow(),
       lastDay: _lastBookableDay,
       focusedDay: _focusedDay,
       // currentDay must be today — not _selectedDay.
-      currentDay: DateTime.now(),
+      currentDay: tbilisiNow(),
       locale: AppLocalizations.of(context).localeName,
       selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
       calendarFormat: CalendarFormat.month,
@@ -1969,9 +1981,13 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
                 style: GoogleFonts.poppins(
                     fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black87)),
           ),
-          Text(value,
-              style: GoogleFonts.poppins(
-                  fontSize: 14, fontWeight: FontWeight.w700, color: Colors.black87)),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(value,
+                textAlign: TextAlign.end,
+                style: GoogleFonts.poppins(
+                    fontSize: 14, fontWeight: FontWeight.w700, color: Colors.black87)),
+          ),
           const SizedBox(width: 4),
           Icon(Icons.chevron_right_rounded, color: Colors.grey.shade400),
         ]),
@@ -2023,7 +2039,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
         l10n.bkSummaryWhen,
         _selectedDay == null
             ? '—'
-            : '${_localeFmt('EEE, d MMM', _selectedDay!)} · ${_timeText(_selectedTime)}',
+            : '${_localeFmt('EEE, d MMM', _selectedDay!)} · ${_timePicked ? _timeText(_selectedTime) : l10n.bookSelectTime}',
       ),
       (
         Icons.design_services_outlined,

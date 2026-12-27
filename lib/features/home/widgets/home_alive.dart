@@ -9,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/utils/dates.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/category_icons.dart';
 import '../../../core/widgets/motion.dart';
@@ -140,7 +142,7 @@ class _HomeHeroState extends State<HomeHero> {
                             const SizedBox(height: 3),
                             Text(
                               [
-                                if ('${s['subtitle'] ?? ''}'.isNotEmpty) '${s['subtitle']}',
+                                if ('${s['subtitle'] ?? ''}'.isNotEmpty) localisedDates('${s['subtitle']}', AppLocalizations.of(context).localeName),
                                 if (!isEvent && '${s['provider_name'] ?? ''}'.isNotEmpty) '${s['provider_name']}',
                               ].join(' · '),
                               maxLines: 1,
@@ -489,7 +491,7 @@ class _StoryViewerState extends State<StoryViewer> with SingleTickerProviderStat
                 bottom: bottom + 22,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   if ('${frame['caption'] ?? ''}'.isNotEmpty)
-                    Text('${frame['caption']}',
+                    Text(localisedDates('${frame['caption']}', AppLocalizations.of(context).localeName),
                         maxLines: 3,
                         style: GoogleFonts.poppins(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600, height: 1.35)),
                   const SizedBox(height: 14),
@@ -695,12 +697,12 @@ class _NextBookingCardState extends State<NextBookingCard> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final now = DateTime.now();
-    final w = widget.when;
-    final d = w.difference(now);
+    final now = tbilisiNow();
+    final w = toTbilisi(widget.when);
+    final d = widget.when.difference(DateTime.now());
     final time = DateFormat.Hm(locale).format(w);
-    final today = DateTime(now.year, now.month, now.day);
-    final dayDiff = DateTime(w.year, w.month, w.day).difference(today).inDays;
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final dayDiff = DateTime.utc(w.year, w.month, w.day).difference(today).inDays;
 
     final String when;
     final bool soon = d.inMinutes <= 180;

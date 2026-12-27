@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/service_option_text.dart';
@@ -170,7 +171,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
               ? Map<String, dynamic>.from(_service!['profiles'])
               : null);
       if (scheduleRes != null && scheduleRes.statusCode == 200) {
-        _week = (jsonDecode(scheduleRes.body)['schedule'] as List?) ?? const [];
+        _week = weekOrDefault((jsonDecode(scheduleRes.body)['schedule'] as List?) ?? const []);
       }
       _settings = settings ?? const {};
       _payMethods = pay ?? const {};
@@ -289,7 +290,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
       '${_hhmm(row['start_time'] ?? '09:00')}–${_hhmm(row['end_time'] ?? '17:00')}';
 
   DateTime? get _nextWorkingDay {
-    final now = DateTime.now();
+    final now = tbilisiNow();
     for (var i = 1; i <= 14; i++) {
       final d = DateTime(now.year, now.month, now.day).add(Duration(days: i));
       if (_works(d)) return d;
@@ -900,7 +901,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
                   width: 15,
                   height: 15,
                   decoration: BoxDecoration(
-                    color: _works(DateTime.now()) ? _green : Colors.grey[400],
+                    color: _works(tbilisiNow()) ? _green : Colors.grey[400],
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2.5),
                   ),
@@ -1202,7 +1203,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
       );
 
   Widget _availability(AppLocalizations l10n) {
-    final now = DateTime.now();
+    final now = tbilisiNow();
     final today = DateTime(now.year, now.month, now.day);
     final todayRow = _dayRow(today);
     final next = _nextWorkingDay;

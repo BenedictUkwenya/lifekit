@@ -359,7 +359,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
 
   Future<void> _saveService() async {
     if (_titleController.text.trim().isEmpty) {
-      _showSnackBar('Please enter a service title', isError: true);
+      _showSnackBar(AppLocalizations.of(context).esTitleRequired, isError: true);
       return;
     }
     if (_isStandalone) {
@@ -431,11 +431,11 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
       _showSnackBar(
         result['pending_review'] == true
             ? AppLocalizations.of(context).listingSentForReview
-            : 'Service updated!',
+            : AppLocalizations.of(context).esUpdated,
         isError: false,
       );
     } catch (e) {
-      _showSnackBar('Error: $e', isError: true);
+      if (mounted) _showSnackBar(appErrorMessage(context, e), isError: true);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -856,11 +856,11 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
 
                 _buildCard(
                   children: [
-                    _buildSectionHeader('Service Title', Icons.title_rounded),
+                    _buildSectionHeader(AppLocalizations.of(context).esTitle, Icons.title_rounded),
                     const SizedBox(height: 12),
                     _buildTextField(
                       controller: _titleController,
-                      hint: 'e.g., Bridal Hair Styling',
+                      hint: AppLocalizations.of(context).esTitleHint,
                     ),
                   ],
                 ),
@@ -870,7 +870,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                 _buildCard(
                   children: [
                     _buildSectionHeader(
-                      _isStandalone ? AppLocalizations.of(context).lsServicesTitle : 'Pricing',
+                      _isStandalone ? AppLocalizations.of(context).lsServicesTitle : AppLocalizations.of(context).esPricing,
                       Icons.payments_outlined,
                     ),
                     const SizedBox(height: 12),
@@ -882,8 +882,8 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                       _buildTextField(
                         controller: _basePriceController,
                         hint: _pricingType == 'fixed'
-                            ? 'Flat fee (e.g., 150)'
-                            : 'Rate per hour (e.g., 50)',
+                            ? AppLocalizations.of(context).esFlatHint
+                            : AppLocalizations.of(context).esHourHint,
                         keyboardType: TextInputType.number,
                         prefixWidget: Padding(
                           padding: const EdgeInsets.only(left: 14, right: 6),
@@ -896,7 +896,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                             ),
                           ),
                         ),
-                        suffixText: _pricingType == 'hourly' ? '/hr' : null,
+                        suffixText: _pricingType == 'hourly' ? AppLocalizations.of(context).serviceHourlyRate : null,
                       ),
                     ],
                   ],
@@ -907,14 +907,14 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                 _buildCard(
                   children: [
                     _buildSectionHeader(
-                      'Description',
+                      AppLocalizations.of(context).gsFieldDesc,
                       Icons.description_outlined,
                     ),
                     const SizedBox(height: 12),
                     _buildTextField(
                       controller: _descController,
                       hint:
-                          'Describe your service, what\'s included, requirements…',
+                          AppLocalizations.of(context).esDescHint,
                       maxLines: 5,
                     ),
                   ],
@@ -924,19 +924,19 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
 
                 _buildCard(
                   children: [
-                    _buildSectionHeader('Service Details', Icons.tune_rounded),
+                    _buildSectionHeader(AppLocalizations.of(context).esDetails, Icons.tune_rounded),
                     const SizedBox(height: 16),
                     // Service type
-                    _buildFieldLabel('Service Type'),
+                    _buildFieldLabel(AppLocalizations.of(context).bookServiceType),
                     const SizedBox(height: 8),
                     _buildServiceTypeSelector(),
                     const SizedBox(height: 16),
                     // Location
-                    _buildFieldLabel('Location (Optional)'),
+                    _buildFieldLabel(AppLocalizations.of(context).esLocation),
                     const SizedBox(height: 8),
                     _buildTextField(
                       controller: _locationController,
-                      hint: 'Specific address or area',
+                      hint: AppLocalizations.of(context).esLocationHint,
                       prefixWidget: const Padding(
                         padding: EdgeInsets.only(left: 14, right: 6),
                         child: Icon(
@@ -1441,7 +1441,7 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      type == 'fixed' ? 'Fixed Price' : 'Hourly Rate',
+                      type == 'fixed' ? AppLocalizations.of(context).sdFactFixed : AppLocalizations.of(context).esHourly,
                       style: GoogleFonts.poppins(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -2151,8 +2151,8 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                 const SizedBox(height: 3),
                 Text(
                   _isSkillSwapAvailable
-                      ? 'Get free services by trading your skills'
-                      : 'Enable to attract swap proposals',
+                      ? AppLocalizations.of(context).esSwapOn
+                      : AppLocalizations.of(context).esSwapOff,
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: _isSkillSwapAvailable
@@ -2354,8 +2354,8 @@ class _EditServiceScreenState extends State<EditServiceScreen> {
                     ),
                     Text(
                       _isVisible
-                          ? 'Visible to all customers'
-                          : 'Hidden from your catalog',
+                          ? AppLocalizations.of(context).esVisible
+                          : AppLocalizations.of(context).esHidden,
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: Colors.grey[500],

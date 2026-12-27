@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/dates.dart';
@@ -25,7 +26,7 @@ class SwapHalf {
   SwapHalf copy() => SwapHalf(time: time, minutes: minutes, placeType: placeType, place: place);
 
   static SwapHalf fromSwap(Map swap, String side) => SwapHalf(
-        time: swap['${side}_time'] != null ? parseApiDate(swap['${side}_time']) : null,
+        time: swap['${side}_time'] != null ? toTbilisi(parseApiDate(swap['${side}_time'])) : null,
         minutes: (swap['${side}_minutes'] as num?)?.toInt(),
         placeType: swap['${side}_place_type'] as String?,
         place: '${swap['${side}_place'] ?? ''}',
@@ -102,7 +103,7 @@ class _SwapTermsSheetState extends State<_SwapTermsSheet> {
   Map<String, dynamic> _terms() {
     final t = <String, dynamic>{};
     void half(String side, SwapHalf now, SwapHalf was, String placeText) {
-      if (now.time != null && now.time != was.time) t['${side}_time'] = now.time!.toUtc().toIso8601String();
+      if (now.time != null && now.time != was.time) t['${side}_time'] = fromTbilisi(now.time!).toIso8601String();
       if (now.minutes != null && now.minutes != was.minutes) t['${side}_minutes'] = now.minutes;
       if (now.placeType != null && now.placeType != was.placeType) t['${side}_place_type'] = now.placeType;
       if (placeText.trim() != was.place.trim()) t['${side}_place'] = placeText.trim();
@@ -141,7 +142,7 @@ class _SwapTermsSheetState extends State<_SwapTermsSheet> {
   }
 
   Future<void> _pickTime(SwapHalf h) async {
-    final now = DateTime.now();
+    final now = tbilisiNow();
     final start = h.time != null && h.time!.isAfter(now) ? h.time! : now.add(const Duration(days: 1));
     final d = await showDatePicker(
       context: context,

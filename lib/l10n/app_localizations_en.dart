@@ -2290,6 +2290,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not enough money in your wallet. Top up and try again.';
 
   @override
+  String get errSlotTaken =>
+      'This time has just been taken. Please choose another time.';
+
+  @override
   String get errServer =>
       'Something went wrong on our side. Please try again shortly.';
 
@@ -7095,7 +7099,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get grpPublic => 'Public';
 
   @override
-  String get checkoutCardNowLabel => 'Charged to your card now';
+  String get checkoutCardNowLabel => 'Held on your card now';
 
   @override
   String checkoutProviderLater(String amount) {
@@ -7208,4 +7212,260 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ppInAppSupport =>
       'Book through LifeKit to stay covered: support, reviews and dispute help only apply to bookings made in the app.';
+
+  @override
+  String get homeTipSwap =>
+      'You can swap skills with other people on LifeKit, with no money involved.';
+
+  @override
+  String get homeTipBookInApp =>
+      'Book in the app to keep support, reviews and dispute help.';
+
+  @override
+  String get homeTipFavourites =>
+      'Found someone you like? Tap the heart on their profile to save them.';
+
+  @override
+  String get bookingAddressInChat => 'Address will be agreed in chat';
+
+  @override
+  String feeNoteHeld(String amount) {
+    return '$amount is held on your card, not charged yet. It is charged when the booking is completed, and released if the provider declines or you cancel in time.';
+  }
+
+  @override
+  String feeNoteCharged(String amount) {
+    return '$amount was charged to your card.';
+  }
+
+  @override
+  String feeNotePartly(String amount) {
+    return '$amount was charged to your card. The rest was released.';
+  }
+
+  @override
+  String feeNoteReleased(String amount) {
+    return '$amount was released back to your card. Your bank may take a few days to show it.';
+  }
+
+  @override
+  String get feeNoteRefunded =>
+      'Your fee was refunded to your card. Your bank may take a few days to show it.';
+
+  @override
+  String payChosen(String method) {
+    return 'Chosen at booking: $method';
+  }
+
+  @override
+  String get payCashNote => 'Pay in cash directly to the provider on the day.';
+
+  @override
+  String get swapNoMoney => 'Swap, no money';
+
+  @override
+  String get sysRequested => 'Booking requested';
+
+  @override
+  String get sysConfirmed => 'Booking confirmed';
+
+  @override
+  String get sysTimeReached =>
+      'Service time reached. Please confirm it happened';
+
+  @override
+  String get sysCompleted => 'Service marked as completed';
+
+  @override
+  String get sysCancelled => 'Booking cancelled';
+
+  @override
+  String get sysLateCancelled =>
+      'Booking cancelled after the free cancellation period';
+
+  @override
+  String get sysDisputed => 'Booking moved to dispute review';
+
+  @override
+  String get sysRefunded => 'Booking refunded';
+
+  @override
+  String get sysExpired =>
+      '⌛ This request expired: the provider did not answer before the booking time.';
+
+  @override
+  String get sysSwapAgreed =>
+      '🤝 Skill Swap agreed! No money: you are swapping skills. Use this chat to sort out the details.';
+
+  @override
+  String get sysSwapCancelled => '❌ This skill swap was cancelled.';
+
+  @override
+  String get chatReplyOnWay => 'Hi, I\'m on my way!';
+
+  @override
+  String get chatReplyPricing => 'Here is my pricing and what is included.';
+
+  @override
+  String get chatReplyToday => 'Thanks for reaching out. I can start today.';
+
+  @override
+  String get chatReplyUpdate =>
+      'I just shared an update. Please check and confirm.';
+
+  @override
+  String timeShortMin(int count) {
+    return '$count min';
+  }
+
+  @override
+  String timeShortHour(int count) {
+    return '$count h';
+  }
+
+  @override
+  String timeShortDay(int count) {
+    return '$count d';
+  }
+
+  @override
+  String get swapHowDiscover => '🔍 Discover';
+
+  @override
+  String get swapHowDiscoverText =>
+      'Browse services open to swapping or let AI find a good match for your skills.';
+
+  @override
+  String get swapHowPropose => '📋 Propose';
+
+  @override
+  String get swapHowProposeText =>
+      'Offer your service and ask for theirs. No money needed.';
+
+  @override
+  String get swapHowSwap => '🤝 Swap';
+
+  @override
+  String get swapHowSwapText =>
+      'You each do your service, then confirm it happened.';
+
+  @override
+  String swapChipOffers(String title) {
+    return 'Offers: $title';
+  }
+
+  @override
+  String swapChipWants(String title) {
+    return 'Wants: $title';
+  }
+
+  @override
+  String swapChipTo(String title) {
+    return 'To: $title';
+  }
+
+  @override
+  String swapChipService(String title) {
+    return 'Service: $title';
+  }
+
+  @override
+  String get swapSearchSkill => 'Search for a skill…';
+
+  @override
+  String get swapScan1 => 'Looking at providers…';
+
+  @override
+  String get swapScan2 => 'Comparing skills…';
+
+  @override
+  String get swapScan3 => 'Checking who fits…';
+
+  @override
+  String get swapScan4 => 'Ranking matches…';
+
+  @override
+  String get swapScan5 => 'Almost there…';
+
+  @override
+  String get esTitle => 'Service title';
+
+  @override
+  String get esTitleHint => 'e.g. Bridal hair styling';
+
+  @override
+  String get esTitleRequired => 'Please enter a service title.';
+
+  @override
+  String get esUpdated => 'Service updated!';
+
+  @override
+  String get esPricing => 'Pricing';
+
+  @override
+  String get esFlatHint => 'Price, e.g. 150';
+
+  @override
+  String get esHourHint => 'Price per hour, e.g. 50';
+
+  @override
+  String get esDescHint => 'Describe your service and what is included…';
+
+  @override
+  String get esDetails => 'Service details';
+
+  @override
+  String get esLocation => 'Location (optional)';
+
+  @override
+  String get esLocationHint => 'Address or area';
+
+  @override
+  String get esHourly => 'Hourly rate';
+
+  @override
+  String get esSwapOn => 'Get services by trading your skills';
+
+  @override
+  String get esSwapOff => 'Turn on to get swap offers';
+
+  @override
+  String get esVisible => 'Visible to all customers';
+
+  @override
+  String get esHidden => 'Hidden from customers';
+
+  @override
+  String get cgNameHint => 'e.g. Graphic Designers Hub';
+
+  @override
+  String get cgDescHint => 'What is this group about?';
+
+  @override
+  String get groupTagGigs => 'Jobs and leads';
+
+  @override
+  String get groupTagShowcase => 'Showcase';
+
+  @override
+  String get groupSettings => 'Group settings';
+
+  @override
+  String get groupInfo => 'Group info';
+
+  @override
+  String groupUpgradeToJoin(String name) {
+    return 'Upgrade your plan to join “$name”.';
+  }
+
+  @override
+  String ticketPriceX(int count) {
+    return 'Tickets × $count';
+  }
+
+  @override
+  String get demandHigh => '🔥 High demand';
+
+  @override
+  String get demandMedium => '📈 Medium';
 }

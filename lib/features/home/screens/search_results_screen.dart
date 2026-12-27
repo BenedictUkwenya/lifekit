@@ -1,6 +1,7 @@
 import 'package:lifekit_frontend/core/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/utils/error_handler.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
@@ -35,14 +36,25 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     _performSearch();
   }
 
-  Future<void> _performSearch() async {
-    try {
-      // 1. Fetch User ID (for "Me" check)
-      final profileData = await _apiService.getUserProfile();
-      final myId = profileData['profile']['id'];
+  /// Set when the search itself failed (offline, server): not "no results".
+  Object? _error;
 
-      // 2. Perform Search
-      final data = await _apiService.search(widget.query);
+  Future<void> _performSearch() async {
+    if (_error != null) {
+      setState(() {
+        _error = null;
+        isLoading = true;
+      });
+    }
+    try {
+      // The user id only hides "book" on my own listings: without it the
+      // search still works.
+      final results = await Future.wait([
+        _apiService.search(widget.query),
+        _apiService.getUserProfile().then<Map<String, dynamic>>((p) => p, onError: (_) => <String, dynamic>{}),
+      ]);
+      final data = results[0];
+      final myId = results[1]['profile']?['id']?.toString();
 
       if (mounted) {
         setState(() {
@@ -53,7 +65,12 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => isLoading = false);
+      if (mounted) {
+        setState(() {
+          _error = e;
+          isLoading = false;
+        });
+      }
     }
   }
 
@@ -79,6 +96,13 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
       ),
       body: isLoading
           ? const SkeletonList()
+          : _error != null
+          ? EmptyState(
+              icon: Icons.wifi_off_rounded,
+              title: appErrorMessage(context, _error!),
+              actionLabel: AppLocalizations.of(context).retry,
+              onAction: _performSearch,
+            )
           : services.isEmpty && providers.isEmpty
           ? _buildEmptyState()
           : ListView(

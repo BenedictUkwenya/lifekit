@@ -63,9 +63,9 @@ class ShareProfileScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildShareAction(Icons.ios_share, "Share"),
-                  _buildShareAction(Icons.copy, "Copy"),
-                  _buildShareAction(Icons.download, "Save"),
+                  _buildShareAction(Icons.ios_share, AppLocalizations.of(context).feedsShare),
+                  _buildShareAction(Icons.copy, AppLocalizations.of(context).txCopy),
+                  _buildShareAction(Icons.download, AppLocalizations.of(context).save),
                 ],
               ),
             ],

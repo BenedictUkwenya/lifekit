@@ -1419,7 +1419,9 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
+                // Long statuses wrap instead of squeezing the listing's name.
                 Container(
+                  constraints: const BoxConstraints(maxWidth: 118),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 6,
@@ -1437,13 +1439,15 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
                     children: [
                       Icon(badgeIcon, size: 12, color: badgeColor),
                       const SizedBox(width: 4),
-                      Text(
+                      Flexible(
+                        child: Text(
                         badgeText,
                         style: GoogleFonts.poppins(
                           fontSize: 11,
                           color: badgeColor,
                           fontWeight: FontWeight.w600,
                         ),
+                      ),
                       ),
                     ],
                   ),

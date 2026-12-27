@@ -122,24 +122,9 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _aiBubbleMessage;
   bool _showAiBubble = false;
 
-  // Hardcoded fallback messages for when Gemini API fails
-  static const List<String> _fallbackMessages = [
-    '💡 Did you know? You can swap skills with other LifeKit users — no money needed!',
-    '🌟 Tip: Complete your profile to get 3x more bookings from clients.',
-    '🔄 Skill swaps are a great way to get services for free. Try the Swap Board!',
-    '📅 Pro tip: Set your availability in your service listing to get booked faster.',
-    '🤝 LifeKit connects 1000s of skilled people. Someone near you needs what you offer!',
-    '⭐ Fun fact: Providers with 5+ reviews earn 60% more on average.',
-    '🚀 Your next client could be searching for you right now. Keep your profile fresh!',
-    '💬 Respond to booking requests quickly — fast responses get more 5-star reviews.',
-    '🌍 LifeKit works globally. Your skills can earn you income anywhere in the world.',
-    '🎯 Set competitive prices — check what similar services charge on the Explore tab.',
-    '🏆 Fun fact: The world\'s first marketplace was in Ancient Greece, circa 500 BC!',
-    '🧠 Did you know? Learning a new skill for just 20 mins a day makes you an expert in a year.',
-    '🌱 Growth tip: Ask satisfied clients to leave a review — it helps more than you think!',
-    '⚡ LifeKit AI can help you write the perfect service description. Just ask me!',
-    '🎉 Welcome back! The best time to book or offer a service is right now.',
-  ];
+  // Shown when the AI greeting is unavailable.
+  List<String> _fallbackMessages(AppLocalizations l10n) =>
+      [l10n.homeTipSwap, l10n.homeTipBookInApp, l10n.homeTipFavourites];
 
   @override
   void initState() {
@@ -227,10 +212,9 @@ class _HomeScreenState extends State<HomeScreen> {
       message = (await _apiService.getAiGreeting()).trim();
       if (message.isEmpty) throw Exception('empty');
     } catch (_) {
-      // Fallback to a random hardcoded message
-      final idx =
-          DateTime.now().millisecondsSinceEpoch % _fallbackMessages.length;
-      message = _fallbackMessages[idx];
+      if (!mounted) return;
+      final tips = _fallbackMessages(AppLocalizations.of(context));
+      message = tips[DateTime.now().millisecondsSinceEpoch % tips.length];
     }
     if (!mounted) return;
     setState(() {
@@ -1069,15 +1053,17 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(height: 4),
                             if (active)
-                              Text(
-                                item.label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: GoogleFonts.poppins(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.primary,
+                              // Georgian names are long: shrink, don't cut.
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  item.label,
+                                  maxLines: 1,
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primary,
+                                  ),
                                 ),
                               ),
                           ],
@@ -1281,14 +1267,17 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 children: [
                   Flexible(
-                    child: Text(
-                      timeGreeting(AppLocalizations.of(context)!, firstName),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black87,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        timeGreeting(AppLocalizations.of(context)!, firstName),
+                        maxLines: 1,
+                        style: GoogleFonts.poppins(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black87,
+                        ),
                       ),
                     ),
                   ),
@@ -2364,7 +2353,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
-                                        avgRating == 0 ? "New" : "$avgRating",
+                                        avgRating == 0 ? AppLocalizations.of(context)!.sdNew : "$avgRating",
                                         style: GoogleFonts.poppins(
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/utils/error_handler.dart';
 import '../../../l10n/app_localizations.dart';
@@ -58,6 +59,7 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
 
     if (goals.isEmpty || skills.isEmpty || interests.isEmpty) {
       setState(() => _errorMessage = AppLocalizations.of(context).aiObFillAll);
+      AppToast.error(context, _errorMessage!);
       return;
     }
 
@@ -75,9 +77,11 @@ class _AIOnboardingScreenState extends State<AIOnboardingScreen> {
       if (mounted) setState(() => _planData = result);
     } catch (e) {
       if (mounted) {
-        setState(
-          () => _errorMessage = appErrorMessage(context, e),
-        );
+        final message = appErrorMessage(context, e);
+        setState(() => _errorMessage = message);
+        // The inline text sits below the fold; without this the form just
+        // came back and looked as if nothing had happened.
+        AppToast.error(context, message);
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);

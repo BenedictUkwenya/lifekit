@@ -501,28 +501,14 @@ class _NotificationSettingsScreenState
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               children: [
-                if (!_pushAvailable)
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 14),
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Icon(Icons.notifications_paused_outlined, color: AppColors.primary, size: 20),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(l10n.notifPushComingSoon,
-                            style: GoogleFonts.poppins(fontSize: 12.5, color: Colors.grey[800], height: 1.45)),
-                      ),
-                    ]),
-                  ),
                 Container(
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    _buildSwitch(l10n.notifPush, l10n.notifPushSubtitle, push, _setPush),
-                    const Divider(height: 1),
+                    // No push options until this build has push set up.
+                    if (_pushAvailable) ...[
+                      _buildSwitch(l10n.notifPush, l10n.notifPushSubtitle, push, _setPush),
+                      const Divider(height: 1),
+                    ],
                     _buildSwitch(l10n.notifEmail, l10n.notifEmailSubtitle, email, _setEmail),
                   ]),
                 ),
@@ -575,9 +561,11 @@ class _NotificationSettingsScreenState
           ]),
         ),
         const SizedBox(width: 6),
-        _pill(Icons.notifications_rounded, l10n.notifPushShort, p, master: push,
-            onTap: () => _setCategory(key, 'push', !(p['enabled'] == true))),
-        const SizedBox(width: 6),
+        if (_pushAvailable) ...[
+          _pill(Icons.notifications_rounded, l10n.notifPushShort, p, master: push,
+              onTap: () => _setCategory(key, 'push', !(p['enabled'] == true))),
+          const SizedBox(width: 6),
+        ],
         _pill(Icons.mail_outline_rounded, l10n.notifEmailShort, e, master: email,
             onTap: () => _setCategory(key, 'email', !(e['enabled'] == true))),
       ]),

@@ -19,7 +19,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Что-то пошло не так. Пожалуйста, попробуйте еще раз.';
 
   @override
-  String get retry => 'Повторить попытку';
+  String get retry => 'Повторить';
 
   @override
   String get cancel => 'Отмена';
@@ -79,7 +79,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get signIn => 'Войти';
 
   @override
-  String get signOut => 'Выход';
+  String get signOut => 'Выйти';
 
   @override
   String get signUp => 'Регистрация';
@@ -91,13 +91,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forgotPassword => 'Забыли пароль?';
 
   @override
-  String get emailLabel => 'E-mail';
+  String get emailLabel => 'Email';
 
   @override
   String get emailAddressLabel => 'Адрес электронной почты';
 
   @override
-  String get emailPlaceholder => 'Укажите адрес вашей электронной почты';
+  String get emailPlaceholder => 'Введите ваш email';
 
   @override
   String get passwordLabel => 'Пароль';
@@ -106,13 +106,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get passwordPlaceholder => 'Введите пароль';
 
   @override
-  String get confirmPasswordLabel => 'Подтвердите пароль';
+  String get confirmPasswordLabel => 'Повторите пароль';
 
   @override
   String get fullNameLabel => 'Имя и фамилия';
 
   @override
-  String get phoneLabel => 'Тел. &#8470;';
+  String get phoneLabel => 'Номер телефона';
 
   @override
   String get loginTitle => 'С возвращением!';
@@ -124,19 +124,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loginButton => 'Войти';
 
   @override
-  String get noAccountPrompt => 'Нет учетной записи?';
+  String get noAccountPrompt => 'Нет аккаунта?';
 
   @override
-  String get registerTitle => 'Создайте учетную запись';
+  String get registerTitle => 'Создайте аккаунт';
 
   @override
   String get registerSubtitle => 'Заполните форму ниже, чтобы создать аккаунт';
 
   @override
-  String get registerButton => 'Создать счет';
+  String get registerButton => 'Создать аккаунт';
 
   @override
-  String get haveAccountPrompt => 'У вас уже есть учетная запись?';
+  String get haveAccountPrompt => 'Уже есть аккаунт?';
 
   @override
   String get continueButton => 'Продолжить';
@@ -145,10 +145,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finish => 'Готово';
 
   @override
-  String get errorEmailRequired => 'Пожалуйста укажите ваш Email адрес';
+  String get errorEmailRequired => 'Пожалуйста, введите email.';
 
   @override
-  String get errorEmailInvalid => 'Введите действительный email-адрес.';
+  String get errorEmailInvalid => 'Введите корректный email.';
 
   @override
   String get errorPasswordRequired => 'Введите пароль.';
@@ -158,19 +158,19 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пароль должен содержать не менее 6 символов.';
 
   @override
-  String get errorPasswordMatch => 'Пароли не совпадают, попробуйте еще раз.';
+  String get errorPasswordMatch => 'Пароли не совпадают. Попробуйте ещё раз.';
 
   @override
-  String get errorNameRequired => 'Пожалуйста, введите ваше ФИО.';
+  String get errorNameRequired => 'Пожалуйста, введите имя и фамилию.';
 
   @override
-  String get loginSlideWelcomeBackTitle => 'C возвращением!';
+  String get loginSlideWelcomeBackTitle => 'С возвращением!';
 
   @override
-  String get loginSlideWelcomeBackSubtitle => 'Рад видеть вас снова 👋';
+  String get loginSlideWelcomeBackSubtitle => 'Рады видеть вас снова 👋';
 
   @override
-  String get welcomeBackToast => 'Привет! С возвращением!';
+  String get welcomeBackToast => 'С возвращением! 👋';
 
   @override
   String get signInFailed => 'Не удалось войти. Повторите попытку.';
@@ -195,7 +195,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get allSetWelcome => 'Все готово! Добро пожаловать в LifeKit 🎉';
 
   @override
-  String get signupWelcomeTitle => 'Здравствуйте,! Добро пожаловать в LifeKit';
+  String get signupWelcomeTitle => 'Добро пожаловать в LifeKit';
 
   @override
   String get choosePasswordTitle => 'Выберите пароль';
@@ -233,17 +233,17 @@ class AppLocalizationsRu extends AppLocalizations {
       'Общайтесь, делитесь и развивайтесь с людьми, которые помогают вам.';
 
   @override
-  String get getStarted => 'Начало работы';
+  String get getStarted => 'Начать';
 
   @override
-  String get resetYourPassword => 'Сбросить пароль';
+  String get resetYourPassword => 'Сброс\nпароля';
 
   @override
   String get resetPasswordInstructions =>
       'Введите адрес эл. почты, связанный с вашей учетной записью, и мы отправим вам ссылку для сброса пароля.';
 
   @override
-  String get sendResetLink => 'Отправить ссылку сброса';
+  String get sendResetLink => 'Отправить ссылку';
 
   @override
   String get checkYourEmail => 'Проверьте вашу почту';
@@ -252,7 +252,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get checkSpamFolder => 'Не получили? Проверьте папку со спамом.';
 
   @override
-  String get backToLogin => 'Вернуться к логину';
+  String get backToLogin => 'Вернуться ко входу';
 
   @override
   String get setNewPasswordTitle => 'Новый пароль';
@@ -332,7 +332,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navExplore => 'Исследовать';
 
   @override
-  String get navFeeds => 'Новости';
+  String get navFeeds => 'Лента';
 
   @override
   String get navChats => 'Чаты';
@@ -341,16 +341,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navProfile => 'Профиль';
 
   @override
-  String get homeTabDiscover => 'Домой';
+  String get homeTabDiscover => 'Главная';
 
   @override
-  String get homeTabFeed => 'Новости';
+  String get homeTabFeed => 'Лента';
 
   @override
   String get homeTabBookings => 'Бронирование';
 
   @override
-  String get homeTabGroups => 'группах Microsoft 365';
+  String get homeTabGroups => 'Группы';
 
   @override
   String get homeTabProfile => 'Профиль';
@@ -374,28 +374,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rewards => 'Вознаграждения';
 
   @override
-  String get explore => 'Исследовать';
+  String get explore => 'Обзор';
 
   @override
-  String get popular => 'Популярные';
+  String get popular => 'Популярное';
 
   @override
-  String get communities => 'Наименование населенного пункта';
+  String get communities => 'Сообщества';
 
   @override
-  String get findYourTribe => 'Найдите свое племя, поделитесь своим миром';
+  String get findYourTribe => 'Найдите своих людей и делитесь своим миром';
 
   @override
-  String get popularProviders => 'Популярные провайдеры';
+  String get popularProviders => 'Популярные исполнители';
 
   @override
-  String get recentSearches => 'Недавние поисковые запросы';
+  String get recentSearches => 'Недавние поиски';
 
   @override
-  String get maybeLater => 'Может быть позже';
+  String get maybeLater => 'Может быть, позже';
 
   @override
-  String get bookingTitle => 'Бронирование';
+  String get bookingTitle => 'Бронирования';
 
   @override
   String get bookingUpcoming => 'Предстоящие';
@@ -422,7 +422,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookingStatusCompleted => 'Завершено';
 
   @override
-  String get bookingStatusCancelled => 'Отменён';
+  String get bookingStatusCancelled => 'Отменено';
 
   @override
   String get bookingStatusRequested => 'Запрошено';
@@ -434,7 +434,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookingStatusAwaitingConfirmation => 'Ожидает подтверждения';
 
   @override
-  String get bookingStatusLateCancelled => 'Поздно отменено';
+  String get bookingStatusLateCancelled => 'Поздняя отмена';
 
   @override
   String get bookingStatusDisputed => 'Спор';
@@ -510,13 +510,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get swapTheirOffer => 'Их предложение';
 
   @override
-  String get swapWants => 'Хочет';
+  String get swapWants => 'Хочет получить';
 
   @override
   String get swapYouOffered => 'Вы предложили';
 
   @override
-  String get swapWanted => 'Хотели';
+  String get swapWanted => 'Хотели получить';
 
   @override
   String get swapWantsToSwapWithYou => 'предлагает обмен';
@@ -544,7 +544,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось загрузить обмены. Потяните вниз, чтобы повторить.';
 
   @override
-  String get markDone => 'Отметка Готово';
+  String get markDone => 'Отметить готовым';
 
   @override
   String get servicesTitle => 'Услуги';
@@ -553,7 +553,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get servicePrice => 'Цена';
 
   @override
-  String get serviceHourlyRate => '/ час';
+  String get serviceHourlyRate => '/ ч';
 
   @override
   String get serviceAddToCart => 'В корзину';
@@ -587,7 +587,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get myServices => 'Мои услуги';
 
   @override
-  String get cartTitle => 'Моя Корзина';
+  String get cartTitle => 'Моя корзина';
 
   @override
   String get cartEmpty => 'Ваша корзина пуста.';
@@ -602,7 +602,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cartRemoveItem => 'Снимите';
 
   @override
-  String get paymentTitle => 'Наз.';
+  String get paymentTitle => 'Оплата';
 
   @override
   String get paymentConfirm => 'Подтвердить оплату';
@@ -615,7 +615,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Оплата не удалась, пожалуйста, повторите попытку.';
 
   @override
-  String get paymentCancelled => 'Платеж отменен';
+  String get paymentCancelled => 'Платёж отменён';
 
   @override
   String get profileTitle => 'Профиль';
@@ -691,7 +691,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsNotifications => 'Уведомления';
 
   @override
-  String get settingsSecurity => 'Безопасность пароля';
+  String get settingsSecurity => 'Пароль и безопасность';
 
   @override
   String get settingsHelp => 'Центр помощи';
@@ -751,7 +751,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get points => 'Баллы';
 
   @override
-  String get addMoney => 'Добавить денег';
+  String get addMoney => 'Пополнить';
 
   @override
   String get setupPayouts => 'Настроить выплаты';
@@ -782,7 +782,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get securedByStripe => 'Защищено Stripe';
 
   @override
-  String get groupsTitle => 'Наименование населенного пункта';
+  String get groupsTitle => 'Сообщества';
 
   @override
   String get groupsJoin => 'Вступить';
@@ -800,7 +800,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get groupsNoGroups => 'Группы не найдены.';
 
   @override
-  String get findYourPeople => 'Найдите своих людей, поделитесь своим миром';
+  String get findYourPeople => 'Найдите своих людей и делитесь своим миром';
 
   @override
   String get feedTitle => 'Новости';
@@ -827,7 +827,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchPlacesHint => 'Поиск ресторанов, кафе, отелей...';
 
   @override
-  String get noPlacesNearby => 'Рядом с отелем>';
+  String get noPlacesNearby => 'Рядом мест не найдено';
 
   @override
   String get locatingYou => 'Находим вас...';
@@ -899,7 +899,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatNoMessages => 'Сообщений пока нет. Начните разговор!';
 
   @override
-  String get providerDashboard => 'Bнформационная панель';
+  String get providerDashboard => 'Панель управления';
 
   @override
   String get quickActions => 'Быстрые действия';
@@ -911,21 +911,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thisWeek => 'На этой неделе';
 
   @override
-  String get jobsDone => 'Выполненные проекты';
+  String get jobsDone => 'Выполнено заказов';
 
   @override
-  String get avgRating => 'Средн. Оценивание';
+  String get avgRating => 'Средняя оценка';
 
   @override
-  String get aiOpportunityRadar => 'Радар возможностей ИИ';
+  String get aiOpportunityRadar => 'ИИ-подсказки по услугам';
 
   @override
   String get servicesYouCouldOffer =>
       'Услуги, которые вы можете предложить прямо сейчас';
 
   @override
-  String get noOpportunitiesFound =>
-      'На данный момент возможностей не найдено.';
+  String get noOpportunitiesFound => 'Пока нет подходящих предложений.';
 
   @override
   String get createServiceButton => 'Создать услугу';
@@ -995,19 +994,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get completed => 'Завершено';
 
   @override
-  String get cancelled => 'Отменён';
+  String get cancelled => 'Отменено';
 
   @override
-  String get pending => 'В процессе';
+  String get pending => 'Ожидает';
 
   @override
-  String get confirmed => 'Договор подтвержден';
+  String get confirmed => 'Подтверждено';
 
   @override
-  String get success => 'Успешно';
+  String get success => 'Готово';
 
   @override
-  String get noDataYet => 'Еще нет данных';
+  String get noDataYet => 'Пока нет данных';
 
   @override
   String get refresh => 'Обновление';
@@ -2303,6 +2302,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errInsufficientFunds =>
       'Недостаточно средств в кошельке. Пополните и попробуйте снова.';
+
+  @override
+  String get errSlotTaken =>
+      'Это время уже занято. Пожалуйста, выберите другое.';
 
   @override
   String get errServer => 'У нас что-то пошло не так. Попробуйте чуть позже.';
@@ -4669,7 +4672,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Репетиторам, которые учат детей, нужна справка об отсутствии судимости';
 
   @override
-  String get pcStatementTitle => 'Ежемесячная выписка';
+  String get pcStatementTitle => 'Выписка за месяц';
 
   @override
   String get pcStatementBookings => 'Завершённые бронирования';
@@ -7148,7 +7151,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get grpPublic => 'Открытая';
 
   @override
-  String get checkoutCardNowLabel => 'Спишется с карты сейчас';
+  String get checkoutCardNowLabel => 'Удерживается на карте сейчас';
 
   @override
   String checkoutProviderLater(String amount) {
@@ -7260,4 +7263,261 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ppInAppSupport =>
       'Бронируйте через LifeKit, чтобы оставаться под защитой: поддержка, отзывы и помощь в спорах действуют только для бронирований в приложении.';
+
+  @override
+  String get homeTipSwap =>
+      'В LifeKit можно обмениваться навыками с другими людьми без денег.';
+
+  @override
+  String get homeTipBookInApp =>
+      'Бронируйте в приложении, чтобы сохранить поддержку, отзывы и помощь в спорах.';
+
+  @override
+  String get homeTipFavourites =>
+      'Понравился специалист? Нажмите на сердечко в его профиле, чтобы сохранить.';
+
+  @override
+  String get bookingAddressInChat => 'Адрес согласуете в чате';
+
+  @override
+  String feeNoteHeld(String amount) {
+    return '$amount удержано на карте, но ещё не списано. Сумма спишется после завершения бронирования и вернётся, если исполнитель откажется или вы отмените вовремя.';
+  }
+
+  @override
+  String feeNoteCharged(String amount) {
+    return 'С карты списано $amount.';
+  }
+
+  @override
+  String feeNotePartly(String amount) {
+    return 'С карты списано $amount. Остальная сумма возвращена.';
+  }
+
+  @override
+  String feeNoteReleased(String amount) {
+    return '$amount возвращено на карту. Банк может отобразить это через несколько дней.';
+  }
+
+  @override
+  String get feeNoteRefunded =>
+      'Сбор возвращён на карту. Банк может отобразить это через несколько дней.';
+
+  @override
+  String payChosen(String method) {
+    return 'Выбрано при бронировании: $method';
+  }
+
+  @override
+  String get payCashNote =>
+      'Оплатите наличными напрямую исполнителю в день услуги.';
+
+  @override
+  String get swapNoMoney => 'Обмен без денег';
+
+  @override
+  String get sysRequested => 'Бронирование запрошено';
+
+  @override
+  String get sysConfirmed => 'Бронирование подтверждено';
+
+  @override
+  String get sysTimeReached =>
+      'Время услуги наступило. Подтвердите, что она состоялась';
+
+  @override
+  String get sysCompleted => 'Услуга отмечена как выполненная';
+
+  @override
+  String get sysCancelled => 'Бронирование отменено';
+
+  @override
+  String get sysLateCancelled =>
+      'Бронирование отменено после окончания срока бесплатной отмены';
+
+  @override
+  String get sysDisputed => 'Бронирование передано на рассмотрение спора';
+
+  @override
+  String get sysRefunded => 'Деньги возвращены';
+
+  @override
+  String get sysExpired =>
+      '⌛ Срок запроса истёк: исполнитель не ответил до времени бронирования.';
+
+  @override
+  String get sysSwapAgreed =>
+      '🤝 Обмен согласован! Без денег: вы обмениваетесь навыками. Обсудите детали в этом чате.';
+
+  @override
+  String get sysSwapCancelled => '❌ Обмен навыками отменён.';
+
+  @override
+  String get chatReplyOnWay => 'Здравствуйте, я уже в пути!';
+
+  @override
+  String get chatReplyPricing => 'Вот мои цены и что в них входит.';
+
+  @override
+  String get chatReplyToday => 'Спасибо за сообщение. Могу начать сегодня.';
+
+  @override
+  String get chatReplyUpdate =>
+      'Я отправил(а) обновление. Проверьте и подтвердите, пожалуйста.';
+
+  @override
+  String timeShortMin(int count) {
+    return '$count мин';
+  }
+
+  @override
+  String timeShortHour(int count) {
+    return '$count ч';
+  }
+
+  @override
+  String timeShortDay(int count) {
+    return '$count дн';
+  }
+
+  @override
+  String get swapHowDiscover => '🔍 Найдите';
+
+  @override
+  String get swapHowDiscoverText =>
+      'Смотрите услуги для обмена или доверьте поиск подходящего партнёра ИИ.';
+
+  @override
+  String get swapHowPropose => '📋 Предложите';
+
+  @override
+  String get swapHowProposeText =>
+      'Предложите свою услугу и попросите их. Деньги не нужны.';
+
+  @override
+  String get swapHowSwap => '🤝 Обменяйтесь';
+
+  @override
+  String get swapHowSwapText =>
+      'Каждый выполняет свою услугу и подтверждает, что она состоялась.';
+
+  @override
+  String swapChipOffers(String title) {
+    return 'Предлагает: $title';
+  }
+
+  @override
+  String swapChipWants(String title) {
+    return 'Хочет: $title';
+  }
+
+  @override
+  String swapChipTo(String title) {
+    return 'Кому: $title';
+  }
+
+  @override
+  String swapChipService(String title) {
+    return 'Услуга: $title';
+  }
+
+  @override
+  String get swapSearchSkill => 'Найти навык…';
+
+  @override
+  String get swapScan1 => 'Просматриваем исполнителей…';
+
+  @override
+  String get swapScan2 => 'Сравниваем навыки…';
+
+  @override
+  String get swapScan3 => 'Проверяем совместимость…';
+
+  @override
+  String get swapScan4 => 'Сортируем совпадения…';
+
+  @override
+  String get swapScan5 => 'Почти готово…';
+
+  @override
+  String get esTitle => 'Название услуги';
+
+  @override
+  String get esTitleHint => 'напр. Свадебная причёска';
+
+  @override
+  String get esTitleRequired => 'Введите название услуги.';
+
+  @override
+  String get esUpdated => 'Услуга обновлена!';
+
+  @override
+  String get esPricing => 'Цена';
+
+  @override
+  String get esFlatHint => 'Цена, напр. 150';
+
+  @override
+  String get esHourHint => 'Цена за час, напр. 50';
+
+  @override
+  String get esDescHint => 'Опишите услугу и что в неё входит…';
+
+  @override
+  String get esDetails => 'Детали услуги';
+
+  @override
+  String get esLocation => 'Место (необязательно)';
+
+  @override
+  String get esLocationHint => 'Адрес или район';
+
+  @override
+  String get esHourly => 'Почасовая';
+
+  @override
+  String get esSwapOn => 'Получайте услуги в обмен на свои навыки';
+
+  @override
+  String get esSwapOff => 'Включите, чтобы получать предложения обмена';
+
+  @override
+  String get esVisible => 'Видна всем клиентам';
+
+  @override
+  String get esHidden => 'Скрыта от клиентов';
+
+  @override
+  String get cgNameHint => 'напр. Графические дизайнеры';
+
+  @override
+  String get cgDescHint => 'О чём эта группа?';
+
+  @override
+  String get groupTagGigs => 'Работа';
+
+  @override
+  String get groupTagShowcase => 'Работы';
+
+  @override
+  String get groupSettings => 'Настройки группы';
+
+  @override
+  String get groupInfo => 'О группе';
+
+  @override
+  String groupUpgradeToJoin(String name) {
+    return 'Улучшите тариф, чтобы вступить в «$name».';
+  }
+
+  @override
+  String ticketPriceX(int count) {
+    return 'Билеты × $count';
+  }
+
+  @override
+  String get demandHigh => '🔥 Высокий спрос';
+
+  @override
+  String get demandMedium => '📈 Средний';
 }

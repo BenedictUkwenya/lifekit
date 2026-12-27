@@ -4426,6 +4426,12 @@ abstract class AppLocalizations {
   /// **'Not enough money in your wallet. Top up and try again.'**
   String get errInsufficientFunds;
 
+  /// No description provided for @errSlotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This time has just been taken. Please choose another time.'**
+  String get errSlotTaken;
+
   /// No description provided for @errServer.
   ///
   /// In en, this message translates to:
@@ -12721,7 +12727,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkoutCardNowLabel.
   ///
   /// In en, this message translates to:
-  /// **'Charged to your card now'**
+  /// **'Held on your card now'**
   String get checkoutCardNowLabel;
 
   /// No description provided for @checkoutProviderLater.
@@ -12921,6 +12927,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book through LifeKit to stay covered: support, reviews and dispute help only apply to bookings made in the app.'**
   String get ppInAppSupport;
+
+  /// No description provided for @homeTipSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'You can swap skills with other people on LifeKit, with no money involved.'**
+  String get homeTipSwap;
+
+  /// No description provided for @homeTipBookInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Book in the app to keep support, reviews and dispute help.'**
+  String get homeTipBookInApp;
+
+  /// No description provided for @homeTipFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Found someone you like? Tap the heart on their profile to save them.'**
+  String get homeTipFavourites;
+
+  /// No description provided for @bookingAddressInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Address will be agreed in chat'**
+  String get bookingAddressInChat;
+
+  /// No description provided for @feeNoteHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is held on your card, not charged yet. It is charged when the booking is completed, and released if the provider declines or you cancel in time.'**
+  String feeNoteHeld(String amount);
+
+  /// No description provided for @feeNoteCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was charged to your card.'**
+  String feeNoteCharged(String amount);
+
+  /// No description provided for @feeNotePartly.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was charged to your card. The rest was released.'**
+  String feeNotePartly(String amount);
+
+  /// No description provided for @feeNoteReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was released back to your card. Your bank may take a few days to show it.'**
+  String feeNoteReleased(String amount);
+
+  /// No description provided for @feeNoteRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fee was refunded to your card. Your bank may take a few days to show it.'**
+  String get feeNoteRefunded;
+
+  /// No description provided for @payChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen at booking: {method}'**
+  String payChosen(String method);
+
+  /// No description provided for @payCashNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in cash directly to the provider on the day.'**
+  String get payCashNote;
+
+  /// No description provided for @swapNoMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap, no money'**
+  String get swapNoMoney;
+
+  /// No description provided for @sysRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking requested'**
+  String get sysRequested;
+
+  /// No description provided for @sysConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking confirmed'**
+  String get sysConfirmed;
+
+  /// No description provided for @sysTimeReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Service time reached. Please confirm it happened'**
+  String get sysTimeReached;
+
+  /// No description provided for @sysCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Service marked as completed'**
+  String get sysCompleted;
+
+  /// No description provided for @sysCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled'**
+  String get sysCancelled;
+
+  /// No description provided for @sysLateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled after the free cancellation period'**
+  String get sysLateCancelled;
+
+  /// No description provided for @sysDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking moved to dispute review'**
+  String get sysDisputed;
+
+  /// No description provided for @sysRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking refunded'**
+  String get sysRefunded;
+
+  /// No description provided for @sysExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'⌛ This request expired: the provider did not answer before the booking time.'**
+  String get sysExpired;
+
+  /// No description provided for @sysSwapAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'🤝 Skill Swap agreed! No money: you are swapping skills. Use this chat to sort out the details.'**
+  String get sysSwapAgreed;
+
+  /// No description provided for @sysSwapCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'❌ This skill swap was cancelled.'**
+  String get sysSwapCancelled;
+
+  /// No description provided for @chatReplyOnWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I\'m on my way!'**
+  String get chatReplyOnWay;
+
+  /// No description provided for @chatReplyPricing.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is my pricing and what is included.'**
+  String get chatReplyPricing;
+
+  /// No description provided for @chatReplyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for reaching out. I can start today.'**
+  String get chatReplyToday;
+
+  /// No description provided for @chatReplyUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'I just shared an update. Please check and confirm.'**
+  String get chatReplyUpdate;
+
+  /// No description provided for @timeShortMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String timeShortMin(int count);
+
+  /// No description provided for @timeShortHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h'**
+  String timeShortHour(int count);
+
+  /// No description provided for @timeShortDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} d'**
+  String timeShortDay(int count);
+
+  /// No description provided for @swapHowDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'🔍 Discover'**
+  String get swapHowDiscover;
+
+  /// No description provided for @swapHowDiscoverText.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse services open to swapping or let AI find a good match for your skills.'**
+  String get swapHowDiscoverText;
+
+  /// No description provided for @swapHowPropose.
+  ///
+  /// In en, this message translates to:
+  /// **'📋 Propose'**
+  String get swapHowPropose;
+
+  /// No description provided for @swapHowProposeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your service and ask for theirs. No money needed.'**
+  String get swapHowProposeText;
+
+  /// No description provided for @swapHowSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'🤝 Swap'**
+  String get swapHowSwap;
+
+  /// No description provided for @swapHowSwapText.
+  ///
+  /// In en, this message translates to:
+  /// **'You each do your service, then confirm it happened.'**
+  String get swapHowSwapText;
+
+  /// No description provided for @swapChipOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers: {title}'**
+  String swapChipOffers(String title);
+
+  /// No description provided for @swapChipWants.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants: {title}'**
+  String swapChipWants(String title);
+
+  /// No description provided for @swapChipTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To: {title}'**
+  String swapChipTo(String title);
+
+  /// No description provided for @swapChipService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service: {title}'**
+  String swapChipService(String title);
+
+  /// No description provided for @swapSearchSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a skill…'**
+  String get swapSearchSkill;
+
+  /// No description provided for @swapScan1.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at providers…'**
+  String get swapScan1;
+
+  /// No description provided for @swapScan2.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing skills…'**
+  String get swapScan2;
+
+  /// No description provided for @swapScan3.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking who fits…'**
+  String get swapScan3;
+
+  /// No description provided for @swapScan4.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking matches…'**
+  String get swapScan4;
+
+  /// No description provided for @swapScan5.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there…'**
+  String get swapScan5;
+
+  /// No description provided for @esTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service title'**
+  String get esTitle;
+
+  /// No description provided for @esTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Bridal hair styling'**
+  String get esTitleHint;
+
+  /// No description provided for @esTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a service title.'**
+  String get esTitleRequired;
+
+  /// No description provided for @esUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Service updated!'**
+  String get esUpdated;
+
+  /// No description provided for @esPricing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing'**
+  String get esPricing;
+
+  /// No description provided for @esFlatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Price, e.g. 150'**
+  String get esFlatHint;
+
+  /// No description provided for @esHourHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per hour, e.g. 50'**
+  String get esHourHint;
+
+  /// No description provided for @esDescHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your service and what is included…'**
+  String get esDescHint;
+
+  /// No description provided for @esDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Service details'**
+  String get esDetails;
+
+  /// No description provided for @esLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (optional)'**
+  String get esLocation;
+
+  /// No description provided for @esLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Address or area'**
+  String get esLocationHint;
+
+  /// No description provided for @esHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rate'**
+  String get esHourly;
+
+  /// No description provided for @esSwapOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Get services by trading your skills'**
+  String get esSwapOn;
+
+  /// No description provided for @esSwapOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on to get swap offers'**
+  String get esSwapOff;
+
+  /// No description provided for @esVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to all customers'**
+  String get esVisible;
+
+  /// No description provided for @esHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from customers'**
+  String get esHidden;
+
+  /// No description provided for @cgNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Graphic Designers Hub'**
+  String get cgNameHint;
+
+  /// No description provided for @cgDescHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this group about?'**
+  String get cgDescHint;
+
+  /// No description provided for @groupTagGigs.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs and leads'**
+  String get groupTagGigs;
+
+  /// No description provided for @groupTagShowcase.
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase'**
+  String get groupTagShowcase;
+
+  /// No description provided for @groupSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Group settings'**
+  String get groupSettings;
+
+  /// No description provided for @groupInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Group info'**
+  String get groupInfo;
+
+  /// No description provided for @groupUpgradeToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade your plan to join “{name}”.'**
+  String groupUpgradeToJoin(String name);
+
+  /// No description provided for @ticketPriceX.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets × {count}'**
+  String ticketPriceX(int count);
+
+  /// No description provided for @demandHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'🔥 High demand'**
+  String get demandHigh;
+
+  /// No description provided for @demandMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'📈 Medium'**
+  String get demandMedium;
 }
 
 class _AppLocalizationsDelegate

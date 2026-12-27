@@ -3,6 +3,7 @@ import 'package:lifekit_frontend/core/widgets/motion.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
 import 'package:lifekit_frontend/core/widgets/celebrate.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/error_handler.dart';
@@ -624,7 +625,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                         style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 13.5)),
                     Text(
                       upcoming.isNotEmpty
-                          ? l10n.swapNextSession(DateFormat('EEE d MMM · HH:mm', locale).format(upcoming.first))
+                          ? l10n.swapNextSession(DateFormat('EEE d MMM · HH:mm', locale).format(toTbilisi(upcoming.first)))
                           : l10n.swapSessionsDone(done, sessions.length),
                       style: GoogleFonts.poppins(fontSize: 12, color: Colors.black54),
                     ),
@@ -702,14 +703,14 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
   Widget _buildPendingCardBody(dynamic swap) {
     final mine = swap['my_role'] == 'proposer';
     final proposer = (mine ? swap['target_user'] : swap['proposer']) ?? {};
-    final name = (proposer['full_name'] ?? 'Someone').toString();
+    final name = (proposer['full_name'] ?? 'LifeKit').toString();
     final pic = proposer['profile_picture_url']?.toString();
-    final offerTitle = (swap['proposer_service']?['title'] ?? 'Their Service')
+    final offerTitle = (swap['proposer_service']?['title'] ?? AppLocalizations.of(context).aiCardService)
         .toString();
     final wantTitle =
         (swap['target_category_name'] ??
                 swap['target_service']?['title'] ??
-                'Your Service')
+                AppLocalizations.of(context).aiCardService)
             .toString();
     final score = ((swap['ai_match_score'] ?? 0) as num).toInt();
     final swapId = swap['id']?.toString() ?? '';
@@ -763,8 +764,8 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                       spacing: 6,
                       runSpacing: 4,
                       children: [
-                        _chip('Offers: $offerTitle', const Color(0xFF3B82F6)),
-                        _chip('Wants: $wantTitle', _kGold),
+                        _chip(AppLocalizations.of(context).swapChipOffers(offerTitle), const Color(0xFF3B82F6)),
+                        _chip(AppLocalizations.of(context).swapChipWants(wantTitle), _kGold),
                       ],
                     ),
                   ],
@@ -985,7 +986,6 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
               final pId = s['provider_id']?.toString();
               final providerName = (s['profiles']?['full_name'] ?? 'Provider')
                   .toString();
-              final price = s['price'] ?? 0;
               final isOwn = pId != null && pId == _currentUserId;
 
               return GestureDetector(
@@ -1128,10 +1128,9 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                         Padding(
                           padding: const EdgeInsets.fromLTRB(9, 0, 9, 0),
                           child: Text(
-                            // A 0 price on a swappable service means "trade only".
-                            (num.tryParse('$price') ?? 0) > 0
-                                ? '$price ₾'
-                                : AppLocalizations.of(context).swapOnlyPrice,
+                            AppLocalizations.of(context).swapNoMoney,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -1293,8 +1292,8 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
                     spacing: 6,
                     runSpacing: 4,
                     children: [
-                      _chip('To: $targetUserName', _kNavy),
-                      _chip('Service: $targetServiceTitle', _kGold),
+                      _chip(AppLocalizations.of(context).swapChipTo(targetUserName), _kNavy),
+                      _chip(AppLocalizations.of(context).swapChipService(targetServiceTitle), _kGold),
                     ],
                   ),
                   const SizedBox(height: 14),
@@ -1407,21 +1406,22 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
 
   // ── HOW IT WORKS ──────────────────────────────────────────────
   Widget _buildHowItWorks() {
+    final l10n = AppLocalizations.of(context);
     final steps = [
       [
         '1',
-        '🔍 Discover',
-        'Browse services open to swapping or let AI find the perfect match for your skills.',
+        l10n.swapHowDiscover,
+        l10n.swapHowDiscoverText,
       ],
       [
         '2',
-        '📋 Propose',
-        'Send a swap proposal: offer your service, request theirs. Zero cash needed.',
+        l10n.swapHowPropose,
+        l10n.swapHowProposeText,
       ],
       [
         '3',
-        '🤝 Swap',
-        'Both parties complete their services. Grow your skill network for free.',
+        l10n.swapHowSwap,
+        l10n.swapHowSwapText,
       ],
     ];
 

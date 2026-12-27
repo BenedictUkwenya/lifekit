@@ -329,9 +329,11 @@ class _DisputeStatusCardState extends State<DisputeStatusCard> {
         Row(children: [
           Icon(open ? Icons.gavel_rounded : Icons.verified_rounded, color: color, size: 20),
           const SizedBox(width: 8),
-          Text(open ? l10n.disputeUnderReview : l10n.disputeDecided,
-              style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 15, color: color)),
-          const Spacer(),
+          Expanded(
+            child: Text(open ? l10n.disputeUnderReview : l10n.disputeDecided,
+                style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 15, color: color)),
+          ),
+          const SizedBox(width: 8),
           Text(l10n.disputeReportedOn(reported), style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.black45)),
         ]),
         if (open) ...[

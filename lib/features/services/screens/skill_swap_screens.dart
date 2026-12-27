@@ -1,4 +1,5 @@
-﻿import 'dart:async';
+import 'package:intl/intl.dart';
+import 'dart:async';
 import 'package:lifekit_frontend/core/widgets/skeleton.dart';
 import 'package:lifekit_frontend/core/widgets/motion.dart';
 import 'dart:math' as math;
@@ -6,6 +7,7 @@ import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
 import 'package:lifekit_frontend/core/widgets/celebrate.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:flutter/material.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/utils/time_ago.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/app_toast.dart';
@@ -456,7 +458,7 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
                           Expanded(
                             child: Text(
                               selectedTargetSubCategory?['name'] ??
-                                  'Search for a skill\u2026',
+                                  AppLocalizations.of(context).swapSearchSkill,
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 color: selectedTargetSubCategory != null
@@ -950,7 +952,6 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
                       final s = myServices[i];
                       final imgs = (s['image_urls'] as List?) ?? const [];
                       final selected = selectedMyService?['id'] == s['id'];
-                      final price = num.tryParse('${s['price'] ?? ''}');
                       return Pressable(
                         onTap: () {
                           setState(() => selectedMyService = s);
@@ -987,9 +988,6 @@ class _SkillSwapBottomSheetState extends State<SkillSwapBottomSheet>
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.poppins(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                                if (price != null && price > 0)
-                                  Text('${price % 1 == 0 ? price.toInt() : price} ₾',
-                                      style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600])),
                               ]),
                             ),
                             AnimatedSwitcher(
@@ -1229,13 +1227,10 @@ class _FindingMatchAnimationScreenState
 
   late AnimationController _textCtrl;
   int _searchTextIndex = 0;
-  final List<String> _searchTexts = [
-    'Scanning providers\u2026',
-    'Analysing skill fit\u2026',
-    'Calculating compatibility\u2026',
-    'AI ranking matches\u2026',
-    'Almost there\u2026',
-  ];
+  List<String> get _searchTexts {
+    final l10n = AppLocalizations.of(context);
+    return [l10n.swapScan1, l10n.swapScan2, l10n.swapScan3, l10n.swapScan4, l10n.swapScan5];
+  }
   Timer? _textTimer;
 
   final List<_Particle> _particles = [];
@@ -2598,7 +2593,9 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
     try {
       final providerId = widget.targetMatch['provider_id'];
       final schedule = await _apiService.getProviderSchedule(providerId);
-      final now = DateTime.now();
+      if (!mounted) return;
+      final locale = AppLocalizations.of(context).localeName;
+      final now = tbilisiNow();
       final List<Map<String, dynamic>> dates = [];
       for (int i = 1; i <= 14; i++) {
         final d = now.add(Duration(days: i));
@@ -2609,14 +2606,14 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
         );
         if (sched != null && sched['is_active'] == true) {
           dates.add({
-            'label': '$dName, ${_monthName(d.month)} ${d.day}',
+            'label': DateFormat('EEEE, d MMM', locale).format(d),
             'time': '${sched['start_time']} \u2013 ${sched['end_time']}',
             // Start of their working hours that day, not "now" on that day.
             'iso': () {
               final p = '${sched['start_time'] ?? ''}'.split(':');
               final h = int.tryParse(p.isNotEmpty ? p[0] : '') ?? 10;
               final m = int.tryParse(p.length > 1 ? p[1] : '') ?? 0;
-              return DateTime(d.year, d.month, d.day, h, m).toUtc().toIso8601String();
+              return fromTbilisi(DateTime(d.year, d.month, d.day, h, m)).toIso8601String();
             }(),
           });
         }
@@ -2643,20 +2640,6 @@ class _SwapProposalSheetState extends State<_SwapProposalSheet> {
     'Saturday',
     'Sunday',
   ][w - 1];
-  String _monthName(int m) => [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ][m - 1];
 
   Future<void> _send() async {
     setState(() => isSending = true);
@@ -3452,11 +3435,6 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
     final images = service['image_urls'] as List? ?? [];
     final img = images.isNotEmpty ? images.first.toString() : null;
     final categoryName = service['category']?['name']?.toString() ?? '';
-    final price = service['price'];
-    final pricingType = service['pricing_type']?.toString() ?? 'fixed';
-    final priceLabel = price != null
-        ? '${price.toString()} ₾${pricingType == 'hourly' ? '/hr' : ''}'
-        : l10n.swapPriceOnRequest;
     final pId = provider['id']?.toString();
     final isOwn = _currentUserId != null && pId == _currentUserId;
 
@@ -3666,7 +3644,7 @@ class _SwapBoardScreenState extends State<SwapBoardScreen>
                       Row(
                         children: [
                           Text(
-                            priceLabel,
+                            l10n.swapNoMoney,
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

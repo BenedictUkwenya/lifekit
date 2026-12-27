@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lifekit_frontend/core/widgets/motion.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
+import '../../../core/utils/system_messages.dart';
 import '../../../core/widgets/skeleton.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -101,10 +102,10 @@ class _ChatsListScreenState extends State<ChatsListScreen>
     final diff = now.difference(localTime);
 
     if (diff.inSeconds < 60) return l10n.chatsJustNow;
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m';
-    if (diff.inHours < 24) return '${diff.inHours}h';
+    if (diff.inMinutes < 60) return l10n.timeShortMin(diff.inMinutes);
+    if (diff.inHours < 24) return l10n.timeShortHour(diff.inHours);
     if (diff.inHours < 48) return l10n.chatsYesterday;
-    if (diff.inDays < 7) return '${diff.inDays}d';
+    if (diff.inDays < 7) return l10n.timeShortDay(diff.inDays);
     return '${localTime.day}/${localTime.month}';
   }
 
@@ -466,7 +467,7 @@ class _ChatsListScreenState extends State<ChatsListScreen>
     final String lastMessage =
         (chat['last_message'] ?? '').toString().trim().isEmpty
         ? l10n.chatsNoMessagesYet
-        : chat['last_message'].toString();
+        : localisedSystemMessage(chat['last_message'].toString(), l10n);
 
     String serviceContext = l10n.chatsGeneral;
     if (bookings.isNotEmpty) {

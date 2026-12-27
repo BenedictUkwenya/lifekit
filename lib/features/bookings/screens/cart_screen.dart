@@ -140,35 +140,41 @@ class CartScreen extends StatelessWidget {
                 ),
                 child: SafeArea(
                   top: false,
-                  child: Row(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.cartSubtotal,
-                              style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600]),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.cartSubtotal,
+                                  style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[600]),
+                                ),
+                                Text(
+                                  l10n.cartFeeAtCheckout,
+                                  style: GoogleFonts.poppins(fontSize: 10.5, color: Colors.grey[500]),
+                                ),
+                              ],
                             ),
-                            AnimatedCount(
-                              value: cart.items.fold<double>(0, (a, i) => a + i.price * i.quantity),
-                              format: (v) => "${v.toStringAsFixed(2)} ₾",
-                              style: GoogleFonts.poppins(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textDark,
-                              ),
+                          ),
+                          const SizedBox(width: 12),
+                          AnimatedCount(
+                            value: cart.items.fold<double>(0, (a, i) => a + i.price * i.quantity),
+                            format: (v) => "${v.toStringAsFixed(2)} ₾",
+                            style: GoogleFonts.poppins(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textDark,
                             ),
-                            Text(
-                              l10n.cartFeeAtCheckout,
-                              style: GoogleFonts.poppins(fontSize: 10.5, color: Colors.grey[500]),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(height: 12),
                       SizedBox(
+                        width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
                           onPressed: () {
@@ -181,17 +187,20 @@ class CartScreen extends StatelessWidget {
                           },
                           style: chunky(ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
-                            padding: const EdgeInsets.symmetric(horizontal: 26),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
                           )),
-                          child: Text(
-                            l10n.cartCheckout,
-                            style: GoogleFonts.poppins(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              l10n.cartCheckout,
+                              maxLines: 1,
+                              style: GoogleFonts.poppins(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),

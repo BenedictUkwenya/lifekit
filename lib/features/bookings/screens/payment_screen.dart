@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/constants/legal_links.dart';
 import '../../profile/screens/verification_center_screen.dart';
 import 'package:flutter/material.dart';
@@ -242,7 +243,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         );
         final result = await _apiService.createBooking(
           serviceId: item.serviceId,
-          scheduledTime: scheduled.toUtc().toIso8601String(),
+          scheduledTime: fromTbilisi(scheduled).toIso8601String(),
           locationDetails: (item.location?.trim().isNotEmpty ?? false)
               ? item.location!.trim()
               : "Address via Chat",
@@ -432,7 +433,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       context,
       MaterialPageRoute(
         builder: (ctx) => SuccessScreen(
-          title: _inApp ? l10n.paymentSuccess : l10n.bookingRequestSent,
+          title: l10n.bookingRequestSent,
           subtitle: l10n.bookingSuccessSub,
           primaryLabel: l10n.viewMyBookings,
           onPrimary: () {
@@ -794,18 +795,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             ),
                           ),
                         ),
-                        child: Text(
-                          _cardPayments
-                              ? l10n.checkoutPayFeeButton(
-                                  _cardAmount.toStringAsFixed(2),
-                                )
-                              : _inApp
-                              ? l10n.paymentConfirm
-                              : l10n.checkoutSendRequest,
-                          style: GoogleFonts.poppins(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                        // Long in Georgian: shrink to fit, never cut off.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            _cardPayments
+                                ? l10n.checkoutPayFeeButton(
+                                    _cardAmount.toStringAsFixed(2),
+                                  )
+                                : _inApp
+                                ? l10n.paymentConfirm
+                                : l10n.checkoutSendRequest,
+                            maxLines: 1,
+                            style: GoogleFonts.poppins(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),

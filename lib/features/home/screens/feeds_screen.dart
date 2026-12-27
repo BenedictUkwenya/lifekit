@@ -487,18 +487,25 @@ class _FeedsScreenState extends State<FeedsScreen>
             const SizedBox(height: 12),
             Row(
               children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: [
                 _ComposeQuickBtn(
                   glyph: 'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 9.5a1.5 1.5 0 1 0 0-.01',
                   label: l10n.feedsPhoto,
                   color: const Color(0xFF8DC7A0),
                 ),
-                const SizedBox(width: 10),
                 _ComposeQuickBtn(
                   glyph: 'M3 12V3h9l9 9-9 9z M7.5 7.5h.01',
                   label: l10n.feedsTag,
                   color: const Color(0xFF8FB1E6),
                 ),
-                const Spacer(),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
                 Container(
                   height: 36,
                   padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -1195,7 +1202,7 @@ class _FeedCardState extends State<_FeedCard> with TickerProviderStateMixin {
         } else if (diff.inDays < 7) {
           dateLabel = l10n.feedsDayAgo(diff.inDays);
         } else {
-          dateLabel = DateFormat('MMM d').format(dt);
+          dateLabel = DateFormat('d MMM', l10n.localeName).format(dt);
         }
       } catch (_) {}
     }
@@ -1994,7 +2001,7 @@ class _EventGridCard extends StatelessWidget {
     try {
       date = parseApiDate(event['event_date']);
       dayStr = DateFormat('dd').format(date);
-      monthStr = DateFormat('MMM').format(date);
+      monthStr = DateFormat('MMM', AppLocalizations.of(context).localeName).format(date);
     } catch (_) {}
 
     return GestureDetector(

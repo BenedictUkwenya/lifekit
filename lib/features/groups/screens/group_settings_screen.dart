@@ -453,7 +453,7 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
         surfaceTintColor: Colors.transparent,
         leading: const BackButton(color: Colors.black87),
         title: Text(
-          widget.isAdmin ? 'Group Settings' : 'Group Info',
+          widget.isAdmin ? AppLocalizations.of(context).groupSettings : AppLocalizations.of(context).groupInfo,
           style: GoogleFonts.poppins(
             color: Colors.black87,
             fontWeight: FontWeight.bold,

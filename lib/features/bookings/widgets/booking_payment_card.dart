@@ -126,12 +126,28 @@ class _BookingPaymentCardState extends State<BookingPaymentCard> {
       Row(children: [
         const Icon(Icons.handshake_outlined, color: AppColors.primary, size: 20),
         const SizedBox(width: 8),
-        Text(l10n.payHowToPay, style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700)),
+        Flexible(child: Text(l10n.payHowToPay, style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700))),
       ]),
       const SizedBox(height: 10),
     ];
 
-    if (hasAnyMethod) {
+    // What the customer picked at checkout; it holds even when the provider
+    // never filled in their payment details.
+    final chosen = switch (widget.booking['provider_payment_method']) {
+      'cash' => l10n.payMethodCash,
+      'transfer' => l10n.payMethodTransfer,
+      _ => null,
+    };
+    final cashChosen = widget.booking['provider_payment_method'] == 'cash';
+
+    if (chosen != null) {
+      children.add(Align(alignment: Alignment.centerLeft, child: _chip(l10n.payChosen(chosen))));
+      if (cashChosen && widget.isClient) {
+        children.addAll([const SizedBox(height: 10), _text(l10n.payCashNote)]);
+      } else if (!cashChosen && !hasAnyMethod && widget.isClient) {
+        children.addAll([const SizedBox(height: 10), _text(l10n.payHowToPayNoDetails(widget.otherName))]);
+      }
+    } else if (hasAnyMethod) {
       children.add(Wrap(spacing: 6, runSpacing: 6, children: [
         for (final m in methodLabels) _chip(m),
       ]));
@@ -154,7 +170,7 @@ class _BookingPaymentCardState extends State<BookingPaymentCard> {
     }
 
     // Bank details: client only, once accepted and until paid.
-    if (widget.isClient && methods['transfer'] == true) {
+    if (widget.isClient && !cashChosen && methods['transfer'] == true) {
       if (bank != null) {
         children.addAll([
           const SizedBox(height: 14),

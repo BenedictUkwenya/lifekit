@@ -4,6 +4,8 @@ import 'package:lifekit_frontend/core/widgets/celebrate.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 
 import 'package:flutter/material.dart';
+import '../widgets/booking_fee_note.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/utils/booking_status.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/utils/error_handler.dart';
@@ -229,7 +231,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   void _openEditSheet() {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    DateTime when = parseApiDate(_currentBooking['scheduled_time']).toLocal();
+    DateTime when = toTbilisi(parseApiDate(_currentBooking['scheduled_time']));
     final addressCtrl = TextEditingController(
       text: _currentBooking['location_details'] == 'Address via Chat'
           ? ''
@@ -265,9 +267,9 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                 onPressed: () async {
                   final day = await showDatePicker(
                     context: sheetContext,
-                    initialDate: when.isBefore(DateTime.now()) ? DateTime.now() : when,
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime.now().add(const Duration(days: 180)),
+                    initialDate: when.isBefore(tbilisiNow()) ? tbilisiNow() : when,
+                    firstDate: tbilisiNow(),
+                    lastDate: tbilisiNow().add(const Duration(days: 180)),
                   );
                   if (day == null || !sheetContext.mounted) return;
                   final time = await showTimePicker(
@@ -307,7 +309,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                           try {
                             final updated = await _apiService.editBookingDetails(
                               _currentBooking['id'].toString(),
-                              scheduledTime: when,
+                              scheduledTime: fromTbilisi(when),
                               locationDetails: addressCtrl.text,
                               comments: notesCtrl.text,
                             );
@@ -513,6 +515,10 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                 isClient: widget.isClient,
                 otherName: otherName,
               ).fadeSlideIn(index: 2),
+            ],
+            if (widget.isClient && BookingFeeNote.shows(_currentBooking as Map)) ...[
+              const SizedBox(height: 14),
+              BookingFeeNote(booking: _currentBooking as Map).fadeSlideIn(index: 2),
             ],
             if (status == BookingStatus.disputed || status == BookingStatus.refunded) ...[
               const SizedBox(height: 14),
@@ -987,7 +993,9 @@ class _FactsCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     Widget fact(IconData icon, String label, Widget value) => Expanded(
-          child: Column(
+          child: Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(children: [
@@ -1003,6 +1011,7 @@ class _FactsCard extends StatelessWidget {
               value,
             ],
           ),
+          ),
         );
     final valueStyle = GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textDark);
 
@@ -1015,7 +1024,7 @@ class _FactsCard extends StatelessWidget {
           fact(Icons.person_outline_rounded, l10n.trackWith,
               Text(otherName, maxLines: 1, overflow: TextOverflow.ellipsis, style: valueStyle)),
           fact(Icons.event_outlined, l10n.trackScheduled,
-              Text(scheduledAt == null ? '—' : DateFormat('d MMM, HH:mm', lang).format(scheduledAt!), style: valueStyle)),
+              Text(scheduledAt == null ? '—' : DateFormat('d MMM, HH:mm', lang).format(toTbilisi(scheduledAt!)), style: valueStyle)),
           fact(isSwap ? Icons.swap_horiz_rounded : Icons.payments_outlined, l10n.trackAmount,
               isSwap
                   ? Text(l10n.trackSkillSwap, style: valueStyle.copyWith(color: AppColors.primary))
@@ -1038,7 +1047,7 @@ class _DetailsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final location = (booking['location_details'] ?? '').toString().trim();
+    final location = bookingPlace((booking['location_details'] ?? '').toString(), l10n);
     final type = (booking['service_type'] ?? '').toString().trim();
     final notes = (booking['comments'] ?? '').toString().trim();
     Widget row(IconData icon, String label, String value) => Padding(
@@ -1106,11 +1115,11 @@ class _Timeline extends StatelessWidget {
         case BookingStep.requested:
           return (l10n.trackStepRequested, l10n.trackStepRequestedSub);
         case BookingStep.confirmed:
-          return (l10n.trackStepConfirmed, p.isDone(s) ? l10n.trackStepConfirmedSub : (isClient ? l10n.trackStepConfirmedPending : l10n.trackWaitingForYou));
+          return (l10n.trackStepConfirmed, p.isDone(s) ? l10n.trackStepConfirmedSub : p.phase == BookingPhase.cancelled ? l10n.trackHdrCancelledSubDirect : (isClient ? l10n.trackStepConfirmedPending : l10n.trackWaitingForYou));
         case BookingStep.serviceDay:
           return (
             l10n.trackStepServiceDay,
-            p.scheduledAt == null ? '—' : DateFormat('EEE, d MMM · HH:mm', lang).format(p.scheduledAt!),
+            p.scheduledAt == null ? '—' : DateFormat('EEE, d MMM · HH:mm', lang).format(toTbilisi(p.scheduledAt!)),
           );
         case BookingStep.bothConfirm:
           return (

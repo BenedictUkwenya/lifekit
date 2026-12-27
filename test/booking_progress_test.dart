@@ -67,6 +67,17 @@ void main() {
       expect(p.phase, BookingPhase.overdue);
     });
 
+    test('not overdue in the first hours, nor for someone who already confirmed', () {
+      BookingProgress at(Duration ago, {bool mine = false}) => computeBookingProgress(
+            {...booking('confirmed', at: now.subtract(ago)), 'is_overdue': true, 'client_confirmed': mine},
+            isClient: true,
+            now: now,
+          );
+      expect(at(const Duration(minutes: 30)).phase, BookingPhase.awaitingConfirmation);
+      expect(at(const Duration(hours: 4)).phase, BookingPhase.overdue);
+      expect(at(const Duration(days: 2), mine: true).phase, BookingPhase.awaitingConfirmation);
+    });
+
     test('completed → every step done; zero price is a swap', () {
       final p = computeBookingProgress(booking('completed', price: 0), isClient: true, now: now);
       expect(p.phase, BookingPhase.completed);

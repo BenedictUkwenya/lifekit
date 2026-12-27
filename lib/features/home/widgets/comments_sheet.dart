@@ -212,7 +212,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
       if (diff.inMinutes < 60) return l10n.feedsMinAgo(diff.inMinutes);
       if (diff.inHours < 24) return l10n.feedsHourAgo(diff.inHours);
       if (diff.inDays < 7) return l10n.feedsDayAgo(diff.inDays);
-      return DateFormat('MMM d').format(parseApiDate(createdAt));
+      return DateFormat('d MMM', l10n.localeName).format(parseApiDate(createdAt));
     } catch (_) {
       return '';
     }

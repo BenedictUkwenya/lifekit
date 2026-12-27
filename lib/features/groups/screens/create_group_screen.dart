@@ -176,19 +176,19 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                   const SizedBox(height: 30),
 
                   // 2. INPUTS
-                  _buildLabel("Group Name"),
+                  _buildLabel(AppLocalizations.of(context).gsFieldName),
                   _buildTextField(
                     _nameController,
-                    "e.g. Graphic Designers Hub",
+                    AppLocalizations.of(context).cgNameHint,
                     1,
                   ),
 
                   const SizedBox(height: 20),
 
-                  _buildLabel("Description"),
+                  _buildLabel(AppLocalizations.of(context).gsFieldDesc),
                   _buildTextField(
                     _descController,
-                    "What is this group about?",
+                    AppLocalizations.of(context).cgDescHint,
                     4,
                   ),
 

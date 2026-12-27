@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:lifekit_frontend/core/widgets/celebrate.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'package:lifekit_frontend/core/widgets/app_lottie.dart';
+import '../widgets/booking_fee_note.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/motion.dart';
@@ -96,6 +98,10 @@ class _BookingsScreenState extends State<BookingsScreen>
     }
   }
 
+  /// Waiting for the provider's answer.
+  static bool _isNewRequest(dynamic b) =>
+      BookingStatus.normalize(b['status']) == BookingStatus.requested;
+
   Future<void> _fetchData() async {
     // Non-blocking: whether to show the provider tabs.
     _apiService.getUserProfile().then((p) {
@@ -127,8 +133,8 @@ class _BookingsScreenState extends State<BookingsScreen>
           });
 
           pRequests.sort((a, b) {
-            if (a['status'] == 'pending' && b['status'] != 'pending') return -1;
-            if (a['status'] != 'pending' && b['status'] == 'pending') return 1;
+            final newA = _isNewRequest(a), newB = _isNewRequest(b);
+            if (newA != newB) return newA ? -1 : 1;
             return parseApiDate(
               b['scheduled_time'],
             ).compareTo(parseApiDate(a['scheduled_time']));
@@ -137,7 +143,7 @@ class _BookingsScreenState extends State<BookingsScreen>
           clientBookings = cBookings;
           providerRequests = pRequests;
           _pendingRequestCount =
-              pRequests.where((b) => b['status'] == 'pending').length;
+              pRequests.where(_isNewRequest).length;
           isLoading = false;
         });
         // Open straight on the tab that needs the user, the first time only.
@@ -534,43 +540,32 @@ class _BookingsScreenState extends State<BookingsScreen>
 
   // ── Relative-time label for upcoming confirmed bookings ─────────────────
   Map<String, dynamic>? _getRelativeTimeLabel(DateTime scheduledTime) {
-    final now = DateTime.now();
-    final diff = scheduledTime.difference(now);
+    final l10n = AppLocalizations.of(context)!;
+    final diff = scheduledTime.difference(DateTime.now());
 
     // Don't show badge for past bookings beyond a short grace window.
     if (diff.inMinutes < -30) return null;
 
-    final todayMidnight = DateTime(now.year, now.month, now.day);
-    final scheduledMidnight = DateTime(
-      scheduledTime.year,
-      scheduledTime.month,
-      scheduledTime.day,
-    );
-    final dayDiff = scheduledMidnight.difference(todayMidnight).inDays;
+    final at = toTbilisi(scheduledTime);
+    final now = tbilisiNow();
+    final dayDiff = DateTime.utc(at.year, at.month, at.day)
+        .difference(DateTime.utc(now.year, now.month, now.day))
+        .inDays;
+    final time = DateFormat('HH:mm').format(at);
 
-    if (diff.inMinutes <= 120) {
-      // < 2 h away (or just started) → Happening Now
-      return {'text': '🔴 Happening Now!', 'color': Colors.red, 'pulse': true};
+    if (diff.inMinutes <= 0) {
+      return {'text': l10n.nextBookingNow, 'color': Colors.red, 'pulse': true};
+    } else if (diff.inMinutes <= 120) {
+      final h = diff.inHours, m = diff.inMinutes % 60;
+      return {
+        'text': l10n.nextBookingIn(h > 0 ? l10n.durHoursMinutes(h, m) : l10n.durMinutes(m)),
+        'color': Colors.red,
+        'pulse': true,
+      };
     } else if (dayDiff == 0) {
-      // Same calendar day, more than 2 h away
-      final timeStr = DateFormat('h:mm a').format(scheduledTime);
-      return {
-        'text': 'Today at $timeStr',
-        'color': AppColors.primary,
-        'pulse': false,
-      };
+      return {'text': l10n.nextBookingToday(time), 'color': AppColors.primary, 'pulse': false};
     } else if (dayDiff == 1) {
-      return {
-        'text': '⏰ Tomorrow',
-        'color': Colors.orange[700],
-        'pulse': false,
-      };
-    } else if (dayDiff == 2) {
-      return {
-        'text': '📅 In 2 Days',
-        'color': Colors.blue[700],
-        'pulse': false,
-      };
+      return {'text': l10n.nextBookingTomorrow(time), 'color': Colors.orange[700], 'pulse': false};
     }
     return null;
   }
@@ -626,12 +621,12 @@ class _BookingsScreenState extends State<BookingsScreen>
   Widget _buildHeroBookingCard(dynamic booking, {required bool isClient}) {
     final l10n = AppLocalizations.of(context)!;
     final dateObj = parseApiDate(booking['scheduled_time']);
-    final dateStr = DateFormat('dd MMM').format(dateObj);
+    final dateStr = DateFormat('d MMM', l10n.localeName).format(toTbilisi(dateObj));
     final num price = booking['total_price'] ?? 0;
     final serviceName = booking['services']['title'];
     final status = BookingStatus.normalize(booking['status']);
 
-    final String locationInfo = booking['location_details'] ?? "";
+    final String locationInfo = bookingPlace('${booking['location_details'] ?? ''}', l10n);
     final bool isPrivateLocation =
         locationInfo.isEmpty ||
         locationInfo.toLowerCase() == "user home address";
@@ -656,6 +651,12 @@ class _BookingsScreenState extends State<BookingsScreen>
         status == BookingStatus.lateCancelled) {
       statusText = l10n.bookingStatusCancelled;
       statusColor = Colors.red;
+    } else if (status == BookingStatus.disputed) {
+      statusText = l10n.bookingStatusDisputed;
+      statusColor = Colors.purple;
+    } else if (status == BookingStatus.refunded) {
+      statusText = l10n.bookingStatusRefunded;
+      statusColor = Colors.blue;
     } else if (status == BookingStatus.awaitingConfirmation) {
       statusText = l10n.bookingStatusAwaitingConfirmation;
       statusColor = const Color(0xFFE08A00);
@@ -903,14 +904,14 @@ class _BookingsScreenState extends State<BookingsScreen>
     final serviceName = booking['services']['title'];
     final num price = booking['total_price'] ?? 0;
     final dateObj = parseApiDate(booking['scheduled_time']);
-    final dateStr = DateFormat('MMM dd, hh:mm a').format(dateObj);
+    final dateStr = DateFormat('d MMM, HH:mm', l10n.localeName).format(toTbilisi(dateObj));
     final status = BookingStatus.normalize(booking['status']);
     final isOverdue = _isOverdueBooking(booking);
 
     final String type = booking['service_type'] ?? "Default";
     final String? note = booking['comments'];
 
-    final String locationInfo = booking['location_details'] ?? "";
+    final String locationInfo = bookingPlace('${booking['location_details'] ?? ''}', l10n);
     final bool isPrivateLocation =
         locationInfo.isEmpty ||
         locationInfo.toLowerCase() == "user home address";
@@ -1228,7 +1229,7 @@ class _BookingsScreenState extends State<BookingsScreen>
     final l10n = AppLocalizations.of(context)!;
     final name = '${booking['profiles']?['full_name'] ?? (isClient ? l10n.bookingsProviderFallback : l10n.bookingsClientFallback)}';
     final title = '${booking['services']?['title'] ?? l10n.bookingsServiceFallback}';
-    final date = DateFormat('d MMM').format(parseApiDate(booking['scheduled_time']));
+    final date = DateFormat('d MMM', l10n.localeName).format(toTbilisi(parseApiDate(booking['scheduled_time'])));
     final status = BookingStatus.normalize(booking['status']);
     final done = status == BookingStatus.completed || status == BookingStatus.paidOut;
     final color = done ? const Color(0xFF16A34A) : Colors.red.shade400;
@@ -1350,7 +1351,6 @@ class _BookingsScreenState extends State<BookingsScreen>
   }
 
   bool _isOverdueBooking(dynamic booking) {
-    if (booking['is_overdue'] == true) return true;
     final status = BookingStatus.normalize(booking['status']);
     if (status != BookingStatus.booked &&
         status != BookingStatus.awaitingConfirmation) {
@@ -1360,7 +1360,7 @@ class _BookingsScreenState extends State<BookingsScreen>
     if (rawTime == null) return false;
     final scheduledTime = DateTime.tryParse(rawTime.toString());
     if (scheduledTime == null) return false;
-    return scheduledTime.isBefore(DateTime.now());
+    return DateTime.now().difference(scheduledTime) >= overdueGrace;
   }
 
   Color _getStatusColor(String status) {

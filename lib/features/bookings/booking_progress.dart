@@ -58,6 +58,9 @@ class BookingProgress {
   bool isCurrent(BookingStep s) => s.index == currentStep;
 }
 
+/// How long after the start a booking may still simply be under way.
+const overdueGrace = Duration(hours: 3);
+
 BookingProgress computeBookingProgress(
   Map booking, {
   required bool isClient,
@@ -105,11 +108,14 @@ BookingProgress computeBookingProgress(
   if (!timeReached && !iConfirmed && !otherConfirmed) {
     return make(BookingPhase.upcoming, BookingStep.serviceDay);
   }
-  final overdue = scheduledAt != null &&
-      now.difference(scheduledAt) > const Duration(hours: 24) &&
-      !(clientOk && providerOk);
+  // The service needs time to happen: nothing is "overdue" in its first hours,
+  // and someone who already confirmed is only waiting for the other side.
+  final late = scheduledAt == null ? Duration.zero : now.difference(scheduledAt);
+  final overdue = !iConfirmed &&
+      (late > const Duration(hours: 24) ||
+          (booking['is_overdue'] == true && late >= overdueGrace));
   return make(
-    overdue || booking['is_overdue'] == true
+    overdue
         ? BookingPhase.overdue
         : BookingPhase.awaitingConfirmation,
     BookingStep.bothConfirm,

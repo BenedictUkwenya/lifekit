@@ -1,5 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import '../../../core/utils/booking_status_label.dart';
+import '../../../core/utils/system_messages.dart';
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/booking_status.dart';
 import 'package:lifekit_frontend/core/widgets/chunky.dart';
@@ -58,12 +61,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
   String _subscriptionTier = 'free';
   bool _isLoadingTier = false;
   bool _hasLoadedTier = false;
-  final List<String> _savedReplies = [
-    'Hi, I am on my way!',
-    'Here is my pricing and what is included.',
-    'Thanks for reaching out. I can start today.',
-    'I just shared an update. Please check and confirm.',
-  ];
+  List<String> get _savedReplies {
+    final l10n = AppLocalizations.of(context);
+    return [l10n.chatReplyOnWay, l10n.chatReplyPricing, l10n.chatReplyToday, l10n.chatReplyUpdate];
+  }
 
   // Current Booking Context
   late dynamic currentBooking;
@@ -724,23 +725,23 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     switch (status) {
       case BookingStatus.booked:
         statusColor = Colors.green.shade600;
-        statusLabel = 'Swap Active';
+        statusLabel = AppLocalizations.of(context).bookingStatusBooked;
         statusIcon = Icons.check_circle_outline;
         break;
       case BookingStatus.completed:
         statusColor = const Color(0xFF3B82F6);
-        statusLabel = 'Swap Completed';
+        statusLabel = AppLocalizations.of(context).bookingStatusCompleted;
         statusIcon = Icons.verified_outlined;
         break;
       case BookingStatus.cancelled:
       case BookingStatus.lateCancelled:
         statusColor = Colors.red.shade400;
-        statusLabel = 'Swap Cancelled';
+        statusLabel = AppLocalizations.of(context).bookingStatusCancelled;
         statusIcon = Icons.cancel_outlined;
         break;
       default:
         statusColor = AppColors.primary;
-        statusLabel = 'Awaiting Confirmation';
+        statusLabel = AppLocalizations.of(context).bookingStatusAwaitingConfirmation;
         statusIcon = Icons.hourglass_empty_rounded;
     }
 
@@ -840,12 +841,10 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     // Grace: show up to 30 min past start
     if (diff.inMinutes < -30) return const SizedBox.shrink();
 
-    final todayMidnight = DateTime(now.year, now.month, now.day);
-    final scheduledMidnight = DateTime(
-      scheduledTime.year,
-      scheduledTime.month,
-      scheduledTime.day,
-    );
+    final at = toTbilisi(scheduledTime);
+    final today = tbilisiNow();
+    final todayMidnight = DateTime.utc(today.year, today.month, today.day);
+    final scheduledMidnight = DateTime.utc(at.year, at.month, at.day);
     final dayDiff = scheduledMidnight.difference(todayMidnight).inDays;
 
     String bannerText;
@@ -857,7 +856,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
       bannerColor = Colors.red.shade600;
       bannerIcon = Icons.alarm_on_rounded;
     } else if (dayDiff == 0) {
-      bannerText = AppLocalizations.of(context).chatBannerTodayAt(DateFormat.jm(Localizations.localeOf(context).toLanguageTag()).format(scheduledTime));
+      bannerText = AppLocalizations.of(context).chatBannerTodayAt(DateFormat.Hm(Localizations.localeOf(context).toLanguageTag()).format(at));
       bannerColor = AppColors.primary;
       bannerIcon = Icons.today_rounded;
     } else if (dayDiff == 1) {
@@ -954,7 +953,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
                   ),
                 ),
                 Text(
-                  "Status: ${status.toUpperCase()}",
+                  bookingStatusLabel(status, AppLocalizations.of(context)),
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: _getStatusColor(status),
@@ -1078,7 +1077,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
             borderRadius: BorderRadius.circular(999),
           ),
           child: Text(
-            (msg['content'] ?? '').toString(),
+            localisedSystemMessage((msg['content'] ?? '').toString(), AppLocalizations.of(context)),
             style: GoogleFonts.poppins(
               fontSize: 12,
               color: Colors.grey.shade700,
@@ -1441,7 +1440,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
           const Icon(Icons.lock_outline, color: Colors.grey, size: 30),
           const SizedBox(height: 8),
           Text(
-            "This service is marked as ${currentBooking['status']}.",
+            bookingStatusLabel('${currentBooking['status']}', AppLocalizations.of(context)),
             style: GoogleFonts.poppins(
               fontWeight: FontWeight.bold,
               fontSize: 14,

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/utils/tbilisi_time.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/utils/dates.dart';
@@ -246,18 +247,6 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
     return _reportOpen['${booking!['id']}'] == true;
   }
 
-  /// When one side's listing usually costs much more (2x+), say so, so
-  /// people can balance the swap with the session length.
-  String? get _priceGap {
-    num? price(String side) => num.tryParse('${_svc(side)?['price'] ?? ''}');
-    final mine = price(_mine);
-    final theirs = price(_theirs);
-    if (mine == null || theirs == null || mine <= 0 || theirs <= 0) return null;
-    if (math.max(mine, theirs) < 2 * math.min(mine, theirs)) return null;
-    String gel(num v) => v == v.roundToDouble() ? '${v.toInt()} ₾' : '${v.toStringAsFixed(2)} ₾';
-    return AppLocalizations.of(context).swapPriceGapTip(gel(mine), gel(theirs));
-  }
-
   bool get _canCancel => _s['can_cancel'] != false && (_status == 'pending' || _status == 'accepted');
 
   Future<void> _sendMessage() async {
@@ -454,10 +443,6 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
         const SizedBox(height: 12),
         _tip(Icons.balance_rounded, const Color(0xFFB45309), const Color(0xFFFFF7E6),
             l10n.swapFairnessTip(swapMinutesLabel(l10n, myMins), swapMinutesLabel(l10n, theirMins))),
-      ],
-      if (open && _priceGap != null) ...[
-        const SizedBox(height: 12),
-        _tip(Icons.payments_outlined, const Color(0xFF6D28D9), const Color(0xFFF5F3FF), _priceGap!),
       ],
       if (atHome && open && ((_meCard['swaps_completed'] ?? 0) == 0 || (_themCard['swaps_completed'] ?? 0) == 0)) ...[
         const SizedBox(height: 12),
@@ -739,12 +724,6 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
                           if (isNew('service_id')) _newBadge(l10n),
                         ],
                       ),
-                      if (svc?['price'] != null && num.tryParse('${svc!['price']}') != null && num.parse('${svc['price']}') > 0)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(l10n.swapUsuallyCosts('${svc['price']}'),
-                              style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey[600])),
-                        ),
                       if ('${svc?['description'] ?? ''}'.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
@@ -763,7 +742,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
             child: Column(
               children: [
                 _factRow(Icons.event_rounded,
-                    time == null ? l10n.swapTimeTbd : DateFormat('EEEE d MMMM · HH:mm', locale).format(time), isNew('time')),
+                    time == null ? l10n.swapTimeTbd : DateFormat('EEEE d MMMM · HH:mm', locale).format(toTbilisi(time)), isNew('time')),
                 _factRow(Icons.timelapse_rounded, mins == null ? l10n.swapLengthTbd : swapMinutesLabel(l10n, mins), isNew('minutes')),
                 _factRow(_placeIcon(placeType), placeText(), isNew('place_type') || isNew('place')),
               ],
@@ -1110,7 +1089,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen> with SingleTickerPr
       final svc = _svc(mineSide ? _mine : _theirs);
       return mineSide ? l10n.swapChgYourService('${svc?['title'] ?? ''}') : l10n.swapChgTheirService(_theirFirst, '${svc?['title'] ?? ''}');
     }
-    if (key.endsWith('_time') && to != null) return l10n.swapChgTime(half, DateFormat('EEE d MMM · HH:mm', locale).format(parseApiDate(to)));
+    if (key.endsWith('_time') && to != null) return l10n.swapChgTime(half, DateFormat('EEE d MMM · HH:mm', locale).format(toTbilisi(parseApiDate(to))));
     if (key.endsWith('_minutes') && to != null) return l10n.swapChgLength(half, swapMinutesLabel(l10n, (to as num).toInt()));
     if (key.endsWith('_place_type') || key.endsWith('_place')) return l10n.swapChgPlace(half);
     return '';

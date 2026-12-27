@@ -39,7 +39,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   String get _formattedDate {
     try {
       final dt = parseApiDate(widget.event['event_date']);
-      return DateFormat('MMM d/yyyy').format(dt);
+      return DateFormat('d MMM yyyy', AppLocalizations.of(context).localeName).format(dt);
     } catch (_) {
       return widget.event['event_date'] ?? '';
     }
@@ -49,12 +49,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final raw = widget.event['event_time'];
     if (raw == null) return '';
     try {
-      // raw could be "21:30:00" → "09:30 PM"
+      // raw could be "21:30:00" → "21:30"
       final parts = raw.split(':');
       final h = int.parse(parts[0]);
       final m = int.parse(parts[1]);
       final dt = DateTime(0, 0, 0, h, m);
-      return DateFormat('hh:mm a').format(dt);
+      return DateFormat('HH:mm').format(dt);
     } catch (_) {
       return raw;
     }
@@ -474,7 +474,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           onTap: () =>
                               setState(() => _isExpanded = !_isExpanded),
                           child: Text(
-                            _isExpanded ? "Show less" : "Read more",
+                            _isExpanded ? AppLocalizations.of(context).sdShowLess : AppLocalizations.of(context).sdReadMore,
                             style: GoogleFonts.poppins(
                               color: AppColors.primary,
                               fontSize: 12,

@@ -177,11 +177,11 @@ class _EventBookingScreenState extends State<EventBookingScreen> {
 
             // Price Breakdown
             _buildPriceRow(
-              "Ticket Price (x$_quantity)",
+              AppLocalizations.of(context).ticketPriceX(_quantity),
               "${(_basePrice * _quantity).toStringAsFixed(2)} ₾",
             ),
             _buildPriceRow(
-              "Service Fee",
+              AppLocalizations.of(context).txServiceFee,
               "${_serviceFee.toStringAsFixed(2)} ₾",
             ),
 
