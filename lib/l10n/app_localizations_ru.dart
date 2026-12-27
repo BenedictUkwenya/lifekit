@@ -5639,6 +5639,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cardPayExpired => 'Оплата не завершена. Деньги не списаны.';
 
   @override
+  String get cardPayChecking => 'Проверяем оплату…';
+
+  @override
+  String get cardPayLeft =>
+      'Оплата не завершена. Деньги не списаны, бронь осталась в корзине.';
+
+  @override
+  String get cardPayUnknown =>
+      'Не удалось проверить оплату. Прежде чем платить снова, загляните в «Мои заказы».';
+
+  @override
   String get cardPaySecure => 'Безопасная оплата через Flitt (TBC)';
 
   @override

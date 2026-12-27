@@ -5607,6 +5607,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The payment was not completed. No money was taken.';
 
   @override
+  String get cardPayChecking => 'Checking your payment…';
+
+  @override
+  String get cardPayLeft =>
+      'Payment not finished. You weren\'t charged, and your booking is still in your cart.';
+
+  @override
+  String get cardPayUnknown =>
+      'We couldn\'t check your payment. Please look in My Bookings before paying again.';
+
+  @override
   String get cardPaySecure => 'Secure payment by Flitt (TBC)';
 
   @override

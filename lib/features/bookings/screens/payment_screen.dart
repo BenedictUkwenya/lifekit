@@ -272,6 +272,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
               AppToast.error(context, l10n.cardPayDeclined);
             if (outcome == 'expired' || outcome == 'failed')
               AppToast.info(context, l10n.cardPayExpired);
+            if (outcome == 'cancelled') {
+              AppToast.info(context, l10n.cardPayLeft);
+            }
+            if (outcome == 'unknown') {
+              AppToast.info(context, l10n.cardPayUnknown);
+            }
             return;
           }
         }

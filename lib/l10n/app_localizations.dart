@@ -10282,6 +10282,24 @@ abstract class AppLocalizations {
   /// **'The payment was not completed. No money was taken.'**
   String get cardPayExpired;
 
+  /// No description provided for @cardPayChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your payment…'**
+  String get cardPayChecking;
+
+  /// No description provided for @cardPayLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not finished. You weren\'t charged, and your booking is still in your cart.'**
+  String get cardPayLeft;
+
+  /// No description provided for @cardPayUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t check your payment. Please look in My Bookings before paying again.'**
+  String get cardPayUnknown;
+
   /// No description provided for @cardPaySecure.
   ///
   /// In en, this message translates to:

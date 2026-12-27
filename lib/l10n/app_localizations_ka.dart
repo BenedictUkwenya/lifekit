@@ -5596,6 +5596,17 @@ class AppLocalizationsKa extends AppLocalizations {
   String get cardPayExpired => 'გადახდა არ დასრულდა. თანხა არ ჩამოგეჭრათ.';
 
   @override
+  String get cardPayChecking => 'გადახდა მოწმდება…';
+
+  @override
+  String get cardPayLeft =>
+      'გადახდა არ დასრულდა. თანხა არ ჩამოგეჭრათ, ჯავშანი კი კვლავ კალათაშია.';
+
+  @override
+  String get cardPayUnknown =>
+      'გადახდის შემოწმება ვერ მოხერხდა. ხელახლა გადახდამდე, გთხოვთ, ნახოთ „ჩემი ჯავშნები“.';
+
+  @override
   String get cardPaySecure => 'დაცული გადახდა Flitt-ით (TBC)';
 
   @override
