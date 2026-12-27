@@ -158,9 +158,9 @@ class LkSectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              maxLines: 1,
+              maxLines: 2, // Georgian headings are long
               overflow: TextOverflow.ellipsis,
-              style: Lk.title(20),
+              style: Lk.title(20).copyWith(height: 1.2),
             ),
           ),
           if (actionLabel != null && onAction != null) ...[

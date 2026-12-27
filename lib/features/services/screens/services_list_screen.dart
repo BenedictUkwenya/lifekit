@@ -135,6 +135,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
       final raw = prefs.getString('explore_cache');
       if (raw == null || !mounted) return;
       final data = jsonDecode(raw) as Map;
+      CategoryIcons.learn(data);
       setState(() {
         categories = List<dynamic>.from(data['categories'] ?? []);
         featuredProviders = List<dynamic>.from(
@@ -215,11 +216,10 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            l10n.explore,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Lk.title(),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(l10n.explore, maxLines: 1, style: Lk.title()),
                           ),
                         ),
                         LkRoundButton(

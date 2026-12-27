@@ -493,6 +493,7 @@ class _HomeScreenState extends State<HomeScreen> {
         );
         offers = jsonDecode(cachedOffers ?? '[]') as List;
         categories = jsonDecode(cachedCats ?? '[]') as List;
+        CategoryIcons.learn(categories);
         popularServices = jsonDecode(cachedPop ?? '[]') as List;
         isLoading = false; // show stale content immediately
       });
@@ -745,7 +746,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final List<Widget> screens = [
       _buildHomeContent(),
-      const ServicesListScreen(),
+      // Reloads in the new language when the user switches it.
+      ServicesListScreen(key: ValueKey('explore_$_contentLang')),
       const FeedsScreen(section: FeedsSection.feed),
       const FeedsScreen(section: FeedsSection.community),
       const ChatsListScreen(),
@@ -1692,10 +1694,11 @@ class _HomeScreenState extends State<HomeScreen> {
         Expanded(
           child: Text(
             title,
-            maxLines: 1,
+            maxLines: 2, // Georgian headings are long
             overflow: TextOverflow.ellipsis,
             style: GoogleFonts.poppins(
               fontSize: 16,
+              height: 1.25,
               fontWeight: FontWeight.w700,
               color: Colors.black87,
             ),
@@ -2730,9 +2733,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text(
                 city == null ? l10n.placesTitle : l10n.placesDiscoverCity(city),
                 key: ValueKey(city),
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF1A1A2E)),
+                style: GoogleFonts.poppins(fontSize: 18, height: 1.25, fontWeight: FontWeight.w700, color: const Color(0xFF1A1A2E)),
               ),
             ),
           ]),

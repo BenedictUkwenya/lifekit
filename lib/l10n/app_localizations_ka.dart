@@ -1406,7 +1406,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get feedsTabEvents => 'ღონისძიებები';
 
   @override
-  String get feedsWhatsOnYourMind => 'რას ფიქრობ?';
+  String get feedsWhatsOnYourMind => 'რას ფიქრობთ?';
 
   @override
   String get feedsPhoto => 'ფოტო';
@@ -5512,7 +5512,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get trackDirectPayInfoProvider =>
-      'კლიენტი პირდაპირ გიხდის — დეტალებზე ჩატში შეთანხმდით.';
+      'კლიენტი პირდაპირ გიხდით — დეტალებზე ჩატში შეთანხმდით.';
 
   @override
   String get trackDoneAfterStart =>
@@ -7227,7 +7227,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String feeNotePartly(String amount) {
-    return '$amount ჩამოიჭრა ბარათიდან. დანარჩენი თანხა დაგიბრუნდა.';
+    return '$amount ჩამოიჭრა ბარათიდან. დანარჩენი თანხა დაგიბრუნდათ.';
   }
 
   @override
