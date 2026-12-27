@@ -79,6 +79,9 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
   bool _collapsed = false;
   bool _sharing = false;
   bool _descOpen = false;
+
+  /// Names of the options ticked here; Book Now carries them into the booking.
+  final Set<String> _picked = {};
   int _photo = 0;
 
   String? _me;
@@ -240,6 +243,12 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
   List<Map> get _options =>
       ((_service?['service_options'] as List?) ?? const []).whereType<Map>().toList();
 
+  /// Options are a real choice only for someone who can book this listing.
+  bool get _canPick => _options.isNotEmpty && !_isMine;
+
+  List<Map> get _pickedOptions =>
+      _options.where((o) => _picked.contains('${o['name']}')).toList();
+
   bool get _hourly => _service?['pricing_type'] == 'hourly';
 
   /// Lowest price a customer can pay: the cheapest option, or the base price.
@@ -331,6 +340,7 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
           service: s,
           providerName: _name,
           providerPic: _pic.isEmpty ? null : _pic,
+          initialOptions: service == null ? _picked.toSet() : const {},
         ),
       ),
     );
@@ -1043,36 +1053,106 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
     final opts = _options;
     final base = double.tryParse('${_service?['price']}');
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _title(
-        l10n.sdPricesTitle,
-        trailing: opts.isEmpty
-            ? null
-            : Text(l10n.sdOptionsCount(opts.length),
-                style: GoogleFonts.poppins(fontSize: 12, color: Colors.grey[600])),
-      ),
-      _card(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        child: Column(children: [
-          if (opts.isEmpty)
-            _priceRow(
-              '${_service?['title'] ?? ''}',
-              _hourly ? l10n.sdFactHourlySub : l10n.sdFactFixedSub,
-              base == null ? l10n.providerPriceVaries : '${_money(base)}${_hourly ? ' ${l10n.serviceHourlyRate}' : ''}',
-              last: true,
-            )
-          else
-            for (var k = 0; k < opts.length; k++)
+      _title(l10n.sdPricesTitle),
+      if (_canPick)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(l10n.sdFactOptions,
+              style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[600])),
+        ),
+      if (_canPick)
+        for (final o in opts) _optionTile(l10n, o)
+      else
+        _card(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: Column(children: [
+            if (opts.isEmpty)
               _priceRow(
-                '${opts[k]['name'] ?? ''}',
-                optionNote(opts[k]),
-                optionPriceText(l10n, opts[k]),
-                last: k == opts.length - 1,
-              ),
-        ]),
-      ),
+                '${_service?['title'] ?? ''}',
+                _hourly ? l10n.sdFactHourlySub : l10n.sdFactFixedSub,
+                base == null ? l10n.providerPriceVaries : '${_money(base)}${_hourly ? ' ${l10n.serviceHourlyRate}' : ''}',
+                last: true,
+              )
+            else
+              for (var k = 0; k < opts.length; k++)
+                _priceRow(
+                  '${opts[k]['name'] ?? ''}',
+                  optionNote(opts[k]),
+                  optionPriceText(l10n, opts[k]),
+                  last: k == opts.length - 1,
+                ),
+          ]),
+        ),
     ]);
   }
 
+  /// One option the customer can tick, styled like the booking page's list.
+  Widget _optionTile(AppLocalizations l10n, Map opt) {
+    final name = '${opt['name'] ?? ''}';
+    final on = _picked.contains(name);
+    return Semantics(
+      button: true,
+      checked: on,
+      child: Pressable(
+        pressedScale: 0.98,
+        onTap: () => setState(() => on ? _picked.remove(name) : _picked.add(name)),
+        child: AnimatedContainer(
+          duration: Motion.fast,
+          curve: Motion.curve,
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          decoration: BoxDecoration(
+            color: on
+                ? Color.alphaBlend(AppColors.primary.withValues(alpha: 0.06), Colors.white)
+                : Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: on ? AppColors.primary : Colors.grey.shade300,
+              width: on ? 1.5 : 1,
+            ),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            AnimatedContainer(
+              duration: Motion.fast,
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(
+                color: on ? AppColors.primary : Colors.white,
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(
+                    color: on ? AppColors.primary : Colors.grey.shade400, width: 1.5),
+              ),
+              child: on
+                  ? const Icon(Icons.check_rounded, size: 15, color: Colors.white).popIn()
+                  : null,
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: _priceText(name, optionNote(opt))),
+            const SizedBox(width: 10),
+            _priceAmount(optionPriceText(l10n, opt)),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _priceText(String name, String? note) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(name, style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600)),
+        if (note != null && note.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(note,
+                style: GoogleFonts.poppins(
+                    fontSize: 12, height: 1.4, color: Colors.grey[600])),
+          ),
+      ]);
+
+  Widget _priceAmount(String price) => Text(price,
+      style: GoogleFonts.poppins(
+          fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary));
+
+  /// A price that is only information: no tick, nothing to tap.
   Widget _priceRow(String name, String? note, String price, {bool last = false}) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1080,34 +1160,9 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
         border: last ? null : Border(bottom: BorderSide(color: Colors.grey.shade200)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          margin: const EdgeInsets.only(top: 3),
-          width: 22,
-          height: 22,
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.08),
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(Icons.check_rounded, size: 14, color: AppColors.primary),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(name,
-                style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600)),
-            if (note != null && note.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(note,
-                    style: GoogleFonts.poppins(
-                        fontSize: 12, height: 1.4, color: Colors.grey[600])),
-              ),
-          ]),
-        ),
+        Expanded(child: _priceText(name, note)),
         const SizedBox(width: 10),
-        Text(price,
-            style: GoogleFonts.poppins(
-                fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+        _priceAmount(price),
       ]),
     );
   }
@@ -1136,69 +1191,49 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
       whereIcon = Icons.park_outlined;
     }
 
-    final facts = <(IconData, String, String, Color)>[
-      _options.isNotEmpty
-          ? (Icons.tune_rounded, l10n.sdFactOptions, l10n.sdOptionsCount(_options.length), AppColors.primary)
-          : _hourly
-              ? (Icons.timer_outlined, l10n.sdFactHourly, l10n.sdFactHourlySub, AppColors.primary)
-              : (Icons.sell_outlined, l10n.sdFactFixed, l10n.sdFactFixedSub, AppColors.primary),
+    // The options above already say this, so only single-price listings do.
+    final facts = <(IconData, String, String)>[
+      if (_options.isEmpty)
+        _hourly
+            ? (Icons.timer_outlined, l10n.sdFactHourly, l10n.sdFactHourlySub)
+            : (Icons.sell_outlined, l10n.sdFactFixed, l10n.sdFactFixedSub),
       (whereIcon, whereTitle ?? l10n.sdFactWhere,
-          location.isNotEmpty ? location : l10n.providerOnlineRemote, const Color(0xFF3B82F6)),
-      (Icons.verified_outlined, l10n.sdFactConfirm, l10n.sdFactConfirmSub(_name), _green),
+          location.isNotEmpty ? location : l10n.bookingAddressInChat),
+      (Icons.verified_outlined, l10n.sdFactConfirm, l10n.sdFactConfirmSub(_name)),
       if (cancelHours != null && cancelHours > 0)
         (Icons.event_available_outlined, l10n.sdFactCancel,
-            l10n.sdFactCancelSub(cancelHours.toInt()), const Color(0xFF8B5CF6)),
+            l10n.sdFactCancelSub(cancelHours.toInt())),
       (Icons.handshake_outlined, l10n.sdFactPay,
-          pay.isEmpty ? l10n.sdFactPaySub : pay.join(' · '), _gold),
+          pay.isEmpty ? l10n.sdFactPaySub : pay.join(' · ')),
     ];
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _title(l10n.sdGoodToKnow),
-      LayoutBuilder(builder: (context, c) {
-        final w = (c.maxWidth - 10) / 2;
-        return Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            for (var k = 0; k < facts.length; k++)
-              SizedBox(
-                width: w,
-                child: _fact(facts[k].$1, facts[k].$2, facts[k].$3, facts[k].$4)
-                    .animate(delay: Duration(milliseconds: 60 * k))
-                    .fadeIn(duration: Motion.medium)
-                    .scaleXY(begin: 0.94, end: 1, curve: Curves.easeOutBack, duration: 420.ms),
-              ),
-          ],
-        );
-      }),
+      for (var k = 0; k < facts.length; k++)
+        _fact(facts[k].$1, facts[k].$2, facts[k].$3, last: k == facts.length - 1),
     ]);
   }
 
-  Widget _fact(IconData icon, String title, String sub, Color color) => Container(
-        constraints: const BoxConstraints(minHeight: 112),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: color.withValues(alpha: 0.14)),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            padding: const EdgeInsets.all(7),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, size: 18, color: color),
+  /// Plain text on the page, on purpose: a card or a coloured icon tile here
+  /// looked like a button.
+  Widget _fact(IconData icon, String title, String sub, {bool last = false}) => Padding(
+        padding: EdgeInsets.only(bottom: last ? 0 : 16),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(icon, size: 20, color: Colors.grey[600]),
           ),
-          const SizedBox(height: 10),
-          Text(title,
-              style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, height: 1.25)),
-          const SizedBox(height: 2),
-          Text(sub,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(fontSize: 11.5, height: 1.35, color: Colors.grey[600])),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title,
+                  style: GoogleFonts.poppins(
+                      fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+              Text(sub,
+                  style: GoogleFonts.poppins(
+                      fontSize: 12.5, height: 1.45, color: Colors.grey[600])),
+            ]),
+          ),
         ]),
       );
 
@@ -1704,7 +1739,11 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
 
   Widget? _bottomBar(AppLocalizations l10n) {
     if (_service == null) return null;
-    final from = _fromPrice;
+    final picked = _canPick ? _pickedOptions : const <Map>[];
+    // Same sum as the booking page's total.
+    final from = picked.isEmpty
+        ? _fromPrice
+        : picked.fold<double>(0, (sum, o) => sum + (double.tryParse('${o['price']}') ?? 0));
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
       decoration: BoxDecoration(
@@ -1727,7 +1766,11 @@ class _ServiceBookingDetailScreenState extends State<ServiceBookingDetailScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _options.length > 1 ? l10n.sdStartingAt : l10n.servicePrice,
+                  picked.isNotEmpty
+                      ? l10n.bkSelectedCount(picked.length)
+                      : _options.length > 1
+                          ? l10n.sdStartingAt
+                          : l10n.servicePrice,
                   style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey[600]),
                 ),
                 Text(

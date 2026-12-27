@@ -12772,6 +12772,12 @@ abstract class AppLocalizations {
   /// **'How will you pay the provider?'**
   String get checkoutHowPayProvider;
 
+  /// No description provided for @checkoutPayMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get checkoutPayMethod;
+
   /// No description provided for @checkoutTransferNote.
   ///
   /// In en, this message translates to:

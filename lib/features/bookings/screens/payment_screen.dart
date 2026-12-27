@@ -994,14 +994,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
             _priceRow(l10n.checkoutProviderPrice, _serviceTotal, bold: true),
           ],
           const SizedBox(height: 14),
-          Text(
-            l10n.checkoutHowPayProvider,
-            style: GoogleFonts.poppins(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Colors.grey[800],
+          // Ask only when there is something to choose.
+          if (providers.any(_hasPayChoice))
+            Text(
+              l10n.checkoutHowPayProvider,
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey[800],
+              ),
             ),
-          ),
           for (final id in providers) ...[
             if (providers.length > 1) ...[
               const SizedBox(height: 10),
@@ -1015,27 +1017,30 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 ),
               ),
             ],
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                if (_providerMethods[id]?['cash'] ?? true)
+            if (!_hasPayChoice(id)) ...[
+              if (providers.length > 1) const SizedBox(height: 4),
+              _onlyMethod(l10n, id),
+            ] else ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
                   _methodChip(
                     id,
                     'cash',
                     Icons.payments_outlined,
                     l10n.payMethodCash,
                   ),
-                if (_providerMethods[id]?['transfer'] ?? false)
                   _methodChip(
                     id,
                     'transfer',
                     Icons.account_balance_outlined,
                     l10n.payMethodTransfer,
                   ),
-              ],
-            ),
+                ],
+              ),
+            ],
           ],
           if (anyTransfer) ...[
             const SizedBox(height: 12),
@@ -1063,6 +1068,45 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ],
         ],
       ),
+    );
+  }
+
+  bool _hasPayChoice(String providerId) =>
+      (_providerMethods[providerId]?['cash'] ?? true) &&
+      (_providerMethods[providerId]?['transfer'] ?? false);
+
+  /// The provider takes one kind of payment: say so in a plain line, not a
+  /// button with nothing to switch to.
+  Widget _onlyMethod(AppLocalizations l10n, String providerId) {
+    final transfer = (_providerMethods[providerId]?['transfer'] ?? false) &&
+        !(_providerMethods[providerId]?['cash'] ?? true);
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            l10n.checkoutPayMethod,
+            style: GoogleFonts.poppins(
+              fontSize: 13,
+              color: Colors.grey[700],
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Icon(
+          transfer ? Icons.account_balance_outlined : Icons.payments_outlined,
+          size: 16,
+          color: Colors.grey[600],
+        ),
+        const SizedBox(width: 6),
+        Text(
+          transfer ? l10n.payMethodTransfer : l10n.payMethodCash,
+          style: GoogleFonts.poppins(
+            fontSize: 13,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
     );
   }
 

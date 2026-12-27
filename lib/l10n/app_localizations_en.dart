@@ -7126,6 +7126,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutHowPayProvider => 'How will you pay the provider?';
 
   @override
+  String get checkoutPayMethod => 'Payment method';
+
+  @override
   String get checkoutTransferNote =>
       'You\'ll see the provider\'s bank details once they confirm your booking.';
 

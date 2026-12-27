@@ -3075,6 +3075,7 @@
   "checkoutPayProviderBody": "Pay your provider directly after the service is done. This amount is not charged to your card.",
   "checkoutProviderPrice": "Provider's price",
   "checkoutHowPayProvider": "How will you pay the provider?",
+  "checkoutPayMethod": "Payment method",
   "checkoutTransferNote": "You'll see the provider's bank details once they confirm your booking.",
   "checkoutFeeTitle": "LifeKit booking fee",
   "checkoutAgreeText": "I agree to the LifeKit Terms of Service and Privacy Policy, including the cancellation and refund policy.",

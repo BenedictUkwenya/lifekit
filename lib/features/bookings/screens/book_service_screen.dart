@@ -43,11 +43,15 @@ class BookServiceScreen extends StatefulWidget {
   final String providerName;
   final String? providerPic;
 
+  /// Names of options already ticked on the service page.
+  final Set<String> initialOptions;
+
   const BookServiceScreen({
     super.key,
     required this.service,
     required this.providerName,
     this.providerPic,
+    this.initialOptions = const {},
   });
 
   @override
@@ -96,6 +100,12 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
   void initState() {
     super.initState();
     _selectedDay = tbilisiNow();
+    final options = widget.service['service_options'];
+    if (options is List) {
+      _selectedOptions.addAll(options
+          .whereType<Map>()
+          .where((o) => widget.initialOptions.contains('${o['name']}')));
+    }
     _fetchRelatedServices();
     _fetchAvailability();
     _fetchBookingRules();

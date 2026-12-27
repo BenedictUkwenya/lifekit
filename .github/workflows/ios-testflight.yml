@@ -1,0 +1,113 @@
+# iOS builds on GitHub's free Mac machines (public repo), instead of Codemagic.
+#   release: new patchable build, uploaded to TestFlight. Never submits to Apple review.
+#   patch:   over-the-air Dart update for an existing release.
+# Runs only when started by hand, so a fork or pull request never sees the secrets.
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to make
+        type: choice
+        options: [release, patch]
+        default: release
+      release_version:
+        description: Only for a patch, the release to update (e.g. 1.0.1+32)
+        required: false
+
+permissions:
+  contents: read
+
+concurrency: ios-testflight
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      BUNDLE_ID: com.rosclan.lifekit
+      FLUTTER_VERSION: 3.38.10
+      # Xcode 26 on purpose: the iOS 27 SDK needs UIScene (see codemagic.yaml).
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      RELEASE_VERSION: ${{ inputs.release_version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check input
+        if: inputs.mode == 'patch'
+        run: '[[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]]'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.10
+          channel: stable
+          cache: true
+
+      - name: Install Shorebird and signing tools
+        run: |
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo "$HOME/.shorebird/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/cm"
+          "$RUNNER_TEMP/cm/bin/pip" install -q codemagic-cli-tools
+          echo "$RUNNER_TEMP/cm/bin" >> "$GITHUB_PATH"
+
+      - name: Packages
+        run: |
+          flutter pub get
+          cd ios && pod install --repo-update
+
+      - name: Signing
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          CERTIFICATE_PRIVATE_KEY: ${{ secrets.IOS_CERT_PRIVATE_KEY }}
+        run: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --export-options-plist "$RUNNER_TEMP/export_options.plist"
+
+      - name: Next TestFlight build number
+        if: inputs.mode == 'release'
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          APP_ID=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" \
+            --strict-match-identifier --json | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["id"])')
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_ID")
+          [[ "$LATEST" =~ ^[0-9]+$ ]]
+          echo "Latest TestFlight build $LATEST, building $((LATEST + 1))"
+          echo "NEXT_BUILD_NUMBER=$((LATEST + 1))" >> "$GITHUB_ENV"
+
+      # Full icon font (no tree-shaking) in both: a patch can't change assets.
+      - name: Shorebird release
+        if: inputs.mode == 'release'
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+        run: |
+          shorebird release ios --flutter-version="$FLUTTER_VERSION" \
+            --build-number="$NEXT_BUILD_NUMBER" \
+            --export-options-plist="$RUNNER_TEMP/export_options.plist" \
+            -- --no-tree-shake-icons
+
+      - name: Upload to TestFlight
+        if: inputs.mode == 'release'
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: app-store-connect publish --path "build/ios/ipa/*.ipa"
+
+      - name: Shorebird patch
+        if: inputs.mode == 'patch'
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+        run: |
+          shorebird patch ios --release-version="$RELEASE_VERSION" --track=stable \
+            --export-options-plist="$RUNNER_TEMP/export_options.plist" \
+            -- --no-tree-shake-icons

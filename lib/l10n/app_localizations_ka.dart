@@ -7110,6 +7110,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get checkoutHowPayProvider => 'როგორ გადაუხდით პროვაიდერს?';
 
   @override
+  String get checkoutPayMethod => 'გადახდის მეთოდი';
+
+  @override
   String get checkoutTransferNote =>
       'პროვაიდერის საბანკო რეკვიზიტებს დაინახავთ, როცა ის ჯავშანს დაადასტურებს.';
 

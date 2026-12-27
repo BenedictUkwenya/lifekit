@@ -157,6 +157,52 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
+    testWidgets('options ticked on the service page arrive in the booking (${locale.languageCode})', (t) async {
+      t.view.physicalSize = const Size(390 * 3, 844 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+
+      await t.pumpWidget(_app(
+        locale,
+        ServiceBookingDetailScreen(
+          providerId: 'p',
+          serviceId: 'svc',
+          serviceTitle: 'Cleaning',
+          providerName: 'Nino Beridze',
+          initialService: _service,
+        ),
+      ));
+      for (var k = 0; k < 10; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      final l10n = await AppLocalizations.delegate.load(locale);
+      expect(find.text(l10n.sdStartingAt), findsOneWidget);
+
+      for (final name in ['Studio flat', 'Windows']) {
+        // Middle of the screen, clear of the top bar and the Book Now bar.
+        await Scrollable.ensureVisible(t.element(find.text(name)), alignment: 0.5);
+        await t.pump(const Duration(milliseconds: 400));
+        await t.tap(find.text(name));
+        await t.pump(const Duration(milliseconds: 400));
+      }
+      // 40 + 15, the same sum the booking page shows.
+      expect(find.text(l10n.bkSelectedCount(2)), findsOneWidget);
+      expect(find.textContaining('55'), findsOneWidget);
+      expect(t.takeException(), isNull);
+
+      await t.tap(find.text(l10n.providerBookNow));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 800)));
+      for (var k = 0; k < 10; k++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      final page = t.widget<BookServiceScreen>(find.byType(BookServiceScreen));
+      expect(page.initialOptions, {'Studio flat', 'Windows'});
+      expect(find.text(l10n.bkSelectedCount(2)), findsWidgets);
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('book page draws without overflow (${locale.languageCode})', (t) async {
       t.view.physicalSize = const Size(390 * 3, 667 * 3);
       t.view.devicePixelRatio = 3;

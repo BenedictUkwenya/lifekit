@@ -92,6 +92,10 @@ void main() {
       expect(find.text(l10n.checkoutFeeTitle), findsOneWidget);
       expect(find.text(l10n.checkoutPayFeeButton('3.00')), findsOneWidget);
       expect(find.text(l10n.payMethodCash), findsOneWidget);
+      // Cash is the only way to pay here: a plain line, nothing to tap.
+      expect(find.text(l10n.checkoutPayMethod), findsOneWidget);
+      expect(find.text(l10n.checkoutHowPayProvider), findsNothing);
+      expect(find.byType(ChoiceChip), findsNothing);
       expect(find.text(l10n.checkoutAgreeText), findsOneWidget);
       // The full total is never shown as a card charge.
       expect(find.text('63.00 ₾'), findsNothing);

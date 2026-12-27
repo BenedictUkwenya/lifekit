@@ -7178,6 +7178,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get checkoutHowPayProvider => 'Как вы заплатите исполнителю?';
 
   @override
+  String get checkoutPayMethod => 'Способ оплаты';
+
+  @override
   String get checkoutTransferNote =>
       'Банковские реквизиты исполнителя появятся после подтверждения брони.';
 
