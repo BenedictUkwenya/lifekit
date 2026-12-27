@@ -2290,6 +2290,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not enough money in your wallet. Top up and try again.';
 
   @override
+  String get errBlocked => 'You can\'t contact this person.';
+
+  @override
   String get errSlotTaken =>
       'This time has just been taken. Please choose another time.';
 

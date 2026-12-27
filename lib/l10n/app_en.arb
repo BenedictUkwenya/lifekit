@@ -1500,6 +1500,7 @@
   "errSessionExpired": "Your session expired. Please sign in again.",
   "errInvalidCode": "That code is invalid or expired. Please request a new one.",
   "errInsufficientFunds": "Not enough money in your wallet. Top up and try again.",
+  "errBlocked": "You can't contact this person.",
   "errSlotTaken": "This time has just been taken. Please choose another time.",
   "bookPickTimeFirst": "Choose a time first, then continue.",
   "errServer": "Something went wrong on our side. Please try again shortly.",

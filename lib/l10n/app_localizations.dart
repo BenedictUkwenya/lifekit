@@ -4426,6 +4426,12 @@ abstract class AppLocalizations {
   /// **'Not enough money in your wallet. Top up and try again.'**
   String get errInsufficientFunds;
 
+  /// No description provided for @errBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t contact this person.'**
+  String get errBlocked;
+
   /// No description provided for @errSlotTaken.
   ///
   /// In en, this message translates to:

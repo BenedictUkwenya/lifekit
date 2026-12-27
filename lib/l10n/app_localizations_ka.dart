@@ -2299,6 +2299,9 @@ class AppLocalizationsKa extends AppLocalizations {
       'საფულეში საკმარისი თანხა არ არის. შეავსეთ და სცადეთ ხელახლა.';
 
   @override
+  String get errBlocked => 'ამ ადამიანთან დაკავშირება შეუძლებელია.';
+
+  @override
   String get errSlotTaken =>
       'ეს დრო უკვე დაკავებულია. გთხოვთ, აირჩიოთ სხვა დრო.';
 

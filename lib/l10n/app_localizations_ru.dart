@@ -2304,6 +2304,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Недостаточно средств в кошельке. Пополните и попробуйте снова.';
 
   @override
+  String get errBlocked => 'Вы не можете связаться с этим человеком.';
+
+  @override
   String get errSlotTaken =>
       'Это время уже занято. Пожалуйста, выберите другое.';
 

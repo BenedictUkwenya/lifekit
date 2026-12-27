@@ -89,6 +89,7 @@ bool _isHumanReadable(String text) =>
 String appErrorMessage(BuildContext context, Object? error) {
   final l10n = AppLocalizations.of(context);
   if (error is ApiException && error.code == 'slot_taken') return l10n.errSlotTaken;
+  if (error is ApiException && error.code == 'blocked') return l10n.errBlocked;
   switch (classifyError(error)) {
     case AppErrorKind.noInternet:
       return l10n.errNoInternet;
