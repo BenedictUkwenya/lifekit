@@ -41,7 +41,14 @@ class AppCache {
     return true;
   }
 
-  void invalidate(String key) => _store.remove(key);
+  /// Told about every [invalidate], so counts built from the same data can
+  /// follow (the bookings badge on Home).
+  void Function(String key)? onInvalidate;
+
+  void invalidate(String key) {
+    _store.remove(key);
+    onInvalidate?.call(key);
+  }
 
   /// Removes all keys that start with [prefix].
   void invalidatePrefix(String prefix) {

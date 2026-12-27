@@ -41,6 +41,7 @@ class NotificationCenter extends ChangeNotifier with WidgetsBindingObserver {
   String? _userId;
   RealtimeChannel? _channel;
   Timer? _poll;
+  Timer? _countsSoon;
   final Set<String> _seen = {};
   bool _started = false;
 
@@ -54,6 +55,7 @@ class NotificationCenter extends ChangeNotifier with WidgetsBindingObserver {
     if (!_started) {
       _started = true;
       WidgetsBinding.instance.addObserver(this);
+      AppCache.instance.onInvalidate = _onCacheInvalidated;
     }
     _onToken(token);
     // Ids already in the inbox must not pop up again.
@@ -71,6 +73,9 @@ class NotificationCenter extends ChangeNotifier with WidgetsBindingObserver {
   void stop() {
     _poll?.cancel();
     _poll = null;
+    _countsSoon?.cancel();
+    _countsSoon = null;
+    AppCache.instance.onInvalidate = null;
     _unsubscribe();
     _userId = null;
     _seen.clear();
@@ -167,6 +172,14 @@ class NotificationCenter extends ChangeNotifier with WidgetsBindingObserver {
       c.invalidate('provider_stats');
     }
     if (type.endsWith('_comment')) c.invalidate('feeds');
+  }
+
+  /// The user booked, cancelled or completed something here: no notification
+  /// comes back for one's own action, so update the bookings badge ourselves.
+  void _onCacheInvalidated(String key) {
+    if (key != 'client_bookings') return;
+    _countsSoon?.cancel();
+    _countsSoon = Timer(const Duration(milliseconds: 800), refreshCounts);
   }
 
   Future<void> refreshCounts() async {
