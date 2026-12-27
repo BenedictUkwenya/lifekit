@@ -150,6 +150,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> with Widg
         _isLoading = false;
         _liveRev++;
       });
+      _reload(); // the fee card shows the released money
       AppToast.info(context, l10n.trackProviderCancelled);
     } catch (e) {
       if (!mounted) return;
@@ -223,6 +224,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> with Widg
             ..._currentBooking,
             'status': r['status'] ?? (late ? BookingStatus.lateCancelled : BookingStatus.cancelled),
           });
+      _reload();
       AppToast.success(
           context, late && _currentBooking['payment_method'] != 'direct' ? l10n.trackCancelledLate : (_paidInApp ? l10n.trackCancelledRefunded : l10n.trackCancelledDirect));
     } catch (e) {
@@ -381,6 +383,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> with Widg
         _isLoading = false;
         _liveRev++;
       });
+      _reload();
       if (accept) {
         Celebrate.show(context, title: l10n.bookingsRequestAccepted, anim: AppAnim.handshake);
       } else {
@@ -415,6 +418,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> with Widg
         }
         _isLoading = false;
       });
+      _reload();
 
       if (!mounted) return;
       final l10n = AppLocalizations.of(context);

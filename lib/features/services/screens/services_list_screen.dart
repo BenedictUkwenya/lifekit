@@ -222,6 +222,7 @@ class _ServicesListScreenState extends State<ServicesListScreen>
                             child: Text(l10n.explore, maxLines: 1, style: Lk.title()),
                           ),
                         ),
+                        const SizedBox(width: 10),
                         LkRoundButton(
                           glyph: Lk.gBell,
                           tooltip: l10n.notificationsTitle,

@@ -665,7 +665,7 @@ class _BookingsScreenState extends State<BookingsScreen>
   Widget _buildHeroBookingCard(dynamic booking, {required bool isClient}) {
     final l10n = AppLocalizations.of(context)!;
     final dateObj = parseApiDate(booking['scheduled_time']);
-    final dateStr = DateFormat('d MMM, HH:mm', l10n.localeName).format(toTbilisi(dateObj));
+    final dateStr = DateFormat('d MMM\nHH:mm', l10n.localeName).format(toTbilisi(dateObj));
     final num price = booking['total_price'] ?? 0;
     final serviceName = booking['services']['title'];
     final status = BookingStatus.normalize(booking['status']);
@@ -783,8 +783,10 @@ class _BookingsScreenState extends State<BookingsScreen>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        dateStr,
+                        dateStr, // date over time: leaves room for the name
+                        textAlign: TextAlign.center,
                         style: GoogleFonts.poppins(
+                          height: 1.3,
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                           fontSize: 11,
