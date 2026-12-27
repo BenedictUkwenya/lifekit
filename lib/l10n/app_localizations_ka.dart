@@ -2301,6 +2301,9 @@ class AppLocalizationsKa extends AppLocalizations {
       'ეს დრო უკვე დაკავებულია. გთხოვთ, აირჩიოთ სხვა დრო.';
 
   @override
+  String get bookPickTimeFirst => 'ჯერ აირჩიეთ დრო და შემდეგ გააგრძელეთ.';
+
+  @override
   String get errServer => 'ჩვენს მხარეს რაღაც შეფერხდა. სცადეთ ცოტა ხანში.';
 
   @override

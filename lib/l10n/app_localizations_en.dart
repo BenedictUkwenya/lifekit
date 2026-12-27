@@ -2294,6 +2294,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This time has just been taken. Please choose another time.';
 
   @override
+  String get bookPickTimeFirst => 'Choose a time first, then continue.';
+
+  @override
   String get errServer =>
       'Something went wrong on our side. Please try again shortly.';
 

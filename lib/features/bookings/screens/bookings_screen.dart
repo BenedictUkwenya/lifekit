@@ -16,6 +16,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/services/notification_center.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/app_cache.dart';
 import '../../../l10n/app_localizations.dart';
@@ -73,11 +74,32 @@ class _BookingsScreenState extends State<BookingsScreen>
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
     _loadFromCache();
-    _fetchData();
+    _refetch(); // the cached copy is only a first paint
+    NotificationCenter.instance.addListener(_onLiveNotification);
+  }
+
+  Future<void> _refetch() {
+    AppCache.instance.invalidate('client_bookings');
+    AppCache.instance.invalidate('provider_requests');
+    return _fetchData();
+  }
+
+  String? _lastLiveId;
+
+  /// Accepted, paid, cancelled… while this list is open.
+  void _onLiveNotification() {
+    final n = NotificationCenter.instance.latest;
+    final type = '${n?['type'] ?? ''}';
+    if (n == null || !(type.startsWith('booking') || type.contains('dispute'))) return;
+    final id = '${n['id']}';
+    if (id == _lastLiveId) return;
+    _lastLiveId = id;
+    _refetch();
   }
 
   @override
   void dispose() {
+    NotificationCenter.instance.removeListener(_onLiveNotification);
     _pulseController.dispose();
     _tabController.dispose();
     super.dispose();
@@ -168,7 +190,7 @@ class _BookingsScreenState extends State<BookingsScreen>
             BookingTrackingScreen(booking: booking, isClient: isClient),
       ),
     );
-    _fetchData();
+    if (mounted) _refetch();
   }
 
   void _goToChat(dynamic booking, bool isClient) {

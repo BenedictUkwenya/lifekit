@@ -4432,6 +4432,12 @@ abstract class AppLocalizations {
   /// **'This time has just been taken. Please choose another time.'**
   String get errSlotTaken;
 
+  /// No description provided for @bookPickTimeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time first, then continue.'**
+  String get bookPickTimeFirst;
+
   /// No description provided for @errServer.
   ///
   /// In en, this message translates to:

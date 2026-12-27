@@ -2308,6 +2308,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Это время уже занято. Пожалуйста, выберите другое.';
 
   @override
+  String get bookPickTimeFirst => 'Сначала выберите время, затем продолжайте.';
+
+  @override
   String get errServer => 'У нас что-то пошло не так. Попробуйте чуть позже.';
 
   @override

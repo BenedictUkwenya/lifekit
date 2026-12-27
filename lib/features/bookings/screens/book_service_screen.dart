@@ -279,7 +279,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
     final l10n = AppLocalizations.of(context)!;
     if (_selectedDay == null) return l10n.bookSelectDate;
     // Never book the suggested 09:00 slot without the customer choosing it.
-    if (!_timePicked) return l10n.bookSelectTime;
+    if (!_timePicked) return l10n.bookPickTimeFirst;
 
     String dayName = DateFormat('EEEE').format(_selectedDay!);
     var scheduleDay = _weeklySchedule.firstWhere(
@@ -468,7 +468,7 @@ class _BookServiceScreenState extends State<BookServiceScreen> {
           .toList();
       finalTitle = "${widget.service['title']} (${names.join(', ')})";
     } else if (pType == 'hourly') {
-      finalTitle = "$finalTitle ($_durationHours hrs)";
+      finalTitle = "$finalTitle (${AppLocalizations.of(context).bkHours(_durationHours)})";
     }
 
     cart.addToCart(

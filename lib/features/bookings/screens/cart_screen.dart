@@ -16,6 +16,13 @@ import '../../../l10n/app_localizations.dart';
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
+  Widget _noPhoto() => Container(
+        height: 70,
+        width: 70,
+        color: AppColors.primary.withValues(alpha: 0.08),
+        child: const Icon(Icons.auto_awesome_rounded, color: AppColors.primary, size: 26),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -251,17 +258,16 @@ class CartScreen extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: CachedNetworkImage(
+                  child: item.imageUrl.isEmpty
+                      ? _noPhoto()
+                      : CachedNetworkImage(
                     imageUrl: item.imageUrl,
                     height: 70,
                     width: 70,
                     fit: BoxFit.cover,
                     placeholder: (context, url) =>
                         const CircularProgressIndicator(),
-                    errorWidget: (context, url, error) => Image.asset(
-                      'assets/images/default_service.png',
-                      fit: BoxFit.cover,
-                    ),
+                    errorWidget: (context, url, error) => _noPhoto(),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -278,8 +284,9 @@ class CartScreen extends StatelessWidget {
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
+                            height: 1.3,
                           ),
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),

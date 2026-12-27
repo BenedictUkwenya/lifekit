@@ -37,7 +37,7 @@ class BookingTrackingScreen extends StatefulWidget {
   State<BookingTrackingScreen> createState() => _BookingTrackingScreenState();
 }
 
-class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
+class _BookingTrackingScreenState extends State<BookingTrackingScreen> with WidgetsBindingObserver {
   final ApiService _apiService = ApiService();
   late dynamic _currentBooking;
   bool _isLoading = false;
@@ -50,13 +50,21 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   void initState() {
     super.initState();
     _currentBooking = widget.booking;
-    _loadReviewedFlag();
     _checkReportWindow();
+    // The list may be minutes old: the provider could have answered since.
+    _reload();
     NotificationCenter.instance.addListener(_onLiveNotification);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _reload();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     NotificationCenter.instance.removeListener(_onLiveNotification);
     super.dispose();
   }
@@ -65,8 +73,12 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   /// reload it so the screen never shows a stale status.
   Future<void> _onLiveNotification() async {
     final n = NotificationCenter.instance.latest;
+    if (n == null || '${n['reference_id']}' != '${(_currentBooking as Map)['id']}') return;
+    await _reload();
+  }
+
+  Future<void> _reload() async {
     final id = '${(_currentBooking as Map)['id']}';
-    if (n == null || '${n['reference_id']}' != id) return;
     try {
       final fresh = await _apiService.getBookingById(id);
       if (!mounted || fresh.isEmpty) return;
@@ -79,6 +91,8 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
       });
       setState(() {
         _currentBooking = merged;
+        // Hide "Rate" once this user has reviewed the booking.
+        if (fresh['i_reviewed'] == true) _hasRated = true;
         _liveRev++;
       });
       _checkReportWindow();
@@ -101,16 +115,6 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
       final d = await _apiService.getBookingDispute('${_currentBooking['id']}');
       if (mounted) setState(() => _reportOpen = d['can_open'] == true);
     } catch (_) {}
-  }
-
-  /// Hide "Rate" if this user already reviewed the booking (server flag).
-  Future<void> _loadReviewedFlag() async {
-    try {
-      final fresh = await _apiService.getBookingById('${(_currentBooking as Map)['id']}');
-      if (mounted && fresh['i_reviewed'] == true) setState(() => _hasRated = true);
-    } catch (_) {
-      // Non-critical: the review screen also handles "already reviewed".
-    }
   }
 
   /// Money held in LifeKit (old wallet bookings) vs paid to the provider directly.
@@ -476,7 +480,11 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       appBar: AppBar(title: Text(l10n.trackTitle)),
-      body: SingleChildScrollView(
+      body: RefreshIndicator(
+        onRefresh: _reload,
+        color: AppColors.primary,
+        child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -786,6 +794,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
               ),
             ],
           ],
+        ),
         ),
       ),
     );

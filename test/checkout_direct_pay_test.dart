@@ -105,4 +105,11 @@ void main() {
       expect(t.widget<Checkbox>(box).value, isTrue);
     });
   }
+
+  test('checkout offers exactly what the provider accepts', () {
+    expect(payMethodsOffered({'cash': true, 'card': false, 'transfer': true}), {'cash': true, 'transfer': true});
+    expect(payMethodsOffered({'cash': false, 'transfer': true}), {'cash': false, 'transfer': true});
+    expect(payMethodsOffered({'cash': false, 'transfer': false}), {'cash': true, 'transfer': false});
+    expect(payMethodsOffered(null), {'cash': true, 'transfer': false});
+  });
 }

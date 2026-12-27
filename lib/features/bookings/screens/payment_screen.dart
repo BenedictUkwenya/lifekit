@@ -23,6 +23,16 @@ import '../../../core/widgets/lifekit_loader.dart';
 import '../../../core/utils/store_rules.dart';
 import '../../../l10n/app_localizations.dart';
 
+/// What checkout offers for a provider's `{cash, transfer}` answer. A provider
+/// who hasn't chosen yet takes cash, the same rule as the server.
+Map<String, bool> payMethodsOffered(Map<String, dynamic>? accepts) {
+  final cash = accepts?['cash'] == true;
+  final transfer = accepts?['transfer'] == true;
+  return cash || transfer
+      ? {'cash': cash, 'transfer': transfer}
+      : {'cash': true, 'transfer': false};
+}
+
 class PaymentScreen extends StatefulWidget {
   final List<CartItem> itemsToBook;
 
@@ -119,15 +129,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
         .where((id) => id.isNotEmpty)
         .toSet();
     for (final id in ids) {
-      var methods = {'cash': true, 'transfer': false};
+      var methods = payMethodsOffered(null);
       try {
-        final res = await _apiService.getProviderPaymentMethods(id);
-        final m = res['methods'];
-        if (m is Map) {
-          final cash = m['cash'] == true;
-          final transfer = m['transfer'] == true;
-          if (cash || transfer) methods = {'cash': cash, 'transfer': transfer};
-        }
+        methods = payMethodsOffered(await _apiService.getProviderPaymentMethods(id));
       } catch (_) {}
       if (!mounted) return;
       setState(() {
