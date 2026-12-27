@@ -469,18 +469,25 @@ class _StoreScreenState extends State<StoreScreen> {
                               setState(() => _mode = m.$1);
                             },
                             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Icon(m.$3, size: 15, color: _mode == m.$1 ? Colors.white : Colors.grey[600]),
-                              const SizedBox(width: 4),
+                              // Long Georgian/Russian labels need the icon's room.
+                              if (w >= 74) ...[
+                                Icon(m.$3, size: 15, color: _mode == m.$1 ? Colors.white : Colors.grey[600]),
+                                const SizedBox(width: 4),
+                              ] else
+                                const SizedBox(width: 4),
                               Flexible(
-                                child: Text(m.$2,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(m.$2,
                                     maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.poppins(
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w600,
                                       color: _mode == m.$1 ? Colors.white : Colors.grey[700],
                                     )),
+                                ),
                               ),
+                              if (w < 74) const SizedBox(width: 4),
                             ]),
                           ),
                         ),
@@ -798,9 +805,9 @@ class _StoreScreenState extends State<StoreScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(title,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w800)),
+                    style: GoogleFonts.poppins(fontSize: 17, height: 1.25, fontWeight: FontWeight.w800)),
                 if (subtitle != null)
                   Text(subtitle, style: GoogleFonts.poppins(fontSize: 11.5, color: Colors.grey[600])),
               ]),
@@ -1070,10 +1077,13 @@ class StoreBanner extends StatelessWidget {
                   const Icon(Icons.local_mall_rounded, color: AppColors.primary, size: 19),
                   const SizedBox(width: 7),
                   Flexible(
-                    child: Text(l10n.stBannerTitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w800, color: _ink)),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(l10n.stBannerTitle,
+                          maxLines: 1,
+                          style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w800, color: _ink)),
+                    ),
                   ),
                 ]),
                 const SizedBox(height: 3),

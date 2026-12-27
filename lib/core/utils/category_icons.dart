@@ -120,8 +120,23 @@ class CategoryIcons {
     _Rule(['home'], _g.home, Icons.home_rounded, _brand),
   ];
 
+  /// Translated category name → English name. The rules above are English, so
+  /// without this every Georgian or Russian category gets the fallback icon.
+  static final Map<String, String> _english = {};
+
+  /// Remembers the English names (`name_en`) found anywhere in an API answer.
+  static void learn(dynamic json) {
+    if (json is Map) {
+      final name = json['name'], en = json['name_en'];
+      if (name is String && en is String && name != en) _english[name] = en;
+      json.values.forEach(learn);
+    } else if (json is List) {
+      json.forEach(learn);
+    }
+  }
+
   static _Rule? _match(String? name) {
-    final n = '${(name ?? '').toLowerCase()} ';
+    final n = '${(_english[name] ?? name ?? '').toLowerCase()} ';
     for (final r in _rules) {
       if (r.keys.any(n.contains)) return r;
     }

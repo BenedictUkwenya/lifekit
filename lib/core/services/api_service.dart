@@ -9,6 +9,7 @@ import 'package:mime/mime.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../utils/category_icons.dart';
 import 'app_cache.dart';
 import '../../features/provider/models/plan_catalog.dart';
 
@@ -408,6 +409,7 @@ class ApiService {
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
+      if (response.body.contains('"name_en"')) CategoryIcons.learn(decoded);
       return decoded ?? <String, dynamic>{};
     }
 

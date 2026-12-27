@@ -19,6 +19,16 @@ void main() {
     expect(CategoryIcons.icon('Toilet installation'), Icons.plumbing_rounded);
   });
 
+  test('translated categories keep their icon', () {
+    expect(CategoryIcons.icon('დალაგება'), Icons.auto_awesome_rounded);
+    CategoryIcons.learn({
+      'categories': [
+        {'name': 'დალაგება', 'name_en': 'Cleaning'},
+      ],
+    });
+    expect(CategoryIcons.icon('დალაგება'), CategoryIcons.icon('Cleaning'));
+  });
+
   test('unknown or missing names fall back safely', () {
     expect(CategoryIcons.icon('Something new'), Icons.auto_awesome_rounded);
     expect(CategoryIcons.icon(null), Icons.auto_awesome_rounded);
