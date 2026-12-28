@@ -82,6 +82,11 @@ class _HomeHeroState extends State<HomeHero> {
             children: [
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 900),
+                // The default layout lets a 4:3 photo stay narrower than the card.
+                layoutBuilder: (current, previous) => Stack(
+                  fit: StackFit.expand,
+                  children: [...previous, if (current != null) current],
+                ),
                 child: _KenBurns(key: ValueKey('${s['type']}_${s['id']}_$_i'), url: '${s['image']}'),
               ),
               // Legible text on any photo.
