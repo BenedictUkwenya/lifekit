@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lifekit_frontend/core/utils/store_rules.dart';
 import 'package:lifekit_frontend/features/profile/screens/about_screen.dart';
 import 'package:lifekit_frontend/l10n/app_localizations.dart';
 
@@ -23,4 +24,26 @@ void main() {
       expect(tester.takeException(), isNull); // no overflow
     });
   }
+
+  // Google Play: no way from the app to a page that sells plans.
+  testWidgets('Website is plain text where the store sells no plans', (tester) async {
+    addTearDown(() => StoreRules.storeBillingLive = false);
+    Future<bool> tappable() async {
+      await tester.pumpWidget(MaterialApp(
+        key: UniqueKey(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const AboutScreen(),
+      ));
+      await tester.pumpAndSettle();
+      final site = find.text('lifekithub.com');
+      await tester.scrollUntilVisible(site, 100);
+      return find.ancestor(of: site, matching: find.byType(InkWell)).evaluate().isNotEmpty;
+    }
+
+    StoreRules.storeBillingLive = false;
+    expect(await tappable(), isFalse);
+    StoreRules.storeBillingLive = true;
+    expect(await tappable(), isTrue);
+  });
 }

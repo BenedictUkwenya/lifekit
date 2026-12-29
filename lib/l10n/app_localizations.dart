@@ -6865,7 +6865,7 @@ abstract class AppLocalizations {
   /// No description provided for @directPayBody.
   ///
   /// In en, this message translates to:
-  /// **'LifeKit doesn\'t take payments in the app yet. Once the provider accepts, agree how to pay in chat — cash, card or bank transfer.'**
+  /// **'Once the provider accepts, you pay them directly, in cash or by bank transfer. You can agree the details in chat.'**
   String get directPayBody;
 
   /// No description provided for @checkoutSendRequest.
@@ -9079,7 +9079,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpFaqPayAnswer.
   ///
   /// In en, this message translates to:
-  /// **'For now you pay the provider directly, in cash or by card, when you meet. LifeKit doesn\'t take payments in the app yet, so never send money in advance to anyone asking in chat.'**
+  /// **'You pay the service price directly to the provider, in cash or by bank transfer. LifeKit only charges a small booking fee: it\'s held on your card when you book and taken when the service is completed. Never send money to anyone in chat before a booking is confirmed.'**
   String get helpFaqPayAnswer;
 
   /// No description provided for @helpFaqProviderQuestion.

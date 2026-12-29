@@ -1938,7 +1938,7 @@
     }
   },
   "directPayTitle": "Pay the provider directly",
-  "directPayBody": "LifeKit doesn't take payments in the app yet. Once the provider accepts, agree how to pay in chat — cash, card or bank transfer.",
+  "directPayBody": "Once the provider accepts, you pay them directly, in cash or by bank transfer. You can agree the details in chat.",
   "checkoutSendRequest": "Send booking request",
   "bookingRequestSent": "Booking request sent!",
   "eventPayAtEvent": "Pay at the event",
@@ -2341,7 +2341,7 @@
   "helpHeroSubtitle": "Find a quick answer below, or write to our team. We usually reply within a day.",
   "helpFaqTitle": "Common questions",
   "helpFaqPayQuestion": "How do I pay for a service?",
-  "helpFaqPayAnswer": "For now you pay the provider directly, in cash or by card, when you meet. LifeKit doesn't take payments in the app yet, so never send money in advance to anyone asking in chat.",
+  "helpFaqPayAnswer": "You pay the service price directly to the provider, in cash or by bank transfer. LifeKit only charges a small booking fee: it's held on your card when you book and taken when the service is completed. Never send money to anyone in chat before a booking is confirmed.",
   "helpFaqProviderQuestion": "How do I offer my services?",
   "helpFaqProviderAnswer": "Go to Profile and tap Become a provider. Add your first service with photos, a clear description and a price in lari, then set your weekly availability so customers can book you.",
   "helpFaqVerifyQuestion": "What does the verified badge mean?",

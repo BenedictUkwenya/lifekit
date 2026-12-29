@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/company_info.dart';
 import '../../../core/constants/legal_links.dart';
+import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/lk_ui.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../l10n/app_localizations.dart';
@@ -86,7 +87,9 @@ class AboutScreen extends StatelessWidget {
                   onTap: () => launchUrl(Uri.parse('mailto:${CompanyInfo.email}'))),
               _divider(),
               _row(Icons.language_rounded, CompanyInfo.website, l10n.aboutWebsite,
-                  onTap: () => _open(CompanyInfo.websiteUrl)),
+                  // The website sells plans by card, so it only opens where the
+                  // app sells plans itself (Google Play payments policy).
+                  onTap: StoreRules.showPlans ? () => _open(CompanyInfo.websiteUrl) : null),
             ]),
           ).fadeSlideIn(index: 1),
           const SizedBox(height: 24),
