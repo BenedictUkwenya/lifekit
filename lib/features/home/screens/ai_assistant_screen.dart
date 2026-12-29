@@ -15,6 +15,7 @@ import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../groups/screens/group_detail_screen.dart';
+import '../../provider/models/plan_catalog.dart';
 import '../../provider/screens/subscription_plans_screen.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
 
@@ -68,15 +69,11 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
       final data = await _apiService.getUserProfile();
       final profile = data['profile'] as Map<String, dynamic>?;
       if (profile != null && mounted) {
-        final tier = (profile['subscription_tier'] ?? '').toString().toLowerCase();
-        final trialEnd = DateTime.tryParse('${profile['trial_end_date'] ?? ''}');
         setState(() {
           _userAvatarUrl = profile['profile_picture_url']?.toString();
           final name = (profile['full_name'] ?? profile['username'] ?? '').toString().trim();
           _userInitial = name.isNotEmpty ? name[0].toUpperCase() : '?';
-          _isPremium = tier == 'pro' ||
-              tier == 'business' ||
-              (trialEnd != null && trialEnd.isAfter(DateTime.now()));
+          _isPremium = PlanCatalog.hasGracy(profile);
         });
       }
     } catch (_) {}

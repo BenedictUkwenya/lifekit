@@ -132,6 +132,19 @@ class PlanCatalog {
   /// Newcomer plan: Helper Pro includes LifeKit Plus.
   static String newcomerTierOf(String? subscriptionTier) =>
       helperTierOf(subscriptionTier) == 'pro' ? 'plus' : 'free';
+
+  /// Whether Gracy's chat is open for this profile: LifeKit Plus, Helper Pro
+  /// (includes it) or a running trial. Same rule as the server's hasGracy.
+  static bool hasGracy(Map<String, dynamic> profile, {DateTime? now}) {
+    final at = now ?? DateTime.now();
+    DateTime? date(String key) => DateTime.tryParse('${profile[key] ?? ''}');
+    bool running(String key) => date(key)?.isAfter(at) ?? true;
+    final pro = helperTierOf(profile['subscription_tier']?.toString()) == 'pro' &&
+        running('subscription_expiry');
+    final plus = '${profile['newcomer_tier'] ?? ''}'.toLowerCase() == 'plus' &&
+        running('newcomer_expiry');
+    return pro || plus || (date('trial_end_date')?.isAfter(at) ?? false);
+  }
 }
 
 Map<String, Map<String, Map<String, String>>> _products(dynamic v) {
