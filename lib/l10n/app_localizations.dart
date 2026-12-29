@@ -9454,23 +9454,11 @@ abstract class AppLocalizations {
   /// **'Explore places'**
   String get plansFeatExplorePlaces;
 
-  /// No description provided for @plansFeatSettlingPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'A settling-in plan Gracy follows up on'**
-  String get plansFeatSettlingPlan;
-
   /// No description provided for @plansFeatUnlimitedGroups.
   ///
   /// In en, this message translates to:
   /// **'Create unlimited groups'**
   String get plansFeatUnlimitedGroups;
-
-  /// No description provided for @plansFeatEarlyEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Early access to events'**
-  String get plansFeatEarlyEvents;
 
   /// No description provided for @plansFeatCommunity.
   ///
@@ -9490,12 +9478,6 @@ abstract class AppLocalizations {
   /// **'Collect reviews'**
   String get plansFeatReviews;
 
-  /// No description provided for @plansFeatBookingInsights.
-  ///
-  /// In en, this message translates to:
-  /// **'Booking insights'**
-  String get plansFeatBookingInsights;
-
   /// No description provided for @plansFeatGracyListings.
   ///
   /// In en, this message translates to:
@@ -9507,12 +9489,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Featured spot in your category'**
   String get plansFeatFeaturedSpot;
-
-  /// No description provided for @plansFeatEarlyTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Early access to new tools'**
-  String get plansFeatEarlyTools;
 
   /// No description provided for @plansFeatLifekitPlusIncluded.
   ///

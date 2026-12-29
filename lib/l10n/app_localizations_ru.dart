@@ -5140,14 +5140,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plansFeatExplorePlaces => 'Интересные места';
 
   @override
-  String get plansFeatSettlingPlan =>
-      'План обустройства с напоминаниями от Gracy';
-
-  @override
   String get plansFeatUnlimitedGroups => 'Создавайте сколько угодно групп';
-
-  @override
-  String get plansFeatEarlyEvents => 'Ранний доступ к мероприятиям';
 
   @override
   String get plansFeatCommunity => 'Сообщество исполнителей';
@@ -5159,17 +5152,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plansFeatReviews => 'Отзывы клиентов';
 
   @override
-  String get plansFeatBookingInsights => 'Аналитика бронирований';
-
-  @override
   String get plansFeatGracyListings =>
       'Gracy помогает писать объявления и назначать цены';
 
   @override
   String get plansFeatFeaturedSpot => 'Выделенное место в вашей категории';
-
-  @override
-  String get plansFeatEarlyTools => 'Ранний доступ к новым инструментам';
 
   @override
   String get plansFeatLifekitPlusIncluded => 'Всё из LifeKit Plus';

@@ -5106,14 +5106,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get plansFeatExplorePlaces => 'აღმოაჩინეთ ადგილები';
 
   @override
-  String get plansFeatSettlingPlan =>
-      'დამკვიდრების გეგმა, რომელსაც Gracy ადევნებს თვალს';
-
-  @override
   String get plansFeatUnlimitedGroups => 'შექმენით შეუზღუდავი ჯგუფები';
-
-  @override
-  String get plansFeatEarlyEvents => 'ღონისძიებებზე ადრეული წვდომა';
 
   @override
   String get plansFeatCommunity => 'ჰელპერების საზოგადოებაზე წვდომა';
@@ -5125,17 +5118,11 @@ class AppLocalizationsKa extends AppLocalizations {
   String get plansFeatReviews => 'შეაგროვეთ შეფასებები';
 
   @override
-  String get plansFeatBookingInsights => 'ჯავშნების ანალიტიკა';
-
-  @override
   String get plansFeatGracyListings =>
       'Gracy გეხმარებათ განცხადებების წერასა და ფასების დადგენაში';
 
   @override
   String get plansFeatFeaturedSpot => 'გამორჩეული ადგილი თქვენს კატეგორიაში';
-
-  @override
-  String get plansFeatEarlyTools => 'ახალ ხელსაწყოებზე ადრეული წვდომა';
 
   @override
   String get plansFeatLifekitPlusIncluded => 'ყველაფერი LifeKit Plus-იდან';

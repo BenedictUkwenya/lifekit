@@ -5114,13 +5114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plansFeatExplorePlaces => 'Explore places';
 
   @override
-  String get plansFeatSettlingPlan => 'A settling-in plan Gracy follows up on';
-
-  @override
   String get plansFeatUnlimitedGroups => 'Create unlimited groups';
-
-  @override
-  String get plansFeatEarlyEvents => 'Early access to events';
 
   @override
   String get plansFeatCommunity => 'Helper community access';
@@ -5132,17 +5126,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plansFeatReviews => 'Collect reviews';
 
   @override
-  String get plansFeatBookingInsights => 'Booking insights';
-
-  @override
   String get plansFeatGracyListings =>
       'Gracy helps write listings and set prices';
 
   @override
   String get plansFeatFeaturedSpot => 'Featured spot in your category';
-
-  @override
-  String get plansFeatEarlyTools => 'Early access to new tools';
 
   @override
   String get plansFeatLifekitPlusIncluded => 'Everything in LifeKit Plus';

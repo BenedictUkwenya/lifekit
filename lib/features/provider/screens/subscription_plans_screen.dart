@@ -154,16 +154,12 @@ class _SubscriptionPlansScreenState extends State<SubscriptionPlansScreen> {
         'book_helpers' => (Icons.handshake_rounded, l10n.plansFeatBookHelpers),
         'skill_swap' => (Icons.swap_horiz_rounded, l10n.plansFeatSkillSwap),
         'explore_places' => (Icons.explore_rounded, l10n.plansFeatExplorePlaces),
-        'settling_plan' => (Icons.map_rounded, l10n.plansFeatSettlingPlan),
         'unlimited_groups' => (Icons.group_add_rounded, l10n.plansFeatUnlimitedGroups),
-        'early_events' => (Icons.event_available_rounded, l10n.plansFeatEarlyEvents),
         'community' => (Icons.forum_rounded, l10n.plansFeatCommunity),
         'helper_profile' => (Icons.badge_rounded, l10n.plansFeatHelperProfile),
         'reviews' => (Icons.star_rounded, l10n.plansFeatReviews),
-        'booking_insights' => (Icons.insights_rounded, l10n.plansFeatBookingInsights),
         'gracy_listings' => (Icons.auto_awesome_rounded, l10n.plansFeatGracyListings),
         'featured_spot' => (Icons.push_pin_rounded, l10n.plansFeatFeaturedSpot),
-        'early_tools' => (Icons.rocket_launch_rounded, l10n.plansFeatEarlyTools),
         'lifekit_plus_included' => (Icons.workspace_premium_rounded, l10n.plansFeatLifekitPlusIncluded),
         _ => null, // unknown key from a newer backend: skip rather than show a raw id
       };
