@@ -62,7 +62,11 @@ jobs:
       - name: Install Shorebird
         run: |
           curl -fsSL https://shorebird.dev/install.sh | bash
-          echo "$HOME/.shorebird/bin" >> "$GITHUB_PATH"
+          # Linux runners set XDG_CONFIG_HOME, and the installer then uses that folder.
+          DIR="$HOME/.shorebird"
+          if [ -n "${XDG_CONFIG_HOME-}" ]; then DIR="$XDG_CONFIG_HOME/shorebird"; fi
+          test -x "$DIR/bin/shorebird"
+          echo "$DIR/bin" >> "$GITHUB_PATH"
 
       - name: Write upload key
         env:
