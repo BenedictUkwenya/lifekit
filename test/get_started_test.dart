@@ -105,8 +105,11 @@ void main() {
       expect(g.complete, isTrue);
     });
 
-    test('older client accounts without an answer are left alone', () {
-      expect(GetStarted.build(profile: _profile(created: '2026-11-01'), now: _now), isNull);
+    test('older clients see it until they have booked, and can finish a list they started', () {
+      final old = _profile(created: '2026-11-01');
+      expect(GetStarted.build(profile: old, now: _now)!.forHelper, isFalse);
+      expect(GetStarted.build(profile: old, hasBooking: true, now: _now), isNull);
+      expect(GetStarted.build(profile: old, hasBooking: true, seen: true, now: _now), isNotNull);
       expect(GetStarted.build(profile: _profile(), now: _now), isNotNull);
     });
   });

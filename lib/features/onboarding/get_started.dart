@@ -19,8 +19,9 @@ class StartItem {
 
 /// The "Get started" list on Home. Pure, so the rules are easy to test.
 class GetStarted {
-  /// Accounts from before the welcome question only see the client steps
-  /// while they are new.
+  /// Accounts from before the welcome question see the client steps while they
+  /// are new or have never booked, and keep a list they started ([build]'s
+  /// `seen`) until it's done.
   static const newAccountDays = 14;
 
   final List<StartItem> items;
@@ -45,6 +46,7 @@ class GetStarted {
     StartIntent? intent,
     bool explored = false,
     bool hasBooking = false,
+    bool seen = false,
     Map<String, dynamic>? checks,
     List<dynamic> services = const [],
     DateTime? now,
@@ -57,7 +59,7 @@ class GetStarted {
         (now ?? DateTime.now()).difference(created).inDays < newAccountDays;
 
     final helperSide = isHelper || intent == StartIntent.offer || intent == StartIntent.both;
-    final clientSide = intent == StartIntent.find || intent == StartIntent.both || (intent == null && !isHelper && isNew);
+    final clientSide = intent == StartIntent.find || intent == StartIntent.both || (intent == null && !isHelper && (isNew || !hasBooking || seen));
     if (!helperSide && !clientSide) return null;
 
     StartState flag(bool v) => v ? StartState.done : StartState.todo;

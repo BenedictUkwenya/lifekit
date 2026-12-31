@@ -67,12 +67,14 @@ class _GetStartedCardState extends State<GetStartedCard> {
     }
     final intent = await prefs.intent();
     final explored = await prefs.flag(StartPrefs.explored);
+    final seen = await prefs.flag(StartPrefs.seen);
     GetStarted? build({bool booked = false, Map<String, dynamic>? checks, List<dynamic> services = const []}) =>
         GetStarted.build(
           profile: widget.profile,
           intent: intent,
           explored: explored,
           hasBooking: booked,
+          seen: seen,
           checks: checks,
           services: services,
         );
@@ -94,8 +96,6 @@ class _GetStartedCardState extends State<GetStartedCard> {
         checks: r[1] as Map<String, dynamic>?,
         services: r[2] as List,
       );
-      final seen = await prefs.flag(StartPrefs.seen);
-      if (!mounted || run != _run) return;
       if (list != null && !list.complete && !seen) await prefs.setFlag(StartPrefs.seen);
       if (!mounted || run != _run) return;
       setState(() {
