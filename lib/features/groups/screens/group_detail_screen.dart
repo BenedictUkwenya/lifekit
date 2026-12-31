@@ -1,12 +1,9 @@
 import 'dart:async';
 import 'package:lifekit_frontend/core/widgets/motion.dart';
-import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/widgets/app_toast.dart';
-import '../../../core/utils/store_rules.dart';
-import '../../../features/provider/screens/subscription_plans_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:image_picker/image_picker.dart';
@@ -23,6 +20,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/celebrate.dart';
 import '../../../core/widgets/app_lottie.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import '../../provider/widgets/plan_limit_sheet.dart';
 
 // ─── LifeKit design tokens (burgundy / blush, matches the rest of the app) ──
 class _T {
@@ -325,27 +323,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
     }
   }
 
-  void _showPlanLimitSheet() {
-    // iOS: no upgrade prompts until Apple In-App Purchase exists (see StoreRules).
-    if (!StoreRules.showUpgrades) {
-      AppToast.info(context, AppLocalizations.of(context).planLimitReached);
-      return;
-    }
-    final String groupName = groupData?['name'] ?? 'this hub';
-    final String? imageUrl = groupData?['image_url'];
-    final int memberCount = groupData?['member_count'] ?? 0;
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _PlanLimitDetailSheet(
-        groupName: groupName,
-        groupImageUrl: imageUrl,
-        memberCount: memberCount,
-      ),
-    );
-  }
+  void _showPlanLimitSheet() => showPlanLimit(context, PlanLimit.groups);
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
@@ -1969,239 +1947,6 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
     if (RegExp(r'\d{10,}').hasMatch(clean.replaceAll(' ', ''))) return false;
     final blacklist = ['whatsapp', 'call me', 'phone', 'pay outside'];
     return !blacklist.any((w) => clean.contains(w));
-  }
-}
-
-// ──────────────────────────────────────────────────────────────────────
-// PLAN LIMIT DETAIL SHEET  (shown when joining from GroupDetailScreen)
-// ──────────────────────────────────────────────────────────────────────
-class _PlanLimitDetailSheet extends StatelessWidget {
-  final String groupName;
-  final String? groupImageUrl;
-  final int memberCount;
-
-  const _PlanLimitDetailSheet({
-    required this.groupName,
-    required this.groupImageUrl,
-    required this.memberCount,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom + 28,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 12),
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 28),
-
-          // Gradient icon
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary,
-                  AppColors.primary.withOpacity(0.65),
-                ],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withOpacity(0.3),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: const Icon(
-              Icons.lock_rounded,
-              color: Colors.white,
-              size: 32,
-            ),
-          ),
-          const SizedBox(height: 18),
-
-          Text(
-            AppLocalizations.of(context).txHubLimitReached,
-            style: GoogleFonts.poppins(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: const Color(0xFF1A1A1A),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Text(
-              AppLocalizations.of(context).groupUpgradeToJoin(groupName),
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: Colors.grey[600],
-                height: 1.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: 28),
-
-          // Plan comparison row
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              children: [
-                _TierCell(label: 'Free', detail: '1 hub', isCurrent: true),
-                const SizedBox(width: 8),
-                _TierCell(
-                  label: 'Plus',
-                  detail: '3 hubs',
-                  color: const Color(0xFF2563EB),
-                ),
-                const SizedBox(width: 8),
-                _TierCell(
-                  label: 'Pro',
-                  detail: '5 hubs',
-                  color: const Color(0xFFD97706),
-                ),
-                const SizedBox(width: 8),
-                _TierCell(
-                  label: 'Business',
-                  detail: '∞ hubs',
-                  color: const Color(0xFF7C3AED),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // CTA
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const SubscriptionPlansScreen(),
-                    ),
-                  );
-                },
-                style: chunky(ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                )),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.rocket_launch_rounded, size: 18),
-                    const SizedBox(width: 8),
-                    Text(
-                      AppLocalizations.of(context).txUpgradeNowUnlockMoreHubs,
-                      style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              AppLocalizations.of(context).maybeLater,
-              style: GoogleFonts.poppins(color: Colors.grey[500], fontSize: 13),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TierCell extends StatelessWidget {
-  final String label;
-  final String detail;
-  final Color? color;
-  final bool isCurrent;
-
-  const _TierCell({
-    required this.label,
-    required this.detail,
-    this.color,
-    this.isCurrent = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final effectiveColor = color ?? Colors.grey;
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          color: isCurrent
-              ? Colors.grey.shade100
-              : effectiveColor.withOpacity(0.08),
-          borderRadius: BorderRadius.circular(12),
-          border: isCurrent
-              ? Border.all(color: Colors.grey.shade300)
-              : Border.all(color: effectiveColor.withOpacity(0.3)),
-        ),
-        child: Column(
-          children: [
-            Text(
-              label,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: isCurrent ? Colors.grey : effectiveColor,
-              ),
-            ),
-            Text(
-              detail,
-              style: GoogleFonts.poppins(
-                fontSize: 10,
-                color: isCurrent ? Colors.grey[500] : effectiveColor,
-              ),
-            ),
-            if (isCurrent)
-              Text(
-                AppLocalizations.of(context).txCurrent,
-                style: GoogleFonts.poppins(
-                  fontSize: 8.5,
-                  color: Colors.grey[400],
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
   }
 }
 

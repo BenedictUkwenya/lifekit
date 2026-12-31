@@ -21,6 +21,7 @@ import '../../admin/screens/admin_bookings_screen.dart' show AdminDisputesScreen
 import '../../admin/screens/admin_catalog_screen.dart';
 import '../../admin/screens/admin_review_screens.dart';
 import '../../admin/screens/admin_support_screen.dart';
+import '../../profile/screens/verification_center_screen.dart';
 
 /// Icon, colour and destination for each notification type. Shared by the
 /// inbox, the live popup and push taps so they always agree.
@@ -105,10 +106,9 @@ class NotificationRouter {
       target ??= const BookingsScreen();
     } else if (type == 'service_review') {
       target = const MyServicesListScreen();
-    } else if (StoreRules.showUpgrades &&
-        (type == 'trial_expired' ||
-            type == 'ai_nudge_no_services' ||
-            type == 'ai_nudge_inactive')) {
+    } else if (type == 'identity_check' || type == 'provider_verification') {
+      target = const VerificationCenterScreen();
+    } else if (StoreRules.showPlans && type == 'trial_expired') {
       target = const SubscriptionPlansScreen();
     } else if (type == 'post_comment' ||
         type == 'event_comment' ||

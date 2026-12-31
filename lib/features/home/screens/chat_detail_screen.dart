@@ -21,9 +21,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/services/notification_center.dart';
-import '../../../core/utils/store_rules.dart';
-import '../../provider/screens/subscription_plans_screen.dart';
 import 'report_user_screen.dart';
+import '../../provider/widgets/plan_limit_sheet.dart';
 
 class ChatDetailScreen extends StatefulWidget {
   final dynamic otherUser;
@@ -350,116 +349,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen>
     }
   }
 
-  void _showUpgradeToProSheet() {
-    // iOS: no upgrade prompts until Apple In-App Purchase exists (see StoreRules).
-    if (!StoreRules.showUpgrades) {
-      AppToast.info(context, AppLocalizations.of(context).featureNotAvailable);
-      return;
-    }
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          padding: const EdgeInsets.fromLTRB(22, 16, 22, 26),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 50,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Container(
-                  width: 54,
-                  height: 54,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withOpacity(0.18),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.bolt_rounded,
-                    color: AppColors.primary,
-                    size: 30,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  AppLocalizations.of(context).txUpgradeToProToUseSaved,
-                  style: GoogleFonts.poppins(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF1A1C1E),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  AppLocalizations.of(context).txSaveTimeByInsertingPreWritten,
-                  style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    height: 1.45,
-                    color: Colors.grey.shade700,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        this.context,
-                        MaterialPageRoute(
-                          builder: (_) => const SubscriptionPlansScreen(),
-                        ),
-                      );
-                    },
-                    style: chunky(ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      shadowColor: AppColors.primary.withOpacity(0.35),
-                    )),
-                    child: Text(
-                      AppLocalizations.of(context).txUpgradeNow,
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  void _showUpgradeToProSheet() => showPlanLimit(context, PlanLimit.proTool);
 
   void _showSavedRepliesSheet() {
     showModalBottomSheet(

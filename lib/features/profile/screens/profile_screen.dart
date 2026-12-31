@@ -37,6 +37,8 @@ import '../../admin/screens/admin_home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../services/widgets/swap_wants.dart';
 import 'provider_statement_screen.dart';
+import '../../provider/models/plan_catalog.dart';
+import '../../provider/widgets/plus_card.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -628,6 +630,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ? l10n.walletSlotsUsedUnlimited(_activeServicesCount)
         : l10n.walletSlotsUsedLimited(_activeServicesCount, tierServiceLimit);
 
+    final bool hasPlus = PlanCatalog.hasPlus(profile!);
+
     // Trial & founding member
     final String? trialEndDateStr = profile!['trial_end_date']?.toString();
     final DateTime? trialEndDate =
@@ -699,6 +703,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   isBusinessTier: isBusinessTier,
                   isFoundingMember: isFoundingMember,
                 ).fadeSlideIn(index: 0),
+
+                // ── LifeKit Plus (clients) ──────────────────────────
+                if (!isProvider && PlusCard.visible(active: hasPlus, showPlans: StoreRules.showPlans)) ...[
+                  const SizedBox(height: 14),
+                  PlusCard(
+                    active: hasPlus,
+                    until: DateTime.tryParse('${profile!['newcomer_expiry'] ?? ''}')?.toLocal(),
+                    onSeePlans: StoreRules.showPlans ? _openPlusPlans : null,
+                  ).fadeSlideIn(index: 1),
+                ],
 
                 // ── Plan card (providers) ───────────────────────────
                 if (isProvider) ...[
@@ -1213,6 +1227,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   /// Shown to clients instead of Business Tools: the way into the Helper
   /// side ("Switch to a professional account").
+  Future<void> _openPlusPlans() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SubscriptionPlansScreen(initialSide: PlanSide.newcomer)),
+    );
+    if (mounted) _fetchProfile(forceRefresh: true);
+  }
+
   Widget _buildBecomeProvider(AppLocalizations l10n) {
     Future<void> open() async {
       await Navigator.push(

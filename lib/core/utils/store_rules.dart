@@ -10,9 +10,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 /// Stripe can't pay out to Georgian providers. When a licensed partner is
 /// integrated, flip this together with IN_APP_PAYMENTS on the backend.
 ///
-/// [showUpgrades]: paid plans and boosts were bought from the wallet, so they
-/// are hidden while in-app payments are off. Apple also requires them to be
-/// sold through In-App Purchase on iOS (guideline 3.1.1).
+/// [showUpgrades]: boosts bought from the wallet, hidden while in-app
+/// payments are off. Paid plans don't use this: see [showPlans], and
+/// `showPlanLimit` for what to say when someone's plan stops them.
 ///
 /// Note for later: adding Google sign-in on iOS also requires adding
 /// Sign in with Apple (guideline 4.8).

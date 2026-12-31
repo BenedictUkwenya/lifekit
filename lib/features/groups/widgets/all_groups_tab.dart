@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:lifekit_frontend/core/widgets/motion.dart';
-import 'package:lifekit_frontend/core/widgets/chunky.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/widgets/app_toast.dart';
-import '../../../core/utils/store_rules.dart';
-import '../../../features/provider/screens/subscription_plans_screen.dart';
 import '../../../core/utils/error_handler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../screens/group_detail_screen.dart';
+import '../../provider/widgets/plan_limit_sheet.dart';
 
 // ─── Tier helpers ────────────────────────────────────────────────
 bool _isPremiumCreator(String? tier) {
@@ -125,7 +123,7 @@ class _AllGroupsTabState extends State<AllGroupsTab> {
       if (!mounted) return;
       final msg = e.toString().toLowerCase();
       if (msg.contains('plan limit') || msg.contains('plan_limit_reached')) {
-        _showPlanLimitSheet(group);
+        _showPlanLimitSheet();
       } else {
         AppToast.error(context, appErrorMessage(context, e));
       }
@@ -134,27 +132,7 @@ class _AllGroupsTabState extends State<AllGroupsTab> {
     }
   }
 
-  void _showPlanLimitSheet(dynamic group) {
-    // iOS: no upgrade prompts until Apple In-App Purchase exists (see StoreRules).
-    if (!StoreRules.showUpgrades) {
-      AppToast.info(context, AppLocalizations.of(context).planLimitReached);
-      return;
-    }
-    final String groupName = group['name'] ?? 'this hub';
-    final String? imageUrl = group['image_url'];
-    final int memberCount = group['members_count'] ?? 0;
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _PlanLimitSheet(
-        groupName: groupName,
-        groupImageUrl: imageUrl,
-        memberCount: memberCount,
-      ),
-    );
-  }
+  void _showPlanLimitSheet() => showPlanLimit(context, PlanLimit.groups);
 
   void _openGroup(String id) {
     Navigator.push(
@@ -1057,316 +1035,6 @@ class _StackedMemberAvatars extends StatelessWidget {
             ),
           );
         }),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────
-// PLAN LIMIT SHEET  (Invented Feature 2 — Hub Preview Lock)
-// ─────────────────────────────────────────────
-class _PlanLimitSheet extends StatelessWidget {
-  final String groupName;
-  final String? groupImageUrl;
-  final int memberCount;
-
-  const _PlanLimitSheet({
-    required this.groupName,
-    required this.groupImageUrl,
-    required this.memberCount,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 12),
-          // Handle bar
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Lock icon
-          Container(
-            width: 70,
-            height: 70,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary,
-                  AppColors.primary.withOpacity(0.7),
-                ],
-              ),
-            ),
-            child: const Icon(Icons.lock_rounded, color: Colors.white, size: 32),
-          ),
-          const SizedBox(height: 16),
-
-          Text(
-            AppLocalizations.of(context).txPlanLimitReached,
-            style: GoogleFonts.poppins(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: const Color(0xFF1A1A1A),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Text(
-              AppLocalizations.of(context).groupHubLimitBody(groupName),
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: Colors.grey[600],
-                height: 1.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Blurred hub preview (Hub Preview Lock visual)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                // Preview card (blurred)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: ImageFiltered(
-                    imageFilter: ColorFilter.mode(
-                      Colors.white.withOpacity(0.6),
-                      BlendMode.srcOver,
-                    ),
-                    child: Container(
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.07),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 12),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 22,
-                            backgroundColor:
-                                AppColors.primary.withOpacity(0.15),
-                            backgroundImage: groupImageUrl != null
-                                ? CachedNetworkImageProvider(groupImageUrl!)
-                                : null,
-                            child: groupImageUrl == null
-                                ? Text(
-                                    groupName.isNotEmpty
-                                        ? groupName[0].toUpperCase()
-                                        : 'H',
-                                    style: GoogleFonts.poppins(
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  )
-                                : null,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(groupName,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.poppins(
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 14)),
-                                Text(AppLocalizations.of(context).hcMembers('$memberCount'),
-                                    style: GoogleFonts.poppins(
-                                        fontSize: 11, color: Colors.grey[500])),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.black87,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.lock_outline,
-                          color: Colors.white, size: 13),
-                      const SizedBox(width: 5),
-                      Text(
-                        AppLocalizations.of(context).txUpgradeToUnlockThisHub,
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Plan comparison
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              children: [
-                _PlanPill(label: 'Free', detail: '1 hub', isCurrent: true),
-                const SizedBox(width: 8),
-                _PlanPill(label: 'Plus', detail: '3 hubs', color: const Color(0xFF2563EB)),
-                const SizedBox(width: 8),
-                _PlanPill(label: 'Pro', detail: '5 hubs', color: const Color(0xFFD97706)),
-                const SizedBox(width: 8),
-                _PlanPill(
-                    label: 'Business',
-                    detail: '∞ hubs',
-                    color: const Color(0xFF7C3AED)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // Upgrade CTA
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const SubscriptionPlansScreen(),
-                    ),
-                  );
-                },
-                style: chunky(ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                )),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.rocket_launch_rounded, size: 18),
-                    const SizedBox(width: 8),
-                    Text(
-                      AppLocalizations.of(context).txUpgradeNowUnlockMoreHubs,
-                      style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              AppLocalizations.of(context).maybeLater,
-              style: GoogleFonts.poppins(
-                color: Colors.grey[500],
-                fontSize: 13,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PlanPill extends StatelessWidget {
-  final String label;
-  final String detail;
-  final Color? color;
-  final bool isCurrent;
-
-  const _PlanPill({
-    required this.label,
-    required this.detail,
-    this.color,
-    this.isCurrent = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final effectiveColor = color ?? Colors.grey;
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          color: isCurrent
-              ? Colors.grey.shade100
-              : effectiveColor.withOpacity(0.08),
-          borderRadius: BorderRadius.circular(12),
-          border: isCurrent
-              ? Border.all(color: Colors.grey.shade300)
-              : Border.all(color: effectiveColor.withOpacity(0.3)),
-        ),
-        child: Column(
-          children: [
-            Text(
-              label,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: isCurrent ? Colors.grey : effectiveColor,
-              ),
-            ),
-            Text(
-              detail,
-              style: GoogleFonts.poppins(
-                fontSize: 10,
-                color: isCurrent ? Colors.grey[500] : effectiveColor,
-              ),
-            ),
-            if (isCurrent)
-              Text(
-                AppLocalizations.of(context).txCurrent,
-                style: GoogleFonts.poppins(
-                    fontSize: 8.5, color: Colors.grey[400]),
-              ),
-          ],
-        ),
       ),
     );
   }

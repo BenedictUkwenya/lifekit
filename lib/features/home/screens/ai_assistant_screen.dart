@@ -18,6 +18,7 @@ import '../../groups/screens/group_detail_screen.dart';
 import '../../provider/models/plan_catalog.dart';
 import '../../provider/screens/subscription_plans_screen.dart';
 import '../../services/screens/service_booking_detail_screen.dart';
+import '../../provider/widgets/plan_limit_sheet.dart';
 
 /// Gracy — LifeKit's AI assistant.
 ///
@@ -195,44 +196,11 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
     }
   }
 
-  void _showUpgradeDialog() {
-    final l10n = AppLocalizations.of(context);
-    // iOS: no upgrade prompts until Apple In-App Purchase exists (see StoreRules).
-    if (!StoreRules.showUpgrades) {
-      AppToast.info(context, l10n.featureNotAvailable);
-      return;
-    }
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Row(
-          children: [
-            const Text('✨', style: TextStyle(fontSize: 22)),
-            const SizedBox(width: 8),
-            Flexible(child: Text(l10n.aiProFeatureTitle)),
-          ],
-        ),
-        content: Text(l10n.aiProFeatureBody, style: GoogleFonts.poppins(fontSize: 13, height: 1.45)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.aiMaybeLater, style: GoogleFonts.poppins(color: Colors.grey)),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              _openPlans();
-            },
-            child: Text(l10n.aiUpgradeNow),
-          ),
-        ],
-      ),
-    );
-  }
+  void _showUpgradeDialog() => showPlanLimit(context, PlanLimit.gracy);
 
   void _openPlans() => Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) => const SubscriptionPlansScreen()),
+        MaterialPageRoute(builder: (_) => const SubscriptionPlansScreen(initialSide: PlanSide.newcomer)),
       );
 
   void _handleAction(Map<String, dynamic> action) {
@@ -766,9 +734,9 @@ class _ProBanner extends StatelessWidget {
           const Text('✨', style: TextStyle(fontSize: 18)),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(StoreRules.showUpgrades ? l10n.aiFreeBanner : l10n.featureNotAvailable, style: GoogleFonts.poppins(fontSize: 12, height: 1.35, color: const Color(0xFF7C2D12))),
+            child: Text(StoreRules.showPlans ? l10n.aiFreeBanner : l10n.aiFreeBannerPlain, style: GoogleFonts.poppins(fontSize: 12, height: 1.35, color: const Color(0xFF7C2D12))),
           ),
-          if (StoreRules.showUpgrades)
+          if (StoreRules.showPlans)
             TextButton(onPressed: onTap, child: Text(l10n.aiSeePlans)),
         ],
       ),

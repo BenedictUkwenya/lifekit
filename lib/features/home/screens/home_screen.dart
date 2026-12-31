@@ -11,6 +11,7 @@ import '../../../core/widgets/app_toast.dart';
 import 'event_detail_screen.dart';
 import '../daily_plan.dart';
 import '../widgets/daily_plan_card.dart';
+import '../widgets/get_started_card.dart';
 import 'package:flutter/services.dart';
 import '../../../core/services/country_service.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -1122,6 +1123,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                         const SizedBox(height: 16),
                         _buildQuickActionBar().fadeSlideIn(index: 2),
+                        // First steps for new people; gone once they're done.
+                        GetStartedCard(profile: userProfile, onChanged: _refreshProfile),
                         // What's happening on LifeKit right now.
                         if (_activity.isNotEmpty) ...[
                           const SizedBox(height: 14),

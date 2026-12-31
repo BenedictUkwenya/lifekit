@@ -16,7 +16,7 @@ import '../../../core/widgets/motion.dart';
 import '../../../core/constants/legal_links.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'login_screen.dart';
-import '../../onboarding/screens/ai_onboarding_screen.dart';
+import '../../onboarding/screens/welcome_intent_screen.dart';
 import '../../../core/widgets/lifekit_loader.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -90,7 +90,7 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
           if (mounted) {
             Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (_) => const AIOnboardingScreen()),
+              MaterialPageRoute(builder: (_) => const WelcomeIntentScreen()),
               (route) => false,
             );
           }
@@ -213,11 +213,11 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
       if (mounted) showSuccess(AppLocalizations.of(context).authWelcomeAboard);
       await Future.delayed(const Duration(seconds: 1));
       if (mounted) {
-        // Navigate to AI Onboarding so the user immediately sees
-        // personalised service suggestions after sign-up.
+        // Ask what brings them here, so Home can guide
+        // each person through the right first steps.
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (_) => const AIOnboardingScreen()),
+          MaterialPageRoute(builder: (_) => const WelcomeIntentScreen()),
           (route) => false,
         );
       }
@@ -227,7 +227,7 @@ class _SignupFlowWrapperState extends State<SignupFlowWrapper> {
       if (mounted) {
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (_) => const AIOnboardingScreen()),
+          MaterialPageRoute(builder: (_) => const WelcomeIntentScreen()),
           (route) => false,
         );
       }

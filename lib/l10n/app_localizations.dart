@@ -5149,7 +5149,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiFreeBanner.
   ///
   /// In en, this message translates to:
-  /// **'Chatting with Gracy is a Pro feature. Start your free trial or upgrade to unlock it.'**
+  /// **'Gracy is part of LifeKit Plus. See what\'s included.'**
   String get aiFreeBanner;
 
   /// No description provided for @aiSeePlans.
@@ -12463,7 +12463,7 @@ abstract class AppLocalizations {
   /// No description provided for @stTitle.
   ///
   /// In en, this message translates to:
-  /// **'Marketplace'**
+  /// **'Services'**
   String get stTitle;
 
   /// No description provided for @stSubtitle.
@@ -12595,7 +12595,7 @@ abstract class AppLocalizations {
   /// No description provided for @stBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'LifeKit Marketplace'**
+  /// **'LifeKit Services'**
   String get stBannerTitle;
 
   /// No description provided for @stBannerBody.
@@ -13371,6 +13371,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'📈 Medium'**
   String get demandMedium;
+
+  /// No description provided for @wiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What brings you here?'**
+  String get wiTitle;
+
+  /// No description provided for @wiSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll set things up around you. You can change your mind anytime.'**
+  String get wiSub;
+
+  /// No description provided for @wiFind.
+  ///
+  /// In en, this message translates to:
+  /// **'I need a service'**
+  String get wiFind;
+
+  /// No description provided for @wiFindSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and book trusted Helpers near you'**
+  String get wiFindSub;
+
+  /// No description provided for @wiFindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No ID check needed'**
+  String get wiFindNote;
+
+  /// No description provided for @wiOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to offer services'**
+  String get wiOffer;
+
+  /// No description provided for @wiOfferSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Get booked and earn on your own terms'**
+  String get wiOfferSub;
+
+  /// No description provided for @wiOfferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One quick ID check, about 2 minutes'**
+  String get wiOfferNote;
+
+  /// No description provided for @wiBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of both'**
+  String get wiBoth;
+
+  /// No description provided for @wiBothSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Helpers and share your own skills'**
+  String get wiBothSub;
+
+  /// No description provided for @wiPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Or let Gracy plan your first week'**
+  String get wiPlan;
+
+  /// No description provided for @startTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get startTitle;
+
+  /// No description provided for @startProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String startProgress(int done, int total);
+
+  /// No description provided for @startPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photo'**
+  String get startPhoto;
+
+  /// No description provided for @startPhotoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'People reply faster to a friendly face'**
+  String get startPhotoSub;
+
+  /// No description provided for @startExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Look around'**
+  String get startExplore;
+
+  /// No description provided for @startExploreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'See what Helpers near you offer'**
+  String get startExploreSub;
+
+  /// No description provided for @startBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your first booking'**
+  String get startBook;
+
+  /// No description provided for @startBookSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a service, choose a time, done'**
+  String get startBookSub;
+
+  /// No description provided for @startHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your Helper account'**
+  String get startHelper;
+
+  /// No description provided for @startHelperSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, and you can still book as before'**
+  String get startHelperSub;
+
+  /// No description provided for @startVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your ID'**
+  String get startVerify;
+
+  /// No description provided for @startVerifySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your ID and take a selfie, about 2 minutes'**
+  String get startVerifySub;
+
+  /// No description provided for @startService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first service'**
+  String get startService;
+
+  /// No description provided for @startServiceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you do, add photos and a price'**
+  String get startServiceSub;
+
+  /// No description provided for @startReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for approval'**
+  String get startReview;
+
+  /// No description provided for @startReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the last steps and we\'ll take a look'**
+  String get startReviewSub;
+
+  /// No description provided for @startWaitId.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re checking your ID'**
+  String get startWaitId;
+
+  /// No description provided for @startWaitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'With our team now, usually 1 working day'**
+  String get startWaitReview;
+
+  /// No description provided for @startFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Something needs fixing. Tap to see what.'**
+  String get startFix;
+
+  /// No description provided for @startNoIdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t need an ID check to book. Only Helpers do.'**
+  String get startNoIdNote;
+
+  /// No description provided for @startDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set!'**
+  String get startDoneTitle;
+
+  /// No description provided for @startDoneClient.
+  ///
+  /// In en, this message translates to:
+  /// **'You know your way around. Enjoy LifeKit.'**
+  String get startDoneClient;
+
+  /// No description provided for @startDoneHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ready for your first customers. Good luck!'**
+  String get startDoneHelper;
+
+  /// No description provided for @startHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get startHide;
+
+  /// No description provided for @limGracyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with Gracy'**
+  String get limGracyTitle;
+
+  /// No description provided for @limGracyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracy is your guide to life in Georgia, and she\'s part of LifeKit Plus.'**
+  String get limGracyBody;
+
+  /// No description provided for @limGroupsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With LifeKit Plus you can create as many groups as you like. Joining is always free.'**
+  String get limGroupsBody;
+
+  /// No description provided for @limListingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Room for more services'**
+  String get limListingsTitle;
+
+  /// No description provided for @limListingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used every service slot on your plan. A bigger Helper plan gives you more.'**
+  String get limListingsBody;
+
+  /// No description provided for @limWriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Gracy write it for you'**
+  String get limWriteTitle;
+
+  /// No description provided for @limWriteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Help with titles, descriptions and prices comes with Helper Plus and Helper Pro.'**
+  String get limWriteBody;
+
+  /// No description provided for @limProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A Helper Pro tool'**
+  String get limProTitle;
+
+  /// No description provided for @limProBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This time-saver comes with Helper Pro.'**
+  String get limProBody;
+
+  /// No description provided for @limPlainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not part of your account'**
+  String get limPlainTitle;
+
+  /// No description provided for @limPlainGracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracy\'s chat isn\'t included. You can still search, book, message Helpers and join groups, all for free.'**
+  String get limPlainGracy;
+
+  /// No description provided for @limPlainGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve created all the groups your account allows. You can still join as many as you like.'**
+  String get limPlainGroups;
+
+  /// No description provided for @limPlainListings.
+  ///
+  /// In en, this message translates to:
+  /// **'All your service slots are in use. Edit or remove one to add another.'**
+  String get limPlainListings;
+
+  /// No description provided for @limPlainWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing help isn\'t included. A short description in your own words works great too.'**
+  String get limPlainWrite;
+
+  /// No description provided for @limPlainPro.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool isn\'t included. Everything else works as usual.'**
+  String get limPlainPro;
+
+  /// No description provided for @limFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a service'**
+  String get limFind;
+
+  /// No description provided for @plusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on LifeKit Plus'**
+  String get plusActive;
+
+  /// No description provided for @plusUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String plusUntil(String date);
+
+  /// No description provided for @aiFreeBannerPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Gracy\'s chat isn\'t part of your account. Everything else is yours to use.'**
+  String get aiFreeBannerPlain;
 }
 
 class _AppLocalizationsDelegate

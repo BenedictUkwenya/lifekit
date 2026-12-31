@@ -2694,7 +2694,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiFreeBanner =>
-      'Chatting with Gracy is a Pro feature. Start your free trial or upgrade to unlock it.';
+      'Gracy is part of LifeKit Plus. See what\'s included.';
 
   @override
   String get aiSeePlans => 'See plans';
@@ -6938,7 +6938,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stTitle => 'Marketplace';
+  String get stTitle => 'Services';
 
   @override
   String stSubtitle(int count) {
@@ -7022,7 +7022,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stEmptyBody => 'Try another word, category or sort.';
 
   @override
-  String get stBannerTitle => 'LifeKit Marketplace';
+  String get stBannerTitle => 'LifeKit Services';
 
   @override
   String get stBannerBody =>
@@ -7476,4 +7476,184 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demandMedium => '📈 Medium';
+
+  @override
+  String get wiTitle => 'What brings you here?';
+
+  @override
+  String get wiSub =>
+      'We\'ll set things up around you. You can change your mind anytime.';
+
+  @override
+  String get wiFind => 'I need a service';
+
+  @override
+  String get wiFindSub => 'Find and book trusted Helpers near you';
+
+  @override
+  String get wiFindNote => 'No ID check needed';
+
+  @override
+  String get wiOffer => 'I want to offer services';
+
+  @override
+  String get wiOfferSub => 'Get booked and earn on your own terms';
+
+  @override
+  String get wiOfferNote => 'One quick ID check, about 2 minutes';
+
+  @override
+  String get wiBoth => 'A bit of both';
+
+  @override
+  String get wiBothSub => 'Book Helpers and share your own skills';
+
+  @override
+  String get wiPlan => 'Or let Gracy plan your first week';
+
+  @override
+  String get startTitle => 'Get started';
+
+  @override
+  String startProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get startPhoto => 'Add your photo';
+
+  @override
+  String get startPhotoSub => 'People reply faster to a friendly face';
+
+  @override
+  String get startExplore => 'Look around';
+
+  @override
+  String get startExploreSub => 'See what Helpers near you offer';
+
+  @override
+  String get startBook => 'Make your first booking';
+
+  @override
+  String get startBookSub => 'Pick a service, choose a time, done';
+
+  @override
+  String get startHelper => 'Set up your Helper account';
+
+  @override
+  String get startHelperSub => 'Free, and you can still book as before';
+
+  @override
+  String get startVerify => 'Verify your ID';
+
+  @override
+  String get startVerifySub =>
+      'Scan your ID and take a selfie, about 2 minutes';
+
+  @override
+  String get startService => 'Add your first service';
+
+  @override
+  String get startServiceSub => 'Say what you do, add photos and a price';
+
+  @override
+  String get startReview => 'Send for approval';
+
+  @override
+  String get startReviewSub => 'Finish the last steps and we\'ll take a look';
+
+  @override
+  String get startWaitId => 'We\'re checking your ID';
+
+  @override
+  String get startWaitReview => 'With our team now, usually 1 working day';
+
+  @override
+  String get startFix => 'Something needs fixing. Tap to see what.';
+
+  @override
+  String get startNoIdNote =>
+      'You don\'t need an ID check to book. Only Helpers do.';
+
+  @override
+  String get startDoneTitle => 'You\'re all set!';
+
+  @override
+  String get startDoneClient => 'You know your way around. Enjoy LifeKit.';
+
+  @override
+  String get startDoneHelper =>
+      'You\'re ready for your first customers. Good luck!';
+
+  @override
+  String get startHide => 'Hide';
+
+  @override
+  String get limGracyTitle => 'Chat with Gracy';
+
+  @override
+  String get limGracyBody =>
+      'Gracy is your guide to life in Georgia, and she\'s part of LifeKit Plus.';
+
+  @override
+  String get limGroupsBody =>
+      'With LifeKit Plus you can create as many groups as you like. Joining is always free.';
+
+  @override
+  String get limListingsTitle => 'Room for more services';
+
+  @override
+  String get limListingsBody =>
+      'You\'ve used every service slot on your plan. A bigger Helper plan gives you more.';
+
+  @override
+  String get limWriteTitle => 'Let Gracy write it for you';
+
+  @override
+  String get limWriteBody =>
+      'Help with titles, descriptions and prices comes with Helper Plus and Helper Pro.';
+
+  @override
+  String get limProTitle => 'A Helper Pro tool';
+
+  @override
+  String get limProBody => 'This time-saver comes with Helper Pro.';
+
+  @override
+  String get limPlainTitle => 'Not part of your account';
+
+  @override
+  String get limPlainGracy =>
+      'Gracy\'s chat isn\'t included. You can still search, book, message Helpers and join groups, all for free.';
+
+  @override
+  String get limPlainGroups =>
+      'You\'ve created all the groups your account allows. You can still join as many as you like.';
+
+  @override
+  String get limPlainListings =>
+      'All your service slots are in use. Edit or remove one to add another.';
+
+  @override
+  String get limPlainWrite =>
+      'Writing help isn\'t included. A short description in your own words works great too.';
+
+  @override
+  String get limPlainPro =>
+      'This tool isn\'t included. Everything else works as usual.';
+
+  @override
+  String get limFind => 'Find a service';
+
+  @override
+  String get plusActive => 'You\'re on LifeKit Plus';
+
+  @override
+  String plusUntil(String date) {
+    return 'Active until $date';
+  }
+
+  @override
+  String get aiFreeBannerPlain =>
+      'Gracy\'s chat isn\'t part of your account. Everything else is yours to use.';
 }

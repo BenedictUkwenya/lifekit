@@ -15,6 +15,7 @@ import 'edit_service_screen.dart';
 import 'subscription_plans_screen.dart';
 import '../../wallet/screens/add_money_screen.dart';
 import 'package:lifekit_frontend/core/services/app_cache.dart';
+import '../widgets/plan_limit_sheet.dart';
 
 // PREMIUM POLISHED VERSION
 // Features: Enhanced design, better image handling, modern cards
@@ -261,57 +262,11 @@ class _MyServicesListScreenState extends State<MyServicesListScreen> {
     }
 
     if (result is Map && result['plan_limit'] == true) {
-      await _showPlanLimitDialog(message: result['message']?.toString());
+      await _showPlanLimitDialog();
     }
   }
 
-  Future<void> _showPlanLimitDialog({String? message}) async {
-    // iOS: no upgrade prompts until Apple In-App Purchase exists (see StoreRules).
-    if (!StoreRules.showUpgrades) {
-      AppToast.info(context, AppLocalizations.of(context).planLimitReached);
-      return;
-    }
-    await showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          AppLocalizations.of(context).planLimitReached,
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w700),
-        ),
-        // Localized copy; the server's message is English-only.
-        content: Text(
-          AppLocalizations.of(context).planLimitBody,
-          style: GoogleFonts.poppins(height: 1.45),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              AppLocalizations.of(context).txLater,
-              style: GoogleFonts.poppins(color: Colors.grey.shade700),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const SubscriptionPlansScreen(),
-                ),
-              );
-            },
-            style: chunky(ElevatedButton.styleFrom(backgroundColor: AppColors.primary)),
-            child: Text(
-              AppLocalizations.of(context).txViewPlans,
-              style: GoogleFonts.poppins(color: Colors.white),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Future<void> _showPlanLimitDialog() => showPlanLimit(context, PlanLimit.listings);
 
   Future<void> _showAddMoneyPrompt() async {
     await showDialog(

@@ -14,14 +14,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
-import '../../../core/utils/store_rules.dart';
 import '../../../core/widgets/service_action_sheet.dart';
 import 'skill_swap_screens.dart';
 import 'swap_detail_screen.dart';
 import '../widgets/swap_wants.dart';
 import 'service_booking_detail_screen.dart';
-import '../../provider/screens/subscription_plans_screen.dart';
 import 'package:lifekit_frontend/core/services/app_cache.dart';
+import '../../provider/widgets/plan_limit_sheet.dart';
 
 const _kGold = Color(0xFFE8A020);
 const _kDark = Color(0xFF0A0A14);
@@ -1242,16 +1241,7 @@ class _SkillSwapDashboardScreenState extends State<SkillSwapDashboardScreen>
               setDialogState(() => isGenerating = false);
               if (e is UpgradeRequiredException && ctx.mounted && mounted) {
                 Navigator.pop(ctx);
-                if (!StoreRules.showUpgrades) {
-                  AppToast.info(context, AppLocalizations.of(context).featureNotAvailable);
-                  return;
-                }
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const SubscriptionPlansScreen(),
-                  ),
-                );
+                showPlanLimit(context, PlanLimit.proTool);
                 return;
               }
               if (mounted) {

@@ -133,6 +133,11 @@ class PlanCatalog {
   static String newcomerTierOf(String? subscriptionTier) =>
       helperTierOf(subscriptionTier) == 'pro' ? 'plus' : 'free';
 
+  /// LifeKit Plus bought on its own and still running.
+  static bool hasPlus(Map<String, dynamic> profile, {DateTime? now}) =>
+      '${profile['newcomer_tier'] ?? ''}'.toLowerCase() == 'plus' &&
+      (DateTime.tryParse('${profile['newcomer_expiry'] ?? ''}')?.isAfter(now ?? DateTime.now()) ?? true);
+
   /// Whether Gracy's chat is open for this profile: LifeKit Plus, Helper Pro
   /// (includes it) or a running trial. Same rule as the server's hasGracy.
   static bool hasGracy(Map<String, dynamic> profile, {DateTime? now}) {
@@ -141,9 +146,7 @@ class PlanCatalog {
     bool running(String key) => date(key)?.isAfter(at) ?? true;
     final pro = helperTierOf(profile['subscription_tier']?.toString()) == 'pro' &&
         running('subscription_expiry');
-    final plus = '${profile['newcomer_tier'] ?? ''}'.toLowerCase() == 'plus' &&
-        running('newcomer_expiry');
-    return pro || plus || (date('trial_end_date')?.isAfter(at) ?? false);
+    return pro || hasPlus(profile, now: at) || (date('trial_end_date')?.isAfter(at) ?? false);
   }
 }
 

@@ -2705,7 +2705,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get aiFreeBanner =>
-      'Gracy-სთან ჩატი Pro ფუნქციაა. დაიწყეთ უფასო საცდელი პერიოდი ან განაახლეთ გეგმა.';
+      'Gracy LifeKit Plus-ის ნაწილია. ნახეთ, რას მოიცავს.';
 
   @override
   String get aiSeePlans => 'გეგმების ნახვა';
@@ -6929,7 +6929,7 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get stTitle => 'მარკეტპლეისი';
+  String get stTitle => 'სერვისები';
 
   @override
   String stSubtitle(int count) {
@@ -7011,7 +7011,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get stEmptyBody => 'სცადეთ სხვა სიტყვა, კატეგორია ან დალაგება.';
 
   @override
-  String get stBannerTitle => 'LifeKit მარკეტპლეისი';
+  String get stBannerTitle => 'LifeKit სერვისები';
 
   @override
   String get stBannerBody =>
@@ -7459,4 +7459,186 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get demandMedium => '📈 საშუალო';
+
+  @override
+  String get wiTitle => 'რისთვის გჭირდებათ LifeKit?';
+
+  @override
+  String get wiSub =>
+      'ყველაფერს თქვენზე მოვარგებთ. არჩევანის შეცვლა ნებისმიერ დროს შეგიძლიათ.';
+
+  @override
+  String get wiFind => 'მჭირდება სერვისი';
+
+  @override
+  String get wiFindSub => 'იპოვეთ და დაჯავშნეთ სანდო სპეციალისტები';
+
+  @override
+  String get wiFindNote => 'პირადობის შემოწმება არ სჭირდება';
+
+  @override
+  String get wiOffer => 'მსურს სერვისის შეთავაზება';
+
+  @override
+  String get wiOfferSub => 'მიიღეთ ჯავშნები და გამოიმუშავეთ თქვენი პირობებით';
+
+  @override
+  String get wiOfferNote => 'პირადობის ერთჯერადი შემოწმება, დაახლოებით 2 წუთი';
+
+  @override
+  String get wiBoth => 'ორივე';
+
+  @override
+  String get wiBothSub => 'დაჯავშნეთ სერვისები და შესთავაზეთ თქვენი უნარები';
+
+  @override
+  String get wiPlan => 'ან Gracy დაგიგეგმავთ პირველ კვირას';
+
+  @override
+  String get startTitle => 'დავიწყოთ';
+
+  @override
+  String startProgress(int done, int total) {
+    return 'შესრულებულია $done / $total';
+  }
+
+  @override
+  String get startPhoto => 'დაამატეთ ფოტო';
+
+  @override
+  String get startPhotoSub => 'ფოტოთი პასუხს უფრო სწრაფად მიიღებთ';
+
+  @override
+  String get startExplore => 'დაათვალიერეთ სერვისები';
+
+  @override
+  String get startExploreSub => 'ნახეთ, რას გთავაზობენ თქვენს ახლოს';
+
+  @override
+  String get startBook => 'გააკეთეთ პირველი ჯავშანი';
+
+  @override
+  String get startBookSub => 'აირჩიეთ სერვისი და დრო';
+
+  @override
+  String get startHelper => 'შექმენით სპეციალისტის ანგარიში';
+
+  @override
+  String get startHelperSub => 'უფასოა, დაჯავშნაც კვლავ შეგიძლიათ';
+
+  @override
+  String get startVerify => 'დაადასტურეთ პირადობა';
+
+  @override
+  String get startVerifySub =>
+      'დაასკანერეთ დოკუმენტი და გადაიღეთ სელფი, დაახლოებით 2 წუთი';
+
+  @override
+  String get startService => 'დაამატეთ პირველი სერვისი';
+
+  @override
+  String get startServiceSub => 'აღწერეთ სერვისი, დაამატეთ ფოტოები და ფასი';
+
+  @override
+  String get startReview => 'გაგზავნეთ დასამტკიცებლად';
+
+  @override
+  String get startReviewSub => 'დაასრულეთ ბოლო ნაბიჯები და ჩვენ გადავხედავთ';
+
+  @override
+  String get startWaitId => 'თქვენი დოკუმენტი მოწმდება';
+
+  @override
+  String get startWaitReview =>
+      'ჩვენი გუნდი ამოწმებს, ჩვეულებრივ 1 სამუშაო დღე';
+
+  @override
+  String get startFix => 'რაღაც შესასწორებელია. შეეხეთ სანახავად.';
+
+  @override
+  String get startNoIdNote =>
+      'დასაჯავშნად პირადობის შემოწმება არ გჭირდებათ. ის მხოლოდ სპეციალისტებისთვისაა.';
+
+  @override
+  String get startDoneTitle => 'ყველაფერი მზადაა!';
+
+  @override
+  String get startDoneClient =>
+      'უკვე ყველაფერი იცით. სასიამოვნო გამოყენებას გისურვებთ.';
+
+  @override
+  String get startDoneHelper =>
+      'მზად ხართ პირველი კლიენტებისთვის. წარმატებები!';
+
+  @override
+  String get startHide => 'დამალვა';
+
+  @override
+  String get limGracyTitle => 'ესაუბრეთ Gracy-ს';
+
+  @override
+  String get limGracyBody =>
+      'Gracy საქართველოში ცხოვრების თქვენი მეგზურია და LifeKit Plus-ის ნაწილია.';
+
+  @override
+  String get limGroupsBody =>
+      'LifeKit Plus-ით იმდენ ჯგუფს შექმნით, რამდენიც გსურთ. გაწევრიანება ყოველთვის უფასოა.';
+
+  @override
+  String get limListingsTitle => 'მეტი ადგილი სერვისებისთვის';
+
+  @override
+  String get limListingsBody =>
+      'თქვენი გეგმის ყველა ადგილი გამოყენებულია. უფრო დიდი გეგმა მეტს მოგცემთ.';
+
+  @override
+  String get limWriteTitle => 'Gracy დაწერს თქვენ ნაცვლად';
+
+  @override
+  String get limWriteBody =>
+      'სათაურების, აღწერებისა და ფასების შედგენაში დახმარება Helper Plus-სა და Helper Pro-შია.';
+
+  @override
+  String get limProTitle => 'Helper Pro-ს ინსტრუმენტი';
+
+  @override
+  String get limProBody => 'ეს დროის დამზოგავი ფუნქცია Helper Pro-შია.';
+
+  @override
+  String get limPlainTitle => 'თქვენს ანგარიშში არ შედის';
+
+  @override
+  String get limPlainGracy =>
+      'Gracy-სთან საუბარი არ შედის. თქვენ კვლავ უფასოდ შეგიძლიათ ძიება, დაჯავშნა, მიმოწერა და ჯგუფებში გაწევრიანება.';
+
+  @override
+  String get limPlainGroups =>
+      'თქვენ უკვე შექმენით დასაშვები რაოდენობის ჯგუფები. გაწევრიანება კვლავ შეუზღუდავად შეგიძლიათ.';
+
+  @override
+  String get limPlainListings =>
+      'სერვისების ყველა ადგილი დაკავებულია. ახლის დასამატებლად შეცვალეთ ან წაშალეთ არსებული.';
+
+  @override
+  String get limPlainWrite =>
+      'ტექსტის შედგენაში დახმარება არ შედის. მოკლე აღწერა თქვენი სიტყვებითაც შესანიშნავია.';
+
+  @override
+  String get limPlainPro =>
+      'ეს ინსტრუმენტი არ შედის. დანარჩენი ჩვეულებრივად მუშაობს.';
+
+  @override
+  String get limFind => 'იპოვეთ სერვისი';
+
+  @override
+  String get plusActive => 'თქვენ გაქვთ LifeKit Plus';
+
+  @override
+  String plusUntil(String date) {
+    return 'აქტიურია $date-მდე';
+  }
+
+  @override
+  String get aiFreeBannerPlain =>
+      'Gracy-სთან საუბარი თქვენს ანგარიშში არ შედის. დანარჩენი თქვენია.';
 }
